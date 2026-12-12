@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificador Docente 1.º Grado - MEDUCA</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Planificador%20Docente%22%2C%22short_name%22%3A%22Planifica%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%231976D2%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk%2BM9QDwADhgGAWjR9awAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #1a1a1a; padding: 16px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; color: #1976D2; margin-bottom: 4px; }
+  .sub { font-size: 0.8rem; color: #666; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  label { display: block; font-size: 0.75rem; font-weight: 600; color: #555; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  select, input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; margin-bottom: 12px; font-family: inherit; background: #fff; }
+  textarea { resize: vertical; min-height: 60px; }
+  button { background: #1976D2; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; margin-bottom: 8px; }
+  button:hover { background: #1565C0; }
+  button.secondary { background: #fff; color: #1976D2; border: 1px solid #1976D2; }
+  button.success { background: #2e7d32; }
+  .hidden { display: none; }
+  .badge { display: inline-block; background: #e3f2fd; color: #1565C0; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 600; margin-left: 6px; }
+  .preloaded { background: #f1f8e9; border-left: 3px solid #7cb342; padding: 8px 12px; border-radius: 4px; margin-bottom: 8px; font-size: 0.85rem; }
+  .preloaded strong { display: block; font-size: 0.7rem; color: #558b2f; text-transform: uppercase; margin-bottom: 2px; }
+  .section-title { font-size: 0.8rem; font-weight: 700; color: #1976D2; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e3f2fd; text-transform: uppercase; }
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+  .offline-badge { position: fixed; top: 8px; right: 8px; background: #2e7d32; color: #fff; font-size: 0.7rem; padding: 4px 10px; border-radius: 12px; font-weight: 600; z-index: 100; }
+  .offline-badge.off { background: #c62828; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 0.85rem; opacity: 0; transition: opacity 0.3s; z-index: 200; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .week-item { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+  .week-item h4 { font-size: 0.8rem; color: #1976D2; margin-bottom: 8px; }
+  .empty { text-align: center; color: #999; font-size: 0.85rem; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="offline-badge" id="offlineBadge">● En línea</div>
+<div class="toast" id="toast"></div>
+
+<h1>📋 Planificador Docente</h1>
+<div class="sub">1.º Grado · MEDUCA · Funciona offline</div>
+
+<!-- PANTALLA 1: Selección -->
+<div class="card" id="screen1">
+  <div class="row">
+    <div>
+      <label>Grado</label>
+      <select id="selGrado"><option value="1">1.º Grado</option></select>
+    </div>
+    <div>
+      <label>Asignatura</label>
+      <select id="selAsignatura">
+        <option value="2">Matemática</option>
+        <option value="1">Español</option>
+        <option value="3">Ciencias Sociales</option>
+        <option value="4">Ciencias Naturales</option>
+      </select>
+    </div>
+    <div>
+      <label>Trimestre</label>
+      <select id="selTrimestre">
+        <option value="1">1.º Trimestre</option>
+        <option value="2">2.º Trimestre</option>
+        <option value="3">3.º Trimestre</option>
+      </select>
+    </div>
+  </div>
+  <button onclick="cargarObjetivos()">Buscar objetivos →</button>
+  <button class="secondary" onclick="verPlanificaciones()">📁 Mis planificaciones guardadas</button>
+</div>
+
+<!-- PANTALLA 2: Objetivos -->
+<div class="card hidden" id="screen2">
+  <label>Selecciona el objetivo de aprendizaje</label>
+  <div id="listaObjetivos"></div>
+  <button class="secondary" onclick="volver(1)">← Volver</button>
+</div>
+
+<!-- PANTALLA 3: Esqueleto de planificación -->
+<div class="card hidden" id="screen3">
+  <div id="formPlanificacion"></div>
+  <div class="section-title">Desglose semanal</div>
+  <div id="semanasContainer"></div>
+  <button class="secondary" onclick="agregarSemana()">+ Añadir semana</button>
+  <div style="height:12px"></div>
+  <button class="success" onclick="guardarPlanificacion()">💾 Guardar planificación</button>
+  <button class="secondary" onclick="exportarPDF()">📄 Exportar a PDF</button>
+  <button class="secondary" onclick="volver(2)">← Volver a objetivos</button>
+</div>
+
+<!-- PANTALLA 4: Planificaciones guardadas -->
+<div class="card hidden" id="screen4">
+  <div class="section-title">Planificaciones guardadas</div>
+  <div id="listaGuardadas"></div>
+  <button class="secondary" onclick="volver(1)">← Volver</button>
+</div>
+
+<script>
+// ============================================================
+// BASE DE DATOS LOCAL (IndexedDB)
+// ============================================================
+let db;
+const DB_NAME = 'PlanificadorDB';
+const DB_VERSION = 1;
+
+function abrirDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('planificaciones')) {
+        d.createObjectStore('planificaciones', { keyPath: 'id', autoIncrement: true });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+function guardarEnDB(data) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('planificaciones', 'readwrite');
+    const store = tx.objectStore('planificaciones');
+    const req = store.add(data);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function leerDeDB() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('planificaciones', 'readonly');
+    const store = tx.objectStore('planificaciones');
+    const req = store.getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+// ============================================================
+// DATOS PRECARGADOS (1.º Grado - Matemática, Trimestre 1)
+// Extraídos de los programas oficiales de MEDUCA
+// ============================================================
+const DATOS = {
+  "2-1": [ // Matemática, Trimestre 1
+    {
+      id: 1,
+      texto: "Emplea números menores de 100 en situaciones cotidianas.",
+      dfa: [
+        "Emplea números menores de 100 para contar, leer y escribir cantidades.",
+        "Identifica el valor posicional de unidades y decenas."
+      ],
+      contenidos: {
+        conceptual: "Números del 1 al 100: lectura, escritura y valor posicional.",
+        procedimental: "Conteo y agrupamiento de objetos en decenas y unidades.",
+        actitudinal: "Valoración de la utilidad de los números en la vida diaria."
+      },
+      indicadores: [
+        "Lee y escribe números del 1 al 100.",
+        "Identifica unidades y decenas en números de dos cifras."
+      ],
+      evaluacion: {
+        diagnostica: ["Juego de conteo oral con objetos del aula.", "Preguntas sobre números en el entorno."],
+        formativa: ["Hoja de trabajo: escribir números del 1 al 50.", "Agrupamiento de objetos en decenas."],
+        sumativa: ["Prueba corta: dictado de números y valor posicional.", "Proyecto: crear un mural con números."]
+      }
+    },
+    {
+      id: 2,
+      texto: "Utiliza los números ordinales del 1.º al 12.º para indicar posición.",
+      dfa: ["Utiliza ordinales del 1.º al 12.º en contextos de la vida diaria."],
+      contenidos: {
+        conceptual: "Números ordinales del 1.º al 12.º.",
+        procedimental: "Uso de ordinales para indicar posición en filas y listas.",
+        actitudinal: "Respeto por el turno y la posición de los demás."
+      },
+      indicadores: ["Emplea correctamente los ordinales del 1.º al 12.º."],
+      evaluacion: {
+        diagnostica: ["Formar filas y preguntar posiciones."],
+        formativa: ["Ordenar tarjetas con números ordinales."],
+        sumativa: ["Prueba oral: indicar posiciones en una imagen."]
+      }
+    },
+    {
+      id: 3,
+      texto: "Reconoce y completa patrones en secuencias numéricas y gráficas.",
+      dfa: ["Reproduce y crea patrones de repetición con figuras y números."],
+      contenidos: {
+        conceptual: "Patrones de repetición con figuras, colores y números.",
+        procedimental: "Identificación y continuación de secuencias.",
+        actitudinal: "Curiosidad por descubrir regularidades en el entorno."
+      },
+      indicadores: [
+        "Continúa una secuencia de patrones dada.",
+        "Crea un patrón de repetición propio."
+      ],
+      evaluacion: {
+        diagnostica: ["Observar patrones en la naturaleza."],
+        formativa: ["Completar secuencias gráficas en el cuaderno."],
+        sumativa: ["Crear y presentar un patrón propio con materiales concretos."]
+      }
+    }
+  ]
+};
+
+// Estado global
+let planActual = null;
+let semanas = [];
+
+// ============================================================
+// NAVEGACIÓN
+// ============================================================
+function volver(n) {
+  ['screen1','screen2','screen3','screen4'].forEach((id,i) => {
+    document.getElementById(id).classList.toggle('hidden', i !== n-1);
+  });
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ============================================================
+// PANTALLA 2: Cargar objetivos
+// ============================================================
+function cargarObjetivos() {
+  const asig = document.getElementById('selAsignatura').value;
+  const trim = document.getElementById('selTrimestre').value;
+  const key = asig + '-' + trim;
+  const objetivos = DATOS[key] || [];
+
+  const cont = document.getElementById('listaObjetivos');
+  if (objetivos.length === 0) {
+    cont.innerHTML = '<div class="empty">No hay objetivos precargados para esta combinación.<br><small>Los datos se irán añadiendo por asignatura y trimestre.</small></div>';
+  } else {
+    cont.innerHTML = objetivos.map(o => `
+      <div style="border:1px solid #e0e0e0;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;"
+           onclick="seleccionarObjetivo(${o.id})">
+        <div style="font-weight:600;font-size:0.9rem;">${o.texto}</div>
+        <div style="font-size:0.75rem;color:#666;margin-top:4px;">${o.dfa.length} DFA · ${o.indicadores.length} indicadores</div>
+      </div>
+    `).join('');
+  }
+  volver(2);
+}
+
+// ============================================================
+// PANTALLA 3: Generar esqueleto
+// ============================================================
+function seleccionarObjetivo(id) {
+  const asig = document.getElementById('selAsignatura').value;
+  const trim = document.getElementById('selTrimestre').value;
+  const key = asig + '-' + trim;
+  const obj = DATOS[key].find(o => o.id === id);
+  const asigNombre = document.getElementById('selAsignatura').selectedOptions[0].text;
+
+  planActual = { asig, trim, obj, asigNombre };
+  semanas = [];
+
+  const f = document.getElementById('formPlanificacion');
+  f.innerHTML = `
+    <div class="section-title">Planificación Trimestral</div>
+    <div class="preloaded"><strong>Asignatura</strong>${asigNombre} · 1.º Grado · Trimestre ${trim}</div>
+    <div class="preloaded"><strong>Objetivo</strong>${obj.texto}</div>
+
+    <div class="section-title">DFA (precargado)</div>
+    ${obj.dfa.map(d => `<div class="preloaded">${d}</div>`).join('')}
+
+    <div class="section-title">Contenidos</div>
+    <label>Conceptual</label>
+    <textarea id="contConceptual">${obj.contenidos.conceptual}</textarea>
+    <label>Procedimental</label>
+    <textarea id="contProcedimental">${obj.contenidos.procedimental}</textarea>
+    <label>Actitudinal</label>
+    <textarea id="contActitudinal">${obj.contenidos.actitudinal}</textarea>
+
+    <div class="section-title">Indicadores de logro</div>
+    ${obj.indicadores.map((ind,i) => `<div class="preloaded">${i+1}. ${ind}</div>`).join('')}
+
+    <div class="section-title">Actividades de evaluación</div>
+    <label>Diagnóstica</label>
+    <select id="evalDiag">${obj.evaluacion.diagnostica.map(a => `<option>${a}</option>`).join('')}</select>
+    <label>Formativa</label>
+    <select id="evalForm">${obj.evaluacion.formativa.map(a => `<option>${a}</option>`).join('')}</select>
+    <label>Sumativa</label>
+    <select id="evalSum">${obj.evaluacion.sumativa.map(a => `<option>${a}</option>`).join('')}</select>
+  `;
+
+  document.getElementById('semanasContainer').innerHTML = '';
+  agregarSemana();
+  volver(3);
+}
+
+// ============================================================
+// Semanas
+// ============================================================
+function agregarSemana() {
+  const idx = semanas.length + 1;
+  semanas.push({ semana: idx, inicio: '', desarrollo: '', cierre: '', evidencia: '', criterio: '' });
+  renderSemanas();
+}
+
+function renderSemanas() {
+  const cont = document.getElementById('semanasContainer');
+  cont.innerHTML = semanas.map((s, i) => `
+    <div class="week-item">
+      <h4>Semana ${s.semana}</h4>
+      <label>Inicio</label>
+      <textarea oninput="semanas[${i}].inicio=this.value" placeholder="Motivación / diagnóstico">${s.inicio}</textarea>
+      <label>Desarrollo</label>
+      <textarea oninput="semanas[${i}].desarrollo=this.value" placeholder="Interacción / práctica">${s.desarrollo}</textarea>
+      <label>Cierre</label>
+      <textarea oninput="semanas[${i}].cierre=this.value" placeholder="Resumen / evaluación">${s.cierre}</textarea>
+      <label>Evidencia de evaluación</label>
+      <input oninput="semanas[${i}].evidencia=this.value" placeholder="Producto o actuación" value="${s.evidencia}">
+      <label>Criterio de evaluación</label>
+      <input oninput="semanas[${i}].criterio=this.value" placeholder="Criterio observable" value="${s.criterio}">
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// Guardar
+// ============================================================
+async function guardarPlanificacion() {
+  if (!planActual) return;
+  const data = {
+    asignatura: planActual.asigNombre,
+    grado: 1,
+    trimestre: planActual.trim,
+    objetivo: planActual.obj.texto,
+    dfa: planActual.obj.dfa,
+    contenidos: {
+      conceptual: document.getElementById('contConceptual').value,
+      procedimental: document.getElementById('contProcedimental').value,
+      actitudinal: document.getElementById('contActitudinal').value
+    },
+    indicadores: planActual.obj.indicadores,
+    evaluacion: {
+      diagnostica: document.getElementById('evalDiag').value,
+      formativa: document.getElementById('evalForm').value,
+      sumativa: document.getElementById('evalSum').value
+    },
+    semanas: semanas,
+    fecha: new Date().toISOString()
+  };
+  await guardarEnDB(data);
+  toast('✅ Planificación guardada');
+}
+
+// ============================================================
+// Ver guardadas
+// ============================================================
+async function verPlanificaciones() {
+  const lista = await leerDeDB();
+  const cont = document.getElementById('listaGuardadas');
+  if (lista.length === 0) {
+    cont.innerHTML = '<div class="empty">No hay planificaciones guardadas todavía.</div>';
+  } else {
+    cont.innerHTML = lista.map(p => `
+      <div class="week-item">
+        <h4>${p.asignatura} · 1.º · Trimestre ${p.trimestre}</h4>
+        <div style="font-size:0.85rem;margin-bottom:6px;">${p.objetivo}</div>
+        <div style="font-size:0.7rem;color:#666;">${new Date(p.fecha).toLocaleDateString('es-PA')} · ${p.semanas.length} semana(s)</div>
+      </div>
+    `).join('');
+  }
+  volver(4);
+}
+
+// ============================================================
+// Exportar PDF
+// ============================================================
+function exportarPDF() {
+  if (!planActual) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 15;
+  const margin = 15;
+  const width = 180;
+
+  function addText(text, size = 10, bold = false, color = '#000') {
+    doc.setFontSize(size);
+    doc.setFont('helvetica', bold ? 'bold' : 'normal');
+    doc.setTextColor(color);
+    const lines = doc.splitTextToSize(text, width);
+    if (y + lines.length * (size * 0.5) > 280) { doc.addPage(); y = 15; }
+    doc.text(lines, margin, y);
+    y += lines.length * (size * 0.5) + 3;
+  }
+
+  addText('PLANIFICACIÓN DIDÁCTICA', 16, true, '#1976D2');
+  addText('Ministerio de Educación de Panamá · 1.º Grado', 9, false, '#666');
+  y += 3;
+
+  addText('Asignatura: ' + planActual.asigNombre, 11, true);
+  addText('Trimestre: ' + planActual.trim, 11, true);
+  addText('Objetivo: ' + planActual.obj.texto, 11, true);
+  y += 2;
+
+  addText('DFA', 11, true, '#1976D2');
+  planActual.obj.dfa.forEach(d => addText('• ' + d));
+  y += 2;
+
+  addText('Contenidos', 11, true, '#1976D2');
+  addText('Conceptual: ' + document.getElementById('contConceptual').value);
+  addText('Procedimental: ' + document.getElementById('contProcedimental').value);
+  addText('Actitudinal: ' + document.getElementById('contActitudinal').value);
+  y += 2;
+
+  addText('Indicadores de logro', 11, true, '#1976D2');
+  planActual.obj.indicadores.forEach((ind, i) => addText((i+1) + '. ' + ind));
+  y += 2;
+
+  addText('Actividades de evaluación', 11, true, '#1976D2');
+  addText('Diagnóstica: ' + document.getElementById('evalDiag').value);
+  addText('Formativa: ' + document.getElementById('evalForm').value);
+  addText('Sumativa: ' + document.getElementById('evalSum').value);
+  y += 2;
+
+  addText('Desglose semanal', 11, true, '#1976D2');
+  semanas.forEach(s => {
+    addText('Semana ' + s.semana, 10, true);
+    addText('Inicio: ' + (s.inicio || '—'));
+    addText('Desarrollo: ' + (s.desarrollo || '—'));
+    addText('Cierre: ' + (s.cierre || '—'));
+    addText('Evidencia: ' + (s.evidencia || '—'));
+    addText('Criterio: ' + (s.criterio || '—'));
+    y += 2;
+  });
+
+  doc.save('Planificacion_' + planActual.asigNombre + '_T' + planActual.trim + '.pdf');
+  toast('📄 PDF exportado');
+}
+
+// ============================================================
+// SERVICE WORKER (offline) - inline
+// ============================================================
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'planificador-v1';
+    const ASSETS = ['./', './index.html'];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+          return res;
+        }))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+// ============================================================
+// ESTADO ONLINE/OFFLINE
+// ============================================================
+function updateOnline() {
+  const badge = document.getElementById('offlineBadge');
+  if (navigator.onLine) {
+    badge.textContent = '● En línea';
+    badge.classList.remove('off');
+  } else {
+    badge.textContent = '● Sin conexión';
+    badge.classList.add('off');
+  }
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+abrirDB().then(() => {
+  updateOnline();
+  toast('✅ App lista · Funciona offline');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+import { useState } from 'react';
+import { Save } from 'lucide-react';
+import { DIRECCIONES_REGIONALES, GRADOS_PRIMARIA } from '../data/catalogs';
+import { GradoId, PerfilCentro, TurnoEscolar } from '../types/meduca';
+
+interface CentroProfileViewProps {
+  perfil: PerfilCentro;
+  onGuardarPerfil: (perfil: PerfilCentro) => void;
+}
+
+export function CentroProfileView({
+  perfil,
+  onGuardarPerfil,
+}: CentroProfileViewProps) {
+  const [form, setForm] = useState<PerfilCentro>(perfil);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onGuardarPerfil(form);
+  };
+
+  return (
+    <div className="space-y-6 max-w-3xl">
+      <div className="border-b border-slate-200 pb-5">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          Datos Oficiales del Centro Educativo, Docente y Tiempo Escolar
+        </h1>
+        <p className="mt-1.5 text-sm text-slate-600">
+          Configura los datos institucionales, jornada escolar, duración de hora clase MEDUCA (40 o 45 minutos) y semanas del trimestre. Se aplican automáticamente a tus planificaciones y PDF.
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white border border-slate-200 rounded-xl p-6 space-y-5"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Dirección Regional de Educación
+            </label>
+            <select
+              value={form.direccionRegional}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, direccionRegional: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+            >
+              {DIRECCIONES_REGIONALES.map((reg) => (
+                <option key={reg} value={reg}>
+                  {reg}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Código SIACE del plantel
+            </label>
+            <input
+              type="text"
+              value={form.codigoSiace}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, codigoSiace: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Nombre del Centro Educativo
+            </label>
+            <input
+              type="text"
+              required
+              value={form.centroEducativo}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, centroEducativo: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Nombre completo del Docente
+            </label>
+            <input
+              type="text"
+              required
+              value={form.docente}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, docente: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+            />
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Grado principal
+              </label>
+              <select
+                value={form.gradoId || 1}
+                onChange={(e) => {
+                  const id = Number(e.target.value) as GradoId;
+                  const gInfo = GRADOS_PRIMARIA.find((g) => g.id === id);
+                  setForm((p) => ({
+                    ...p,
+                    gradoId: id,
+                    grado: gInfo?.nombre || `${id}.º Grado`,
+                    seccion: p.seccion.match(/^\d\.º\s/) ? `${id}.º ${p.seccion.split(' ')[1] || 'A'}` : p.seccion,
+                  }));
+                }}
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+              >
+                {GRADOS_PRIMARIA.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Sección
+              </label>
+              <input
+                type="text"
+                value={form.seccion}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, seccion: e.target.value }))
+                }
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Año
+              </label>
+              <input
+                type="text"
+                value={form.anioLectivo}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, anioLectivo: e.target.value }))
+                }
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono tabular-nums"
+              />
+            </div>
+          </div>
+
+          {/* Parámetros de jornada y manejo de tiempo MEDUCA */}
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Jornada / Turno
+            </label>
+            <select
+              value={form.jornada || 'Matutina'}
+              onChange={(e) =>
+                setForm((p) => ({
+                  ...p,
+                  jornada: e.target.value as TurnoEscolar,
+                }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+            >
+              <option value="Matutina">Jornada Matutina</option>
+              <option value="Vespertina">Jornada Vespertina</option>
+            </select>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Hora clase (min)
+              </label>
+              <select
+                value={form.duracionHoraClase || 45}
+                onChange={(e) =>
+                  setForm((p) => ({
+                    ...p,
+                    duracionHoraClase: Number(e.target.value) as 40 | 45,
+                  }))
+                }
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white font-mono tabular-nums"
+              >
+                <option value={45}>45 min (Estándar)</option>
+                <option value={40}>40 min</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Sem. / Trimestre
+              </label>
+              <input
+                type="number"
+                min={8}
+                max={16}
+                value={form.semanasTrimestre || 13}
+                onChange={(e) =>
+                  setForm((p) => ({
+                    ...p,
+                    semanasTrimestre: Math.max(8, Math.min(16, Number(e.target.value) || 13)),
+                  }))
+                }
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono tabular-nums"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Director(a) del Centro (Vo. Bo.)
+            </label>
+            <input
+              type="text"
+              value={form.director}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, director: e.target.value }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Coordinador(a) / Supervisor(a)
+            </label>
+            <input
+              type="text"
+              value={form.coordinadorSupervisor}
+              onChange={(e) =>
+                setForm((p) => ({
+                  ...p,
+                  coordinadorSupervisor: e.target.value,
+                }))
+              }
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+            />
+          </div>
+        </div>
+
+        <div className="pt-2 flex justify-end">
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors"
+          >
+            <Save className="w-4 h-4" />
+            <span>Guardar datos del centro</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

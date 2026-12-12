@@ -1,0 +1,6 @@
+{
+  "name": "Planificador Docente 1.º Grado · MEDUCA Panamá",
+  "description": "Planificador curricular completo de primer grado según los programas oficiales del MEDUCA Panamá: todas las asignaturas, DFA, saberes, secuencias semanales, adecuaciones NEE, instrumentos de evaluación y exportación oficial en PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
