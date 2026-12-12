@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Compass,
   ArrowLeft,
   ClipboardList,
   Clock,
@@ -16,14 +17,19 @@ import {
   COMPETENCIAS_BASICAS,
   EJES_TRANSVERSALES,
   FASES_ANDAMIAJE,
+  FASES_INDAGACION_ECBI,
   INSTRUMENTOS_EVALUACION,
   PLANTILLAS_NEE,
 } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import {
   AndamiajePedagogico,
+  EnfoqueMetodologico,
+  FaseIndagacion,
   NivelAndamiaje,
+  ObjetivoCurricular,
   PlanificacionGuardada,
+  RutaIndagacion,
   SemanaPlan,
 } from '../types/meduca';
 
@@ -45,6 +51,51 @@ const DEFAULT_ANDAMIAJE: AndamiajePedagogico = {
   diferenciacionReto: '',
 };
 
+function crearRutaIndagacionInicial(
+  plan: PlanificacionGuardada,
+  objetivoRef?: ObjetivoCurricular
+): RutaIndagacion {
+  const temaCorto = plan.contenidos.conceptual.split(';')[0]?.trim() || plan.area;
+  const accionProc =
+    plan.contenidos.procedimental.split('.')[0]?.trim() ||
+    'exploración práctica guiada';
+
+  if (plan.asignaturaId === 'naturales') {
+    return {
+      preguntaInvestigable: `¿Cómo podemos comprobar y explicar qué ocurre con ${temaCorto.toLowerCase()} en nuestro entorno?`,
+      prediccionHipotesis:
+        'Antes de experimentar, los estudiantes registran en su cuaderno o dibujo qué creen que sucederá y por qué (hipótesis inicial).',
+      exploracionEvidencias: `${accionProc}. Registro de observaciones, mediciones o cambios visibles con ${
+        objetivoRef?.recursosSugeridos.join(', ') || 'material concreto del aula'
+      }.`,
+      conclusionesComunicacion:
+        'Contrastación de sus predicciones iniciales con las evidencias obtenidas y comunicación oral o gráfica de sus conclusiones.',
+    };
+  }
+
+  if (plan.asignaturaId === 'matematica') {
+    return {
+      preguntaInvestigable: `¿Qué patrones o estrategias nos permiten resolver situaciones reales sobre ${temaCorto.toLowerCase()}?`,
+      prediccionHipotesis:
+        'Estimación previa del resultado y formulación de conjeturas antes de ejecutar el cálculo o la medición.',
+      exploracionEvidencias: `${accionProc}. Comprobación manipulativa o gráfica comparando dos caminos de solución.`,
+      conclusionesComunicacion:
+        'Validación grupal de la estrategia más clara, verbalización de la regla descubierta y aplicación a un reto cotidiano.',
+    };
+  }
+
+  return {
+    preguntaInvestigable: `¿Por qué es importante comprender y aplicar ${temaCorto.toLowerCase()} en nuestra vida diaria y comunidad?`,
+    prediccionHipotesis:
+      'Activación de ideas previas y supuestos iniciales del grupo mediante lluvia de ideas o pregunta generadora.',
+    exploracionEvidencias: `${accionProc}. Búsqueda de pistas, análisis de casos o producción colaborativa con apoyo de ${
+      objetivoRef?.recursosSugeridos.join(', ') || 'recursos del aula'
+    }.`,
+    conclusionesComunicacion:
+      'Síntesis colectiva basada en evidencias del trabajo realizado y transferencia del aprendizaje a una situación nueva.',
+  };
+}
+
 export function PlanEditor({
   planInicial,
   onGuardar,
@@ -53,12 +104,19 @@ export function PlanEditor({
   onIrACentro,
   onCrearInstrumento,
 }: PlanEditorProps) {
+  const objetivoRefInicial = CURRICULUM_PRIMARIA_MEDUCA.find(
+    (o) => o.id === planInicial.objetivoId
+  );
   const [plan, setPlan] = useState<PlanificacionGuardada>(() => ({
     ...planInicial,
     duracionSesionMin: planInicial.duracionSesionMin || planInicial.perfilSnapshot.duracionHoraClase || 45,
     correlacionAsignaturas: planInicial.correlacionAsignaturas ?? '',
     bibliografia: planInicial.bibliografia ?? BIBLIOGRAFIA_MEDUCA_DEFAULT,
     andamiaje: planInicial.andamiaje || { ...DEFAULT_ANDAMIAJE },
+    metodologia: planInicial.metodologia || 'Andamiaje progresivo',
+    rutaIndagacion:
+      planInicial.rutaIndagacion ||
+      crearRutaIndagacionInicial(planInicial, objetivoRefInicial),
     semanas: planInicial.semanas.map((s) => ({
       ...s,
       sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
@@ -70,7 +128,7 @@ export function PlanEditor({
   }));
   const [guardando, setGuardando] = useState(false);
 
-  const objetivoRef = CURRICULUM_PRIMARIA_MEDUCA.find((o) => o.id === plan.objetivoId);
+  const objetivoRef = objetivoRefInicial;
   const semanasTrimestre = plan.perfilSnapshot.semanasTrimestre || 13;
   const totalSesionesPlan = plan.semanas.reduce(
     (sum, s) => sum + (Number(s.sesionesSemana) || 0),
@@ -244,7 +302,125 @@ export function PlanEditor({
 
     setPlan((prev) => ({
       ...prev,
+      metodologia: 'Andamiaje progresivo',
       semanas: semanasAndamiadas,
+    }));
+  };
+
+  const generarSecuenciaIndagacion4Fases = () => {
+    const rec =
+      objetivoRef?.recursosSugeridos.join(', ') ||
+      'Material concreto de bajo costo y cuaderno de registro';
+    const base = Date.now();
+    const ruta =
+      plan.rutaIndagacion || crearRutaIndagacionInicial(plan, objetivoRef);
+    const minInit = plan.duracionSesionMin === 40 ? 8 : 10;
+    const minDes = plan.duracionSesionMin === 40 ? 24 : 25;
+    const minCie = plan.duracionSesionMin === 40 ? 8 : 10;
+
+    const semanasIndagacion: SemanaPlan[] = [
+      {
+        id: `sem-ind-${base}-1`,
+        semana: 1,
+        fechaRango: 'Fase 1 · Focalización',
+        sesionesSemana: plan.horasSemanales,
+        minutosInicio: minInit,
+        minutosDesarrollo: minDes,
+        minutosCierre: minCie,
+        faseAndamiaje: 'Modelado explícito (Yo hago)',
+        faseIndagacion: FASES_INDAGACION_ECBI[0],
+        inicio:
+          plan.evaluacion.diagnostica ||
+          'Situación desencadenante o demostración breve para despertar curiosidad sobre el fenómeno o problema.',
+        desarrollo: `Planteamiento de la pregunta investigable: "${ruta.preguntaInvestigable}". ${ruta.prediccionHipotesis}`,
+        cierre:
+          'Socialización de predicciones iniciales sin juzgar errores, registrándolas como punto de partida.',
+        apoyosVisualesConcretos: `Pregunta guía visible en tablero · ${plan.andamiaje.diferenciacionApoyo || 'Apoyo visual inicial'}`,
+        recursos: rec,
+        evidencia: 'Registro de pregunta investigable y predicción/hipótesis inicial.',
+        tipoEvidencia: 'Conocimiento',
+        criterio: 'Formula una predicción coherente relacionada con la pregunta investigable.',
+        instrumento: 'Guía de observación',
+      },
+      {
+        id: `sem-ind-${base}-2`,
+        semana: 2,
+        fechaRango: 'Fase 2 · Exploración',
+        sesionesSemana: plan.horasSemanales,
+        minutosInicio: minInit,
+        minutosDesarrollo: minDes,
+        minutosCierre: minCie,
+        faseAndamiaje: 'Práctica guiada (Hacemos juntos)',
+        faseIndagacion: FASES_INDAGACION_ECBI[1],
+        inicio:
+          'Revisión rápida de la pregunta investigable y normas de manejo seguro de materiales o fuentes.',
+        desarrollo: `${ruta.exploracionEvidencias} El docente acompaña formulando preguntas mediadoras ("¿Qué observas si cambias...?") sin adelantar la respuesta.`,
+        cierre:
+          'Organización ordenada de datos, dibujos o tablas de observación obtenidos por equipo.',
+        apoyosVisualesConcretos: `Tabla de registro guiada · ${plan.andamiaje.nivel2PracticaGuiada || 'Trabajo colaborativo en equipos'}`,
+        recursos: rec,
+        evidencia: 'Tabla, bitácora o dibujo de evidencias recolectadas en la exploración.',
+        tipoEvidencia: 'Desempeño',
+        criterio: plan.indicadores[0] || 'Registra observaciones o datos fieles durante la exploración.',
+        instrumento: 'Lista de cotejo',
+      },
+      {
+        id: `sem-ind-${base}-3`,
+        semana: 3,
+        fechaRango: 'Fase 3 · Reflexión',
+        sesionesSemana: plan.horasSemanales,
+        minutosInicio: minInit,
+        minutosDesarrollo: minDes,
+        minutosCierre: minCie,
+        faseAndamiaje: 'Práctica guiada (Hacemos juntos)',
+        faseIndagacion: FASES_INDAGACION_ECBI[2],
+        inicio:
+          'Comparación directa entre las predicciones escritas en la Fase 1 y los datos recogidos en la Fase 2.',
+        desarrollo: `${ruta.conclusionesComunicacion} Formalización de conceptos clave (${plan.contenidos.conceptual.split(';')[0] || plan.area}) a partir de la evidencia.`,
+        cierre:
+          plan.evaluacion.formativa ||
+          'Redacción colectiva de una explicación con la estructura: "Afirmamos que... porque observamos...".',
+        apoyosVisualesConcretos: 'Estructura guía de argumento (Afirmación + Evidencia + Razón).',
+        recursos: rec,
+        evidencia: 'Explicación oral o escrita sustentada con evidencias.',
+        tipoEvidencia: 'Conocimiento',
+        criterio: plan.indicadores[1] || plan.indicadores[0] || 'Explica el fenómeno usando evidencias.',
+        instrumento: 'Escala estimativa',
+      },
+      {
+        id: `sem-ind-${base}-4`,
+        semana: 4,
+        fechaRango: 'Fase 4 · Aplicación',
+        sesionesSemana: plan.horasSemanales,
+        minutosInicio: minInit,
+        minutosDesarrollo: minDes,
+        minutosCierre: minCie,
+        faseAndamiaje: 'Práctica independiente (Tú haces)',
+        faseIndagacion: FASES_INDAGACION_ECBI[3],
+        inicio:
+          'Presentación de un nuevo reto o caso cotidiano vinculado a la comunidad para transferir lo investigado.',
+        desarrollo: `${plan.andamiaje.nivel3PracticaIndependiente || 'Resolución autónoma de la situación problema aplicando la conclusión construida.'}`,
+        cierre:
+          'Autoevaluación de indagación: ¿Qué cambió en lo que pensaba al inicio y qué nueva pregunta surgió?',
+        apoyosVisualesConcretos: `Transferencia autónoma · Reto: ${plan.andamiaje.diferenciacionReto || 'Nueva situación problema'}`,
+        recursos: rec,
+        evidencia:
+          plan.evaluacion.sumativa ||
+          objetivoRef?.semanaSugerida.evidencia ||
+          'Producto o demostración aplicada.',
+        tipoEvidencia: 'Producto',
+        criterio:
+          objetivoRef?.semanaSugerida.criterio ||
+          'Transfiere con autonomía la explicación construida a un contexto nuevo.',
+        instrumento: plan.evaluacion.instrumentoSumativo || 'Rúbrica analítica',
+      },
+    ];
+
+    setPlan((prev) => ({
+      ...prev,
+      metodologia: 'Indagación guiada (ECBI)',
+      rutaIndagacion: ruta,
+      semanas: semanasIndagacion,
     }));
   };
 
@@ -1119,36 +1295,179 @@ export function PlanEditor({
           )}
         </section>
 
-        {/* 7. Desglose Semanal (Inicio, Desarrollo, Cierre + Andamiaje + Tiempo) */}
+        {/* 7. Desglose Semanal (Inicio, Desarrollo, Cierre + Andamiaje / Indagación + Tiempo) */}
         <section className="space-y-4 border-t border-slate-200 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                7. Secuencia Didáctica Semanal Andamiada y Manejo del Tiempo
+                7. Secuencia Didáctica Semanal y Manejo del Tiempo
               </h2>
               <p className="text-xs text-slate-500">
-                Organiza cada semana graduando la fase de andamiaje, minutos exactos por momento (Inicio / Desarrollo / Cierre), sesiones y tipo de evidencia MEDUCA.
+                Elige entre andamiaje progresivo o el ciclo de indagación guiada ECBI (MEDUCA / SENACYT), ajustando minutos por momento y evidencias.
               </p>
             </div>
             <div className="no-print flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+                {(['Andamiaje progresivo', 'Indagación guiada (ECBI)'] as EnfoqueMetodologico[]).map(
+                  (modo) => {
+                    const active = (plan.metodologia || 'Andamiaje progresivo') === modo;
+                    return (
+                      <button
+                        key={modo}
+                        type="button"
+                        onClick={() =>
+                          setPlan((prev) => ({
+                            ...prev,
+                            metodologia: modo,
+                            rutaIndagacion:
+                              prev.rutaIndagacion ||
+                              crearRutaIndagacionInicial(prev, objetivoRef),
+                          }))
+                        }
+                        className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                          active
+                            ? 'bg-white text-blue-700 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {modo}
+                      </button>
+                    );
+                  }
+                )}
+              </div>
               <button
                 type="button"
                 onClick={generarSecuenciaAndamiada3Semanas}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-blue-700 border border-blue-200 bg-white rounded-lg hover:bg-blue-50 whitespace-nowrap shrink-0"
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span>Generar secuencia andamiada (3 semanas)</span>
+                <span>Generar andamiaje (3 sem.)</span>
+              </button>
+              <button
+                type="button"
+                onClick={generarSecuenciaIndagacion4Fases}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>Generar por indagación (4 fases ECBI)</span>
               </button>
               <button
                 type="button"
                 onClick={agregarSemana}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 border border-slate-200 bg-white rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Añadir semana</span>
               </button>
             </div>
           </div>
+
+          {plan.metodologia === 'Indagación guiada (ECBI)' && plan.rutaIndagacion && (
+            <div className="bg-blue-50/50 border border-blue-200 rounded-xl p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Ruta del Método de Indagación (Enfoque ECBI · MEDUCA / SENACYT)
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    El estudiante formula preguntas y predicciones, experimenta o busca evidencias y construye explicaciones fundamentadas.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPlan((prev) => ({
+                      ...prev,
+                      rutaIndagacion: crearRutaIndagacionInicial(prev, objetivoRef),
+                    }))
+                  }
+                  className="no-print text-xs font-medium text-blue-700 hover:underline whitespace-nowrap shrink-0"
+                >
+                  Sugerir preguntas según objetivo
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    1. Focalización · Pregunta investigable
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={plan.rutaIndagacion.preguntaInvestigable}
+                    onChange={(e) =>
+                      setPlan((p) => ({
+                        ...p,
+                        rutaIndagacion: {
+                          ...(p.rutaIndagacion || crearRutaIndagacionInicial(p, objetivoRef)),
+                          preguntaInvestigable: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    2. Predicción / Hipótesis inicial del estudiante
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={plan.rutaIndagacion.prediccionHipotesis}
+                    onChange={(e) =>
+                      setPlan((p) => ({
+                        ...p,
+                        rutaIndagacion: {
+                          ...(p.rutaIndagacion || crearRutaIndagacionInicial(p, objetivoRef)),
+                          prediccionHipotesis: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    3. Exploración y registro de evidencias
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={plan.rutaIndagacion.exploracionEvidencias}
+                    onChange={(e) =>
+                      setPlan((p) => ({
+                        ...p,
+                        rutaIndagacion: {
+                          ...(p.rutaIndagacion || crearRutaIndagacionInicial(p, objetivoRef)),
+                          exploracionEvidencias: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    4. Reflexión, explicación con evidencias y transferencia
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={plan.rutaIndagacion.conclusionesComunicacion}
+                    onChange={(e) =>
+                      setPlan((p) => ({
+                        ...p,
+                        rutaIndagacion: {
+                          ...(p.rutaIndagacion || crearRutaIndagacionInicial(p, objetivoRef)),
+                          conclusionesComunicacion: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="space-y-6">
             {plan.semanas.map((sem, idx) => {
@@ -1175,7 +1494,7 @@ export function PlanEditor({
                           actualizarSemana(idx, { fechaRango: e.target.value })
                         }
                         placeholder="Ej. 9 al 13 de marzo"
-                        className="px-2.5 py-1 text-xs border border-slate-200 rounded-md bg-white w-52"
+                        className="px-2.5 py-1 text-xs border border-slate-200 rounded-md bg-white w-48"
                       />
                       <select
                         value={sem.faseAndamiaje || FASES_ANDAMIAJE[0]}
@@ -1192,6 +1511,24 @@ export function PlanEditor({
                           </option>
                         ))}
                       </select>
+                      {plan.metodologia === 'Indagación guiada (ECBI)' && (
+                        <select
+                          aria-label="Fase de indagación ECBI"
+                          value={sem.faseIndagacion || FASES_INDAGACION_ECBI[Math.min(idx, 3)]}
+                          onChange={(e) =>
+                            actualizarSemana(idx, {
+                              faseIndagacion: e.target.value as FaseIndagacion,
+                            })
+                          }
+                          className="px-2.5 py-1 text-xs font-medium border border-blue-200 rounded-md bg-blue-50 text-blue-900"
+                        >
+                          {FASES_INDAGACION_ECBI.map((fase) => (
+                            <option key={fase} value={fase}>
+                              {fase}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
 
                     <div className="no-print flex items-center gap-2">

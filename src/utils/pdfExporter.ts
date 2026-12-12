@@ -131,11 +131,34 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     });
   }
 
-  const afterAndamiajeY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  let nextTableY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+
+  // Tabla opcional: Ruta de Indagación Guiada (ECBI / MEDUCA)
+  if (plan.metodologia === 'Indagación guiada (ECBI)' && plan.rutaIndagacion) {
+    autoTable(doc, {
+      startY: nextTableY,
+      theme: 'grid',
+      styles: { fontSize: 7.8, cellPadding: 2.4, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+      headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
+      head: [[
+        '1. Focalización (Pregunta investigable)',
+        '2. Predicción / Hipótesis inicial',
+        '3. Exploración y Evidencias',
+        '4. Reflexión, Explicación y Transferencia',
+      ]],
+      body: [[
+        plan.rutaIndagacion.preguntaInvestigable || '—',
+        plan.rutaIndagacion.prediccionHipotesis || '—',
+        plan.rutaIndagacion.exploracionEvidencias || '—',
+        plan.rutaIndagacion.conclusionesComunicacion || '—',
+      ]],
+    });
+    nextTableY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  }
 
   // Tabla 5: Indicadores, Evaluación y NEE
   autoTable(doc, {
-    startY: afterAndamiajeY,
+    startY: nextTableY,
     theme: 'grid',
     styles: { fontSize: 8, cellPadding: 2.5, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
     headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
@@ -159,14 +182,18 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     theme: 'grid',
     styles: { fontSize: 7.7, cellPadding: 2.3, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
     headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
-    head: [['Semana, Tiempo y Andamiaje', 'Inicio', 'Desarrollo', 'Cierre', 'Apoyos, Recursos y Evidencia MEDUCA']],
+    head: [['Semana, Tiempo y Enfoque', 'Inicio', 'Desarrollo', 'Cierre', 'Apoyos, Recursos y Evidencia MEDUCA']],
     body: plan.semanas.map((s) => {
       const mIni = s.minutosInicio ?? 10;
       const mDes = s.minutosDesarrollo ?? 25;
       const mCie = s.minutosCierre ?? 10;
       const ses = s.sesionesSemana || plan.horasSemanales;
+      const faseExtra =
+        plan.metodologia === 'Indagación guiada (ECBI)' && s.faseIndagacion
+          ? `\n[${s.faseIndagacion}]`
+          : '';
       return [
-        `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')\n[${s.faseAndamiaje || 'Secuencia'}]`,
+        `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')\n[${s.faseAndamiaje || 'Secuencia'}]${faseExtra}`,
         s.inicio || '—',
         s.desarrollo || '—',
         s.cierre || '—',

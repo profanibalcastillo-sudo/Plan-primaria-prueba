@@ -2,6 +2,7 @@ import {
   AsignaturaInfo,
   BloqueActividad,
   DiaSemana,
+  FaseIndagacion,
   GradoId,
   HorarioSemanal,
   NivelAndamiaje,
@@ -120,6 +121,13 @@ export const FASES_ANDAMIAJE: NivelAndamiaje[] = [
   'Práctica guiada (Hacemos juntos)',
   'Práctica independiente (Tú haces)',
   'Consolidación y transferencia',
+];
+
+export const FASES_INDAGACION_ECBI: FaseIndagacion[] = [
+  '1. Focalización (Pregunta investigable)',
+  '2. Exploración (Predicción y prueba)',
+  '3. Reflexión (Evidencias y explicación)',
+  '4. Aplicación (Transferencia)',
 ];
 
 export const DIRECCIONES_REGIONALES: string[] = [

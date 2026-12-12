@@ -22,6 +22,23 @@ export type NivelAndamiaje =
   | 'Práctica independiente (Tú haces)'
   | 'Consolidación y transferencia';
 
+export type EnfoqueMetodologico =
+  | 'Andamiaje progresivo'
+  | 'Indagación guiada (ECBI)';
+
+export type FaseIndagacion =
+  | '1. Focalización (Pregunta investigable)'
+  | '2. Exploración (Predicción y prueba)'
+  | '3. Reflexión (Evidencias y explicación)'
+  | '4. Aplicación (Transferencia)';
+
+export interface RutaIndagacion {
+  preguntaInvestigable: string;
+  prediccionHipotesis: string;
+  exploracionEvidencias: string;
+  conclusionesComunicacion: string;
+}
+
 export interface AndamiajePedagogico {
   prerrequisitos: string;
   nivel1Modelado: string;
@@ -60,6 +77,7 @@ export interface SemanaPlan {
   minutosDesarrollo: number;
   minutosCierre: number;
   faseAndamiaje: NivelAndamiaje;
+  faseIndagacion?: FaseIndagacion;
   inicio: string;
   desarrollo: string;
   cierre: string;
@@ -142,6 +160,8 @@ export interface PlanificacionGuardada {
   indicadores: string[];
   ejesTransversales: string[];
   andamiaje: AndamiajePedagogico;
+  metodologia?: EnfoqueMetodologico;
+  rutaIndagacion?: RutaIndagacion;
   evaluacion: {
     diagnostica: string;
     formativa: string;
