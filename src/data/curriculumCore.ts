@@ -40,14 +40,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Láminas ilustradas', 'Títeres de mano', 'Tarjetas de normas de cortesía'],
-    andamiaje: {
-      prerrequisitos: 'Comprensión oral básica de instrucciones simples y vocabulario cotidiano familiar.',
-      nivel1Modelado: 'El docente modela con dos títeres un diálogo respetuoso señalando contacto visual, tono de voz audible y espera de turno.',
-      nivel2PracticaGuiada: 'En parejas, los estudiantes practican saludos y preguntas usando tarjetas con pictogramas de apoyo y retroalimentación inmediata.',
-      nivel3PracticaIndependiente: 'Cada estudiante relata ante su subgrupo una experiencia personal breve sin apoyo de tarjetas, utilizando oraciones completas.',
-      diferenciacionApoyo: 'Ofrecer inicios de oración impresos o visuales ("A mí me gusta...", "Buenos días...") y permitir ensayo previo con el docente.',
-      diferenciacionReto: 'Ampliar el relato oral incluyendo tres momentos (qué pasó primero, después y al final) y formular una pregunta a un compañero.',
-    },
     semanaSugerida: {
       inicio: 'Dinámica de la pelota preguntona para presentarse y recordar las normas de escucha.',
       desarrollo: 'Lectura dialogada de láminas sobre saludos y práctica en parejas usando títeres del aula.',
@@ -95,14 +87,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Alfabeto móvil', 'Tarjetas silábicas ilustradas', 'Cuaderno doble raya', 'Plastilina'],
-    andamiaje: {
-      prerrequisitos: 'Segmentación silábica oral con palmadas y motricidad fina inicial para el agarre del lápiz.',
-      nivel1Modelado: 'El docente articula el fonema frente al grupo, lo vincula a una imagen ancla, traza la letra en gran formato en el aire/tablero verbalizando la direccionalidad.',
-      nivel2PracticaGuiada: 'Trazado multisensorial (bandeja de arena o plastilina) y unión en parejas de tarjetas silábicas para formar palabras con apoyo visual.',
-      nivel3PracticaIndependiente: 'Escritura en cuaderno doble raya y lectura individual de palabras bisílabas sin imagen acompañante.',
-      diferenciacionApoyo: 'Usar letras con textura/relieve y pauta doble raya ampliada con punto de inicio marcado en verde.',
-      diferenciacionReto: 'Formar nuevas palabras combinando sílabas conocidas y construir una frase corta oral y escrita de dos o tres palabras.',
-    },
     semanaSugerida: {
       inicio: 'Canción de las vocales y búsqueda de objetos del salón cuyo nombre inicia con /m/ o /p/.',
       desarrollo: 'Presentación del fonema y grafía en pizarra, trazo guiado en el aire y formación de sílabas con tarjetas.',
@@ -139,14 +123,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Cuentos ilustrados panameños', 'Rincón de lectura', 'Hojas de secuencia gráfica'],
-    andamiaje: {
-      prerrequisitos: 'Atención sostenida durante relatos breves (5 minutos) e identificación básica de imágenes.',
-      nivel1Modelado: 'Lectura compartida en voz alta con "pensamiento en voz alta" del docente para modelar predicciones y señalar personajes y escenarios.',
-      nivel2PracticaGuiada: 'Reconstrucción colectiva en el tablero usando tres láminas grandes etiquetadas con "Primero", "Después" y "Al final".',
-      nivel3PracticaIndependiente: 'El estudiante recorta y ordena por sí solo la secuencia de tres escenas y explica oralmente el desenlace.',
-      diferenciacionApoyo: 'Trabajar inicialmente con 2 escenas contrastadas (antes/después) y preguntas cerradas con apoyo visual.',
-      diferenciacionReto: 'Proponer un final alternativo para el cuento e identificar dos palabras que riman dentro del texto.',
-    },
     semanaSugerida: {
       inicio: 'Exploración de la portada y título del cuento para formular predicciones.',
       desarrollo: 'Lectura expresiva en voz alta por el docente con pausas para preguntas de comprensión.',
@@ -186,14 +162,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Tarjetas de palabras', 'Tiras de oraciones', 'Cuaderno de caligrafía'],
-    andamiaje: {
-      prerrequisitos: 'Lectura y escritura fluida de sílabas directas con vocales y consonantes m, p, s, l.',
-      nivel1Modelado: 'El docente construye una oración en tiras de cartulina, da un aplauso por cada palabra y coloca un separador físico (un dedo o palito) entre palabras.',
-      nivel2PracticaGuiada: 'En parejas, ordenan tarjetas de palabras desordenadas para formar oraciones con sentido y las leen en voz alta.',
-      nivel3PracticaIndependiente: 'Escritura al dictado de oraciones cortas manteniendo la separación espacial sin usar palito separador.',
-      diferenciacionApoyo: 'Entregar cajas de segmentación (un rectángulo por palabra) para guiar los espacios al escribir.',
-      diferenciacionReto: 'Ampliar una oración básica agregando dónde ocurre o cómo es el sujeto.',
-    },
     semanaSugerida: {
       inicio: 'Repaso lúdico de sílabas anteriores y presentación de la nueva consonante mediante un trabalenguas.',
       desarrollo: 'Lectura coral e individual de palabras nuevas y formación de oraciones en tiras de papel.',
@@ -230,14 +198,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Modelos de recados', 'Tarjetas de instrucciones', 'Papel de carta'],
-    andamiaje: {
-      prerrequisitos: 'Lectura de palabras frecuentes y oraciones simples de 3 a 5 palabras.',
-      nivel1Modelado: 'Lectura guiada de un recado real en el tablero subrayando con distintos colores quién escribe, el mensaje y quién recibe.',
-      nivel2PracticaGuiada: 'Ejecución por equipos de una mini-receta o instructivo ilustrado de 3 pasos marcando cada paso cumplido.',
-      nivel3PracticaIndependiente: 'Redacción individual de un recado breve para un familiar usando una plantilla simple sin guía directa.',
-      diferenciacionApoyo: 'Proporcionar plantilla con espacios semi-completos y pictogramas para los pasos del instructivo.',
-      diferenciacionReto: 'Escribir una lista de 4 ingredientes o pasos ordenados numéricamente sin plantilla previa.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de un recado sorpresa dejado en el tablero del salón.',
       desarrollo: 'Análisis de las partes del recado (saludo, mensaje, firma) y redacción guiada.',
@@ -277,14 +237,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Fichas de dígrafos', 'Lápiz rojo para mayúsculas y puntos', 'Cuentos breves'],
-    andamiaje: {
-      prerrequisitos: 'Dominio de consonantes simples y escritura de oraciones con separación adecuada entre palabras.',
-      nivel1Modelado: 'El docente lee exagerando la vibración y unión de sílabas trabadas (pr, tr, bl) y marca con color rojo la mayúscula inicial y el punto final como "semáforo de la oración".',
-      nivel2PracticaGuiada: 'Corrección compartida de oraciones en el tablero y clasificación guiada de palabras con ch, ll, rr.',
-      nivel3PracticaIndependiente: 'Lectura autónoma de un párrafo breve y redacción de cuatro oraciones aplicando la regla de mayúscula y punto sin recordatorio visual.',
-      diferenciacionApoyo: 'Usar código de color rojo únicamente para la primera letra y el punto, trabajando con lista reducida de sílabas trabadas.',
-      diferenciacionReto: 'Identificar y corregir un párrafo breve con cinco errores intencionales de mayúsculas y signos finales.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de un texto breve sobre tradiciones panameñas destacando palabras con ch y ll.',
       desarrollo: 'Práctica de lectura en parejas y resaltado de mayúsculas iniciales y puntos finales.',
@@ -321,14 +273,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Hojas blancas dobladas tipo libro', 'Colores', 'Mural de exposiciones'],
-    andamiaje: {
-      prerrequisitos: 'Escritura de oraciones simples y reconocimiento de la estructura inicio-desarrollo-final en cuentos leídos.',
-      nivel1Modelado: 'El docente crea un minicuento en vivo frente al grupo: primero dibuja los tres cuadros, luego formula oralmente cada oración y finalmente la escribe en el tablero.',
-      nivel2PracticaGuiada: 'Planificación oral en parejas (¿quién es el personaje?, ¿qué pasa?, ¿cómo termina?) y redacción del borrador con banco de palabras temáticas.',
-      nivel3PracticaIndependiente: 'Edición final, ilustración y lectura en voz alta de su propio minilibro en la galería del salón.',
-      diferenciacionApoyo: 'Permitir dictado al docente de una oración compleja o uso de tarjetas disparadoras de historia.',
-      diferenciacionReto: 'Incorporar un diálogo corto o una descripción de dos adjetivos sobre el personaje principal.',
-    },
     semanaSugerida: {
       inicio: 'Observación de ejemplos de minilibros elaborados y elección de tema.',
       desarrollo: 'Redacción guiada de tres oraciones (inicio, acción y final) e ilustración.',
@@ -378,14 +322,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Tapitas plásticas', 'Palitos agrupados en decenas', 'Ábaco vertical', 'Tabla del 100'],
-    andamiaje: {
-      prerrequisitos: 'Correspondencia uno a uno al contar colecciones pequeñas (1 a 10) y noción de más/menos.',
-      nivel1Modelado: 'Enfoque CPA (Concreto-Pictórico-Abstracto): el docente agrupa 10 palitos con una liga para mostrar físicamente qué es 1 decena y los ubica en la caja de valores junto a las unidades sueltas.',
-      nivel2PracticaGuiada: 'En parejas, forman números dictados primero con palitos/ábaco, luego los dibujan en barras y puntos, y finalmente los escriben en cifras.',
-      nivel3PracticaIndependiente: 'Lectura, escritura y comparación simbólica de números de dos cifras usando la tabla del 100 únicamente como verificación final.',
-      diferenciacionApoyo: 'Consolidar primero el tramo del 0 al 29 con apoyo de la tabla del 100 y material manipulable permanente.',
-      diferenciacionReto: 'Descomponer números de dos cifras de más de una manera (ej. 34 = 3D+4U o 2D+14U) y contar regresivamente de 10 en 10.',
-    },
     semanaSugerida: {
       inicio: 'Juego de conteo rápido con objetos del salón y exploración de números en la recta numérica.',
       desarrollo: 'Formación de decenas amarrando grupos de 10 palitos y ubicación en la caja de valores (D y U).',
@@ -422,14 +358,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos', 'Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Tarjetas ordinales 1.º-12.º', 'Figuras de animales', 'Pista de papel'],
-    andamiaje: {
-      prerrequisitos: 'Conteo cardinal estable del 1 al 12 y noción espacial de inicio de una fila (izquierda/meta).',
-      nivel1Modelado: 'El docente organiza 12 juguetes frente a una bandera de salida y coloca tarjetas ordinales explicando la diferencia entre "cuántos hay" y "en qué lugar llegó".',
-      nivel2PracticaGuiada: 'Carrera en subgrupos donde los niños ubican medallas ordinales (1.º a 12.º) según el orden de llegada desde la meta marcada.',
-      nivel3PracticaIndependiente: 'Resolución autónoma de fichas gráficas identificando y escribiendo la posición ordinal sin tarjetas de apoyo.',
-      diferenciacionApoyo: 'Trabajar inicialmente del 1.º al 5.º señalando siempre con una flecha el punto de partida de la fila.',
-      diferenciacionReto: 'Invertir la dirección de la fila y explicar cómo cambia la posición ordinal de un mismo objeto.',
-    },
     semanaSugerida: {
       inicio: 'Organización de una fila de 10 estudiantes y lectura oral de sus posiciones.',
       desarrollo: 'Asociación de tarjetas (1.º - primero) con una fila de animalitos ilustrados en la pizarra.',
@@ -466,14 +394,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Bloques lógicos', 'Cuentas de colores', 'Tiras de cartulina'],
-    andamiaje: {
-      prerrequisitos: 'Discriminación visual de colores, formas y tamaños básicos (grande/pequeño).',
-      nivel1Modelado: 'El docente verbaliza en voz alta la unidad que se repite ("rojo-azul, rojo-azul") rodeando el núcleo del patrón en el tablero.',
-      nivel2PracticaGuiada: 'Con bloques concretos, los estudiantes reproducen y continúan secuencias AB y AAB recibiendo retroalimentación al identificar el núcleo.',
-      nivel3PracticaIndependiente: 'Diseñan un patrón propio (ABC o ABB) en cartulina y explican oralmente cuál es la regla que eligieron.',
-      diferenciacionApoyo: 'Encerrar con un aro de color la primera unidad del patrón (AB) para que el estudiante la copie ciclo a ciclo.',
-      diferenciacionReto: 'Detectar y corregir un error escondido dentro de un patrón numérico o gráfico de tres atributos.',
-    },
     semanaSugerida: {
       inicio: 'Juego rítmico con palmadas y chasquidos para descubrir el patrón sonoro.',
       desarrollo: 'Manipulación de bloques lógicos siguiendo modelos AB y ABC propuestos.',
@@ -513,14 +433,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Fichas de conteo', 'Recta numérica de mesa', 'Tablero posicional D-U'],
-    andamiaje: {
-      prerrequisitos: 'Valor posicional de unidades y decenas, y hechos básicos de suma y resta hasta 10.',
-      nivel1Modelado: 'El docente resuelve un problema cotidiano representando ambos sumandos con bloques base 10 en el tablero D-U, uniendo primero las unidades y luego las decenas antes de escribir los números.',
-      nivel2PracticaGuiada: 'Resolución en parejas usando cuadrícula bicolor (azul para U, rojo para D) y tarjetas de problemas donde subrayan palabras clave ("llegaron", "regaló").',
-      nivel3PracticaIndependiente: 'Cálculo vertical y resolución individual de problemas cortos sin cuadrícula bicolor de apoyo.',
-      diferenciacionApoyo: 'Mantener la recta numérica de escritorio y fichas contables disponibles durante el cálculo.',
-      diferenciacionReto: 'Inventar un problema verbal corto a partir de una operación dada (ej. 24 + 13 = 37) y resolverlo.',
-    },
     semanaSugerida: {
       inicio: 'Planteamiento de una situación cotidiana del aula: llegaron más cuadernos o se prestaron lápices.',
       desarrollo: 'Resolución primero con material concreto y luego registro vertical en la cuadrícula D-U.',
@@ -557,14 +469,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Bloques lógicos', 'Tangram básico', 'Papel construcción', 'Regla corta'],
-    andamiaje: {
-      prerrequisitos: 'Discriminación visual básica y manejo elemental del trazo guiado.',
-      nivel1Modelado: 'Exploración táctil: el docente recorre con el dedo los lados y esquinas ("vértices") de figuras grandes de cartón comparando cuadrado y rectángulo.',
-      nivel2PracticaGuiada: 'Construcción de figuras sobre geoplano con ligas o palitos de paleta en equipos, contando lados y vértices.',
-      nivel3PracticaIndependiente: 'Clasificación y composición libre de un dibujo geométrico nombrando cada figura utilizada sin cartel guía.',
-      diferenciacionApoyo: 'Usar plantillas perforadas para el trazado y emparejar figuras reales con su silueta.',
-      diferenciacionReto: 'Combinar dos triángulos en el tangram para descubrir qué nueva figura plana se forma.',
-    },
     semanaSugerida: {
       inicio: 'Caminata de observación en el aula para hallar formas parecidas a señales de tránsito.',
       desarrollo: 'Conteo de lados y esquinas en plantillas manipulables y armado de un collage geométrico.',
@@ -605,14 +509,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Reloj didáctico de cartón', 'Monedas didácticas de Panamá', 'Calendario escolar', 'Regla'],
-    andamiaje: {
-      prerrequisitos: 'Conteo de 5 en 5 y de 10 en 10, suma sencilla hasta 50 y noción de antes/después.',
-      nivel1Modelado: 'El docente muestra monedas reales/didácticas comparando tamaño y valor, y modela con el reloj de manecillas la diferencia entre la aguja corta (hora) y larga (minutos).',
-      nivel2PracticaGuiada: 'Estaciones rotativas en equipos: medir mesas con palmos y regla, marcar horas en relojes de cartón y pagar artículos en el mercadito.',
-      nivel3PracticaIndependiente: 'Resolución autónoma de fichas con equivalencias monetarias simples y lectura de horas en punto y media.',
-      diferenciacionApoyo: 'Colorear la manecilla corta en rojo y la larga en azul; iniciar compras con monedas de 1¢, 5¢ y 10¢.',
-      diferenciacionReto: 'Calcular el vuelto sencillo al pagar un artículo de 35¢ con una moneda de 50¢ ("medio balboa").',
-    },
     semanaSugerida: {
       inicio: 'Exploración de monedas didácticas panameñas reconociendo sus valores y personajes.',
       desarrollo: 'Simulación de compra en el mercadito escolar pagando precios exactos hasta B/. 1.00.',
@@ -649,14 +545,6 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Papelógrafo cuadriculado', 'Figuras adhesivas', 'Ficha de encuesta'],
-    andamiaje: {
-      prerrequisitos: 'Conteo hasta 30 y comparación de cantidades (mayor/menor).',
-      nivel1Modelado: 'El docente realiza una pregunta al grupo y modela cómo agrupar los palotes de 5 en 5 (cuatro verticales y uno diagonal) antes de pegar un ícono por voto.',
-      nivel2PracticaGuiada: 'En grupos pequeños encuestan a 10 compañeros sobre un tema escolar y construyen juntos un pictograma alineado.',
-      nivel3PracticaIndependiente: 'Lectura e interpretación individual de un pictograma impreso respondiendo cuál ganó, cuál perdió y cuántos votos hubo en total.',
-      diferenciacionApoyo: 'Usar cuadrícula con filas separadas donde 1 ícono equivale estrictamente a 1 voto.',
-      diferenciacionReto: 'Calcular la diferencia ("cuántos votos más tuvo") entre la opción ganadora y la segunda.',
-    },
     semanaSugerida: {
       inicio: 'Pregunta generadora: ¿Cuál es la fruta panameña favorita de 1.º grado?',
       desarrollo: 'Conteo con palotes en la pizarra y construcción del pictograma grupal.',

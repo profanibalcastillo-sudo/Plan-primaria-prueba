@@ -202,7 +202,9 @@ export function SavedPlansView({
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <span className="font-semibold text-slate-800">
-                    {plan.grado}.º Grado · {plan.asignaturaNombre}
+                    {plan.esProyectoInterdisciplinario || plan.codigo.startsWith('PROY-')
+                      ? `Proyecto Interdisciplinario · ${plan.grado}.º Grado`
+                      : `${plan.grado}.º Grado · ${plan.asignaturaNombre}`}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{plan.trimestre}.º Trimestre</span>

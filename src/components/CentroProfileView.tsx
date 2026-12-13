@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Save } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Save } from 'lucide-react';
 import { DIRECCIONES_REGIONALES, GRADOS_PRIMARIA } from '../data/catalogs';
 import { GradoId, PerfilCentro, TurnoEscolar } from '../types/meduca';
 
@@ -13,10 +13,17 @@ export function CentroProfileView({
   onGuardarPerfil,
 }: CentroProfileViewProps) {
   const [form, setForm] = useState<PerfilCentro>(perfil);
+  const [guardado, setGuardado] = useState(false);
+
+  useEffect(() => {
+    setForm(perfil);
+  }, [perfil]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onGuardarPerfil(form);
+    setGuardado(true);
+    window.setTimeout(() => setGuardado(false), 2600);
   };
 
   return (
@@ -243,7 +250,13 @@ export function CentroProfileView({
           </div>
         </div>
 
-        <div className="pt-2 flex justify-end">
+        <div className="pt-2 flex flex-wrap items-center justify-end gap-4">
+          {guardado && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Cambios guardados y aplicados a tus plantillas</span>
+            </span>
+          )}
           <button
             type="submit"
             className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors"

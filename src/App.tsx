@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { CheckCircle2, Menu, X } from 'lucide-react';
 import {
   ASIGNATURAS_MEDUCA,
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
+  getHorasAsignatura,
 } from './data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from './data/curriculum';
+import {
+  construirSemanasRealesGrado1,
+  getDistribucionMinutosReal,
+} from './data/grade1WeeklySequences';
 import {
   GradoId,
   HorarioSemanal,
@@ -12,6 +17,7 @@ import {
   ObjetivoCurricular,
   PerfilCentro,
   PlanificacionGuardada,
+  ProyectoInterdisciplinario,
   SubjectId,
   Trimestre,
 } from './types/meduca';
@@ -27,7 +33,10 @@ import {
   listarInstrumentos,
   listarPlanificaciones,
 } from './utils/storage';
-import { exportarPlanificacionPDF } from './utils/pdfExporter';
+import {
+  exportarPlanificacionPDF,
+  exportarProyectoInterdisciplinarioPDF,
+} from './utils/pdfExporter';
 import { CatalogBrowser } from './components/CatalogBrowser';
 import { PlanEditor } from './components/PlanEditor';
 import { SavedPlansView } from './components/SavedPlansView';
@@ -48,11 +57,13 @@ function crearPlanDesdeObjetivo(
   perfil: PerfilCentro
 ): PlanificacionGuardada {
   const asigInfo = ASIGNATURAS_MEDUCA.find((a) => a.id === obj.asignaturaId);
-  const horas = asigInfo?.horasSemanales || 2;
+  const horas = getHorasAsignatura(asigInfo, obj.grado);
   const duracion = perfil.duracionHoraClase || 45;
-  const minInit = duracion === 40 ? 8 : 10;
-  const minDes = duracion === 40 ? 24 : 25;
-  const minCie = duracion === 40 ? 8 : 10;
+  const ritmo = getDistribucionMinutosReal(obj.asignaturaId, duracion);
+  const semanasGrado1 =
+    obj.grado === 1
+      ? construirSemanasRealesGrado1(obj.id, horas, obj.asignaturaId, duracion)
+      : null;
   const now = new Date().toISOString();
 
   return {
@@ -76,7 +87,7 @@ function crearPlanDesdeObjetivo(
     contenidos: { ...obj.contenidos },
     indicadores: [...obj.indicadores],
     ejesTransversales: [...obj.ejesTransversalesSugeridos],
-    andamiaje: { ...obj.andamiaje },
+    metodologia: 'Secuencia didáctica MEDUCA',
     evaluacion: {
       diagnostica: obj.evaluacion.diagnostica[0] || '',
       formativa: obj.evaluacion.formativa[0] || '',
@@ -88,20 +99,18 @@ function crearPlanDesdeObjetivo(
       tipo: 'Acceso',
       descripcion: '',
     },
-    semanas: [
+    semanas: semanasGrado1 || [
       {
         id: `sem-${Date.now()}-1`,
         semana: 1,
         fechaRango: '',
         sesionesSemana: horas,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Modelado explícito (Yo hago)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         inicio: obj.semanaSugerida.inicio,
         desarrollo: obj.semanaSugerida.desarrollo,
         cierre: obj.semanaSugerida.cierre,
-        apoyosVisualesConcretos: obj.andamiaje.nivel1Modelado,
         recursos: obj.recursosSugeridos.join(', '),
         evidencia: obj.semanaSugerida.evidencia,
         tipoEvidencia: 'Desempeño',
@@ -167,6 +176,116 @@ function crearInstrumentoBase(
   };
 }
 
+function crearPlanDesdeProyecto(
+  proy: ProyectoInterdisciplinario,
+  perfil: PerfilCentro
+): PlanificacionGuardada {
+  const asigInfo = ASIGNATURAS_MEDUCA.find((a) => a.id === proy.asignaturaPrincipalId);
+  const horas = getHorasAsignatura(asigInfo, proy.grado);
+  const duracion = perfil.duracionHoraClase || 45;
+  const ritmo = getDistribucionMinutosReal(proy.asignaturaPrincipalId, duracion);
+  const minInit = ritmo.inicio;
+  const minDes = ritmo.desarrollo;
+  const minCie = ritmo.cierre;
+  const now = new Date().toISOString();
+
+  return {
+    tipo: 'trimestral',
+    esProyectoInterdisciplinario: true,
+    grado: proy.grado,
+    objetivoId: proy.id,
+    codigo: proy.codigo,
+    asignaturaId: proy.asignaturaPrincipalId,
+    asignaturaNombre: asigInfo?.nombre || 'Proyecto Interdisciplinario',
+    trimestre: proy.trimestre,
+    area: `Proyecto Interdisciplinario · ${proy.titulo}`,
+    horasSemanales: horas,
+    duracionSesionMin: duracion,
+    fechaInicio: '',
+    fechaFin: '',
+    correlacionAsignaturas: proy.asignaturasArticuladas
+      .map((a) => `${a.asignaturaNombre} (${a.area})`)
+      .join(', '),
+    bibliografia: BIBLIOGRAFIA_MEDUCA_DEFAULT,
+    objetivo: `${proy.titulo}: ${proy.objetivoIntegrador}`,
+    competencias: [...proy.competencias],
+    dfa: [...proy.dfaClave],
+    contenidos: { ...proy.contenidosIntegrados },
+    indicadores: [...proy.criteriosEvaluacion],
+    ejesTransversales: [proy.ejeTransversal],
+    metodologia: 'Indagación guiada (ECBI)',
+    rutaIndagacion: {
+      preguntaInvestigable: proy.preguntaRetadora,
+      prediccionHipotesis:
+        'Activación de saberes previos del grupo e hipótesis inicial sobre cómo resolver el reto interdisciplinario.',
+      exploracionEvidencias: proy.asignaturasArticuladas
+        .map((a) => `${a.asignaturaNombre}: ${a.aporte}`)
+        .join(' '),
+      conclusionesComunicacion: `Socialización y defensa del producto integrador: ${proy.productoFinal}`,
+    },
+    evaluacion: {
+      diagnostica: proy.etapas[0]?.inicio || 'Exploración inicial de saberes previos.',
+      formativa: proy.etapas[1]?.evidencia || 'Seguimiento formativo del avance por equipos.',
+      sumativa: proy.productoFinal,
+      instrumentoSumativo: proy.etapas[proy.etapas.length - 1]?.instrumento || 'Rúbrica analítica',
+    },
+    adecuacionNEE: {
+      aplica: false,
+      tipo: 'Acceso',
+      descripcion: '',
+    },
+    semanas: proy.etapas.map((et, idx) => ({
+      id: `sem-proy-${Date.now()}-${idx + 1}`,
+      semana: et.semana,
+      fechaRango: et.fase,
+      sesionesSemana: horas,
+      minutosInicio: minInit,
+      minutosDesarrollo: minDes,
+      minutosCierre: minCie,
+      inicio: et.inicio,
+      desarrollo: et.desarrollo,
+      cierre: et.cierre,
+      recursos: proy.recursosSugeridos.join(', '),
+      evidencia: et.evidencia,
+      tipoEvidencia: idx === proy.etapas.length - 1 ? 'Producto' : 'Desempeño',
+      criterio: proy.criteriosEvaluacion[Math.min(idx, proy.criteriosEvaluacion.length - 1)] || '',
+      instrumento: et.instrumento,
+    })),
+    observacionesDocente: `Producto final integrador: ${proy.productoFinal}`,
+    perfilSnapshot: { ...perfil },
+    estado: 'Borrador',
+    creadoEn: now,
+    actualizadoEn: now,
+  };
+}
+
+function crearInstrumentoDesdeProyecto(
+  proy: ProyectoInterdisciplinario
+): InstrumentoEvaluacion {
+  const asigNombre =
+    ASIGNATURAS_MEDUCA.find((a) => a.id === proy.asignaturaPrincipalId)?.nombre ||
+    'Proyecto Interdisciplinario';
+
+  return {
+    titulo: `Evaluación Proyecto · ${proy.titulo}`,
+    tipo: 'Rúbrica analítica',
+    grado: proy.grado,
+    asignaturaId: proy.asignaturaPrincipalId,
+    asignaturaNombre: asigNombre,
+    trimestre: proy.trimestre,
+    objetivoCodigo: proy.codigo,
+    criterios: proy.criteriosEvaluacion.map((crit, idx) => ({
+      id: `crit-proy-${Date.now()}-${idx}`,
+      criterio: crit,
+      ponderacion: 5,
+      nivelLogrado: 'Cumple con precisión e integra aportes de todas las asignaturas.',
+      nivelEnProceso: 'Cumple parcialmente con orientación docente o de equipo.',
+      nivelInicial: 'Requiere acompañamiento cercano para completar la evidencia.',
+    })),
+    creadoEn: new Date().toISOString(),
+  };
+}
+
 export default function App() {
   const [vista, setVista] = useState<VistaActiva>('catalogo');
   const [perfil, setPerfil] = useState<PerfilCentro>(() => cargarPerfilCentro());
@@ -211,6 +330,18 @@ export default function App() {
     setPlanEnEdicion(borrador);
     setVista('editor');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSeleccionarProyecto = (proy: ProyectoInterdisciplinario) => {
+    const borrador = crearPlanDesdeProyecto(proy, perfil);
+    setPlanEnEdicion(borrador);
+    setVista('editor');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleExportarProyectoPDF = (proy: ProyectoInterdisciplinario) => {
+    exportarProyectoInterdisciplinarioPDF(proy, perfil);
+    notificar('Ficha de proyecto interdisciplinario descargada en PDF.');
   };
 
   const handleGuardarPlan = async (
@@ -445,9 +576,17 @@ export default function App() {
             onChangeAsignatura={setAsignaturaActiva}
             onChangeTrimestre={setTrimestreActivo}
             planesGuardados={planes}
+            perfil={perfil}
+            onIrACentro={() => irAVista('centro')}
             onSeleccionarObjetivo={handleSeleccionarObjetivo}
             onCrearInstrumentoDesdeObjetivo={(obj) => {
               setInstrumentoEnEdicion(crearInstrumentoBase(obj));
+              irAVista('instrumentos');
+            }}
+            onSeleccionarProyecto={handleSeleccionarProyecto}
+            onExportarProyectoPDF={handleExportarProyectoPDF}
+            onCrearInstrumentoDesdeProyecto={(proy) => {
+              setInstrumentoEnEdicion(crearInstrumentoDesdeProyecto(proy));
               irAVista('instrumentos');
             }}
           />
@@ -538,9 +677,10 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"
+          className="no-print fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"
         >
-          {toastMsg}
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{toastMsg}</span>
         </div>
       )}
     </div>

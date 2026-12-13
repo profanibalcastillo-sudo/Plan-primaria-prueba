@@ -59,10 +59,18 @@ export function cargarHorarioSemanal(): HorarioSemanal {
     const raw = localStorage.getItem(HORARIO_KEY);
     if (!raw) return HORARIO_DEFAULT;
     const parsed = JSON.parse(raw);
+    const bloquesNormalizados = { ...HORARIO_DEFAULT.bloques };
+    if (parsed.bloques) {
+      for (const dia of Object.keys(HORARIO_DEFAULT.bloques) as (keyof HorarioSemanal['bloques'])[]) {
+        const arr = Array.isArray(parsed.bloques[dia]) ? [...parsed.bloques[dia]] : [];
+        while (arr.length < 7) arr.push('libre');
+        bloquesNormalizados[dia] = arr.slice(0, 7);
+      }
+    }
     return {
       ...HORARIO_DEFAULT,
       ...parsed,
-      bloques: { ...HORARIO_DEFAULT.bloques, ...(parsed.bloques || {}) },
+      bloques: bloquesNormalizados,
     };
   } catch {
     return HORARIO_DEFAULT;

@@ -29,14 +29,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Cartulina', 'Fotografías o dibujos familiares', 'Lámina de derechos del niño'],
-    andamiaje: {
-      prerrequisitos: 'Reconocimiento de su nombre propio y de las personas adultas responsables de su cuidado.',
-      nivel1Modelado: 'El docente presenta su propia silueta o árbol familiar sencillo en el tablero describiendo quiénes la integran y qué tarea aporta en casa.',
-      nivel2PracticaGuiada: 'Con ayuda de tarjetas ilustradas de tareas del hogar, los estudiantes clasifican en parejas deberes que pueden hacer niños de 6 años.',
-      nivel3PracticaIndependiente: 'Completan su ficha personal/familiar ilustrada y la presentan oralmente al grupo.',
-      diferenciacionApoyo: 'Facilitar rótulos preimpresos ("mamá", "papá", "abuela", "hermano") para pegar en su árbol genealógico.',
-      diferenciacionReto: 'Explicar un derecho de la niñez y un deber que le corresponde para vivir en armonía.',
-    },
     semanaSugerida: {
       inicio: 'Cuento corto sobre la diversidad de familias y su importancia.',
       desarrollo: 'Elaboración guiada de la ficha "Así soy yo y esta es mi familia".',
@@ -73,14 +65,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Croquis sencillo de la escuela', 'Láminas de servidores escolares'],
-    andamiaje: {
-      prerrequisitos: 'Nociones espaciales corporales básicas (adelante, atrás, cerca, lejos).',
-      nivel1Modelado: 'Recorrido guiado por el plantel donde el docente presenta al personal, nombra cada dependencia y muestra la ruta hacia el punto de encuentro seguro.',
-      nivel2PracticaGuiada: 'Al regresar al aula, ubican juntos en un croquis gigante en el tablero los espacios visitados usando tarjetas de íconos.',
-      nivel3PracticaIndependiente: 'Resuelven individualmente un pareo gráfico entre dependencias/trabajadores escolares y su función.',
-      diferenciacionApoyo: 'Acompañamiento visual con fotografías reales de las áreas de la escuela.',
-      diferenciacionReto: 'Describir el recorrido desde la entrada del plantel hasta su salón utilizando palabras espaciales.',
-    },
     semanaSugerida: {
       inicio: 'Conversación sobre cómo cuidar nuestra escuela para mantenerla limpia y segura.',
       desarrollo: 'Recorrido organizado por dirección, biblioteca, patio y zonas seguras de evacuación.',
@@ -119,14 +103,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Revistas para recortar', 'Láminas de oficios', 'Semáforo didáctico'],
-    andamiaje: {
-      prerrequisitos: 'Conocimiento de su entorno inmediato (casa-escuela) y observación cotidiana de vehículos y comercios.',
-      nivel1Modelado: 'El docente clasifica en un mural de tres escenarios (carretera, mar/río, cielo) distintos vehículos y vincula herramientas concretas con oficios.',
-      nivel2PracticaGuiada: 'Juego de adivinanzas por equipos relacionando tarjetas de servidores públicos con el lugar o servicio donde trabajan.',
-      nivel3PracticaIndependiente: 'Clasificación autónoma de medios de transporte y breve presentación oral del oficio elegido.',
-      diferenciacionApoyo: 'Clasificar usando siluetas o juguetes reales antes de recortar imágenes impresas.',
-      diferenciacionReto: 'Explicar dos normas de seguridad vial que deben cumplir peatones y pasajeros en su comunidad.',
-    },
     semanaSugerida: {
       inicio: 'Adivinanzas sobre bomberos, enfermeras, agricultores, maestros y policías.',
       desarrollo: 'Clasificación de medios de transporte y normas básicas al cruzar la calle.',
@@ -166,14 +142,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Bandera Nacional', 'Audio del Himno Nacional', 'Láminas de la Flor del Espíritu Santo y Águila Arpía'],
-    andamiaje: {
-      prerrequisitos: 'Discriminación de colores (rojo, azul, blanco), formas (estrella, rectángulo) y vivencia de actos cívicos escolares.',
-      nivel1Modelado: 'El docente arma paso a paso una Bandera Nacional gigante doblando una hoja en cuatro cuadrantes y verbalizando qué representa cada color y estrella.',
-      nivel2PracticaGuiada: 'Armado guiado en mesa de los cuadrantes de la bandera con verificación visual y canto acompañado de una estrofa del Himno.',
-      nivel3PracticaIndependiente: 'Identificación individual de los tres símbolos patrios y narración sencilla de una fecha patria de noviembre.',
-      diferenciacionApoyo: 'Marcar previamente los cuatro cuadrantes con líneas punteadas y entregar estrellas ya recortadas.',
-      diferenciacionReto: 'Diferenciar entre Símbolos de la Nación (Bandera, Escudo, Himno) y elementos representativos (Pollera, Águila Arpía, Flor del Espíritu Santo).',
-    },
     semanaSugerida: {
       inicio: 'Audición atenta del Himno Nacional practicando la postura cívica.',
       desarrollo: 'Explicación ilustrada de los colores blanco, azul y rojo de la Bandera y armado paso a paso.',
@@ -213,14 +181,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Lámina del cuerpo humano', 'Caja sensorial (algodón, lija, campana, fruta)', 'Plato del buen comer'],
-    andamiaje: {
-      prerrequisitos: 'Conocimiento vivencial básico de su propio cuerpo y rutinas cotidianas de baño y alimentación.',
-      nivel1Modelado: 'Exploración directa en el propio cuerpo: el docente señala cada órgano sensorial y demuestra cómo funciona al oler, palpar o escuchar un estímulo seguro.',
-      nivel2PracticaGuiada: 'Rotación por estaciones sensoriales en parejas donde registran con íconos qué sentido usaron para descubrir el objeto.',
-      nivel3PracticaIndependiente: 'Asociación individual órgano-sentido-función y armado autónomo de una lonchera escolar saludable.',
-      diferenciacionApoyo: 'Emparejar tarjetas con fotografías reales del órgano y del estímulo antes de utilizar palabras escritas.',
-      diferenciacionReto: 'Explicar dos medidas concretas para cuidar la vista y el oído en la vida diaria.',
-    },
     semanaSugerida: {
       inicio: 'Dinámica "Simón dice" señalando partes del cuerpo y órganos de los sentidos.',
       desarrollo: 'Estaciones sensoriales para experimentar tacto, olfato y oído con los ojos vendados.',
@@ -257,14 +217,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Lupas escolares', 'Tarjetas de flora, fauna y objetos inertes'],
-    andamiaje: {
-      prerrequisitos: 'Observación directa de plantas, insectos y objetos del patio escolar.',
-      nivel1Modelado: 'El docente aplica tres preguntas guía ("¿Nace?", "¿Crece?", "¿Necesita agua y alimento?") frente a una planta real y una piedra para clasificarlas en vivo e inerte.',
-      nivel2PracticaGuiada: 'Exploración del jardín en equipos con lupa aplicando la lista de tres preguntas para clasificar hallazgos en dos aros.',
-      nivel3PracticaIndependiente: 'Elaboración individual de un cuadro comparativo ilustrado explicando por qué eligió cada ejemplo.',
-      diferenciacionApoyo: 'Usar íconos de verificación (gota de agua, flecha de crecimiento) junto a cada imagen.',
-      diferenciacionReto: 'Diferenciar entre objetos inertes naturales (piedra, agua) y creados por el ser humano (lápiz, silla).',
-    },
     semanaSugerida: {
       inicio: 'Observación en el patio: ¿Qué cosas respiran, crecen o necesitan agua?',
       desarrollo: 'Clasificación guiada en el tablero comparando una mariposa, una planta y una mochila.',
@@ -303,14 +255,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Semillas de poroto', 'Algodón y vasos transparentes', 'Láminas de fauna de Panamá'],
-    andamiaje: {
-      prerrequisitos: 'Distinción entre seres vivos y materia inerte y sus necesidades básicas.',
-      nivel1Modelado: 'El docente muestra una planta real completa señalando raíz, tallo, hojas, flor y fruto y siembra la muestra testigo paso a paso.',
-      nivel2PracticaGuiada: 'Cada estudiante arma su vaso germinador y completa junto al docente la primera entrada de su bitácora semanal de observación.',
-      nivel3PracticaIndependiente: 'Rotulación autónoma de las partes de la planta y clasificación de fauna según hábitat y cubierta corporal.',
-      diferenciacionApoyo: 'Ofrecer etiquetas ya impresas con las cinco partes de la planta para pegar en el esquema.',
-      diferenciacionReto: 'Explicar qué función cumple cada parte de la planta (ej. la raíz absorbe agua, el tallo sostiene).',
-    },
     semanaSugerida: {
       inicio: 'Exploración de semillas y preguntas sobre qué necesita una planta para nacer.',
       desarrollo: 'Siembra experimental en vaso con algodón húmedo y etiquetado de las partes de la planta.',
@@ -349,14 +293,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Cubos de hielo en vaso transparente', 'Agua líquida', 'Láminas de vapor y nubes'],
-    andamiaje: {
-      prerrequisitos: 'Exploración táctil de texturas y temperaturas (frío/tibio) trabajadas en el primer trimestre.',
-      nivel1Modelado: 'El docente presenta hielo, agua en vaso y una imagen de vapor de olla tibia mostrando cómo el agua cambia de forma sin dejar de ser agua.',
-      nivel2PracticaGuiada: 'Observación en equipos de un vaso con hielo durante la clase, dibujando el "antes" y el "después" mientras responden preguntas guiadas.',
-      nivel3PracticaIndependiente: 'Clasificación individual de ejemplos cotidianos (paleta helada, río, vapor) y propuesta de una regla de ahorro.',
-      diferenciacionApoyo: 'Emparejar fotografías de los tres estados con etiquetas de color único por estado.',
-      diferenciacionReto: 'Explicar oralmente qué provoca que el hielo pase a estado líquido (calor del ambiente).',
-    },
     semanaSugerida: {
       inicio: 'Observación de un cubo de hielo en un vaso transparente y predicción de lo que sucederá.',
       desarrollo: 'Registro visual del cambio de sólido a líquido y diálogo sobre el cuidado del agua potable.',
@@ -393,14 +329,6 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Linterna', 'Pelota o globo terráqueo', 'Ruleta del clima', 'Imágenes de vestimenta'],
-    andamiaje: {
-      prerrequisitos: 'Noción temporal de día/noche y rutinas diarias (levantarse, almorzar, dormir).',
-      nivel1Modelado: 'El docente ilumina un globo terráqueo (o pelota) con una linterna en el salón oscurecido para demostrar de forma visual por qué en un lado es de día y en el otro es de noche.',
-      nivel2PracticaGuiada: 'En parejas, clasifican tarjetas de ropa y actividades (paraguas, sombrero, piscina, botas) según correspondan a la estación seca o lluviosa panameña.',
-      nivel3PracticaIndependiente: 'Completan individualmente la ficha "Día, noche y estaciones de mi país" explicando sus elecciones.',
-      diferenciacionApoyo: 'Trabajar primero el contraste día/noche con dos dibujos paralelos antes de introducir el modelo linterna-esfera.',
-      diferenciacionReto: 'Explicar dos cuidados de prevención durante la época lluviosa y dos durante la época seca en Panamá.',
-    },
     semanaSugerida: {
       inicio: 'Experimento demostrativo con linterna y pelota sobre cómo se produce el día y la noche.',
       desarrollo: 'Observación de imágenes sobre la estación seca y la lluviosa en Panamá y clasificación de vestimenta.',

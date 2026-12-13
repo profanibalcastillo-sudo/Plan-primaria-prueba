@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FileDown, Plus, Save, Trash2 } from 'lucide-react';
 import { ASIGNATURAS_MEDUCA, GRADOS_PRIMARIA } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
+import { PROYECTOS_INTERDISCIPLINARIOS_MEDUCA } from '../data/interdisciplinaryProjects';
 import {
   CriterioInstrumento,
   GradoId,
@@ -65,8 +66,37 @@ export function RubricBuilder({
     }));
   };
 
-  const cargarDesdeObjetivo = (objId: string) => {
-    const obj = CURRICULUM_PRIMARIA_MEDUCA.find((o) => o.id === objId);
+  const cargarDesdeFuente = (valor: string) => {
+    if (!valor) return;
+    if (valor.startsWith('proy:')) {
+      const proyId = valor.slice(5);
+      const proy = PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.find((p) => p.id === proyId);
+      if (!proy) return;
+      const asigNombre =
+        ASIGNATURAS_MEDUCA.find((a) => a.id === proy.asignaturaPrincipalId)?.nombre ||
+        'Proyecto Interdisciplinario';
+      setInst((prev) => ({
+        ...prev,
+        titulo: `Evaluación Proyecto · ${proy.titulo}`,
+        tipo: 'Rúbrica analítica',
+        grado: proy.grado,
+        asignaturaId: proy.asignaturaPrincipalId,
+        asignaturaNombre: asigNombre,
+        trimestre: proy.trimestre,
+        objetivoCodigo: proy.codigo,
+        criterios: proy.criteriosEvaluacion.map((crit, idx) => ({
+          id: `crit-proy-${Date.now()}-${idx}`,
+          criterio: crit,
+          ponderacion: 5,
+          nivelLogrado: 'Cumple con precisión e integra aportes de todas las asignaturas.',
+          nivelEnProceso: 'Cumple parcialmente con orientación docente o de equipo.',
+          nivelInicial: 'Requiere acompañamiento cercano para completar la evidencia.',
+        })),
+      }));
+      return;
+    }
+
+    const obj = CURRICULUM_PRIMARIA_MEDUCA.find((o) => o.id === valor);
     if (!obj) return;
     const asigNombre =
       ASIGNATURAS_MEDUCA.find((a) => a.id === obj.asignaturaId)?.nombre ||
@@ -100,8 +130,12 @@ export function RubricBuilder({
     }
   };
 
+  const gradoActual = inst.grado || 1;
   const objetivosMismaAsig = CURRICULUM_PRIMARIA_MEDUCA.filter(
-    (o) => o.grado === (inst.grado || 1) && o.asignaturaId === inst.asignaturaId
+    (o) => o.grado === gradoActual && o.asignaturaId === inst.asignaturaId
+  );
+  const proyectosGrado = PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.filter(
+    (p) => p.grado === gradoActual
   );
 
   return (
@@ -234,19 +268,28 @@ export function RubricBuilder({
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Importar indicadores desde objetivo MEDUCA
+                Importar indicadores desde objetivo o proyecto MEDUCA ({gradoActual}.º grado)
               </label>
               <select
                 value=""
-                onChange={(e) => cargarDesdeObjetivo(e.target.value)}
+                onChange={(e) => cargarDesdeFuente(e.target.value)}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50"
               >
-                <option value="">Selecciona un objetivo para cargar sus indicadores...</option>
-                {objetivosMismaAsig.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.codigo} · T{o.trimestre} — {o.objetivo.slice(0, 85)}...
-                  </option>
-                ))}
+                <option value="">Selecciona un objetivo o proyecto para cargar sus criterios...</option>
+                <optgroup label={`Objetivos de ${inst.asignaturaNombre} (${gradoActual}.º grado)`}>
+                  {objetivosMismaAsig.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.codigo} · T{o.trimestre} — {o.objetivo.slice(0, 82)}...
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label={`Proyectos Interdisciplinarios (${gradoActual}.º grado)`}>
+                  {proyectosGrado.map((p) => (
+                    <option key={p.id} value={`proy:${p.id}`}>
+                      {p.codigo} · T{p.trimestre} — {p.titulo}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </div>
           </div>

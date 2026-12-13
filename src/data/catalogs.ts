@@ -5,7 +5,6 @@ import {
   FaseIndagacion,
   GradoId,
   HorarioSemanal,
-  NivelAndamiaje,
   PerfilCentro,
 } from '../types/meduca';
 
@@ -22,7 +21,8 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'espanol',
     nombre: 'Español',
-    horasSemanales: 7,
+    horasSemanales: 8,
+    horasPorGrado: { 1: 8, 2: 8, 3: 7, 4: 7, 5: 7, 6: 7 },
     areasPrincipales: [
       'Comunicación Oral y Escrita',
       'Estructura de la Lengua',
@@ -34,7 +34,8 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'matematica',
     nombre: 'Matemática',
-    horasSemanales: 6,
+    horasSemanales: 7,
+    horasPorGrado: { 1: 7, 2: 7, 3: 6, 4: 6, 5: 5, 6: 5 },
     areasPrincipales: [
       'Aritmética',
       'Sistemas de Medidas',
@@ -46,7 +47,8 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'sociales',
     nombre: 'Ciencias Sociales',
-    horasSemanales: 3,
+    horasSemanales: 2,
+    horasPorGrado: { 1: 2, 2: 2, 3: 4, 4: 4, 5: 4, 6: 4 },
     areasPrincipales: [
       'Naturaleza y Sociedad en el Espacio',
       'Dinámica e Interacción del Ser Humano con el Ambiente',
@@ -58,7 +60,8 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'naturales',
     nombre: 'Ciencias Naturales',
-    horasSemanales: 3,
+    horasSemanales: 2,
+    horasPorGrado: { 1: 2, 2: 2, 3: 4, 4: 4, 5: 4, 6: 4 },
     areasPrincipales: [
       'Los Seres Vivos y sus Funciones',
       'Los Seres Vivos y su Ambiente',
@@ -71,6 +74,7 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     id: 'religion',
     nombre: 'Religión, Moral y Valores',
     horasSemanales: 2,
+    horasPorGrado: { 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2 },
     areasPrincipales: [
       'Dios - Naturaleza',
       'Persona y Dignidad Humana',
@@ -82,7 +86,8 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'artistica',
     nombre: 'Expresiones Artísticas',
-    horasSemanales: 2,
+    horasSemanales: 3,
+    horasPorGrado: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3 },
     areasPrincipales: [
       'Artes Plásticas',
       'Educación Musical',
@@ -95,6 +100,7 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     id: 'edfisica',
     nombre: 'Educación Física',
     horasSemanales: 2,
+    horasPorGrado: { 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2 },
     areasPrincipales: [
       'Educación Corporal y del Movimiento',
       'Fisiología e Higiene de la Actividad Física',
@@ -108,6 +114,9 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     id: 'tecnologia',
     nombre: 'Tecnologías e Informática',
     horasSemanales: 2,
+    horasPorGrado: { 1: 2, 2: 2, 3: 3, 4: 3, 5: 5, 6: 5 },
+    notaPlanEstudio:
+      'En 1.º y 2.º grado se integra como Informática Educativa / E.C.A. (2 h); de 3.º a 6.º grado forma parte del Plan Oficial obligatorio (3 h en 3.º–4.º y 5 h en 5.º–6.º).',
     areasPrincipales: [
       'Conocimiento Básico del Equipo',
       'Uso Seguro y Creativo de Recursos Digitales',
@@ -121,12 +130,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   },
 ];
 
-export const FASES_ANDAMIAJE: NivelAndamiaje[] = [
-  'Modelado explícito (Yo hago)',
-  'Práctica guiada (Hacemos juntos)',
-  'Práctica independiente (Tú haces)',
-  'Consolidación y transferencia',
-];
+export function getHorasAsignatura(
+  asig: AsignaturaInfo | undefined,
+  grado: GradoId
+): number {
+  if (!asig) return 2;
+  return asig.horasPorGrado?.[grado] ?? asig.horasSemanales;
+}
 
 export const FASES_INDAGACION_ECBI: FaseIndagacion[] = [
   '1. Focalización (Pregunta investigable)',
@@ -236,17 +246,54 @@ export const DIAS_SEMANA: DiaSemana[] = [
   'Viernes',
 ];
 
-export const HORARIO_DEFAULT: HorarioSemanal = {
-  turno: 'Matutina',
-  duracionBloqueMin: 45,
-  bloques: {
-    Lunes: ['civico', 'espanol', 'espanol', 'matematica', 'sociales', 'religion'],
-    Martes: ['espanol', 'matematica', 'matematica', 'naturales', 'artistica', 'tecnologia'],
-    Miércoles: ['espanol', 'espanol', 'matematica', 'sociales', 'edfisica', 'consejeria'],
-    Jueves: ['espanol', 'matematica', 'naturales', 'naturales', 'religion', 'artistica'],
-    Viernes: ['espanol', 'matematica', 'sociales', 'edfisica', 'tecnologia', 'consejeria'],
-  },
-};
+export function generarHorarioPorGrado(
+  grado: GradoId,
+  turno: 'Matutina' | 'Vespertina' = 'Matutina',
+  duracionBloqueMin: 40 | 45 = 45
+): HorarioSemanal {
+  if (grado <= 2) {
+    // 1.º y 2.º Grado: Esp 8, Mat 7, Soc 2, Nat 2, Rel 2, Art 3, EdFis 2, Tec/Inf 2 = 28h + Cívico 1 + Consejería/ECA 2 + Libre 4 (35 bloques)
+    return {
+      turno,
+      duracionBloqueMin,
+      bloques: {
+        Lunes: ['civico', 'espanol', 'espanol', 'matematica', 'matematica', 'sociales', 'artistica'],
+        Martes: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'tecnologia', 'libre'],
+        Miércoles: ['espanol', 'matematica', 'matematica', 'sociales', 'edfisica', 'artistica', 'consejeria'],
+        Jueves: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'tecnologia', 'libre'],
+        Viernes: ['espanol', 'matematica', 'artistica', 'edfisica', 'consejeria', 'libre', 'libre'],
+      },
+    };
+  }
+  if (grado <= 4) {
+    // 3.º y 4.º Grado: Esp 7, Mat 6, Soc 4, Nat 4, Rel 2, Art 3, EdFis 2, Tec 3 = 31h + Cívico 1 + Consejería/ECA 2 + Libre 1 (35 bloques)
+    return {
+      turno,
+      duracionBloqueMin,
+      bloques: {
+        Lunes: ['civico', 'espanol', 'espanol', 'matematica', 'sociales', 'naturales', 'religion'],
+        Martes: ['espanol', 'matematica', 'matematica', 'sociales', 'naturales', 'artistica', 'tecnologia'],
+        Miércoles: ['espanol', 'espanol', 'matematica', 'sociales', 'edfisica', 'artistica', 'consejeria'],
+        Jueves: ['espanol', 'matematica', 'naturales', 'naturales', 'religion', 'tecnologia', 'libre'],
+        Viernes: ['espanol', 'matematica', 'sociales', 'artistica', 'edfisica', 'tecnologia', 'consejeria'],
+      },
+    };
+  }
+  // 5.º y 6.º Grado: Esp 7, Mat 5, Soc 4, Nat 4, Rel 2, Art 3, EdFis 2, Tec 5 = 32h + Cívico 1 + Consejería/ECA 1 + Libre 1 (35 bloques)
+  return {
+    turno,
+    duracionBloqueMin,
+    bloques: {
+      Lunes: ['civico', 'espanol', 'espanol', 'matematica', 'sociales', 'naturales', 'tecnologia'],
+      Martes: ['espanol', 'matematica', 'sociales', 'naturales', 'religion', 'artistica', 'tecnologia'],
+      Miércoles: ['espanol', 'espanol', 'matematica', 'sociales', 'edfisica', 'tecnologia', 'consejeria'],
+      Jueves: ['espanol', 'matematica', 'naturales', 'naturales', 'religion', 'artistica', 'tecnologia'],
+      Viernes: ['espanol', 'matematica', 'sociales', 'artistica', 'edfisica', 'tecnologia', 'libre'],
+    },
+  };
+}
+
+export const HORARIO_DEFAULT: HorarioSemanal = generarHorarioPorGrado(1);
 
 export const ETIQUETAS_BLOQUE: Record<BloqueActividad, string> = {
   espanol: 'Español',

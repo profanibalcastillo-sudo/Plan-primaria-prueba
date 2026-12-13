@@ -16,14 +16,8 @@ export type TipoPlanificacion = 'trimestral' | 'semanal';
 
 export type TurnoEscolar = 'Matutina' | 'Vespertina';
 
-export type NivelAndamiaje =
-  | 'Modelado explícito (Yo hago)'
-  | 'Práctica guiada (Hacemos juntos)'
-  | 'Práctica independiente (Tú haces)'
-  | 'Consolidación y transferencia';
-
 export type EnfoqueMetodologico =
-  | 'Andamiaje progresivo'
+  | 'Secuencia didáctica MEDUCA'
   | 'Indagación guiada (ECBI)';
 
 export type FaseIndagacion =
@@ -39,19 +33,12 @@ export interface RutaIndagacion {
   conclusionesComunicacion: string;
 }
 
-export interface AndamiajePedagogico {
-  prerrequisitos: string;
-  nivel1Modelado: string;
-  nivel2PracticaGuiada: string;
-  nivel3PracticaIndependiente: string;
-  diferenciacionApoyo: string;
-  diferenciacionReto: string;
-}
-
 export interface AsignaturaInfo {
   id: SubjectId;
   nombre: string;
   horasSemanales: number;
+  horasPorGrado: Record<GradoId, number>;
+  notaPlanEstudio?: string;
   areasPrincipales: string[];
   descripcion: string;
 }
@@ -76,12 +63,10 @@ export interface SemanaPlan {
   minutosInicio: number;
   minutosDesarrollo: number;
   minutosCierre: number;
-  faseAndamiaje: NivelAndamiaje;
   faseIndagacion?: FaseIndagacion;
   inicio: string;
   desarrollo: string;
   cierre: string;
-  apoyosVisualesConcretos: string;
   recursos: string;
   evidencia: string;
   tipoEvidencia: 'Conocimiento' | 'Desempeño' | 'Producto';
@@ -104,7 +89,6 @@ export interface ObjetivoCurricular {
   evaluacion: EvaluacionSugerida;
   ejesTransversalesSugeridos: string[];
   recursosSugeridos: string[];
-  andamiaje: AndamiajePedagogico;
   semanaSugerida: {
     inicio: string;
     desarrollo: string;
@@ -140,6 +124,7 @@ export interface AdecuacionNEE {
 export interface PlanificacionGuardada {
   id?: number;
   tipo: TipoPlanificacion;
+  esProyectoInterdisciplinario?: boolean;
   grado: GradoId;
   objetivoId: string;
   codigo: string;
@@ -159,7 +144,6 @@ export interface PlanificacionGuardada {
   contenidos: Saberes;
   indicadores: string[];
   ejesTransversales: string[];
-  andamiaje: AndamiajePedagogico;
   metodologia?: EnfoqueMetodologico;
   rutaIndagacion?: RutaIndagacion;
   evaluacion: {
@@ -175,6 +159,44 @@ export interface PlanificacionGuardada {
   estado: 'Borrador' | 'Lista para entrega';
   creadoEn: string;
   actualizadoEn: string;
+}
+
+export interface ProyectoAporteAsignatura {
+  asignaturaId: SubjectId;
+  asignaturaNombre: string;
+  area: string;
+  aporte: string;
+}
+
+export interface ProyectoEtapaSemanal {
+  semana: number;
+  fase: string;
+  inicio: string;
+  desarrollo: string;
+  cierre: string;
+  evidencia: string;
+  instrumento: string;
+}
+
+export interface ProyectoInterdisciplinario {
+  id: string;
+  codigo: string;
+  grado: GradoId;
+  trimestre: Trimestre;
+  titulo: string;
+  preguntaRetadora: string;
+  objetivoIntegrador: string;
+  asignaturaPrincipalId: SubjectId;
+  asignaturasArticuladas: ProyectoAporteAsignatura[];
+  ejeTransversal: string;
+  competencias: string[];
+  dfaClave: string[];
+  contenidosIntegrados: Saberes;
+  productoFinal: string;
+  duracionSemanas: number;
+  recursosSugeridos: string[];
+  criteriosEvaluacion: string[];
+  etapas: ProyectoEtapaSemanal[];
 }
 
 export type TipoInstrumento = 'Lista de cotejo' | 'Escala estimativa' | 'Rúbrica analítica';

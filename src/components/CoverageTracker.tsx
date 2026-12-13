@@ -11,7 +11,8 @@ import {
   DIAS_SEMANA,
   ETIQUETAS_BLOQUE,
   GRADOS_PRIMARIA,
-  HORARIO_DEFAULT,
+  generarHorarioPorGrado,
+  getHorasAsignatura,
 } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import {
@@ -72,9 +73,10 @@ export function CoverageTracker({
   ).length;
   const planesListos = planesGrado.filter((p) => p.estado === 'Lista para entrega').length;
   const totalHorasSemanales = ASIGNATURAS_MEDUCA.reduce(
-    (sum, a) => sum + a.horasSemanales,
+    (sum, a) => sum + getHorasAsignatura(a, gradoActivo),
     0
   );
+  const porcentajeCobertura = totalObjetivos > 0 ? Math.round((totalCubiertos / totalObjetivos) * 100) : 0;
   const totalSemanasPlanificadas = planesGrado.reduce(
     (sum, p) => sum + p.semanas.length,
     0
@@ -116,6 +118,7 @@ export function CoverageTracker({
           '9:45 – 10:30',
           '10:30 – 11:15',
           '11:15 – 12:00',
+          '12:00 – 12:45',
         ]
       : [
           '12:30 – 1:15',
@@ -124,6 +127,7 @@ export function CoverageTracker({
           '3:15 – 4:00',
           '4:00 – 4:45',
           '4:45 – 5:30',
+          '5:30 – 6:15',
         ];
 
   return (
@@ -184,11 +188,20 @@ export function CoverageTracker({
           {/* Resumen cuantitativo tabular */}
           <div className="bg-white border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
             <div className="p-5">
-              <div className="text-xs font-medium text-slate-500">
-                Objetivos cubiertos ({gradoActivo}.º)
+              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                <span>Objetivos cubiertos ({gradoActivo}.º)</span>
+                <span className="font-mono tabular-nums font-semibold text-blue-700">
+                  {porcentajeCobertura}%
+                </span>
               </div>
               <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
                 {totalCubiertos} / {totalObjetivos}
+              </div>
+              <div className="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-blue-700 transition-all"
+                  style={{ width: `${porcentajeCobertura}%` }}
+                />
               </div>
             </div>
             <div className="p-5">
@@ -251,7 +264,7 @@ export function CoverageTracker({
                           </div>
                         </td>
                         <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
-                          {asig.horasSemanales} h
+                          {getHorasAsignatura(asig, gradoActivo)} h
                         </td>
                         {([1, 2, 3] as Trimestre[]).map((t) => {
                           const objsTrim = objsAsig.filter((o) => o.trimestre === t);
@@ -387,11 +400,19 @@ export function CoverageTracker({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => onGuardarHorario(HORARIO_DEFAULT)}
+                onClick={() =>
+                  onGuardarHorario(
+                    generarHorarioPorGrado(
+                      gradoActivo,
+                      horario.turno,
+                      horario.duracionBloqueMin
+                    )
+                  )
+                }
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Restaurar distribución oficial</span>
+                <span>Aplicar horario oficial ({gradoActivo}.º grado)</span>
               </button>
               <button
                 type="button"
@@ -464,7 +485,7 @@ export function CoverageTracker({
                     </td>
                   </tr>
 
-                  {[3, 4, 5].map((slotIdx) => (
+                  {[3, 4, 5, 6].map((slotIdx) => (
                     <tr key={slotIdx}>
                       <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 bg-slate-50/50">
                         <div className="font-semibold text-slate-800">
@@ -502,13 +523,19 @@ export function CoverageTracker({
 
           {/* Verificación automática de carga horaria semanal */}
           <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">
-              Balance de Horas Semanales Asignadas vs. Plan de Estudio MEDUCA
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-slate-900">
+                Balance de Horas Semanales Asignadas vs. Plan de Estudio MEDUCA ({gradoActivo}.º Grado)
+              </h2>
+              <span className="text-xs font-mono tabular-nums text-slate-500">
+                Total plan oficial (sin Inglés): {totalHorasSemanales} h/sem
+              </span>
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {ASIGNATURAS_MEDUCA.map((asig) => {
                 const asignadas = contarBloquesAsignatura(asig.id);
-                const coincide = asignadas === asig.horasSemanales;
+                const requeridas = getHorasAsignatura(asig, gradoActivo);
+                const coincide = asignadas === requeridas;
                 return (
                   <div
                     key={asig.id}
@@ -522,7 +549,7 @@ export function CoverageTracker({
                         coincide ? 'text-emerald-700' : 'text-amber-700'
                       }`}
                     >
-                      {asignadas}/{asig.horasSemanales} h
+                      {asignadas}/{requeridas} h
                     </span>
                   </div>
                 );

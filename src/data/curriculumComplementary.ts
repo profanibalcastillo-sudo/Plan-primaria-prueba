@@ -29,14 +29,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Láminas de paisajes panameños', 'Papel mural', 'Cuento de valores'],
-    andamiaje: {
-      prerrequisitos: 'Identificación básica de elementos naturales (plantas, animales, agua) de su entorno cercano.',
-      nivel1Modelado: 'El docente presenta imágenes de paisajes panameños y modela una frase sencilla de gratitud junto a un ejemplo de cuidado ("Agradezco los árboles y no arranco sus hojas").',
-      nivel2PracticaGuiada: 'En pequeños grupos clasifican tarjetas de "acciones que cuidan" y "acciones que dañan" comentando por qué.',
-      nivel3PracticaIndependiente: 'Elaboran su dibujo personal para el mural de la creación proponiendo una acción de cuidado diaria.',
-      diferenciacionApoyo: 'Brindar frases modelo visuales con carita feliz/triste para facilitar la clasificación inicial.',
-      diferenciacionReto: 'Redactar o dictar una breve oración de compromiso ecológico para compartir en casa.',
-    },
     semanaSugerida: {
       inicio: 'Observación de imágenes de bosques, ríos y animales de Panamá.',
       desarrollo: 'Lectura reflexiva de un relato breve sobre el cuidado del jardín y dibujo grupal.',
@@ -73,14 +65,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Espejo seguro de mano', 'Hojas de autorretrato', 'Cuento sobre la diversidad'],
-    andamiaje: {
-      prerrequisitos: 'Reconocimiento de emociones básicas (alegría, tristeza, enojo) y nombre propio.',
-      nivel1Modelado: 'El docente realiza frente al grupo su propio autorretrato sencillo modelando lenguaje afectuoso y respetuoso al describir sus cualidades.',
-      nivel2PracticaGuiada: 'En círculo guiado, cada niño recibe un elogio genuino y respetuoso de su compañero de al lado con apoyo de tarjetas de virtudes.',
-      nivel3PracticaIndependiente: 'Completa individualmente su autorretrato incorporando cualidades propias sin depender del listado.',
-      diferenciacionApoyo: 'Ofrecer un banco visual de cualidades ("amable", "alegre", "colaborador", "creativo") para elegir.',
-      diferenciacionReto: 'Explicar cómo puede usar una de sus cualidades para ayudar a alguien en el salón.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de un cuento corto sobre cómo cada niño tiene un don especial.',
       desarrollo: 'Dinámica del espejo y elaboración guiada del autorretrato con cualidades.',
@@ -117,14 +101,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Títeres', 'Hojas en forma de hojas de árbol', 'Cuentos morales'],
-    andamiaje: {
-      prerrequisitos: 'Comprensión de normas básicas de convivencia escolar y escucha activa.',
-      nivel1Modelado: 'El docente representa con títeres un pequeño conflicto cotidiano y modela paso a paso cómo dialogar, pedir disculpas y compartir.',
-      nivel2PracticaGuiada: 'En parejas ensayan soluciones pacíficas ante tarjetas de situaciones reales del recreo.',
-      nivel3PracticaIndependiente: 'Cada estudiante plasma su compromiso personal de convivencia en el árbol de valores explicando su elección.',
-      diferenciacionApoyo: 'Apoyar el diálogo con tres pasos ilustrados: 1. Me calmo, 2. Hablo con respeto, 3. Busco solución.',
-      diferenciacionReto: 'Proponer dos maneras distintas de practicar la honestidad tanto en casa como en la escuela.',
-    },
     semanaSugerida: {
       inicio: 'Presentación de una situación con títeres sobre decir la verdad y compartir.',
       desarrollo: 'Diálogo guiado: ¿Cómo se sintieron los personajes? ¿Cuál fue la mejor decisión?',
@@ -161,14 +137,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Cartulinas', 'Crayones', 'Cuento sobre la paz'],
-    andamiaje: {
-      prerrequisitos: 'Práctica de valores básicos de respeto y solidaridad en el aula.',
-      nivel1Modelado: 'El docente muestra un ejemplo terminado de tarjeta de gratitud y demuestra cómo elegir un mensaje sincero para alguien que sirve en la escuela.',
-      nivel2PracticaGuiada: 'Trabajo cooperativo en mesas para decorar materiales compartidos y redactar mensajes guiados.',
-      nivel3PracticaIndependiente: 'Entrega personal de su tarjeta acompañada de una palabra amable o agradecimiento espontáneo.',
-      diferenciacionApoyo: 'Ofrecer frases breves punteadas para repasar y decorar libremente.',
-      diferenciacionReto: 'Organizar junto a su equipo una micro-acción solidaria para apoyar el orden de un área común escolar.',
-    },
     semanaSugerida: {
       inicio: 'Cuento sobre el valor de trabajar juntos para ayudar a la comunidad.',
       desarrollo: 'Confección de tarjetas ilustradas de amistad y paz para intercambiar en el grupo.',
@@ -207,14 +175,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Papel de colores', 'Goma blanca', 'Témperas', 'Plastilina'],
-    andamiaje: {
-      prerrequisitos: 'Agarre pinza básico con dedos índice y pulgar y control elemental del espacio de la hoja.',
-      nivel1Modelado: 'El docente demuestra la postura de los dedos en pinza para rasgar tiras limpias sin romper la forma y cómo aplicar pequeñas gotas de goma.',
-      nivel2PracticaGuiada: 'Práctica acompañada rellenando una silueta grande sencilla alternando colores primarios con verificación del orden en mesa.',
-      nivel3PracticaIndependiente: 'Composición plástica libre combinando al menos dos técnicas aprendidas (rasgado y dactilopintura/modelado).',
-      diferenciacionApoyo: 'Trazar líneas guía previas para facilitar el rasgado inicial o usar papel de mayor gramaje.',
-      diferenciacionReto: 'Experimentar mezclas para obtener colores secundarios (naranja, verde, morado) y etiquetarlos.',
-    },
     semanaSugerida: {
       inicio: 'Presentación de los tres colores primarios mediante un cuento visual.',
       desarrollo: 'Rasgado controlado de tiras de papel y relleno creativo dentro de una silueta.',
@@ -251,14 +211,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Botellitas recicladas', 'Granos secos', 'Audios de rondas panameñas'],
-    andamiaje: {
-      prerrequisitos: 'Discriminación auditiva básica de sonidos del entorno y coordinación motora elemental.',
-      nivel1Modelado: 'El docente marca primero el pulso constante en el pecho/muslos mientras entona la ronda despacio, señalando visualmente cuándo entra el silencio.',
-      nivel2PracticaGuiada: 'Práctica en ecos rítmicos de 4 tiempos con palmadas y luego con maracas recicladas en subgrupos.',
-      nivel3PracticaIndependiente: 'Interpretación coordinada de la ronda completa manteniendo pulso constante e intensidad (fuerte/suave).',
-      diferenciacionApoyo: 'Usar tarjetas visuales de "fuerte" (león) y "suave" (gatito) y marcar el pulso guiando las manos.',
-      diferenciacionReto: 'Dirigir un patrón de eco rítmico de 4 tiempos para que sus compañeros lo repitan.',
-    },
     semanaSugerida: {
       inicio: 'Juego "Escucho en silencio" para identificar sonidos del ambiente.',
       desarrollo: 'Aprendizaje de la letra y pulso de una ronda tradicional marcando el ritmo con maracas.',
@@ -295,14 +247,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Títeres de bolsa o calcetín', 'Pañuelos', 'Tarjetas de emociones y personajes'],
-    andamiaje: {
-      prerrequisitos: 'Reconocimiento básico de emociones y coordinación corporal general.',
-      nivel1Modelado: 'El docente realiza una micro-escena en mímica exagerando gestos faciales y postura corporal, y luego modela la voz de dos personajes distintos usando un títere.',
-      nivel2PracticaGuiada: 'Ensayo por parejas detrás de un teatrino improvisado (mesa cubierta) representando un saludo o problema corto.',
-      nivel3PracticaIndependiente: 'Presentación en pequeños grupos de una escena de 3 momentos frente a sus compañeros cuidando voz y gesto.',
-      diferenciacionApoyo: 'Permitir participación inicial desde la mímica silenciosa o detrás del teatrino con títere para reducir timidez.',
-      diferenciacionReto: 'Improvisar una breve respuesta oral del personaje ante una pregunta del público.',
-    },
     semanaSugerida: {
       inicio: 'Juego de calentamiento corporal "El espejo de las emociones" en parejas.',
       desarrollo: 'Práctica de mímica de oficios y creación de diálogos cortos con títeres.',
@@ -339,14 +283,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Música folclórica panameña', 'Pañuelos', 'Material para máscara o sombrero'],
-    andamiaje: {
-      prerrequisitos: 'Seguimiento de pulso musical y orientación espacial básica (círculo, derecha, izquierda).',
-      nivel1Modelado: 'El docente enseña el paso básico sin música contando 1-2-3 lentamente, luego lo integra con el sonido del tamborito.',
-      nivel2PracticaGuiada: 'Práctica en círculo siguiendo marcas en el piso y el compás marcado por las palmas del docente.',
-      nivel3PracticaIndependiente: 'Ejecución coordinada en pareja o ronda de la estampa folclórica sin conteo verbal del docente.',
-      diferenciacionApoyo: 'Colocar cintas o aros en el piso para guiar el recorrido del desplazamiento en círculo.',
-      diferenciacionReto: 'Incorporar el saludo con pañuelo o faldeo sencillo manteniendo el paso constante.',
-    },
     semanaSugerida: {
       inicio: 'Audición de música típica panameña identificando el sonido del tambor.',
       desarrollo: 'Práctica de pasos sencillos de desplazamiento en círculo con pañuelos.',
@@ -385,14 +321,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Aros', 'Conos', 'Cuerdas', 'Silbato'],
-    andamiaje: {
-      prerrequisitos: 'Identificación de partes principales del cuerpo y desplazamiento autónomo seguro.',
-      nivel1Modelado: 'El docente se coloca en la misma dirección que el grupo (de espaldas inicialmente para evitar efecto espejo) y modela movimientos hacia derecha e izquierda con una cinta de color en la muñeca derecha.',
-      nivel2PracticaGuiada: 'Desplazamiento por circuito con aros y cuerdas siguiendo señales sonoras y visuales.',
-      nivel3PracticaIndependiente: 'Ejecuta el circuito de equilibrio y giros a derecha/izquierda sin cinta guía.',
-      diferenciacionApoyo: 'Mantener pulsera o cinta de color en la mano dominante como ancla visual durante la clase.',
-      diferenciacionReto: 'Responder a indicaciones combinadas en parejas (ej. "toca con tu mano derecha el hombro izquierdo del compañero").',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento articular suave de cabeza a pies con movimientos circulares.',
       desarrollo: 'Circuito con aros saltando a la derecha o izquierda según la señal del docente.',
@@ -429,14 +357,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Botella de agua individual', 'Jabón y toalla', 'Lámina de rutina saludable'],
-    andamiaje: {
-      prerrequisitos: 'Hábitos básicos de aseo personal en casa y escuela.',
-      nivel1Modelado: 'El docente demuestra la secuencia de calentamiento de arriba hacia abajo, cómo amarrar o revisar cordones y el ritmo de respiración lenta al finalizar.',
-      nivel2PracticaGuiada: 'Ejecución grupal de la rutina con tarjetas pictográficas (1. Revisar cordones, 2. Calentar, 3. Jugar seguro, 4. Respirar y beber agua, 5. Lavarse).',
-      nivel3PracticaIndependiente: 'Los estudiantes inician la verificación de seguridad e hidratación de forma autónoma al sonar el silbato.',
-      diferenciacionApoyo: 'Apoyar con pictogramas de los 5 pasos visibles en la cancha o puerta del salón.',
-      diferenciacionReto: 'Guiar como capitán de fila dos ejercicios de estiramiento suave al final de la sesión.',
-    },
     semanaSugerida: {
       inicio: 'Chequeo alegre de seguridad: cordones amarrados, espacio libre y botella de agua lista.',
       desarrollo: 'Rutina demostrativa de calentamiento, juego motriz corto y pausa de hidratación.',
@@ -473,14 +393,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Pelotas livianas', 'Conos', 'Cestos plásticos', 'Aros'],
-    andamiaje: {
-      prerrequisitos: 'Equilibrio dinámico básico y control postural.',
-      nivel1Modelado: 'El docente descompone el lanzamiento y atrapada en cámara lenta: mirar la pelota, manos en forma de canasta y flexión suave de rodillas al saltar.',
-      nivel2PracticaGuiada: 'Práctica en parejas a distancia corta (1.5 metros) con pelotas blandas o pañuelos antes de ampliar la distancia.',
-      nivel3PracticaIndependiente: 'Superación fluida del circuito motor de 4 estaciones con pelotas de tamaño estándar.',
-      diferenciacionApoyo: 'Iniciar atrapando un pañuelo o globo antes de pasar a la pelota mediana.',
-      diferenciacionReto: 'Lanzar la pelota dando un aplauso antes de atraparla o encestar desde mayor distancia.',
-    },
     semanaSugerida: {
       inicio: 'Trote suave alrededor de la cancha y estiramiento dinámico.',
       desarrollo: 'Rotación por 3 estaciones: zigzag, salto en escalera de piso y lanzamiento en parejas.',
@@ -517,14 +429,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Población y Convivencia Pacífica', 'Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Testimonios de espuma o pañuelos', 'Pelotas livianas', 'Conos'],
-    andamiaje: {
-      prerrequisitos: 'Carrera controlada sin choques y comprensión de turnos.',
-      nivel1Modelado: 'El docente organiza un equipo modelo de 4 estudiantes demostrando cómo entregar el relevo en la mano, animar al compañero y formarse al final.',
-      nivel2PracticaGuiada: 'Práctica lenta sin cronómetro ni competencia para interiorizar la línea de salida y entrega del relevo.',
-      nivel3PracticaIndependiente: 'Juego cooperativo y relevos dinámicos donde los propios equipos verifican las reglas y saludan al equipo contrario al terminar.',
-      diferenciacionApoyo: 'Acortar la distancia de carrera y asignar compañero guía en los primeros relevos.',
-      diferenciacionReto: 'Realizar el relevo sorteando dos conos en zigzag o conduciendo suavemente un balón con el pie.',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento dinámico y formación de equipos con nombres de animales de Panamá.',
       desarrollo: 'Práctica guiada de entrega de relevo y juego cooperativo "Pasa el balón en túnel".',
@@ -561,14 +465,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Tiza para rayuela', 'Pañuelos', 'Bolsas de tela o relevos'],
-    andamiaje: {
-      prerrequisitos: 'Salto alterno en un pie y dos pies, y respeto de turnos grupales.',
-      nivel1Modelado: 'El docente traza la rayuela con tiza, explica las 3 reglas clave y realiza una demostración completa lanzando la ficha y saltando sin pisar línea.',
-      nivel2PracticaGuiada: 'Práctica en subgrupos rotativos de máximo 5 niños para minimizar tiempos de espera.',
-      nivel3PracticaIndependiente: 'Festival autónomo por estaciones donde los estudiantes explican la regla antes de jugar.',
-      diferenciacionApoyo: 'Ampliar el tamaño de los cuadros de la rayuela y permitir apoyo breve al alternar pies.',
-      diferenciacionReto: 'Saltar la rayuela de ida y vuelta contando los números en forma regresiva.',
-    },
     semanaSugerida: {
       inicio: 'Explicación de las reglas de la rayuela y calentamiento lúdico.',
       desarrollo: 'Práctica por subgrupos alternando rayuela numérica y rondas tradicionales.',
@@ -605,14 +501,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Audio de tamborito infantil', 'Pañuelos', 'Cintas de piso'],
-    andamiaje: {
-      prerrequisitos: 'Lateralidad básica y control postural.',
-      nivel1Modelado: 'El docente marca el pulso golpeando suavemente un tambor o palmas mientras muestra el paso deslizado en el lugar.',
-      nivel2PracticaGuiada: 'Desplazamiento grupal en círculo grande siguiendo marcas en el suelo y pausas al cambiar de ritmo.',
-      nivel3PracticaIndependiente: 'Ejecución de la ronda típica en pequeños grupos manteniendo el compás sin guía verbal.',
-      diferenciacionApoyo: 'Colocar aros en el piso como referencia de paso y mantener ritmo lento.',
-      diferenciacionReto: 'Realizar saludo con pañuelo al centro de la ronda coordinado con el grupo.',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento articular siguiendo ritmos suaves con palmadas.',
       desarrollo: 'Práctica de pasos básicos y desplazamientos en ronda con tamborito infantil.',
@@ -651,14 +539,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Computadora o lámina grande', 'Fichas de partes del PC', 'Colores'],
-    andamiaje: {
-      prerrequisitos: 'Seguimiento de instrucciones simples de orden y limpieza.',
-      nivel1Modelado: 'El docente señala en un equipo real o lámina de gran formato cada parte física asociándola con una analogía corporal (pantalla = cara, CPU = cerebro, bocinas = boca).',
-      nivel2PracticaGuiada: 'En parejas arman un rompecabezas de cartón con los cuatro componentes principales y colocan tarjetas con el nombre.',
-      nivel3PracticaIndependiente: 'Señalamiento individual de cada parte y demostración de la postura correcta al sentarse.',
-      diferenciacionApoyo: 'Emparejar piezas con código de color entre el dibujo de la parte y su nombre.',
-      diferenciacionReto: 'Explicar para qué sirve cada parte con sus propias palabras y mencionar dos normas de cuidado.',
-    },
     semanaSugerida: {
       inicio: 'Conversación sobre aparatos cotidianos y reglas de oro para cuidarlos.',
       desarrollo: 'Exploración visual de monitor, teclado y ratón; armado y coloreado de ficha.',
@@ -695,14 +575,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Programa de dibujo infantil', 'Teclado impreso de práctica'],
-    andamiaje: {
-      prerrequisitos: 'Reconocimiento de las partes del equipo y de vocales/números del 1 al 9.',
-      nivel1Modelado: 'El docente proyecta o muestra en pantalla cómo sujetar el ratón con dedo índice en el botón izquierdo y cómo seleccionar el pincel y los colores.',
-      nivel2PracticaGuiada: 'Práctica por turnos en parejas: mientras uno ubica vocales en teclado impreso o real, el otro traza líneas rectas y círculos en pantalla.',
-      nivel3PracticaIndependiente: 'Creación autónoma de un dibujo sencillo de casa o paisaje escribiendo su nombre debajo.',
-      diferenciacionApoyo: 'Colocar un pequeño sticker verde en el botón izquierdo del ratón para orientar el clic.',
-      diferenciacionReto: 'Combinar tres formas geométricas en el dibujo y usar la barra espaciadora para escribir nombre y apellido.',
-    },
     semanaSugerida: {
       inicio: 'Demostración en pantalla de cómo elegir colores y formas en la herramienta de dibujo.',
       desarrollo: 'Práctica guiada trazando una casa con figuras y escribiendo su nombre debajo.',
@@ -739,14 +611,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Tarjetas semáforo digital', 'Cuento sobre uso seguro de pantallas'],
-    andamiaje: {
-      prerrequisitos: 'Identificación de normas de autocuidado y respeto escolar.',
-      nivel1Modelado: 'El docente narra dos situaciones ilustradas y modela con tarjetas verde/roja cómo decidir si es seguro o debe avisar de inmediato a mamá, papá o docente.',
-      nivel2PracticaGuiada: 'Juego grupal del semáforo digital analizando escenas cotidianas (ventana emergente desconocida, juego con permiso, horario de dormir).',
-      nivel3PracticaIndependiente: 'Elaboración individual de su tarjeta de compromiso tecnológico familiar explicando una regla saludable.',
-      diferenciacionApoyo: 'Apoyar todas las situaciones con ilustraciones claras y respuesta dicotómica (Seguro / Pido ayuda).',
-      diferenciacionReto: 'Proponer tres actividades divertidas sin pantallas para compartir en familia después de hacer tareas.',
-    },
     semanaSugerida: {
       inicio: 'Cuento corto sobre un niño que equilibra su tiempo entre la tableta, leer y jugar en el parque.',
       desarrollo: 'Clasificación de tarjetas en "Seguro con un adulto" y "Debo avisar a mamá/papá o maestra".',
@@ -783,14 +647,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Tarjetas de flechas direccionales', 'Cuadrícula en papel o piso', 'Personaje de cartón'],
-    andamiaje: {
-      prerrequisitos: 'Nociones espaciales básicas (arriba, abajo, derecha, izquierda).',
-      nivel1Modelado: 'El docente actúa como "robot" y solo avanza si los niños dicen exactamente cuántas casillas y hacia qué lado.',
-      nivel2PracticaGuiada: 'En parejas arman la ruta de flechas para llevar una semilla hasta la maceta en la cuadrícula.',
-      nivel3PracticaIndependiente: 'Traza y dibuja de forma individual la secuencia de flechas para un camino nuevo sin obstáculos.',
-      diferenciacionApoyo: 'Marcar cada casilla recorrida con una ficha antes de dibujar la siguiente flecha.',
-      diferenciacionReto: 'Agregar un obstáculo (piedra) en la cuadrícula para buscar una ruta alternativa.',
-    },
     semanaSugerida: {
       inicio: 'Dinámica lúdica "Programa a tu maestro" para dar instrucciones claras.',
       desarrollo: 'Resolución guiada de rutas en cuadrícula con tarjetas de flechas.',
@@ -827,14 +683,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Láminas de alimentos panameños', 'Pañuelos o toallas para doblado', 'Plantilla de lonchera'],
-    andamiaje: {
-      prerrequisitos: 'Normas básicas de aseo personal.',
-      nivel1Modelado: 'El docente demuestra cómo revisar el pupitre, guardar lápices y doblar ordenadamente una servilleta de tela.',
-      nivel2PracticaGuiada: 'En equipos arman una lonchera equilibrada combinando fruta local, agua y proteína.',
-      nivel3PracticaIndependiente: 'Completa su compromiso ilustrado de orden en casa y aula.',
-      diferenciacionApoyo: 'Usar tarjetas recortables con fotos reales de frutas y alimentos.',
-      diferenciacionReto: 'Explicar por qué lavar las frutas antes de comer previene enfermedades.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre quiénes colaboran para mantener limpio el hogar y el salón.',
       desarrollo: 'Práctica de orden de útiles y clasificación de lonchera saludable.',
@@ -871,14 +719,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Botellas plásticas cortadas con drenaje', 'Tierra negra', 'Semillas locales', 'Regadera'],
-    andamiaje: {
-      prerrequisitos: 'Identificación de plantas como seres vivos.',
-      nivel1Modelado: 'El docente muestra los orificios de drenaje del envase, cómo colocar tierra sin apretar demasiado y tapar suavemente la semilla.',
-      nivel2PracticaGuiada: 'Siembra asistida en parejas verificando espacio y cantidad justa de agua.',
-      nivel3PracticaIndependiente: 'Cuidado semanal rotativo de su maceta y registro dibujado.',
-      diferenciacionApoyo: 'Utilizar semillas grandes (poroto/habichuela) fáciles de manipular.',
-      diferenciacionReto: 'Observar qué ocurre si una planta recibe demasiada sombra frente a luz solar.',
-    },
     semanaSugerida: {
       inicio: 'Valoración del trabajo agrícola en Panamá y exploración de semillas.',
       desarrollo: 'Siembra en macetas recicladas con etiqueta de nombre y fecha.',
@@ -915,14 +755,6 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Tubos de cartón', 'Tijeras punta roma', 'Goma blanca', 'Papel de revistas'],
-    andamiaje: {
-      prerrequisitos: 'Motricidad fina básica y seguimiento de instrucciones.',
-      nivel1Modelado: 'El docente demuestra cómo sostener el cartón con la mano de apoyo lejos de la hoja de la tijera y cómo entregar la tijera cerrada por el mango.',
-      nivel2PracticaGuiada: 'Medición y corte guiado de tiras decorativas para forrar la base del portalápices.',
-      nivel3PracticaIndependiente: 'Ensamblaje y decoración libre de su objeto útil manteniendo mesa limpia.',
-      diferenciacionApoyo: 'Marcar líneas gruesas de corte y proporcionar tiras precortadas si se requiere.',
-      diferenciacionReto: 'Añadir una base firme de cartón extra verificando que el portalápices no se vuelque.',
-    },
     semanaSugerida: {
       inicio: 'Exploración de objetos cotidianos hechos de cartón y normas de seguridad.',
       desarrollo: 'Elaboración paso a paso del portalápices reciclado.',

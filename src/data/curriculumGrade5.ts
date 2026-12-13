@@ -28,14 +28,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Fichas de argumentos', 'Lista de conectores', 'Cronómetro'],
-    andamiaje: {
-      prerrequisitos: 'Participación ordenada en mesas redondas y exposiciones con introducción, desarrollo y cierre.',
-      nivel1Modelado: 'El docente demuestra cómo transformar una opinión simple en argumento: Idea + "porque" + Evidencia + "por lo tanto".',
-      nivel2PracticaGuiada: 'En grupos de tres preparan dos argumentos a favor de una mejora escolar y ensayan su entonación.',
-      nivel3PracticaIndependiente: 'Exposición individual dentro del panel respondiendo una pregunta imprevista con serenidad.',
-      diferenciacionApoyo: 'Entregar tarjeta con tres conectores argumentativos clave para apoyar la fluidez oral.',
-      diferenciacionReto: 'Incluir un contraargumento anticipado en su intervención.',
-    },
     semanaSugerida: {
       inicio: 'Análisis de dos intervenciones: ¿cuál convence mejor y por qué?',
       desarrollo: 'Construcción de guiones argumentativos en equipos y ensayo oral.',
@@ -71,14 +63,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Esquema de vocales abiertas/cerradas', 'Diccionario escolar', 'Textos para editar'],
-    andamiaje: {
-      prerrequisitos: 'Reglas generales de acentuación y reconocimiento de sujeto y predicado.',
-      nivel1Modelado: 'El docente contrasta "baila" (diptongo) vs. "país" (hiato donde la tilde separa vocales) con palmadas silábicas.',
-      nivel2PracticaGuiada: 'En parejas separan en sílabas 12 palabras y enriquecen oraciones núcleo con modificadores preposicionales.',
-      nivel3PracticaIndependiente: 'Edición individual de un párrafo corrigiendo tildes en hiatos y sustituyendo conectores repetidos.',
-      diferenciacionApoyo: 'Mantener visible el código visual de vocales fuertes/débiles y tabla de preposiciones.',
-      diferenciacionReto: 'Explicar la diferencia entre hiato de dos vocales abiertas y hiato por tilde en vocal cerrada.',
-    },
     semanaSugerida: {
       inicio: 'Desafío de conteo de sílabas en pares como "rey/reía" y "agua/grúa".',
       desarrollo: 'Práctica de tildación de hiatos/diptongos y uso de preposiciones y conjunciones.',
@@ -114,14 +98,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Noticias escolares o artículos impresos', 'Plantilla de mapa conceptual'],
-    andamiaje: {
-      prerrequisitos: 'Identificación de idea principal, ideas secundarias y cuadros sinópticos.',
-      nivel1Modelado: 'El docente lee un breve artículo y demuestra cómo preguntar "¿Se puede medir o comprobar?" para separar hecho de opinión.',
-      nivel2PracticaGuiada: 'En parejas identifican dos hechos, dos opiniones y construyen un mapa conceptual con conectores.',
-      nivel3PracticaIndependiente: 'Lectura individual de un texto nuevo respondiendo preguntas inferenciales citando el párrafo de evidencia.',
-      diferenciacionApoyo: 'Ofrecer lista de marcadores comunes de opinión ("creo que", "es mejor", "lamentablemente").',
-      diferenciacionReto: 'Comparar dos textos sobre el mismo tema evaluando qué fuente aporta más datos verificables.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de una noticia nacional destacando sus preguntas clave.',
       desarrollo: 'Taller de hecho vs. opinión y elaboración de mapas conceptuales.',
@@ -157,14 +133,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Cuentos de autores panameños', 'Rúbrica de coevaluación de escritura', 'Fichas de planificación'],
-    andamiaje: {
-      prerrequisitos: 'Redacción de biografías/crónicas breves y noción básica de verso y figuras literarias.',
-      nivel1Modelado: 'El docente revisa en el tablero un borrador mostrando cómo mejorar conectores y evitar repeticiones.',
-      nivel2PracticaGuiada: 'En parejas planifican su texto con esquema de párrafos y realizan coevaluación del borrador.',
-      nivel3PracticaIndependiente: 'Entrega de versión final corregida incorporando las observaciones de revisión.',
-      diferenciacionApoyo: 'Suministrar guion estructurado por párrafo (ambientación, conflicto, desarrollo, cierre).',
-      diferenciacionReto: 'Cambiar un fragmento escrito de 3.ª persona a 1.ª persona manteniendo coherencia verbal.',
-    },
     semanaSugerida: {
       inicio: 'Lectura comentada de un cuento breve panameño destacando suspenso y descripciones.',
       desarrollo: 'Escritura por etapas (planificación, borrador, revisión entre pares y edición).',
@@ -202,14 +170,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Cuadrícula 1-100', 'Tarjetas de criterios de divisibilidad'],
-    andamiaje: {
-      prerrequisitos: 'Multiplicación por dos cifras, división exacta y tablas de multiplicar.',
-      nivel1Modelado: 'El docente distingue cuándo un problema busca coincidencia temporal (MCM) vs. reparto exacto máximo (MCD).',
-      nivel2PracticaGuiada: 'En parejas aplican descomposición en factores primos para calcular MCM y MCD.',
-      nivel3PracticaIndependiente: 'Resolución autónoma de cuatro problemas contextualizados justificando el método.',
-      diferenciacionApoyo: 'Dejar a la vista los primeros números primos (2, 3, 5, 7, 11) y criterios de divisibilidad.',
-      diferenciacionReto: 'Calcular MCM y MCD de tres números simultáneamente.',
-    },
     semanaSugerida: {
       inicio: 'Exploración numérica: ¿por qué algunos números solo tienen dos divisores?',
       desarrollo: 'Criterios de divisibilidad, descomposición prima y cálculo de MCM y MCD.',
@@ -245,14 +205,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Cuadrículas 10×10', 'Catálogos simulados de precios y descuentos'],
-    andamiaje: {
-      prerrequisitos: 'Fracciones homogéneas, MCM sencillo y suma/resta de decimales.',
-      nivel1Modelado: 'El docente usa cuadrícula de 100 cuadros para mostrar 50/100 = 1/2 = 0.50 = 50% y modela la suma heterogénea.',
-      nivel2PracticaGuiada: 'En equipos resuelven sumas heterogéneas y calculan descuentos del 10%, 25% y 50%.',
-      nivel3PracticaIndependiente: 'Resolución autónoma de problemas combinados verificando cifras decimales.',
-      diferenciacionApoyo: 'Apoyar con tabla paso a paso para denominador común y conteo de cifras decimales.',
-      diferenciacionReto: 'Calcular porcentajes como 15% o 7% (ITBMS) en compras escolares.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de anuncios de descuentos reales para conectar porcentaje con fracciones.',
       desarrollo: 'Práctica de suma/resta heterogénea y multiplicación/división con decimales.',
@@ -288,14 +240,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Envases con etiquetas reales', 'Regla graduada en cm y pulgadas', 'Tabla de equivalencias'],
-    andamiaje: {
-      prerrequisitos: 'Escalera de conversiones lineales métricas y cálculo con decimales.',
-      nivel1Modelado: 'El docente explica por qué en unidades cuadradas cada escalón vale 100 y compara 1 kg ≈ 2.2 lb.',
-      nivel2PracticaGuiada: 'En parejas miden objetos en cm y pulgadas comprobando 1 pulg ≈ 2.54 cm.',
-      nivel3PracticaIndependiente: 'Resolución individual de problemas comerciales comparando precios por kg vs. libra.',
-      diferenciacionApoyo: 'Proporcionar tarjeta de equivalencias clave (1 lb = 16 oz, 1 kg ≈ 2.2 lb).',
-      diferenciacionReto: 'Decidir qué presentación comercial conviene económicamente tras unificar unidades.',
-    },
     semanaSugerida: {
       inicio: 'Inspección de envases domésticos para descubrir ambos sistemas de medida.',
       desarrollo: 'Práctica de conversiones de superficie y equivalencias métricas-inglesas.',
@@ -331,14 +275,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Transportador', 'Regla', 'Cubos unitarios o cajas recicladas', 'Tijeras y papel'],
-    andamiaje: {
-      prerrequisitos: 'Tipos de ángulos y área y perímetro de cuadrados y rectángulos.',
-      nivel1Modelado: 'El docente proyecta cómo alinear el centro del transportador para elegir la escala correcta.',
-      nivel2PracticaGuiada: 'En parejas deducen A = (b × h) / 2 y miden ángulos de sus triángulos.',
-      nivel3PracticaIndependiente: 'Cálculo individual de áreas compuestas y volumen de cajas rectangulares.',
-      diferenciacionApoyo: 'Clasificar primero si el ángulo es agudo u obtuso antes de leer la escala del transportador.',
-      diferenciacionReto: 'Hallar el ángulo faltante de un triángulo sabiendo dos de sus ángulos.',
-    },
     semanaSugerida: {
       inicio: 'Unión de las tres esquinas de un triángulo para comprobar que suman 180°.',
       desarrollo: 'Uso guiado del transportador y cálculo de áreas y volumen de prismas.',
@@ -374,14 +310,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Datos reales de aula', 'Papel cuadriculado', 'Regla y plantilla circular'],
-    andamiaje: {
-      prerrequisitos: 'Tablas de frecuencia, gráfica de barras y división con decimales.',
-      nivel1Modelado: 'El docente demuestra el reparto equitativo para visualizar el promedio y enfatiza ordenar antes de hallar la mediana.',
-      nivel2PracticaGuiada: 'En equipos calculan media, mediana y moda de una encuesta del salón y leen sectores circulares.',
-      nivel3PracticaIndependiente: 'Resolución autónoma analizando qué medida representa mejor una serie con un valor extremo.',
-      diferenciacionApoyo: 'Suministrar secuencia fija: 1. Ordenar, 2. Contar frecuencias, 3. Sumar y dividir.',
-      diferenciacionReto: 'Hallar el dato faltante de una serie conocido el promedio deseado.',
-    },
     semanaSugerida: {
       inicio: 'Reparto físico de fichas para comprender el concepto de promedio.',
       desarrollo: 'Cálculo de media, mediana y moda e interpretación de gráficas circulares.',
@@ -419,14 +347,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Mapamundi y mapa de América', 'Globo terráqueo', 'Atlas escolar'],
-    andamiaje: {
-      prerrequisitos: 'División política y física de Panamá y puntos cardinales.',
-      nivel1Modelado: 'El docente señala en el globo terráqueo cómo el Istmo une Norte y Sur y acerca Atlántico y Pacífico.',
-      nivel2PracticaGuiada: 'En parejas identifican países representativos y grandes accidentes físicos por región.',
-      nivel3PracticaIndependiente: 'Elaboración individual de mapa continental rotulado y explicación de dos ventajas del Istmo.',
-      diferenciacionApoyo: 'Usar mapa con regiones diferenciadas por color para facilitar localización.',
-      diferenciacionReto: 'Explicar mediante hemisferios norte/occidental dónde se sitúa Panamá.',
-    },
     semanaSugerida: {
       inicio: 'Exploración del globo terráqueo localizando el continente americano.',
       desarrollo: 'Estudio regional de América y papel puente del Istmo de Panamá.',
@@ -462,14 +382,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Diagrama de esclusas del Canal', 'Mapa de rutas marítimas'],
-    andamiaje: {
-      prerrequisitos: 'Actividades económicas de Panamá y ciclo del agua.',
-      nivel1Modelado: 'El docente explica el llenado por gravedad en las esclusas y las tinas de ahorro de agua.',
-      nivel2PracticaGuiada: 'En grupos trazan dos rutas comerciales que ahorran distancia usando el Canal de Panamá.',
-      nivel3PracticaIndependiente: 'Redacción individual de una propuesta para proteger ríos y bosques de la cuenca del Canal.',
-      diferenciacionApoyo: 'Suministrar esquema numerado del tránsito por las esclusas para ordenar el proceso.',
-      diferenciacionReto: 'Analizar qué ocurre durante sequías como El Niño en el nivel del Lago Gatún.',
-    },
     semanaSugerida: {
       inicio: 'Observación de imágenes de esclusas originales y ampliadas.',
       desarrollo: 'Análisis del tránsito interoceánico, rutas americanas y cuidado hídrico.',
@@ -505,14 +417,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Inclusión y Atención a la Diversidad'],
     recursosSugeridos: ['Esquema de los 3 órganos del Estado', 'Constitución escolar ilustrada', 'Láminas culturales'],
-    andamiaje: {
-      prerrequisitos: 'Derechos y deberes ciudadanos y gobierno estudiantil.',
-      nivel1Modelado: 'El docente compara los tres órganos mediante ejemplos cercanos (crear normas, ejecutarlas, impartir justicia).',
-      nivel2PracticaGuiada: 'En equipos clasifican tarjetas de situaciones nacionales según el órgano estatal competente.',
-      nivel3PracticaIndependiente: 'Cuadro síntesis individual explicando la importancia de la separación de poderes.',
-      diferenciacionApoyo: 'Entregar cuadro con verbos clave (Ejecutivo = administra, Legislativo = crea leyes, Judicial = juzga).',
-      diferenciacionReto: 'Explicar el papel del Tribunal Electoral para garantizar elecciones libres en Panamá.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre el significado de vivir en democracia y equilibrio de poderes.',
       desarrollo: 'Estudio de los tres órganos del Estado y diversidad cultural panameña.',
@@ -548,14 +452,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Línea de tiempo siglo XIX-XX', 'Biografías de próceres panameños'],
-    andamiaje: {
-      prerrequisitos: 'Época precolombina y época colonial de Panamá.',
-      nivel1Modelado: 'El docente clarifica mediante tabla comparativa la diferencia entre 1821 (España) y 1903 (Colombia).',
-      nivel2PracticaGuiada: 'En equipos ordenan eventos del siglo XIX (Congreso Anfictiónico, Ferrocarril, Tajada de Sandía, Canal Francés, 1903).',
-      nivel3PracticaIndependiente: 'Síntesis histórica individual explicando por qué los panameños decidieron separarse en 1903.',
-      diferenciacionApoyo: 'Entregar cronología semiestructurada con fechas clave para completar hechos.',
-      diferenciacionReto: 'Valorar el papel de María Ossa de Amador y Justo Arosemena en la formación de la República.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre el significado histórico del mes de la Patria en Panamá.',
       desarrollo: 'Recorrido cronológico 1821–1903 analizando causas y consecuencias.',
@@ -593,14 +489,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Láminas o lupa escolar', 'Material moldeable o reciclado', 'Esquema de vacunación'],
-    andamiaje: {
-      prerrequisitos: 'Sistemas del cuerpo humano y funciones vitales básicas.',
-      nivel1Modelado: 'El docente compara la célula con una ciudad organizada (núcleo = alcaldía, membrana = frontera).',
-      nivel2PracticaGuiada: 'En equipos construyen un modelo de célula identificando diferencias de la célula vegetal.',
-      nivel3PracticaIndependiente: 'Explicación escrita de la secuencia célula → tejido → órgano → sistema → organismo.',
-      diferenciacionApoyo: 'Entregar diagrama con etiquetas para ubicar antes de diseñar el modelo.',
-      diferenciacionReto: 'Explicar cómo funciona una vacuna como entrenamiento del sistema inmune.',
-    },
     semanaSugerida: {
       inicio: 'Observación de tela o piel de cebolla con lupa.',
       desarrollo: 'Comparación de células animal/vegetal, niveles e inmunidad.',
@@ -636,14 +524,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Mapa de áreas protegidas de Panamá', 'Fichas de fauna silvestre nacional'],
-    andamiaje: {
-      prerrequisitos: 'Redes tróficas y ecosistemas nacionales.',
-      nivel1Modelado: 'El docente muestra un mapa de corredores biológicos explicando por qué las especies necesitan territorios conectados.',
-      nivel2PracticaGuiada: 'En parejas analizan la ficha de una especie amenazada (hábitat, amenaza, acción de rescate).',
-      nivel3PracticaIndependiente: 'Cartel individual proponiendo soluciones comunitarias reales.',
-      diferenciacionApoyo: 'Proveer ficha guiada con cuatro preguntas clave sobre la especie elegida.',
-      diferenciacionReto: 'Argumentar cómo proteger un manglar o bosque nuboso beneficia tanto a la fauna como al agua humana.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre la rana dorada de El Valle de Antón.',
       desarrollo: 'Estudio del equilibrio ecológico, áreas protegidas y fauna en riesgo.',
@@ -679,14 +559,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Tijeras, regla, lápiz', 'Hielo, papel, bicarbonato y vinagre', 'Imágenes de parques eólicos/solares'],
-    andamiaje: {
-      prerrequisitos: 'Estados de la materia, mezclas y noción básica de electricidad.',
-      nivel1Modelado: 'El docente demuestra una palanca mostrando cómo mover el punto de apoyo reduce el esfuerzo.',
-      nivel2PracticaGuiada: 'En equipos prueban un cambio reversible frente a uno irreversible registrando evidencias.',
-      nivel3PracticaIndependiente: 'Clasificación individual de casos y explicación sobre energías limpias en Panamá.',
-      diferenciacionApoyo: 'Tabla de pistas para detectar cambios químicos (gas, color definitivo, irreversibilidad).',
-      diferenciacionReto: 'Identificar la combinación de máquinas simples presentes en una bicicleta o carretilla.',
-    },
     semanaSugerida: {
       inicio: 'Demostración con tijeras para descubrir la palanca.',
       desarrollo: 'Experimentos de cambios físicos vs. químicos y análisis de energías renovables.',
@@ -722,14 +594,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Linterna y pelotas', 'Esquema de placas cercanas a Panamá', 'Guía preventiva'],
-    andamiaje: {
-      prerrequisitos: 'Rotación, traslación de la Tierra y ciclo del agua.',
-      nivel1Modelado: 'El docente ilumina la pelota Tierra/Luna mostrando qué cuerpo proyecta sombra en cada eclipse.',
-      nivel2PracticaGuiada: 'En grupos modelan capas de la Tierra y practican "Agacharse, cubrirse y sujetarse".',
-      nivel3PracticaIndependiente: 'Dibujo comparado de eclipses y lista de mochila de emergencia familiar.',
-      diferenciacionApoyo: 'Usar regla visual de posición central para distinguir eclipse solar vs. lunar.',
-      diferenciacionReto: 'Explicar por qué las mareas en el Pacífico panameño tienen mayor amplitud que en el Caribe.',
-    },
     semanaSugerida: {
       inicio: 'Observación de un mapa sísmico de Centroamérica y Panamá.',
       desarrollo: 'Modelado de capas terrestres, dinámica de placas, eclipses y simulacro.',
@@ -767,14 +631,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Lecturas breves sobre ecología integral', 'Bitácora de consumo'],
-    andamiaje: {
-      prerrequisitos: 'Corresponsabilidad ecológica y respeto a los seres vivos.',
-      nivel1Modelado: 'El docente guía el análisis ético sobre cómo afecta a otros el desperdicio de agua.',
-      nivel2PracticaGuiada: 'En grupos proponen tres cambios realistas en el aula para reducir desechos.',
-      nivel3PracticaIndependiente: 'Redacción individual de su compromiso ético mensual.',
-      diferenciacionApoyo: 'Ofrecer ejemplos concretos de consumo responsable en la merienda.',
-      diferenciacionReto: 'Elaborar un mensaje persuasivo para sensibilizar a otros grados.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre el valor sagrado de la vida y los bienes compartidos.',
       desarrollo: 'Diagnóstico del consumo de agua y papel en el salón.',
@@ -810,14 +666,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad', 'Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Fichas de dilemas morales', 'Papelógrafo para manifiesto'],
-    andamiaje: {
-      prerrequisitos: 'Asertividad básica, sinceridad y respeto a la igualdad humana.',
-      nivel1Modelado: 'El docente distingue libertad responsable de hacer algo sin pensar en el daño a otros.',
-      nivel2PracticaGuiada: 'En equipos analizan dilemas sobre rumores o exclusión eligiendo la salida ética.',
-      nivel3PracticaIndependiente: 'Reflexión escrita individual sobre cómo actuar como buen testigo solidario.',
-      diferenciacionApoyo: 'Proporcionar pasos claros para pedir apoyo al docente cuando un conflicto supera al grupo.',
-      diferenciacionReto: 'Redactar una breve carta de consejo para grados menores sobre presión de grupo.',
-    },
     semanaSugerida: {
       inicio: 'Lectura de un caso breve sobre presión de grupo en 5.º grado.',
       desarrollo: 'Debate ético sobre libertad responsable y roles frente al acoso.',
@@ -853,14 +701,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Tarjetas de mediación escolar', 'Casos cotidianos'],
-    andamiaje: {
-      prerrequisitos: 'Diálogo respetuoso y noción de perdón y gratitud familiar.',
-      nivel1Modelado: 'El docente representa una mediación entre dos posturas guiando con preguntas abiertas.',
-      nivel2PracticaGuiada: 'En tríos ensayan llegar a un acuerdo justo en dos minutos.',
-      nivel3PracticaIndependiente: 'Autoevaluación escrita sobre un conflicto resuelto pacíficamente.',
-      diferenciacionApoyo: 'Usar guion impreso para el mediador ("¿Qué pasó?", "¿Qué propones?").',
-      diferenciacionReto: 'Diseñar un buzón pacífico de diálogo para el grupo.',
-    },
     semanaSugerida: {
       inicio: 'Identificación de barreras de la comunicación (gritar, interrumpir, culpar).',
       desarrollo: 'Práctica en tríos del protocolo de mediación pacífica.',
@@ -896,14 +736,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Plantilla de microproyecto solidario', 'Materiales del centro'],
-    andamiaje: {
-      prerrequisitos: 'Participación previa en acciones solidarias de aula.',
-      nivel1Modelado: 'El docente muestra cómo dividir una idea solidaria en cuatro tareas con responsables.',
-      nivel2PracticaGuiada: 'En equipos completan su plantilla de microproyecto y lo ejecutan.',
-      nivel3PracticaIndependiente: 'Reflexión escrita sobre qué aprendieron sirviendo a su comunidad.',
-      diferenciacionApoyo: 'Suministrar plantilla con columnas ya definidas.',
-      diferenciacionReto: 'Coordinar apoyo con otro salón o comité escolar.',
-    },
     semanaSugerida: {
       inicio: 'Selección democrática de una causa solidaria escolar.',
       desarrollo: 'Planificación y ejecución del microproyecto comunitario.',
@@ -941,14 +773,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Papeles de colores', 'Goma y tijeras', 'Arcilla o plastilina', 'Láminas artesanales'],
-    andamiaje: {
-      prerrequisitos: 'Gamas cromáticas, planos de perspectiva y motricidad fina.',
-      nivel1Modelado: 'El docente muestra cómo siluetear una figura central y rodearla con bordes paralelos contrastantes.',
-      nivel2PracticaGuiada: 'Práctica de trazado simétrico y elección armoniosa de colores.',
-      nivel3PracticaIndependiente: 'Elaboración autónoma de la composición final con ficha breve.',
-      diferenciacionApoyo: 'Ofrecer plantillas de siluetas animales panameñas para concentrarse en los contornos paralelos.',
-      diferenciacionReto: 'Combinar degradado tonal de claroscuro en dibujo previo de cerámica.',
-    },
     semanaSugerida: {
       inicio: 'Apreciación cultural del trabajo manual de artesanas gunas y alfareros.',
       desarrollo: 'Bocetaje geométrico y construcción por capas o modelado.',
@@ -984,14 +808,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Pentagrama en el tablero', 'Percusión menor', 'Audios de géneros panameños'],
-    andamiaje: {
-      prerrequisitos: 'Figuras musicales básicas y pulso estable.',
-      nivel1Modelado: 'El docente marca compás de 3/4 (El Punto) y 2/4 (Cumbia) comparando el acento inicial.',
-      nivel2PracticaGuiada: 'Lectura coral en el pentagrama de frases cortas y ensayo por estrofas.',
-      nivel3PracticaIndependiente: 'Reconocimiento auditivo de tres géneros panameños y escritura de dos compases.',
-      diferenciacionApoyo: 'Asociar colores a las notas iniciales en el pentagrama.',
-      diferenciacionReto: 'Mantener un canon simple a dos voces sin perder el pulso.',
-    },
     semanaSugerida: {
       inicio: 'Audición comparativa entre un Punto (ternario) y una Cumbia (binario).',
       desarrollo: 'Práctica de compases, lectura en pentagrama y montaje vocal.',
@@ -1027,14 +843,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Modelo de guion teatral', 'Cajas o telas recicladas'],
-    andamiaje: {
-      prerrequisitos: 'Dramatización de leyendas y proyección vocal.',
-      nivel1Modelado: 'El docente convierte narrativa breve en diálogo con acotaciones entre paréntesis.',
-      nivel2PracticaGuiada: 'En equipos escriben una escena de 2 minutos sobre un hecho histórico o ambiental.',
-      nivel3PracticaIndependiente: 'Puesta en escena cumpliendo su rol actoral o técnico.',
-      diferenciacionApoyo: 'Ofrecer plantilla de guion con acotaciones guía.',
-      diferenciacionReto: 'Incorporar música o efectos sonoros sincronizados en el clímax.',
-    },
     semanaSugerida: {
       inicio: 'Improvisación: el mismo diálogo con tres emociones distintas.',
       desarrollo: 'Escritura de microguion y ensayos escénicos por equipo.',
@@ -1070,14 +878,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Pistas tradicionales de El Punto y Cumbia', 'Láminas de danzas regionales'],
-    andamiaje: {
-      prerrequisitos: 'Paseo y seguidilla del Tamborito y sentido rítmico grupal.',
-      nivel1Modelado: 'El docente demuestra el escobillado suave de El Punto y el deslizamiento circular de la Cumbia.',
-      nivel2PracticaGuiada: 'Práctica en dos líneas frente a frente cuidando la postura del tronco.',
-      nivel3PracticaIndependiente: 'Ejecución completa en formación grupal sin guía verbal.',
-      diferenciacionApoyo: 'Contar los cambios de frase musical en voz alta durante ensayos iniciales.',
-      diferenciacionReto: 'Explicar brevemente al público diferencias entre cumbia chorrerana y santeña.',
-    },
     semanaSugerida: {
       inicio: 'Apreciación de la elegancia y cortesía del baile de El Punto.',
       desarrollo: 'Práctica de pasos, cruces y formación circular de Cumbia.',
@@ -1115,14 +915,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Escalera de agilidad o tizas', 'Colchoneta', 'Cronómetro', 'Ficha de registro'],
-    andamiaje: {
-      prerrequisitos: 'Técnica básica de carrera, relevo y calentamiento guiado.',
-      nivel1Modelado: 'El docente demuestra el balanceo de brazos al saltar y la flexión de rodillas al caer.',
-      nivel2PracticaGuiada: 'En parejas observan zancada y caída del compañero dando sugerencias amables.',
-      nivel3PracticaIndependiente: 'Registro autónomo de marca inicial vs. final tras tres semanas.',
-      diferenciacionApoyo: 'Adaptar altura o distancia de salto con marcas progresivas.',
-      diferenciacionReto: 'Dirigir el calentamiento articular inicial de cinco minutos.',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento dinámico y control inicial de pulsaciones.',
       desarrollo: 'Salidas, escalera de coordinación y saltos con caída amortiguada.',
@@ -1158,14 +950,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Educación en Población y Convivencia Pacífica'],
     recursosSugeridos: ['Cuerdas largas', 'Conos', 'Materiales reciclados seguros', 'Fichas de juego'],
-    andamiaje: {
-      prerrequisitos: 'Juegos tradicionales básicos y normas inclusivas.',
-      nivel1Modelado: 'El docente presenta una ficha modelo de juego recreativo con regla de inclusión.',
-      nivel2PracticaGuiada: 'En equipos diseñan su estación recreativa verificando seguridad.',
-      nivel3PracticaIndependiente: 'Conducción autónoma de su estación por turnos.',
-      diferenciacionApoyo: 'Ofrecer catálogo base de tres juegos tradicionales para adaptar.',
-      diferenciacionReto: 'Integrar un desafío cooperativo con puntaje colectivo.',
-    },
     semanaSugerida: {
       inicio: 'Repaso de valores del juego limpio y seguridad en espacios abiertos.',
       desarrollo: 'Diseño por equipos y rotación por estaciones recreativas.',
@@ -1201,14 +985,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
     recursosSugeridos: ['Envases vacíos', 'Guía alimentaria MINSA/MEDUCA', 'Plantilla semanal'],
-    andamiaje: {
-      prerrequisitos: 'Postura saludable, higiene y prevención de deshidratación.',
-      nivel1Modelado: 'El docente convierte gramos de azúcar en cucharaditas visuales para dimensionar su impacto.',
-      nivel2PracticaGuiada: 'En equipos arman un plato equilibrado con productos locales panameños.',
-      nivel3PracticaIndependiente: 'Plan semanal individual de movimiento activo de 60 minutos diarios.',
-      diferenciacionApoyo: 'Entregar guía ilustrada del plato saludable con porciones.',
-      diferenciacionReto: 'Calcular cuánto trote se requiere para equilibrar una bebida azucarada vs. fruta natural.',
-    },
     semanaSugerida: {
       inicio: 'Actividad de lectura de etiquetas de merienda escolar.',
       desarrollo: 'Balance entre alimentación local, hidratación y movimiento diario.',
@@ -1244,14 +1020,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
     recursosSugeridos: ['Balones escolares', 'Petos', 'Silbato y conos'],
-    andamiaje: {
-      prerrequisitos: 'Pases, recepciones y bote básico en movimiento.',
-      nivel1Modelado: 'El docente detiene una jugada para mostrar cómo abrirse a un espacio vacío facilita el pase.',
-      nivel2PracticaGuiada: 'Práctica en campo dividido por carriles de juego.',
-      nivel3PracticaIndependiente: 'Encuentro predeportivo fluido con rotación y árbitros estudiantiles.',
-      diferenciacionApoyo: 'Permitir dos botes o recepción previa antes del pase en voleibol adaptado.',
-      diferenciacionReto: 'Asumir el rol de capitán táctico organizando la rotación defensiva.',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento con pases en triángulo en movimiento.',
       desarrollo: 'Drills de desmarque, defensa limpia y juegos reducidos 4 vs. 4.',
@@ -1287,14 +1055,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Pistas musicales de Punto y Cumbia', 'Pañuelos/sombreros escolares', 'Grabadora'],
-    andamiaje: {
-      prerrequisitos: 'Secuencias básicas de Tamborito de 4.º grado.',
-      nivel1Modelado: 'El docente demuestra el zapateo corto sin golpear bruscamente el piso y la señal musical que anuncia el cambio de figura.',
-      nivel2PracticaGuiada: 'Práctica en subgrupos de cuatro parejas coordinando cruces y ruedas sin colisiones.',
-      nivel3PracticaIndependiente: 'Presentación completa de El Punto o Cumbia regional sin apoyo verbal.',
-      diferenciacionApoyo: 'Ensayar primero la secuencia de pies sentado o en velocidad reducida.',
-      diferenciacionReto: 'Explicar brevemente el origen provincial de la danza antes de ejecutarla.',
-    },
     semanaSugerida: {
       inicio: 'Calentamiento articular y rítmico de tobillos y rodillas.',
       desarrollo: 'Montaje coreográfico de paseo, zapateo, escobillado y segundilla.',
@@ -1332,14 +1092,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Computadoras del laboratorio', 'Diagrama visual de red doméstica/escolar'],
-    andamiaje: {
-      prerrequisitos: 'Carpetas jerárquicas y noción de hardware.',
-      nivel1Modelado: 'El docente muestra extensiones de archivo y ventajas de exportar documentos escolares a PDF.',
-      nivel2PracticaGuiada: 'En parejas ordenan una carpeta mixta de 10 archivos por tipo y hacen respaldo.',
-      nivel3PracticaIndependiente: 'Esquema individual de red escolar y guardado autónomo convertido a PDF.',
-      diferenciacionApoyo: 'Ofrecer tabla visual de referencia con ícono + extensión + uso.',
-      diferenciacionReto: 'Explicar por qué no debe abrirse un archivo ejecutable desconocido de internet.',
-    },
     semanaSugerida: {
       inicio: 'Diálogo sobre qué pasa cuando falla el wifi en casa o escuela.',
       desarrollo: 'Práctica de extensiones, conversión a PDF, respaldo y esquema de redes.',
@@ -1375,14 +1127,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Hoja de cálculo (Calc/Excel/Sheets)', 'Software de presentaciones', 'Datos de encuesta'],
-    andamiaje: {
-      prerrequisitos: 'Procesador de textos básico, tablas y concepto de promedio y gráficas.',
-      nivel1Modelado: 'El docente proyecta `=SUMA(B2:B6)` mostrando cómo el total y gráfico se actualizan automáticamente.',
-      nivel2PracticaGuiada: 'En parejas ingresan tabla de 5 filas, aplican suma/promedio y generan gráfico con título.',
-      nivel3PracticaIndependiente: 'Construcción autónoma de hoja de encuesta escolar con gráfico en 3 diapositivas.',
-      diferenciacionApoyo: 'Proporcionar hoja guía con sintaxis exacta y celdas resaltadas en color.',
-      diferenciacionReto: 'Añadir una columna de porcentaje o usar `=MAX()` / `=MIN()`.',
-    },
     semanaSugerida: {
       inicio: 'Juego de coordenadas de celda (C4, D2, A5).',
       desarrollo: 'Captura de datos, fórmulas =SUMA/=PROMEDIO y generación de gráficas.',
@@ -1418,14 +1162,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación Vial y Prevención de Riesgos'],
     recursosSugeridos: ['Ejemplos impresos de noticias reales vs. bulos', 'Lista de verificación'],
-    andamiaje: {
-      prerrequisitos: 'Netiqueta escolar, privacidad básica y citado elemental.',
-      nivel1Modelado: 'El docente modela el chequeo de una cadena falsa paso a paso (autor, fecha, fuente seria).',
-      nivel2PracticaGuiada: 'En equipos clasifican casos en "Confiable", "Dudoso" o "Engañoso".',
-      nivel3PracticaIndependiente: 'Redacción individual de tres reglas antes de reenviar cualquier mensaje o foto.',
-      diferenciacionApoyo: 'Entregar tarjeta bolsillo con 4 preguntas de verificación.',
-      diferenciacionReto: 'Verificar el dominio institucional (.gob.pa / .org / .edu) de una campaña educativa oficial.',
-    },
     semanaSugerida: {
       inicio: 'Debate sobre las consecuencias reales de reenviar un rumor falso en mensajería.',
       desarrollo: 'Práctica de verificación de fuentes y análisis de huella digital.',
@@ -1458,14 +1194,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
     recursosSugeridos: ['Scratch / Blockly o tarjetas de variables y bloques', 'Guion de 3 preguntas'],
-    andamiaje: {
-      prerrequisitos: 'Condicionales simples y bucles de 4.º grado.',
-      nivel1Modelado: 'El docente crea la variable "Aciertos", coloca `dar a Aciertos el valor 0` al inicio y muestra `sumar a Aciertos 1` dentro del `si respuesta correcta`.',
-      nivel2PracticaGuiada: 'En parejas programan las primeras dos preguntas verificando que el puntaje sume y reinicie bien.',
-      nivel3PracticaIndependiente: 'Agrega una tercera pregunta y un mensaje final condicional según el puntaje obtenido.',
-      diferenciacionApoyo: 'Entregar lista ordenada de los 6 bloques clave usados para la variable.',
-      diferenciacionReto: 'Añadir una variable "Vidas" que disminuya con cada error hasta finalizar el juego.',
-    },
     semanaSugerida: {
       inicio: 'Juego con caja física de puntos para entender qué es una variable.',
       desarrollo: 'Programación de trivia escolar con contador y mensajes condicionales.',
@@ -1498,14 +1226,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Plantilla de presupuesto familiar', 'Retazos de tela limpia o camisetas en desuso', 'Aguja punta roma e hilo'],
-    andamiaje: {
-      prerrequisitos: 'Lectura de etiquetas y puntada básica de 4.º grado.',
-      nivel1Modelado: 'El docente calcula en tabla cómo pequeños gastos diarios ("gastos hormiga") suman al mes y demuestra la puntada de festón o sobrehilado.',
-      nivel2PracticaGuiada: 'Equipos ajustan un presupuesto excedido recortando gastos no esenciales y avanzan sus costuras.',
-      nivel3PracticaIndependiente: 'Presenta su presupuesto equilibrado y su artículo textil reutilizado funcional.',
-      diferenciacionApoyo: 'Ofrecer plantilla de presupuesto con categorías predefinidas y tela marcada cada centímetro.',
-      diferenciacionReto: 'Calcular el ahorro anual derivado de sustituir bolsas plásticas y meriendas envasadas.',
-    },
     semanaSugerida: {
       inicio: 'Análisis de un caso cotidiano de "gastos hormiga".',
       desarrollo: 'Ajuste de presupuesto familiar y confección textil reutilizable.',
@@ -1538,14 +1258,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Esquejes de romero/albahaca o bulbos', 'Botellas recicladas y cordón o tapón perforado', 'Tierra abonada'],
-    andamiaje: {
-      prerrequisitos: 'Agroecología y cobertura de suelo de 4.º grado.',
-      nivel1Modelado: 'El docente realiza el corte limpio en ángulo de un esqueje y demuestra cómo regular el goteo ajustando la tapa de la botella.',
-      nivel2PracticaGuiada: 'En grupos siembran esquejes y calibran el riego para que humedezca solo la raíz sin desperdicio.',
-      nivel3PracticaIndependiente: 'Compara en bitácora el consumo de agua semanal frente al riego tradicional con manguera.',
-      diferenciacionApoyo: 'Trabajar con bulbos o coronas de rápido enraizamiento y guía ilustrada paso a paso.',
-      diferenciacionReto: 'Estimar el porcentaje de ahorro hídrico obtenido con el sistema de goteo.',
-    },
     semanaSugerida: {
       inicio: 'Comparación entre semillas y esquejes en plantas comunes de Panamá.',
       desarrollo: 'Siembra por esqueje y prueba del sistema de riego eficiente.',
@@ -1578,14 +1290,6 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     },
     ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos', 'Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Cartón grueso, palillos/ejes, carretes reciclados', 'Pila AA, portapilas, cable delgado, bombillo LED', 'Cinta aislante'],
-    andamiaje: {
-      prerrequisitos: 'Estructuras triangulares y acotación de 4.º grado; noción de circuito simple de Ciencias Naturales.',
-      nivel1Modelado: 'El docente demuestra cómo aislar cada unión de cable con cinta y probar un interruptor casero con clip metálico antes de fijarlo al cartón.',
-      nivel2PracticaGuiada: 'Equipos ensamblan primero la estructura base y luego acoplan el mecanismo de polea o circuito.',
-      nivel3PracticaIndependiente: 'Prueba su prototipo ante compañeros explicando qué falla detectó y cómo la mejoró.',
-      diferenciacionApoyo: 'Ofrecer kit de conexión sin pelado difícil de cables y guía de circuito paralelo/serie visual.',
-      diferenciacionReto: 'Integrar un semáforo de dos luces con interruptor selectivo o doble polea.',
-    },
     semanaSugerida: {
       inicio: 'Planteamiento del reto tecnológico y normas de seguridad eléctrica/mecánica.',
       desarrollo: 'Construcción, prueba de funcionamiento y ajuste del prototipo.',

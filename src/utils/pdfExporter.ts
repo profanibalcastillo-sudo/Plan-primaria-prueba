@@ -6,6 +6,7 @@ import {
   InstrumentoEvaluacion,
   PerfilCentro,
   PlanificacionGuardada,
+  ProyectoInterdisciplinario,
 } from '../types/meduca';
 
 function trimestreRomano(t: number): string {
@@ -36,8 +37,8 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
   doc.setFontSize(9);
   const subtitulo =
     plan.tipo === 'trimestral'
-      ? 'PLANIFICACIÓN DIDÁCTICA TRIMESTRAL CON ANDAMIAJE Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL'
-      : 'PLANIFICACIÓN DIDÁCTICA SEMANAL CON ANDAMIAJE Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL';
+      ? 'PLANIFICACIÓN DIDÁCTICA TRIMESTRAL Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL'
+      : 'PLANIFICACIÓN DIDÁCTICA SEMANAL Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL';
   doc.text(subtitulo, pageWidth / 2, 22, { align: 'center' });
 
   doc.setTextColor(15, 23, 42);
@@ -107,30 +108,6 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     body: [[plan.contenidos.conceptual, plan.contenidos.procedimental, plan.contenidos.actitudinal]],
   });
 
-  const afterSaberesY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
-
-  // Tabla 4: Andamiaje Pedagógico y Diferenciación
-  if (plan.andamiaje) {
-    autoTable(doc, {
-      startY: afterSaberesY,
-      theme: 'grid',
-      styles: { fontSize: 7.8, cellPadding: 2.4, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-      headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
-      head: [[
-        'Prerrequisitos y Modelado (Yo hago)',
-        'Práctica Guiada (Hacemos juntos)',
-        'Práctica Independiente (Tú haces)',
-        'Diferenciación en el Aula (Apoyo / Reto)',
-      ]],
-      body: [[
-        `Prerrequisitos: ${plan.andamiaje.prerrequisitos || '—'}\n\nModelado: ${plan.andamiaje.nivel1Modelado || '—'}`,
-        plan.andamiaje.nivel2PracticaGuiada || '—',
-        plan.andamiaje.nivel3PracticaIndependiente || '—',
-        `Apoyo adicional: ${plan.andamiaje.diferenciacionApoyo || '—'}\n\nReto / Enriquecimiento: ${plan.andamiaje.diferenciacionReto || '—'}`,
-      ]],
-    });
-  }
-
   let nextTableY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
 
   // Tabla opcional: Ruta de Indagación Guiada (ECBI / MEDUCA)
@@ -176,13 +153,13 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
 
   const afterEvalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
 
-  // Tabla 6: Secuencia Didáctica Semanal Andamiada con Manejo del Tiempo
+  // Tabla 5: Secuencia Didáctica Semanal con Manejo del Tiempo
   autoTable(doc, {
     startY: afterEvalY,
     theme: 'grid',
     styles: { fontSize: 7.7, cellPadding: 2.3, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
     headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
-    head: [['Semana, Tiempo y Enfoque', 'Inicio', 'Desarrollo', 'Cierre', 'Apoyos, Recursos y Evidencia MEDUCA']],
+    head: [['Semana y Tiempo', 'Inicio', 'Desarrollo', 'Cierre', 'Recursos y Evidencia MEDUCA']],
     body: plan.semanas.map((s) => {
       const mIni = s.minutosInicio ?? 10;
       const mDes = s.minutosDesarrollo ?? 25;
@@ -193,11 +170,11 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
           ? `\n[${s.faseIndagacion}]`
           : '';
       return [
-        `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')\n[${s.faseAndamiaje || 'Secuencia'}]${faseExtra}`,
+        `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')${faseExtra}`,
         s.inicio || '—',
         s.desarrollo || '—',
         s.cierre || '—',
-        `Apoyos: ${s.apoyosVisualesConcretos || '—'}\nRecursos: ${s.recursos || '—'}\nEvidencia (${s.tipoEvidencia || 'Desempeño'}): ${s.evidencia || '—'}\nCriterio: ${s.criterio || '—'} (${s.instrumento || '—'})`,
+        `Recursos: ${s.recursos || '—'}\nEvidencia (${s.tipoEvidencia || 'Desempeño'}): ${s.evidencia || '—'}\nCriterio: ${s.criterio || '—'} (${s.instrumento || '—'})`,
       ];
     }),
     columnStyles: {
@@ -295,14 +272,14 @@ export function exportarHorarioPDF(
 
   const horasLabels =
     horario.turno === 'Matutina'
-      ? ['7:00 - 7:45', '7:45 - 8:30', '8:30 - 9:15', '9:45 - 10:30', '10:30 - 11:15', '11:15 - 12:00']
-      : ['12:30 - 1:15', '1:15 - 2:00', '2:00 - 2:45', '3:15 - 4:00', '4:00 - 4:45', '4:45 - 5:30'];
+      ? ['7:00 - 7:45', '7:45 - 8:30', '8:30 - 9:15', '9:45 - 10:30', '10:30 - 11:15', '11:15 - 12:00', '12:00 - 12:45']
+      : ['12:30 - 1:15', '1:15 - 2:00', '2:00 - 2:45', '3:15 - 4:00', '4:00 - 4:45', '4:45 - 5:30', '5:30 - 6:15'];
 
-  const rows = [0, 1, 2, 3, 4, 5].map((slotIdx) => {
+  const rows = [0, 1, 2, 3, 4, 5, 6].map((slotIdx) => {
     const labelBloque = `Bloque ${slotIdx + 1}\n(${horasLabels[slotIdx]})`;
     return [
       labelBloque,
-      ...DIAS_SEMANA.map((dia) => ETIQUETAS_BLOQUE[horario.bloques[dia][slotIdx] || 'libre']),
+      ...DIAS_SEMANA.map((dia) => ETIQUETAS_BLOQUE[horario.bloques[dia]?.[slotIdx] || 'libre']),
     ];
   });
 
@@ -453,4 +430,147 @@ export function exportarInstrumentoPDF(
 
   const safeTitle = inst.titulo.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30);
   doc.save(`Instrumento_MEDUCA_${safeTitle || 'Evaluacion'}.pdf`);
+}
+
+export function exportarProyectoInterdisciplinarioPDF(
+  proy: ProyectoInterdisciplinario,
+  perfil: PerfilCentro
+): void {
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+  const pageWidth = doc.internal.pageSize.getWidth();
+
+  doc.setFillColor(30, 64, 175);
+  doc.rect(14, 10, pageWidth - 28, 16, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('REPÚBLICA DE PANAMÁ · MINISTERIO DE EDUCACIÓN (MEDUCA)', pageWidth / 2, 16.5, {
+    align: 'center',
+  });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text(
+    `PROYECTO INTERDISCIPLINARIO TRIMESTRAL · ${proy.grado}.º GRADO · ${trimestreRomano(proy.trimestre).toUpperCase()}`,
+    pageWidth / 2,
+    22,
+    { align: 'center' }
+  );
+
+  doc.setTextColor(15, 23, 42);
+
+  autoTable(doc, {
+    startY: 29,
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+    body: [
+      [
+        `Centro Educativo: ${perfil.centroEducativo || '—'}`,
+        `Regional: ${perfil.direccionRegional || '—'}`,
+        `Docente: ${perfil.docente || '—'}`,
+        `Grado / Año: ${proy.grado}.º (${perfil.seccion || 'A'}) · ${perfil.anioLectivo || '2026'}`,
+      ],
+      [
+        `Proyecto: ${proy.titulo} (${proy.codigo})`,
+        `Eje Transversal: ${proy.ejeTransversal}`,
+        `Duración: ${proy.duracionSemanas} semanas`,
+        `Producto Final: ${proy.productoFinal}`,
+      ],
+    ],
+  });
+
+  const afterGeneralY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+
+  autoTable(doc, {
+    startY: afterGeneralY,
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.4, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+    headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
+    head: [['Pregunta Retadora', 'Objetivo Integrador', 'Competencias y DFA Clave']],
+    body: [
+      [
+        proy.preguntaRetadora,
+        proy.objetivoIntegrador,
+        `Competencias: ${proy.competencias.join(', ')}\n\nDFA:\n• ${proy.dfaClave.join('\n• ')}`,
+      ],
+    ],
+    columnStyles: {
+      0: { cellWidth: 74 },
+      1: { cellWidth: 84 },
+      2: { cellWidth: 'auto' },
+    },
+  });
+
+  const afterObjY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+
+  autoTable(doc, {
+    startY: afterObjY,
+    theme: 'grid',
+    styles: { fontSize: 7.9, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+    headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
+    head: [['Asignatura Articulada', 'Área Oficial del Programa', 'Aporte al Proyecto Interdisciplinario']],
+    body: proy.asignaturasArticuladas.map((a) => [a.asignaturaNombre, a.area, a.aporte]),
+    columnStyles: {
+      0: { cellWidth: 46, fontStyle: 'bold' },
+      1: { cellWidth: 68 },
+      2: { cellWidth: 'auto' },
+    },
+  });
+
+  const afterArticY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+
+  autoTable(doc, {
+    startY: afterArticY,
+    theme: 'grid',
+    styles: { fontSize: 7.7, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+    headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
+    head: [['Semana / Fase', 'Inicio', 'Desarrollo', 'Cierre', 'Evidencia e Instrumento']],
+    body: proy.etapas.map((et) => [
+      `Sem. ${et.semana}\n${et.fase}`,
+      et.inicio,
+      et.desarrollo,
+      et.cierre,
+      `Evidencia: ${et.evidencia}\nInstrumento: ${et.instrumento}`,
+    ]),
+    columnStyles: {
+      0: { cellWidth: 36 },
+      1: { cellWidth: 48 },
+      2: { cellWidth: 66 },
+      3: { cellWidth: 44 },
+      4: { cellWidth: 'auto' },
+    },
+  });
+
+  let finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 5;
+  const pageHeight = doc.internal.pageSize.getHeight();
+  if (finalY + 28 > pageHeight - 10) {
+    doc.addPage();
+    finalY = 20;
+  }
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8);
+  doc.text('Criterios de Evaluación:', 14, finalY);
+  doc.setFont('helvetica', 'normal');
+  const critText = proy.criteriosEvaluacion.map((c, idx) => `${idx + 1}. ${c}`).join('   ');
+  const critLines = doc.splitTextToSize(critText, pageWidth - 28);
+  doc.text(critLines, 14, finalY + 4);
+
+  const signY = finalY + critLines.length * 4 + 14;
+  const colW = (pageWidth - 28) / 3;
+  doc.setDrawColor(100, 116, 139);
+  [
+    { label: 'Firma del Docente', sub: perfil.docente || `Docente de ${proy.grado}.º Grado` },
+    { label: 'Vo. Bo. Dirección del Centro', sub: perfil.director || 'Director(a)' },
+    { label: 'Coordinación / Supervisión', sub: perfil.coordinadorSupervisor || 'Supervisor(a)' },
+  ].forEach((sig, i) => {
+    const xStart = 14 + i * colW + 6;
+    const xEnd = 14 + (i + 1) * colW - 6;
+    doc.line(xStart, signY, xEnd, signY);
+    doc.setFont('helvetica', 'bold');
+    doc.text(sig.label, (xStart + xEnd) / 2, signY + 4.5, { align: 'center' });
+    doc.setFont('helvetica', 'normal');
+    doc.text(sig.sub, (xStart + xEnd) / 2, signY + 8.5, { align: 'center' });
+  });
+
+  doc.save(`MEDUCA_Proyecto_${proy.grado}Grado_T${proy.trimestre}_${proy.codigo}.pdf`);
 }

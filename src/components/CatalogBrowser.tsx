@@ -1,11 +1,29 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, ClipboardList, Search } from 'lucide-react';
-import { ASIGNATURAS_MEDUCA, GRADOS_PRIMARIA } from '../data/catalogs';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ClipboardList,
+  FileDown,
+  Layers3,
+  Search,
+  X,
+} from 'lucide-react';
+import {
+  ASIGNATURAS_MEDUCA,
+  GRADOS_PRIMARIA,
+  getHorasAsignatura,
+} from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
+import { getDuracionSugeridaGrado1 } from '../data/grade1WeeklySequences';
+import { PROYECTOS_INTERDISCIPLINARIOS_MEDUCA } from '../data/interdisciplinaryProjects';
 import {
   GradoId,
   ObjetivoCurricular,
+  PerfilCentro,
   PlanificacionGuardada,
+  ProyectoInterdisciplinario,
   SubjectId,
   Trimestre,
 } from '../types/meduca';
@@ -18,8 +36,13 @@ interface CatalogBrowserProps {
   onChangeAsignatura: (id: SubjectId) => void;
   onChangeTrimestre: (t: Trimestre) => void;
   planesGuardados: PlanificacionGuardada[];
+  perfil?: PerfilCentro;
+  onIrACentro?: () => void;
   onSeleccionarObjetivo: (obj: ObjetivoCurricular) => void;
   onCrearInstrumentoDesdeObjetivo: (obj: ObjetivoCurricular) => void;
+  onSeleccionarProyecto: (proy: ProyectoInterdisciplinario) => void;
+  onExportarProyectoPDF: (proy: ProyectoInterdisciplinario) => void;
+  onCrearInstrumentoDesdeProyecto: (proy: ProyectoInterdisciplinario) => void;
 }
 
 export function CatalogBrowser({
@@ -30,11 +53,23 @@ export function CatalogBrowser({
   onChangeAsignatura,
   onChangeTrimestre,
   planesGuardados,
+  perfil,
+  onIrACentro,
   onSeleccionarObjetivo,
   onCrearInstrumentoDesdeObjetivo,
+  onSeleccionarProyecto,
+  onExportarProyectoPDF,
+  onCrearInstrumentoDesdeProyecto,
 }: CatalogBrowserProps) {
+  const [modoVista, setModoVista] = useState<'asignaturas' | 'proyectos'>('asignaturas');
+  const [trimestreProyecto, setTrimestreProyecto] = useState<'todos' | Trimestre>('todos');
   const [busqueda, setBusqueda] = useState('');
   const [areaFiltro, setAreaFiltro] = useState<string>('todas');
+  const [expandidos, setExpandidos] = useState<Record<string, boolean>>({});
+
+  const toggleDetalle = (id: string) => {
+    setExpandidos((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const gradoInfo = useMemo(
     () => GRADOS_PRIMARIA.find((g) => g.id === gradoActivo)!,
@@ -68,7 +103,9 @@ export function CatalogBrowser({
           obj.codigo.toLowerCase().includes(q) ||
           obj.dfa.some((d) => d.toLowerCase().includes(q)) ||
           obj.contenidos.conceptual.toLowerCase().includes(q) ||
-          obj.andamiaje.nivel1Modelado.toLowerCase().includes(q)
+          obj.contenidos.procedimental.toLowerCase().includes(q) ||
+          obj.contenidos.actitudinal.toLowerCase().includes(q) ||
+          obj.indicadores.some((ind) => ind.toLowerCase().includes(q))
         );
       }
       return true;
@@ -83,13 +120,26 @@ export function CatalogBrowser({
         (obj.grado !== gradoActivo || obj.asignaturaId !== asignaturaActiva) &&
         (obj.objetivo.toLowerCase().includes(q) ||
           obj.contenidos.conceptual.toLowerCase().includes(q) ||
-          obj.area.toLowerCase().includes(q))
+          obj.contenidos.procedimental.toLowerCase().includes(q) ||
+          obj.area.toLowerCase().includes(q) ||
+          obj.indicadores.some((ind) => ind.toLowerCase().includes(q)))
     ).slice(0, 6);
   }, [busqueda, gradoActivo, asignaturaActiva]);
 
   const totalHoras = ASIGNATURAS_MEDUCA.reduce(
-    (sum, a) => sum + a.horasSemanales,
+    (sum, a) => sum + getHorasAsignatura(a, gradoActivo),
     0
+  );
+  const horasAsignaturaActual = getHorasAsignatura(infoAsignatura, gradoActivo);
+
+  const proyectosGrado = useMemo(
+    () =>
+      PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.filter(
+        (p) =>
+          p.grado === gradoActivo &&
+          (trimestreProyecto === 'todos' || p.trimestre === trimestreProyecto)
+      ),
+    [gradoActivo, trimestreProyecto]
   );
 
   return (
@@ -98,45 +148,283 @@ export function CatalogBrowser({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
-              Banco Curricular y Andamiaje · {gradoInfo.nombre} MEDUCA Panamá (2024)
+              Banco Curricular · {gradoInfo.nombre} MEDUCA Panamá (2024)
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
-              Contenidos de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y andamiaje pedagógico progresivo.
+              Contenidos de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y 3 proyectos interdisciplinarios por grado (uno por trimestre).
             </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Seleccionar grado escolar"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0"
-          >
-            {GRADOS_PRIMARIA.map((g) => {
-              const active = g.id === gradoActivo;
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    onChangeGrado(g.id);
-                    setAreaFiltro('todas');
-                  }}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {g.nombre}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div
+              role="tablist"
+              aria-label="Modo del banco curricular"
+              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={modoVista === 'asignaturas'}
+                onClick={() => setModoVista('asignaturas')}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  modoVista === 'asignaturas'
+                    ? 'bg-white text-blue-700 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Por Asignatura (8)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={modoVista === 'proyectos'}
+                onClick={() => setModoVista('proyectos')}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  modoVista === 'proyectos'
+                    ? 'bg-white text-blue-700 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Proyectos por Trimestre (3)
+              </button>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Seleccionar grado escolar"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0"
+            >
+              {GRADOS_PRIMARIA.map((g) => {
+                const active = g.id === gradoActivo;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      onChangeGrado(g.id);
+                      setAreaFiltro('todas');
+                    }}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-blue-700 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {g.nombre}
+                  </button>
+                );
+              })}
+            </div>
           </div>
+        </div>
+
+        {/* Guía rápida de flujo y datos activos del centro */}
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-semibold text-slate-900">Cómo planificar:</span>
+            <span>1. Selecciona grado y materia o proyecto</span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span>2. Revisa los saberes y ajusta tiempos</span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span>3. Guarda o descarga el PDF oficial</span>
+          </div>
+          {perfil && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0 text-slate-500">
+              <span className="truncate max-w-[260px]">
+                {perfil.docente} · {perfil.centroEducativo} · {perfil.duracionHoraClase || 45} min/clase
+              </span>
+              {onIrACentro && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300">·</span>
+                  <button
+                    type="button"
+                    onClick={onIrACentro}
+                    className="font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
+                  >
+                    Editar centro
+                  </button>
+                </>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {modoVista === 'proyectos' ? (
+        <section className="space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Proyectos Interdisciplinarios · {gradoInfo.nombre}
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Tres proyectos integradores por grado (I, II y III Trimestre) articulando varias asignaturas oficiales y ejes transversales MEDUCA.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+              {(['todos', 1, 2, 3] as const).map((t) => {
+                const active = trimestreProyecto === t;
+                return (
+                  <button
+                    key={String(t)}
+                    type="button"
+                    onClick={() => setTrimestreProyecto(t)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-white text-blue-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {t === 'todos'
+                      ? 'Todos (3)'
+                      : t === 1
+                        ? 'I Trimestre'
+                        : t === 2
+                          ? 'II Trimestre'
+                          : 'III Trimestre'}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {proyectosGrado.map((proy) => {
+              const planesExistentes = planesGuardados.filter(
+                (p) => p.objetivoId === proy.id
+              );
+
+              return (
+                <article
+                  key={proy.id}
+                  className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono font-semibold text-slate-800">
+                        {proy.codigo}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-medium text-blue-700">
+                        {proy.trimestre === 1
+                          ? 'I Trimestre'
+                          : proy.trimestre === 2
+                            ? 'II Trimestre'
+                            : 'III Trimestre'}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">
+                        {proy.duracionSemanas} semanas
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>Eje: {proy.ejeTransversal}</span>
+                    </div>
+                    {planesExistentes.length > 0 && (
+                      <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Planificado ({planesExistentes.length})
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900">
+                      {proy.titulo}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-700">
+                      <span className="font-semibold text-slate-900">Pregunta retadora:</span>{' '}
+                      {proy.preguntaRetadora}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 pt-1">
+                    <div>
+                      <span className="font-semibold text-slate-800">Objetivo integrador:</span>{' '}
+                      {proy.objetivoIntegrador}
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-800">Producto final integrador:</span>{' '}
+                      {proy.productoFinal}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-200 pt-4 space-y-2">
+                    <div className="text-xs font-semibold text-slate-800">
+                      Articulación por asignaturas ({proy.asignaturasArticuladas.length} materias MEDUCA)
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {proy.asignaturasArticuladas.map((item) => (
+                        <div
+                          key={`${proy.id}-${item.asignaturaId}`}
+                          className="bg-slate-50 rounded-lg p-3 text-xs space-y-1"
+                        >
+                          <div className="font-semibold text-slate-900">
+                            {item.asignaturaNombre} · <span className="font-normal text-slate-600">{item.area}</span>
+                          </div>
+                          <p className="text-slate-600 leading-relaxed">{item.aporte}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-200 pt-4 space-y-2">
+                    <div className="text-xs font-semibold text-slate-800">
+                      Fases semanales del proyecto
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {proy.etapas.map((et) => (
+                        <div
+                          key={`${proy.id}-s${et.semana}`}
+                          className="border border-slate-200 rounded-lg p-3 text-xs space-y-1"
+                        >
+                          <div className="font-semibold text-slate-900 font-mono">
+                            Semana {et.semana} · {et.fase}
+                          </div>
+                          <p className="text-slate-600 leading-relaxed">{et.desarrollo}</p>
+                          <div className="text-slate-500 pt-1">
+                            Evidencia: {et.evidencia}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onSeleccionarProyecto(proy)}
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Planificar proyecto</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onExportarProyectoPDF(proy)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>Descargar ficha PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onCrearInstrumentoDesdeProyecto(proy)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <ClipboardList className="w-3.5 h-3.5" />
+                      <span>Crear rúbrica</span>
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna izquierda: selector de asignaturas */}
         <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
@@ -151,6 +439,7 @@ export function CatalogBrowser({
           <div className="space-y-1">
             {ASIGNATURAS_MEDUCA.map((asig) => {
               const active = asig.id === asignaturaActiva;
+              const horasAsig = getHorasAsignatura(asig, gradoActivo);
               const totalObjs = objetivosGrado.filter(
                 (o) => o.asignaturaId === asig.id
               ).length;
@@ -181,7 +470,7 @@ export function CatalogBrowser({
                         active ? 'text-blue-100' : 'text-slate-500'
                       }`}
                     >
-                      {asig.horasSemanales} h/sem · {asig.areasPrincipales.length} áreas · {totalObjs} obj.
+                      {horasAsig} h/sem · {asig.areasPrincipales.length} áreas · {totalObjs} obj.
                     </div>
                   </div>
                   {plannedCount > 0 && (
@@ -197,6 +486,27 @@ export function CatalogBrowser({
               );
             })}
           </div>
+
+          <div className="mt-4 pt-4 border-t border-slate-200">
+            <button
+              type="button"
+              onClick={() => setModoVista('proyectos')}
+              className="w-full text-left px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-blue-800 transition-colors flex items-center justify-between gap-2"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Layers3 className="w-4 h-4 text-blue-700 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold truncate">
+                    Proyectos Interdisciplinarios
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    3 por trimestre · {gradoInfo.nombre}
+                  </div>
+                </div>
+              </div>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            </button>
+          </div>
         </aside>
 
         {/* Columna derecha: trimestre, áreas, búsqueda y lista de objetivos */}
@@ -208,8 +518,13 @@ export function CatalogBrowser({
                   {infoAsignatura.nombre} · {gradoInfo.nombre}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  {gradoInfo.ciclo} · {infoAsignatura.horasSemanales} horas semanales · {infoAsignatura.areasPrincipales.length} áreas del programa oficial
+                  {gradoInfo.ciclo} · {horasAsignaturaActual} horas semanales (Plan Oficial MEDUCA) · {infoAsignatura.areasPrincipales.length} áreas del programa oficial
                 </p>
+                {infoAsignatura.notaPlanEstudio && (
+                  <p className="text-xs text-slate-500 mt-1">
+                    Nota del plan de estudio: {infoAsignatura.notaPlanEstudio}
+                  </p>
+                )}
               </div>
 
               <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
@@ -279,14 +594,38 @@ export function CatalogBrowser({
                 type="text"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar por objetivo, DFA, área, contenido o estrategia de andamiaje..."
-                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                placeholder="Buscar por tema, objetivo, indicador, DFA o área..."
+                className="w-full pl-9 pr-9 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
               />
+              {busqueda && (
+                <button
+                  type="button"
+                  aria-label="Limpiar búsqueda"
+                  onClick={() => setBusqueda('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             {objetivosFiltrados.length === 0 ? (
-              <div className="py-10 text-center text-sm text-slate-500">
-                No se encontraron objetivos con "{busqueda}" en la vista seleccionada.
+              <div className="py-10 text-center space-y-3">
+                <p className="text-sm text-slate-500">
+                  No se encontraron objetivos con los filtros actuales.
+                </p>
+                {(busqueda || areaFiltro !== 'todas') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBusqueda('');
+                      setAreaFiltro('todas');
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50"
+                  >
+                    Limpiar búsqueda y filtros
+                  </button>
+                )}
               </div>
             ) : (
               <div className="divide-y divide-slate-200">
@@ -294,6 +633,7 @@ export function CatalogBrowser({
                   const planesExistentes = planesGuardados.filter(
                     (p) => p.objetivoId === obj.id
                   );
+                  const abierto = Boolean(expandidos[obj.id]);
 
                   return (
                     <article key={obj.id} className="py-5 first:pt-1 last:pb-1 space-y-3">
@@ -309,6 +649,9 @@ export function CatalogBrowser({
                           <span aria-hidden="true">·</span>
                           <span className="font-mono tabular-nums">
                             {obj.dfa.length} DFA · {obj.indicadores.length} indicadores
+                            {obj.grado === 1 && getDuracionSugeridaGrado1(obj.id)
+                              ? ` · ${getDuracionSugeridaGrado1(obj.id)} sem. sugeridas`
+                              : ''}
                           </span>
                         </div>
                         {planesExistentes.length > 0 && (
@@ -329,36 +672,72 @@ export function CatalogBrowser({
                           {obj.dfa[0]}
                         </p>
                         <p>
-                          <span className="font-semibold text-slate-700">Prerrequisitos:</span>{' '}
-                          {obj.andamiaje.prerrequisitos}
+                          <span className="font-semibold text-slate-700">Contenidos:</span>{' '}
+                          {obj.contenidos.conceptual}
                         </p>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3">
+                      </div>
+
+                      {abierto && (
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3 text-xs text-slate-700">
                           <div>
-                            <div className="font-semibold text-slate-800">
-                              1. Yo hago (Modelado)
+                            <div className="font-semibold text-slate-900 mb-1">
+                              Derechos Fundamentales de Aprendizaje (DFA)
                             </div>
-                            <p className="mt-0.5 leading-relaxed">
-                              {obj.andamiaje.nivel1Modelado}
-                            </p>
+                            <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
+                              {obj.dfa.map((d, i) => (
+                                <li key={i}>{d}</li>
+                              ))}
+                            </ul>
                           </div>
-                          <div>
-                            <div className="font-semibold text-slate-800">
-                              2. Hacemos juntos (Guía)
+
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200 pt-3">
+                            <div>
+                              <div className="font-semibold text-slate-900 mb-0.5">
+                                Saber Conceptual
+                              </div>
+                              <p className="text-slate-600">{obj.contenidos.conceptual}</p>
                             </div>
-                            <p className="mt-0.5 leading-relaxed">
-                              {obj.andamiaje.nivel2PracticaGuiada}
-                            </p>
+                            <div>
+                              <div className="font-semibold text-slate-900 mb-0.5">
+                                Saber Procedimental
+                              </div>
+                              <p className="text-slate-600">{obj.contenidos.procedimental}</p>
+                            </div>
+                            <div>
+                              <div className="font-semibold text-slate-900 mb-0.5">
+                                Saber Actitudinal
+                              </div>
+                              <p className="text-slate-600">{obj.contenidos.actitudinal}</p>
+                            </div>
                           </div>
-                          <div>
-                            <div className="font-semibold text-slate-800">
-                              3. Tú haces (Autonomía)
+
+                          <div className="border-t border-slate-200 pt-3">
+                            <div className="font-semibold text-slate-900 mb-1">
+                              Indicadores de logro observables
                             </div>
-                            <p className="mt-0.5 leading-relaxed">
-                              {obj.andamiaje.nivel3PracticaIndependiente}
-                            </p>
+                            <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
+                              {obj.indicadores.map((ind, i) => (
+                                <li key={i}>{ind}</li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200 pt-3">
+                            <div>
+                              <span className="font-semibold text-slate-900">Evaluación diagnóstica:</span>{' '}
+                              <span className="text-slate-600">{obj.evaluacion.diagnostica[0]}</span>
+                            </div>
+                            <div>
+                              <span className="font-semibold text-slate-900">Evaluación formativa:</span>{' '}
+                              <span className="text-slate-600">{obj.evaluacion.formativa[0]}</span>
+                            </div>
+                            <div>
+                              <span className="font-semibold text-slate-900">Evaluación sumativa:</span>{' '}
+                              <span className="text-slate-600">{obj.evaluacion.sumativa[0]}</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      )}
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
                         <button
@@ -366,7 +745,7 @@ export function CatalogBrowser({
                           onClick={() => onSeleccionarObjetivo(obj)}
                           className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
                         >
-                          <span>Planificar con andamiaje</span>
+                          <span>Planificar objetivo</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                         <button
@@ -376,6 +755,23 @@ export function CatalogBrowser({
                         >
                           <ClipboardList className="w-3.5 h-3.5" />
                           <span>Crear instrumento</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleDetalle(obj.id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          {abierto ? (
+                            <>
+                              <ChevronUp className="w-3.5 h-3.5" />
+                              <span>Ocultar detalle</span>
+                            </>
+                          ) : (
+                            <>
+                              <ChevronDown className="w-3.5 h-3.5" />
+                              <span>Ver saberes e indicadores</span>
+                            </>
+                          )}
                         </button>
                       </div>
                     </article>
@@ -418,6 +814,7 @@ export function CatalogBrowser({
           )}
         </section>
       </div>
+      )}
     </div>
   );
 }

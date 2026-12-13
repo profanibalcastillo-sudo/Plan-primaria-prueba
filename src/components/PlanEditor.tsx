@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
-  Compass,
+  AlertCircle,
   ArrowLeft,
+  CalendarRange,
+  CheckCircle2,
   ClipboardList,
   Clock,
+  Compass,
   FileDown,
-  Layers,
   Plus,
   Printer,
   Save,
@@ -16,17 +18,20 @@ import {
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
   COMPETENCIAS_BASICAS,
   EJES_TRANSVERSALES,
-  FASES_ANDAMIAJE,
   FASES_INDAGACION_ECBI,
   INSTRUMENTOS_EVALUACION,
   PLANTILLAS_NEE,
 } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import {
-  AndamiajePedagogico,
+  construirSemanasRealesGrado1,
+  getDescripcionRitmoSemanal,
+  getDistribucionMinutosReal,
+  getDuracionSugeridaGrado1,
+} from '../data/grade1WeeklySequences';
+import {
   EnfoqueMetodologico,
   FaseIndagacion,
-  NivelAndamiaje,
   ObjetivoCurricular,
   PlanificacionGuardada,
   RutaIndagacion,
@@ -41,15 +46,6 @@ interface PlanEditorProps {
   onIrACentro: () => void;
   onCrearInstrumento: (plan: PlanificacionGuardada) => void;
 }
-
-const DEFAULT_ANDAMIAJE: AndamiajePedagogico = {
-  prerrequisitos: '',
-  nivel1Modelado: '',
-  nivel2PracticaGuiada: '',
-  nivel3PracticaIndependiente: '',
-  diferenciacionApoyo: '',
-  diferenciacionReto: '',
-};
 
 function crearRutaIndagacionInicial(
   plan: PlanificacionGuardada,
@@ -107,26 +103,62 @@ export function PlanEditor({
   const objetivoRefInicial = CURRICULUM_PRIMARIA_MEDUCA.find(
     (o) => o.id === planInicial.objetivoId
   );
-  const [plan, setPlan] = useState<PlanificacionGuardada>(() => ({
+  const metodologiaNormalizada: EnfoqueMetodologico =
+    planInicial.metodologia === 'Indagación guiada (ECBI)'
+      ? 'Indagación guiada (ECBI)'
+      : 'Secuencia didáctica MEDUCA';
+
+  const duracionInicial =
+    planInicial.duracionSesionMin || planInicial.perfilSnapshot.duracionHoraClase || 45;
+  const ritmoInicial = getDistribucionMinutosReal(planInicial.asignaturaId, duracionInicial);
+
+  const construirEstadoInicial = (): PlanificacionGuardada => ({
     ...planInicial,
-    duracionSesionMin: planInicial.duracionSesionMin || planInicial.perfilSnapshot.duracionHoraClase || 45,
+    duracionSesionMin: duracionInicial,
     correlacionAsignaturas: planInicial.correlacionAsignaturas ?? '',
     bibliografia: planInicial.bibliografia ?? BIBLIOGRAFIA_MEDUCA_DEFAULT,
-    andamiaje: planInicial.andamiaje || { ...DEFAULT_ANDAMIAJE },
-    metodologia: planInicial.metodologia || 'Andamiaje progresivo',
+    metodologia: metodologiaNormalizada,
     rutaIndagacion:
       planInicial.rutaIndagacion ||
       crearRutaIndagacionInicial(planInicial, objetivoRefInicial),
     semanas: planInicial.semanas.map((s) => ({
       ...s,
       sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
-      minutosInicio: s.minutosInicio ?? 10,
-      minutosDesarrollo: s.minutosDesarrollo ?? 25,
-      minutosCierre: s.minutosCierre ?? 10,
+      minutosInicio: s.minutosInicio ?? ritmoInicial.inicio,
+      minutosDesarrollo: s.minutosDesarrollo ?? ritmoInicial.desarrollo,
+      minutosCierre: s.minutosCierre ?? ritmoInicial.cierre,
       tipoEvidencia: s.tipoEvidencia || 'Desempeño',
     })),
-  }));
+  });
+
+  const [plan, setPlan] = useState<PlanificacionGuardada>(construirEstadoInicial);
   const [guardando, setGuardando] = useState(false);
+  const [savedSnapshot, setSavedSnapshot] = useState<string>(() =>
+    JSON.stringify(construirEstadoInicial())
+  );
+  const [confirmarSalir, setConfirmarSalir] = useState(false);
+
+  const isDirty = useMemo(
+    () => JSON.stringify(plan) !== savedSnapshot,
+    [plan, savedSnapshot]
+  );
+
+  const seccionesNav = [
+    { id: 'sec-generales', label: '1. Generales' },
+    { id: 'sec-objetivo', label: '2. Objetivo y DFA' },
+    { id: 'sec-saberes', label: '3. Saberes' },
+    { id: 'sec-evaluacion', label: '4. Evaluación' },
+    { id: 'sec-nee', label: '5. Inclusión NEE' },
+    { id: 'sec-secuencia', label: '6. Secuencia y Tiempo' },
+    { id: 'sec-firmas', label: '7. Firmas' },
+  ];
+
+  const irASeccion = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const objetivoRef = objetivoRefInicial;
   const semanasTrimestre = plan.perfilSnapshot.semanasTrimestre || 13;
@@ -159,32 +191,30 @@ export function PlanEditor({
   };
 
   const aplicarDistribucionBase = (index: number, duracion: 40 | 45) => {
-    if (duracion === 40) {
-      actualizarSemana(index, {
-        minutosInicio: 8,
-        minutosDesarrollo: 24,
-        minutosCierre: 8,
-      });
-    } else {
-      actualizarSemana(index, {
-        minutosInicio: 10,
-        minutosDesarrollo: 25,
-        minutosCierre: 10,
-      });
-    }
+    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, duracion);
+    actualizarSemana(index, {
+      minutosInicio: ritmo.inicio,
+      minutosDesarrollo: ritmo.desarrollo,
+      minutosCierre: ritmo.cierre,
+    });
+  };
+
+  const ajustarTodasLasSemanas = (duracion: 40 | 45) => {
+    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, duracion);
+    const patch = {
+      minutosInicio: ritmo.inicio,
+      minutosDesarrollo: ritmo.desarrollo,
+      minutosCierre: ritmo.cierre,
+    };
+    setPlan((prev) => ({
+      ...prev,
+      semanas: prev.semanas.map((s) => ({ ...s, ...patch })),
+    }));
   };
 
   const agregarSemana = () => {
     const num = plan.semanas.length + 1;
-    const faseSugerida: NivelAndamiaje =
-      num === 1
-        ? 'Modelado explícito (Yo hago)'
-        : num === 2
-          ? 'Práctica guiada (Hacemos juntos)'
-          : 'Práctica independiente (Tú haces)';
-    const minInit = plan.duracionSesionMin === 40 ? 8 : 10;
-    const minDes = plan.duracionSesionMin === 40 ? 24 : 25;
-    const minCie = plan.duracionSesionMin === 40 ? 8 : 10;
+    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
 
     setPlan((prev) => ({
       ...prev,
@@ -195,14 +225,12 @@ export function PlanEditor({
           semana: num,
           fechaRango: '',
           sesionesSemana: prev.horasSemanales,
-          minutosInicio: minInit,
-          minutosDesarrollo: minDes,
-          minutosCierre: minCie,
-          faseAndamiaje: faseSugerida,
+          minutosInicio: ritmo.inicio,
+          minutosDesarrollo: ritmo.desarrollo,
+          minutosCierre: ritmo.cierre,
           inicio: '',
           desarrollo: '',
           cierre: '',
-          apoyosVisualesConcretos: objetivoRef?.recursosSugeridos.join(', ') || '',
           recursos: objetivoRef?.recursosSugeridos.join(', ') || '',
           evidencia: '',
           tipoEvidencia: 'Desempeño',
@@ -213,97 +241,106 @@ export function PlanEditor({
     }));
   };
 
-  const generarSecuenciaAndamiada3Semanas = () => {
+  const semanasRealesGrado1Count =
+    plan.grado === 1 ? getDuracionSugeridaGrado1(plan.objetivoId) : null;
+
+  const generarSecuencia3Semanas = () => {
+    if (plan.grado === 1) {
+      const reales = construirSemanasRealesGrado1(
+        plan.objetivoId,
+        plan.horasSemanales,
+        plan.asignaturaId,
+        plan.duracionSesionMin
+      );
+      if (reales) {
+        setPlan((prev) => ({
+          ...prev,
+          metodologia: 'Secuencia didáctica MEDUCA',
+          semanas: reales,
+        }));
+        return;
+      }
+    }
+
     const rec = objetivoRef?.recursosSugeridos.join(', ') || 'Material concreto y láminas';
     const base = Date.now();
-    const andam = plan.andamiaje;
-    const minInit = plan.duracionSesionMin === 40 ? 8 : 10;
-    const minDes = plan.duracionSesionMin === 40 ? 24 : 25;
-    const minCie = plan.duracionSesionMin === 40 ? 8 : 10;
+    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
 
-    const semanasAndamiadas: SemanaPlan[] = [
+    const semanasSecuencia: SemanaPlan[] = [
       {
         id: `sem-${base}-1`,
         semana: 1,
-        fechaRango: 'Semana 1 (Exploración y modelado)',
+        fechaRango: 'Semana 1 (Introducción y exploración)',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Modelado explícito (Yo hago)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         inicio:
           plan.evaluacion.diagnostica ||
           objetivoRef?.semanaSugerida.inicio ||
-          'Activación de saberes previos mediante pregunta generadora y exploración concreta.',
+          'Activación de saberes previos mediante pregunta generadora y diálogo inicial.',
         desarrollo:
-          andam.nivel1Modelado ||
           objetivoRef?.semanaSugerida.desarrollo ||
-          'Demostración explícita paso a paso por parte del docente con apoyo visual.',
-        cierre: 'Verificación oral inmediata en plenaria aclarando dudas iniciales.',
-        apoyosVisualesConcretos: `Apoyo máximo: ${andam.diferenciacionApoyo || 'Modelado visual y material concreto'}`,
+          `Presentación y desarrollo inicial del contenido: ${plan.contenidos.conceptual}`,
+        cierre: 'Puesta en común en plenaria aclarando dudas e ideas iniciales.',
         recursos: rec,
-        evidencia: 'Participación oral y ejercicio guiado inicial.',
+        evidencia: 'Participación oral y ejercicio diagnóstico inicial.',
         tipoEvidencia: 'Conocimiento',
-        criterio: plan.indicadores[0] || 'Comprende el procedimiento modelado.',
+        criterio: plan.indicadores[0] || 'Identifica los conceptos básicos del tema.',
         instrumento: 'Guía de observación',
       },
       {
         id: `sem-${base}-2`,
         semana: 2,
-        fechaRango: 'Semana 2 (Práctica guiada)',
+        fechaRango: 'Semana 2 (Desarrollo y práctica)',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Práctica guiada (Hacemos juntos)',
-        inicio: 'Repaso rápido en 5 minutos del ancla visual trabajada en la Semana 1.',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
+        inicio: 'Repaso breve de los conceptos abordados en la Semana 1.',
         desarrollo:
-          andam.nivel2PracticaGuiada ||
-          'Práctica colaborativa en parejas o equipos pequeños con acompañamiento cercano y retroalimentación formativa.',
+          plan.contenidos.procedimental ||
+          'Ejecución de actividades prácticas individuales y colaborativas aplicando el contenido programático.',
         cierre:
           plan.evaluacion.formativa ||
-          'Socialización de avances por parejas y corrección constructiva grupal.',
-        apoyosVisualesConcretos: 'Retiro gradual: tarjetas guía en mesa y trabajo entre pares.',
+          'Revisión formativa de avances y retroalimentación grupal.',
         recursos: rec,
-        evidencia: 'Producto formativo desarrollado en parejas o subgrupos.',
+        evidencia: 'Actividad práctica o taller formativo en aula.',
         tipoEvidencia: 'Desempeño',
-        criterio: plan.indicadores[1] || plan.indicadores[0] || 'Aplica el saber con guía.',
+        criterio: plan.indicadores[1] || plan.indicadores[0] || 'Aplica el procedimiento esperado.',
         instrumento: 'Lista de cotejo',
       },
       {
         id: `sem-${base}-3`,
         semana: 3,
-        fechaRango: 'Semana 3 (Autonomía y cierre)',
+        fechaRango: 'Semana 3 (Consolidación y evaluación)',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Práctica independiente (Tú haces)',
-        inicio: 'Recordatorio breve de criterios de logro sin resolver ejemplos previos.',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
+        inicio: 'Organización de materiales y socialización de criterios de evaluación.',
         desarrollo:
-          andam.nivel3PracticaIndependiente ||
-          'Resolución o ejecución individual autónoma aplicando lo aprendido a una situación nueva.',
+          'Integración y aplicación del aprendizaje en situaciones cotidianas del contexto escolar y comunitario.',
         cierre:
           objetivoRef?.semanaSugerida.cierre ||
-          'Metacognición: ¿Qué aprendí y cómo lo apliqué hoy?',
-        apoyosVisualesConcretos: `Sin apoyo permanente · Reto: ${andam.diferenciacionReto || 'Transferencia a nueva situación'}`,
+          'Síntesis final y reflexión sobre lo aprendido durante el período.',
         recursos: rec,
         evidencia:
           plan.evaluacion.sumativa ||
           objetivoRef?.semanaSugerida.evidencia ||
-          'Producción individual final.',
+          'Producción o prueba final.',
         tipoEvidencia: 'Producto',
         criterio:
           objetivoRef?.semanaSugerida.criterio ||
-          'Demuestra dominio autónomo del indicador de logro.',
+          'Demuestra dominio del indicador de logro.',
         instrumento: plan.evaluacion.instrumentoSumativo || 'Escala estimativa',
       },
     ];
 
     setPlan((prev) => ({
       ...prev,
-      metodologia: 'Andamiaje progresivo',
-      semanas: semanasAndamiadas,
+      metodologia: 'Secuencia didáctica MEDUCA',
+      semanas: semanasSecuencia,
     }));
   };
 
@@ -314,9 +351,12 @@ export function PlanEditor({
     const base = Date.now();
     const ruta =
       plan.rutaIndagacion || crearRutaIndagacionInicial(plan, objetivoRef);
-    const minInit = plan.duracionSesionMin === 40 ? 8 : 10;
-    const minDes = plan.duracionSesionMin === 40 ? 24 : 25;
-    const minCie = plan.duracionSesionMin === 40 ? 8 : 10;
+    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
+    const esGrado1 = plan.grado === 1;
+    const prefijoSesiones =
+      plan.horasSemanales <= 2
+        ? `Sesiones 1–2 (${plan.duracionSesionMin}' c/u): `
+        : `Sesiones 1–${plan.horasSemanales} (ritmo con pausas activas): `;
 
     const semanasIndagacion: SemanaPlan[] = [
       {
@@ -324,20 +364,24 @@ export function PlanEditor({
         semana: 1,
         fechaRango: 'Fase 1 · Focalización',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Modelado explícito (Yo hago)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         faseIndagacion: FASES_INDAGACION_ECBI[0],
         inicio:
           plan.evaluacion.diagnostica ||
-          'Situación desencadenante o demostración breve para despertar curiosidad sobre el fenómeno o problema.',
-        desarrollo: `Planteamiento de la pregunta investigable: "${ruta.preguntaInvestigable}". ${ruta.prediccionHipotesis}`,
+          'Situación desencadenante o demostración breve para despertar curiosidad sobre el tema.',
+        desarrollo: `${prefijoSesiones}Planteamiento guiado de la pregunta investigable: "${ruta.preguntaInvestigable}". ${
+          esGrado1
+            ? 'Los estudiantes dibujan o expresan oralmente lo que creen que ocurrirá (predicción inicial de 6–7 años).'
+            : ruta.prediccionHipotesis
+        }`,
         cierre:
-          'Socialización de predicciones iniciales sin juzgar errores, registrándolas como punto de partida.',
-        apoyosVisualesConcretos: `Pregunta guía visible en tablero · ${plan.andamiaje.diferenciacionApoyo || 'Apoyo visual inicial'}`,
+          'Socialización de predicciones iniciales sin juzgar errores, registrándolas en el mural o cuaderno.',
         recursos: rec,
-        evidencia: 'Registro de pregunta investigable y predicción/hipótesis inicial.',
+        evidencia: esGrado1
+          ? 'Dibujo o expresión oral de su predicción inicial.'
+          : 'Registro de pregunta investigable y predicción/hipótesis inicial.',
         tipoEvidencia: 'Conocimiento',
         criterio: 'Formula una predicción coherente relacionada con la pregunta investigable.',
         instrumento: 'Guía de observación',
@@ -347,21 +391,20 @@ export function PlanEditor({
         semana: 2,
         fechaRango: 'Fase 2 · Exploración',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Práctica guiada (Hacemos juntos)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         faseIndagacion: FASES_INDAGACION_ECBI[1],
         inicio:
-          'Revisión rápida de la pregunta investigable y normas de manejo seguro de materiales o fuentes.',
-        desarrollo: `${ruta.exploracionEvidencias} El docente acompaña formulando preguntas mediadoras ("¿Qué observas si cambias...?") sin adelantar la respuesta.`,
-        cierre:
-          'Organización ordenada de datos, dibujos o tablas de observación obtenidos por equipo.',
-        apoyosVisualesConcretos: `Tabla de registro guiada · ${plan.andamiaje.nivel2PracticaGuiada || 'Trabajo colaborativo en equipos'}`,
+          'Revisión rápida de la pregunta investigable y normas de manejo seguro de materiales concretos.',
+        desarrollo: `${prefijoSesiones}${ruta.exploracionEvidencias} El docente media con preguntas cortas ("¿Qué observas si cambias...?") cuidando pausas de atención.`,
+        cierre: esGrado1
+          ? 'Registro ordenado con dibujos, marcas de conteo o palabras clave obtenidas en equipo.'
+          : 'Organización ordenada de datos, dibujos o tablas de observación obtenidos por equipo.',
         recursos: rec,
-        evidencia: 'Tabla, bitácora o dibujo de evidencias recolectadas en la exploración.',
+        evidencia: 'Dibujo, tabla o bitácora gráfica de evidencias recolectadas.',
         tipoEvidencia: 'Desempeño',
-        criterio: plan.indicadores[0] || 'Registra observaciones o datos fieles durante la exploración.',
+        criterio: plan.indicadores[0] || 'Registra observaciones fieles durante la exploración.',
         instrumento: 'Lista de cotejo',
       },
       {
@@ -369,20 +412,20 @@ export function PlanEditor({
         semana: 3,
         fechaRango: 'Fase 3 · Reflexión',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Práctica guiada (Hacemos juntos)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         faseIndagacion: FASES_INDAGACION_ECBI[2],
         inicio:
-          'Comparación directa entre las predicciones escritas en la Fase 1 y los datos recogidos en la Fase 2.',
-        desarrollo: `${ruta.conclusionesComunicacion} Formalización de conceptos clave (${plan.contenidos.conceptual.split(';')[0] || plan.area}) a partir de la evidencia.`,
+          'Comparación directa entre las predicciones de la Fase 1 y las evidencias recogidas en la Fase 2.',
+        desarrollo: `${prefijoSesiones}${ruta.conclusionesComunicacion} Formalización sencilla (${plan.contenidos.conceptual.split(';')[0] || plan.area}) a partir de lo observado.`,
         cierre:
           plan.evaluacion.formativa ||
-          'Redacción colectiva de una explicación con la estructura: "Afirmamos que... porque observamos...".',
-        apoyosVisualesConcretos: 'Estructura guía de argumento (Afirmación + Evidencia + Razón).',
+          (esGrado1
+            ? 'Dictado al docente en el tablero de una conclusión colectiva ("Descubrimos que... porque vimos...").'
+            : 'Redacción colectiva de una explicación con la estructura: "Afirmamos que... porque observamos...".'),
         recursos: rec,
-        evidencia: 'Explicación oral o escrita sustentada con evidencias.',
+        evidencia: 'Explicación oral o gráfica sustentada con evidencias.',
         tipoEvidencia: 'Conocimiento',
         criterio: plan.indicadores[1] || plan.indicadores[0] || 'Explica el fenómeno usando evidencias.',
         instrumento: 'Escala estimativa',
@@ -392,17 +435,18 @@ export function PlanEditor({
         semana: 4,
         fechaRango: 'Fase 4 · Aplicación',
         sesionesSemana: plan.horasSemanales,
-        minutosInicio: minInit,
-        minutosDesarrollo: minDes,
-        minutosCierre: minCie,
-        faseAndamiaje: 'Práctica independiente (Tú haces)',
+        minutosInicio: ritmo.inicio,
+        minutosDesarrollo: ritmo.desarrollo,
+        minutosCierre: ritmo.cierre,
         faseIndagacion: FASES_INDAGACION_ECBI[3],
         inicio:
-          'Presentación de un nuevo reto o caso cotidiano vinculado a la comunidad para transferir lo investigado.',
-        desarrollo: `${plan.andamiaje.nivel3PracticaIndependiente || 'Resolución autónoma de la situación problema aplicando la conclusión construida.'}`,
+          'Presentación de un nuevo reto o caso cotidiano vinculado a la escuela o familia para transferir lo aprendido.',
+        desarrollo: `${prefijoSesiones}${
+          objetivoRef?.semanaSugerida.desarrollo ||
+          `Resolución práctica aplicando el saber procedimental: ${plan.contenidos.procedimental}`
+        }`,
         cierre:
-          'Autoevaluación de indagación: ¿Qué cambió en lo que pensaba al inicio y qué nueva pregunta surgió?',
-        apoyosVisualesConcretos: `Transferencia autónoma · Reto: ${plan.andamiaje.diferenciacionReto || 'Nueva situación problema'}`,
+          'Autoevaluación amigable de indagación: ¿Qué descubrí que antes no sabía y qué nueva pregunta tengo?',
         recursos: rec,
         evidencia:
           plan.evaluacion.sumativa ||
@@ -411,7 +455,7 @@ export function PlanEditor({
         tipoEvidencia: 'Producto',
         criterio:
           objetivoRef?.semanaSugerida.criterio ||
-          'Transfiere con autonomía la explicación construida a un contexto nuevo.',
+          'Aplica la explicación construida a una situación cotidiana nueva.',
         instrumento: plan.evaluacion.instrumentoSumativo || 'Rúbrica analítica',
       },
     ];
@@ -440,7 +484,6 @@ export function PlanEditor({
       inicio: objetivoRef.semanaSugerida.inicio,
       desarrollo: objetivoRef.semanaSugerida.desarrollo,
       cierre: objetivoRef.semanaSugerida.cierre,
-      apoyosVisualesConcretos: objetivoRef.andamiaje.nivel2PracticaGuiada,
       recursos: objetivoRef.recursosSugeridos.join(', '),
       evidencia: objetivoRef.semanaSugerida.evidencia,
       criterio: objetivoRef.semanaSugerida.criterio,
@@ -448,72 +491,169 @@ export function PlanEditor({
     });
   };
 
-  const handleSave = async () => {
+  const handleSave = async (): Promise<PlanificacionGuardada | null> => {
     setGuardando(true);
     try {
       const saved = await onGuardar(plan);
       setPlan(saved);
+      setSavedSnapshot(JSON.stringify(saved));
+      setConfirmarSalir(false);
+      return saved;
     } finally {
       setGuardando(false);
     }
   };
 
+  const handleIntentarVolver = () => {
+    if (isDirty) {
+      setConfirmarSalir(true);
+    } else {
+      onVolver();
+    }
+  };
+
+  const hayDesajusteTiempo = plan.semanas.some(
+    (s) =>
+      (Number(s.minutosInicio) || 0) +
+        (Number(s.minutosDesarrollo) || 0) +
+        (Number(s.minutosCierre) || 0) !==
+      plan.duracionSesionMin
+  );
+
   return (
     <div className="space-y-6">
       {/* Barra superior del editor */}
-      <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={onVolver}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Volver al catálogo curricular</span>
-          </button>
-          <h1 className="text-xl font-bold text-slate-900">
-            {plan.asignaturaNombre} · {plan.trimestre}.º Trimestre · {plan.grado}.º Grado
-          </h1>
-          <div className="text-xs text-slate-500 font-mono tabular-nums">
-            {plan.codigo} · {plan.area} · {plan.horasSemanales} h/sem ({plan.duracionSesionMin} min/sesión)
+      <div className="no-print space-y-3 border-b border-slate-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={handleIntentarVolver}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Volver al catálogo curricular</span>
+            </button>
+            <h1 className="text-xl font-bold text-slate-900">
+              {plan.asignaturaNombre} · {plan.trimestre}.º Trimestre · {plan.grado}.º Grado
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-mono tabular-nums">
+              <span>
+                {plan.codigo} · {plan.area} · {plan.horasSemanales} h/sem ({plan.duracionSesionMin} min/sesión)
+              </span>
+              {isDirty && (
+                <span className="inline-flex items-center gap-1 text-amber-700 font-sans font-medium">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  Cambios sin guardar
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                setPlan((p) => ({
+                  ...p,
+                  estado: p.estado === 'Borrador' ? 'Lista para entrega' : 'Borrador',
+                }))
+              }
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border whitespace-nowrap shrink-0 transition-colors ${
+                plan.estado === 'Lista para entrega'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>{plan.estado}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onCrearInstrumento(plan)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
+            >
+              <ClipboardList className="w-3.5 h-3.5" />
+              <span>Crear rúbrica</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>Imprimir</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onExportarPDF(plan)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>Exportar PDF</span>
+            </button>
+            <button
+              type="button"
+              disabled={guardando}
+              onClick={handleSave}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-60 whitespace-nowrap shrink-0"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>{guardando ? 'Guardando...' : 'Guardar planificación'}</span>
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => onCrearInstrumento(plan)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
-          >
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>Crear rúbrica</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Imprimir</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onExportarPDF(plan)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
-          >
-            <FileDown className="w-3.5 h-3.5" />
-            <span>Exportar PDF</span>
-          </button>
-          <button
-            type="button"
-            disabled={guardando}
-            onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-60 whitespace-nowrap shrink-0"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>{guardando ? 'Guardando...' : 'Guardar planificación'}</span>
-          </button>
-        </div>
+        {confirmarSalir && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-amber-900">
+              Tienes cambios sin guardar en esta planificación. ¿Qué deseas hacer?
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  await handleSave();
+                  onVolver();
+                }}
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800"
+              >
+                Guardar y salir
+              </button>
+              <button
+                type="button"
+                onClick={onVolver}
+                className="px-3 py-1.5 text-xs font-medium text-amber-900 border border-amber-300 bg-white rounded-lg hover:bg-amber-100"
+              >
+                Salir sin guardar
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmarSalir(false)}
+                className="px-3 py-1.5 text-xs font-medium text-slate-700 hover:underline"
+              >
+                Seguir editando
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Índice de navegación rápida entre las 7 secciones */}
+        <nav
+          aria-label="Secciones de la planificación"
+          className="flex flex-wrap items-center gap-1.5 pt-1"
+        >
+          {seccionesNav.map((sec) => (
+            <button
+              key={sec.id}
+              type="button"
+              onClick={() => irASeccion(sec.id)}
+              className="px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:text-blue-700 hover:border-blue-200 transition-colors whitespace-nowrap shrink-0"
+            >
+              {sec.label}
+            </button>
+          ))}
+        </nav>
       </div>
 
       {/* Resumen de Manejo del Tiempo MEDUCA */}
@@ -556,7 +696,7 @@ export function PlanEditor({
             Regla de sesión ({plan.duracionSesionMin} min)
           </div>
           <div className="mt-1 text-sm font-semibold text-slate-900 font-mono tabular-nums">
-            {plan.duracionSesionMin === 45 ? '10\' Inicio · 25\' Des. · 10\' Cie.' : '8\' Inicio · 24\' Des. · 8\' Cie.'}
+            {getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin).etiqueta}
           </div>
           <div className="text-xs text-slate-500">
             Jornada {plan.perfilSnapshot.jornada || 'Matutina'}
@@ -567,7 +707,7 @@ export function PlanEditor({
       {/* Hoja de planificación oficial */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-8">
         {/* 1. Encabezado Institucional y Tipo */}
-        <section className="space-y-4">
+        <section id="sec-generales" className="scroll-mt-24 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -612,12 +752,27 @@ export function PlanEditor({
               </label>
               <select
                 value={plan.duracionSesionMin}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const nuevaDur = Number(e.target.value) as 40 | 45;
+                  const viejoRitmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
+                  const nuevoRitmo = getDistribucionMinutosReal(plan.asignaturaId, nuevaDur);
                   setPlan((p) => ({
                     ...p,
-                    duracionSesionMin: Number(e.target.value) as 40 | 45,
-                  }))
-                }
+                    duracionSesionMin: nuevaDur,
+                    semanas: p.semanas.map((s) =>
+                      s.minutosInicio === viejoRitmo.inicio &&
+                      s.minutosDesarrollo === viejoRitmo.desarrollo &&
+                      s.minutosCierre === viejoRitmo.cierre
+                        ? {
+                            ...s,
+                            minutosInicio: nuevoRitmo.inicio,
+                            minutosDesarrollo: nuevoRitmo.desarrollo,
+                            minutosCierre: nuevoRitmo.cierre,
+                          }
+                        : s
+                    ),
+                  }));
+                }}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white font-mono tabular-nums"
               >
                 <option value={45}>45 minutos</option>
@@ -701,7 +856,7 @@ export function PlanEditor({
         </section>
 
         {/* 2. Objetivo, DFA, Competencias y Ejes Transversales */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        <section id="sec-objetivo" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <h2 className="text-base font-bold text-slate-900">
             2. Objetivo de Aprendizaje, DFA, Competencias y Ejes Transversales
           </h2>
@@ -826,7 +981,7 @@ export function PlanEditor({
         </section>
 
         {/* 3. Tres Saberes */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        <section id="sec-saberes" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <h2 className="text-base font-bold text-slate-900">
             3. Contenidos Programáticos (Los Tres Saberes)
           </h2>
@@ -885,137 +1040,10 @@ export function PlanEditor({
           </div>
         </section>
 
-        {/* 4. Andamiaje Pedagógico Progresivo */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              4. Andamiaje Pedagógico y Diferenciación en el Aula ({plan.grado}.º Grado)
-            </h2>
-            <p className="text-xs text-slate-500">
-              Gradúa la transferencia de responsabilidad desde el modelado docente hasta la autonomía del estudiante, retirando apoyos progresivamente.
-            </p>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Prerrequisitos / Saberes previos necesarios
-            </label>
-            <input
-              type="text"
-              value={plan.andamiaje.prerrequisitos}
-              onChange={(e) =>
-                setPlan((p) => ({
-                  ...p,
-                  andamiaje: { ...p.andamiaje, prerrequisitos: e.target.value },
-                }))
-              }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Nivel 1 · Modelado explícito (Yo hago)
-              </label>
-              <textarea
-                rows={3}
-                value={plan.andamiaje.nivel1Modelado}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    andamiaje: { ...p.andamiaje, nivel1Modelado: e.target.value },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Nivel 2 · Práctica guiada (Hacemos juntos)
-              </label>
-              <textarea
-                rows={3}
-                value={plan.andamiaje.nivel2PracticaGuiada}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    andamiaje: {
-                      ...p.andamiaje,
-                      nivel2PracticaGuiada: e.target.value,
-                    },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Nivel 3 · Autonomía gradual (Tú haces)
-              </label>
-              <textarea
-                rows={3}
-                value={plan.andamiaje.nivel3PracticaIndependiente}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    andamiaje: {
-                      ...p.andamiaje,
-                      nivel3PracticaIndependiente: e.target.value,
-                    },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Andamiaje de apoyo adicional (Estudiantes que requieren refuerzo)
-              </label>
-              <textarea
-                rows={2}
-                value={plan.andamiaje.diferenciacionApoyo}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    andamiaje: {
-                      ...p.andamiaje,
-                      diferenciacionApoyo: e.target.value,
-                    },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Extensión / Reto (Estudiantes que avanzan con rapidez)
-              </label>
-              <textarea
-                rows={2}
-                value={plan.andamiaje.diferenciacionReto}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    andamiaje: {
-                      ...p.andamiaje,
-                      diferenciacionReto: e.target.value,
-                    },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Indicadores y Evaluación */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        {/* 4. Indicadores y Evaluación */}
+        <section id="sec-evaluacion" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <h2 className="text-base font-bold text-slate-900">
-            5. Indicadores de Logro y Evaluación (Diagnóstica, Formativa y Sumativa)
+            4. Indicadores de Logro y Evaluación (Diagnóstica, Formativa y Sumativa)
           </h2>
 
           <div>
@@ -1190,12 +1218,12 @@ export function PlanEditor({
           </div>
         </section>
 
-        {/* 6. Adecuaciones Curriculares NEE (Decreto N.º 1) */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        {/* 5. Adecuaciones Curriculares NEE (Decreto N.º 1) */}
+        <section id="sec-nee" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                6. Adecuaciones Curriculares e Inclusión (Decreto Ejecutivo N.º 1 de 2000)
+                5. Adecuaciones Curriculares e Inclusión (Decreto Ejecutivo N.º 1 de 2000)
               </h2>
               <p className="text-xs text-slate-500">
                 Registro obligatorio cuando el grupo cuenta con estudiantes con Necesidades Educativas Especiales (NEE).
@@ -1295,22 +1323,22 @@ export function PlanEditor({
           )}
         </section>
 
-        {/* 7. Desglose Semanal (Inicio, Desarrollo, Cierre + Andamiaje / Indagación + Tiempo) */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        {/* 6. Desglose Semanal (Inicio, Desarrollo, Cierre + Indagación + Tiempo) */}
+        <section id="sec-secuencia" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                7. Secuencia Didáctica Semanal y Manejo del Tiempo
+                6. Secuencia Didáctica Semanal y Manejo del Tiempo
               </h2>
               <p className="text-xs text-slate-500">
-                Elige entre andamiaje progresivo o el ciclo de indagación guiada ECBI (MEDUCA / SENACYT), ajustando minutos por momento y evidencias.
+                Ritmo real aplicado: {getDescripcionRitmoSemanal(plan.asignaturaId, plan.horasSemanales, plan.duracionSesionMin)}.
               </p>
             </div>
             <div className="no-print flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
-                {(['Andamiaje progresivo', 'Indagación guiada (ECBI)'] as EnfoqueMetodologico[]).map(
+                {(['Secuencia didáctica MEDUCA', 'Indagación guiada (ECBI)'] as EnfoqueMetodologico[]).map(
                   (modo) => {
-                    const active = (plan.metodologia || 'Andamiaje progresivo') === modo;
+                    const active = (plan.metodologia || 'Secuencia didáctica MEDUCA') === modo;
                     return (
                       <button
                         key={modo}
@@ -1338,11 +1366,15 @@ export function PlanEditor({
               </div>
               <button
                 type="button"
-                onClick={generarSecuenciaAndamiada3Semanas}
+                onClick={generarSecuencia3Semanas}
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-blue-700 border border-blue-200 bg-white rounded-lg hover:bg-blue-50 whitespace-nowrap shrink-0"
               >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Generar andamiaje (3 sem.)</span>
+                <CalendarRange className="w-3.5 h-3.5" />
+                <span>
+                  {semanasRealesGrado1Count
+                    ? `Restaurar secuencia real (${semanasRealesGrado1Count} sem.)`
+                    : 'Generar secuencia (3 sem.)'}
+                </span>
               </button>
               <button
                 type="button"
@@ -1360,6 +1392,16 @@ export function PlanEditor({
                 <Plus className="w-3.5 h-3.5" />
                 <span>Añadir semana</span>
               </button>
+              {hayDesajusteTiempo && (
+                <button
+                  type="button"
+                  onClick={() => ajustarTodasLasSemanas(plan.duracionSesionMin)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-amber-800 border border-amber-200 bg-amber-50 rounded-lg hover:bg-amber-100 whitespace-nowrap shrink-0"
+                >
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>Ajustar semanas a {plan.duracionSesionMin} min</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -1496,21 +1538,6 @@ export function PlanEditor({
                         placeholder="Ej. 9 al 13 de marzo"
                         className="px-2.5 py-1 text-xs border border-slate-200 rounded-md bg-white w-48"
                       />
-                      <select
-                        value={sem.faseAndamiaje || FASES_ANDAMIAJE[0]}
-                        onChange={(e) =>
-                          actualizarSemana(idx, {
-                            faseAndamiaje: e.target.value as NivelAndamiaje,
-                          })
-                        }
-                        className="px-2.5 py-1 text-xs font-medium border border-slate-200 rounded-md bg-white text-blue-800"
-                      >
-                        {FASES_ANDAMIAJE.map((fase) => (
-                          <option key={fase} value={fase}>
-                            {fase}
-                          </option>
-                        ))}
-                      </select>
                       {plan.metodologia === 'Indagación guiada (ECBI)' && (
                         <select
                           aria-label="Fase de indagación ECBI"
@@ -1692,23 +1719,6 @@ export function PlanEditor({
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Apoyos del andamiaje (Visuales, manipulativos o retiro gradual de guías)
-                    </label>
-                    <input
-                      type="text"
-                      value={sem.apoyosVisualesConcretos || ''}
-                      onChange={(e) =>
-                        actualizarSemana(idx, {
-                          apoyosVisualesConcretos: e.target.value,
-                        })
-                      }
-                      placeholder="Ej. Tarjetas silábicas con código de color, trabajo en parejas..."
-                      className="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg bg-white"
-                    />
-                  </div>
-
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -1797,10 +1807,10 @@ export function PlanEditor({
           </div>
         </section>
 
-        {/* 8. Observaciones y firmas */}
-        <section className="space-y-4 border-t border-slate-200 pt-6">
+        {/* 7. Observaciones y firmas */}
+        <section id="sec-firmas" className="scroll-mt-24 space-y-4 border-t border-slate-200 pt-6">
           <h2 className="text-base font-bold text-slate-900">
-            8. Observaciones del Docente y Validación Institucional
+            7. Observaciones del Docente y Validación Institucional
           </h2>
           <textarea
             rows={2}
