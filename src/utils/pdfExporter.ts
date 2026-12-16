@@ -24,6 +24,9 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     0
   );
 
+  const esTrimestral = (plan.tipo || 'trimestral') === 'trimestral';
+  const semNum = plan.numeroSemanaTrimestre || plan.semanas[0]?.semana || 1;
+
   // Encabezado Institucional Oficial MEDUCA
   doc.setFillColor(30, 64, 175);
   doc.rect(14, 10, pageWidth - 28, 16, 'F');
@@ -35,10 +38,9 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
   });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  const subtitulo =
-    plan.tipo === 'trimestral'
-      ? 'PLANIFICACIÓN DIDÁCTICA TRIMESTRAL Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL'
-      : 'PLANIFICACIÓN DIDÁCTICA SEMANAL Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL';
+  const subtitulo = esTrimestral
+    ? 'PLANIFICACIÓN DIDÁCTICA TRIMESTRAL Y MANEJO DEL TIEMPO · EDUCACIÓN BÁSICA GENERAL'
+    : `PLANIFICACIÓN DIDÁCTICA SEMANAL DE AULA · SEMANA ${semNum} · EDUCACIÓN BÁSICA GENERAL`;
   doc.text(subtitulo, pageWidth / 2, 22, { align: 'center' });
 
   doc.setTextColor(15, 23, 42);
@@ -64,7 +66,9 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
       ],
       [
         `Área del Programa: ${plan.area}`,
-        `Código: ${plan.codigo} · Tiempo: ${plan.semanas.length} sem. (${totalSesiones} sesiones)`,
+        esTrimestral
+          ? `Código: ${plan.codigo} · Alcance: Trimestral (${plan.semanas.length} sem., ${totalSesiones} ses.)`
+          : `Código: ${plan.codigo} · Semana N.º ${semNum} (${totalSesiones} ses.)`,
         `Fechas: ${plan.fechaInicio || 'Por definir'} al ${plan.fechaFin || 'Por definir'}`,
         `Correlación: ${plan.correlacionAsignaturas || 'Transversal con Español y Valores'}`,
       ],
@@ -73,9 +77,49 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
 
   const afterGeneralY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
 
-  // Tabla 2: Objetivo, Competencias, DFA y Ejes Transversales
+  const renderSecuenciaTabla = (startY: number): number => {
+    autoTable(doc, {
+      startY,
+      theme: 'grid',
+      styles: { fontSize: 7.7, cellPadding: 2.3, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+      headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
+      head: [['Semana y Tiempo', 'Inicio', 'Desarrollo', 'Cierre', 'Recursos y Evidencia MEDUCA']],
+      body: plan.semanas.map((s) => {
+        const mIni = s.minutosInicio ?? 10;
+        const mDes = s.minutosDesarrollo ?? 25;
+        const mCie = s.minutosCierre ?? 10;
+        const ses = s.sesionesSemana || plan.horasSemanales;
+        const faseExtra =
+          plan.metodologia === 'Indagación guiada (ECBI)' && s.faseIndagacion
+            ? `\n[${s.faseIndagacion}]`
+            : '';
+        return [
+          `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')${faseExtra}`,
+          s.inicio || '—',
+          s.desarrollo || '—',
+          s.cierre || '—',
+          `Recursos: ${s.recursos || '—'}\nEvidencia (${s.tipoEvidencia || 'Desempeño'}): ${s.evidencia || '—'}\nCriterio: ${s.criterio || '—'} (${s.instrumento || '—'})`,
+        ];
+      }),
+      columnStyles: {
+        0: { cellWidth: 32 },
+        1: { cellWidth: 46 },
+        2: { cellWidth: 64 },
+        3: { cellWidth: 44 },
+        4: { cellWidth: 'auto' },
+      },
+    });
+    return (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  };
+
+  let cursorY = afterGeneralY;
+  if (!esTrimestral) {
+    cursorY = renderSecuenciaTabla(cursorY);
+  }
+
+  // Tabla: Objetivo, Competencias, DFA y Ejes Transversales
   autoTable(doc, {
-    startY: afterGeneralY,
+    startY: cursorY,
     theme: 'grid',
     styles: { fontSize: 8, cellPadding: 2.5, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
     headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
@@ -98,7 +142,7 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
 
   const afterObjY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
 
-  // Tabla 3: Tres Saberes
+  // Tabla: Tres Saberes
   autoTable(doc, {
     startY: afterObjY,
     theme: 'grid',
@@ -133,7 +177,7 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     nextTableY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
   }
 
-  // Tabla 5: Indicadores, Evaluación y NEE
+  // Tabla: Indicadores, Evaluación y NEE
   autoTable(doc, {
     startY: nextTableY,
     theme: 'grid',
@@ -151,42 +195,12 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     ],
   });
 
-  const afterEvalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
-
-  // Tabla 5: Secuencia Didáctica Semanal con Manejo del Tiempo
-  autoTable(doc, {
-    startY: afterEvalY,
-    theme: 'grid',
-    styles: { fontSize: 7.7, cellPadding: 2.3, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-    headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
-    head: [['Semana y Tiempo', 'Inicio', 'Desarrollo', 'Cierre', 'Recursos y Evidencia MEDUCA']],
-    body: plan.semanas.map((s) => {
-      const mIni = s.minutosInicio ?? 10;
-      const mDes = s.minutosDesarrollo ?? 25;
-      const mCie = s.minutosCierre ?? 10;
-      const ses = s.sesionesSemana || plan.horasSemanales;
-      const faseExtra =
-        plan.metodologia === 'Indagación guiada (ECBI)' && s.faseIndagacion
-          ? `\n[${s.faseIndagacion}]`
-          : '';
-      return [
-        `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')${faseExtra}`,
-        s.inicio || '—',
-        s.desarrollo || '—',
-        s.cierre || '—',
-        `Recursos: ${s.recursos || '—'}\nEvidencia (${s.tipoEvidencia || 'Desempeño'}): ${s.evidencia || '—'}\nCriterio: ${s.criterio || '—'} (${s.instrumento || '—'})`,
-      ];
-    }),
-    columnStyles: {
-      0: { cellWidth: 32 },
-      1: { cellWidth: 46 },
-      2: { cellWidth: 64 },
-      3: { cellWidth: 44 },
-      4: { cellWidth: 'auto' },
-    },
-  });
-
-  let finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 5;
+  let finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  if (esTrimestral) {
+    finalY = renderSecuenciaTabla(finalY) + 1;
+  } else {
+    finalY += 1;
+  }
   const pageHeight = doc.internal.pageSize.getHeight();
 
   if (plan.bibliografia && plan.bibliografia.trim()) {
@@ -243,7 +257,10 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
   });
 
   const safeName = plan.asignaturaNombre.replace(/[^a-zA-Z0-9]/g, '_');
-  doc.save(`MEDUCA_${plan.grado || 1}Grado_${safeName}_T${plan.trimestre}_${plan.codigo}.pdf`);
+  const fileName = esTrimestral
+    ? `MEDUCA_Trimestral_${plan.grado || 1}Grado_${safeName}_T${plan.trimestre}_${plan.codigo}.pdf`
+    : `MEDUCA_Semanal_${plan.grado || 1}Grado_${safeName}_T${plan.trimestre}_S${semNum}_${plan.codigo}.pdf`;
+  doc.save(fileName);
 }
 
 export function exportarHorarioPDF(

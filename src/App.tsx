@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Menu, X } from 'lucide-react';
+import {
+  BookOpen,
+  Building2,
+  CalendarDays,
+  CalendarRange,
+  CheckCircle2,
+  ClipboardList,
+  Clock,
+  Menu,
+  Plus,
+  X,
+} from 'lucide-react';
 import {
   ASIGNATURAS_MEDUCA,
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
@@ -19,6 +30,7 @@ import {
   PlanificacionGuardada,
   ProyectoInterdisciplinario,
   SubjectId,
+  TipoPlanificacion,
   Trimestre,
 } from './types/meduca';
 import {
@@ -46,15 +58,16 @@ import { CentroProfileView } from './components/CentroProfileView';
 
 type VistaActiva =
   | 'catalogo'
-  | 'editor'
-  | 'guardadas'
+  | 'trimestral'
+  | 'semanal'
   | 'cobertura'
   | 'instrumentos'
   | 'centro';
 
 function crearPlanDesdeObjetivo(
   obj: ObjetivoCurricular,
-  perfil: PerfilCentro
+  perfil: PerfilCentro,
+  tipo: TipoPlanificacion = 'trimestral'
 ): PlanificacionGuardada {
   const asigInfo = ASIGNATURAS_MEDUCA.find((a) => a.id === obj.asignaturaId);
   const horas = getHorasAsignatura(asigInfo, obj.grado);
@@ -66,8 +79,32 @@ function crearPlanDesdeObjetivo(
       : null;
   const now = new Date().toISOString();
 
+  const semanaFallback = {
+    id: `sem-${Date.now()}-1`,
+    semana: 1,
+    fechaRango: '',
+    sesionesSemana: horas,
+    minutosInicio: ritmo.inicio,
+    minutosDesarrollo: ritmo.desarrollo,
+    minutosCierre: ritmo.cierre,
+    inicio: obj.semanaSugerida.inicio,
+    desarrollo: obj.semanaSugerida.desarrollo,
+    cierre: obj.semanaSugerida.cierre,
+    recursos: obj.recursosSugeridos.join(', '),
+    evidencia: obj.semanaSugerida.evidencia,
+    tipoEvidencia: 'Desempeño' as const,
+    criterio: obj.semanaSugerida.criterio,
+    instrumento: obj.semanaSugerida.instrumento,
+  };
+
+  const semanasIniciales =
+    tipo === 'semanal'
+      ? [semanasGrado1 ? { ...semanasGrado1[0], id: `sem-${Date.now()}-1` } : semanaFallback]
+      : semanasGrado1 || [semanaFallback];
+
   return {
-    tipo: 'trimestral',
+    tipo,
+    numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
     grado: obj.grado,
     objetivoId: obj.id,
     codigo: obj.codigo,
@@ -99,25 +136,7 @@ function crearPlanDesdeObjetivo(
       tipo: 'Acceso',
       descripcion: '',
     },
-    semanas: semanasGrado1 || [
-      {
-        id: `sem-${Date.now()}-1`,
-        semana: 1,
-        fechaRango: '',
-        sesionesSemana: horas,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        inicio: obj.semanaSugerida.inicio,
-        desarrollo: obj.semanaSugerida.desarrollo,
-        cierre: obj.semanaSugerida.cierre,
-        recursos: obj.recursosSugeridos.join(', '),
-        evidencia: obj.semanaSugerida.evidencia,
-        tipoEvidencia: 'Desempeño',
-        criterio: obj.semanaSugerida.criterio,
-        instrumento: obj.semanaSugerida.instrumento,
-      },
-    ],
+    semanas: semanasIniciales,
     observacionesDocente: '',
     perfilSnapshot: { ...perfil },
     estado: 'Borrador',
@@ -178,7 +197,8 @@ function crearInstrumentoBase(
 
 function crearPlanDesdeProyecto(
   proy: ProyectoInterdisciplinario,
-  perfil: PerfilCentro
+  perfil: PerfilCentro,
+  tipo: TipoPlanificacion = 'trimestral'
 ): PlanificacionGuardada {
   const asigInfo = ASIGNATURAS_MEDUCA.find((a) => a.id === proy.asignaturaPrincipalId);
   const horas = getHorasAsignatura(asigInfo, proy.grado);
@@ -189,8 +209,30 @@ function crearPlanDesdeProyecto(
   const minCie = ritmo.cierre;
   const now = new Date().toISOString();
 
+  const etapasMapeadas = proy.etapas.map((et, idx) => ({
+    id: `sem-proy-${Date.now()}-${idx + 1}`,
+    semana: et.semana,
+    fechaRango: et.fase,
+    sesionesSemana: horas,
+    minutosInicio: minInit,
+    minutosDesarrollo: minDes,
+    minutosCierre: minCie,
+    inicio: et.inicio,
+    desarrollo: et.desarrollo,
+    cierre: et.cierre,
+    recursos: proy.recursosSugeridos.join(', '),
+    evidencia: et.evidencia,
+    tipoEvidencia: (idx === proy.etapas.length - 1 ? 'Producto' : 'Desempeño') as
+      | 'Producto'
+      | 'Desempeño',
+    criterio:
+      proy.criteriosEvaluacion[Math.min(idx, proy.criteriosEvaluacion.length - 1)] || '',
+    instrumento: et.instrumento,
+  }));
+
   return {
-    tipo: 'trimestral',
+    tipo,
+    numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
     esProyectoInterdisciplinario: true,
     grado: proy.grado,
     objetivoId: proy.id,
@@ -227,30 +269,15 @@ function crearPlanDesdeProyecto(
       diagnostica: proy.etapas[0]?.inicio || 'Exploración inicial de saberes previos.',
       formativa: proy.etapas[1]?.evidencia || 'Seguimiento formativo del avance por equipos.',
       sumativa: proy.productoFinal,
-      instrumentoSumativo: proy.etapas[proy.etapas.length - 1]?.instrumento || 'Rúbrica analítica',
+      instrumentoSumativo:
+        proy.etapas[proy.etapas.length - 1]?.instrumento || 'Rúbrica analítica',
     },
     adecuacionNEE: {
       aplica: false,
       tipo: 'Acceso',
       descripcion: '',
     },
-    semanas: proy.etapas.map((et, idx) => ({
-      id: `sem-proy-${Date.now()}-${idx + 1}`,
-      semana: et.semana,
-      fechaRango: et.fase,
-      sesionesSemana: horas,
-      minutosInicio: minInit,
-      minutosDesarrollo: minDes,
-      minutosCierre: minCie,
-      inicio: et.inicio,
-      desarrollo: et.desarrollo,
-      cierre: et.cierre,
-      recursos: proy.recursosSugeridos.join(', '),
-      evidencia: et.evidencia,
-      tipoEvidencia: idx === proy.etapas.length - 1 ? 'Producto' : 'Desempeño',
-      criterio: proy.criteriosEvaluacion[Math.min(idx, proy.criteriosEvaluacion.length - 1)] || '',
-      instrumento: et.instrumento,
-    })),
+    semanas: tipo === 'semanal' ? [etapasMapeadas[0]] : etapasMapeadas,
     observacionesDocente: `Producto final integrador: ${proy.productoFinal}`,
     perfilSnapshot: { ...perfil },
     estado: 'Borrador',
@@ -325,18 +352,91 @@ export default function App() {
       });
   }, []);
 
-  const handleSeleccionarObjetivo = (obj: ObjetivoCurricular) => {
-    const borrador = crearPlanDesdeObjetivo(obj, perfil);
-    setPlanEnEdicion(borrador);
-    setVista('editor');
+  const irAVista = (target: VistaActiva, limpiarEdicion = true) => {
+    if (limpiarEdicion) {
+      setPlanEnEdicion(null);
+    }
+    setVista(target);
+    setMenuMovilAbierto(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSeleccionarProyecto = (proy: ProyectoInterdisciplinario) => {
-    const borrador = crearPlanDesdeProyecto(proy, perfil);
+  const handleSeleccionarObjetivo = (
+    obj: ObjetivoCurricular,
+    tipo: TipoPlanificacion
+  ) => {
+    const borrador = crearPlanDesdeObjetivo(obj, perfil, tipo);
     setPlanEnEdicion(borrador);
-    setVista('editor');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    irAVista(tipo === 'semanal' ? 'semanal' : 'trimestral', false);
+  };
+
+  const handleSeleccionarProyecto = (
+    proy: ProyectoInterdisciplinario,
+    tipo: TipoPlanificacion
+  ) => {
+    const borrador = crearPlanDesdeProyecto(proy, perfil, tipo);
+    setPlanEnEdicion(borrador);
+    irAVista(tipo === 'semanal' ? 'semanal' : 'trimestral', false);
+  };
+
+  const handleDerivarSemanalDesdeTrimestral = (
+    planTrimestral: PlanificacionGuardada,
+    semanaIdx = 0
+  ) => {
+    const semOrigen = planTrimestral.semanas[semanaIdx] || planTrimestral.semanas[0];
+    const now = new Date().toISOString();
+    const numSemana = semOrigen?.semana || semanaIdx + 1;
+    const derivado: PlanificacionGuardada = {
+      ...planTrimestral,
+      id: undefined,
+      tipo: 'semanal',
+      planTrimestralId: planTrimestral.id,
+      numeroSemanaTrimestre: numSemana,
+      competencias: [...planTrimestral.competencias],
+      dfa: [...planTrimestral.dfa],
+      contenidos: { ...planTrimestral.contenidos },
+      indicadores: [...planTrimestral.indicadores],
+      ejesTransversales: [...planTrimestral.ejesTransversales],
+      evaluacion: { ...planTrimestral.evaluacion },
+      adecuacionNEE: { ...planTrimestral.adecuacionNEE },
+      rutaIndagacion: planTrimestral.rutaIndagacion
+        ? { ...planTrimestral.rutaIndagacion }
+        : undefined,
+      semanas: semOrigen
+        ? [
+            {
+              ...semOrigen,
+              id: `sem-der-${Date.now()}`,
+              semana: numSemana,
+            },
+          ]
+        : [
+            {
+              id: `sem-der-${Date.now()}`,
+              semana: 1,
+              fechaRango: '',
+              sesionesSemana: planTrimestral.horasSemanales,
+              minutosInicio: 10,
+              minutosDesarrollo: Math.max(15, (planTrimestral.duracionSesionMin || 45) - 20),
+              minutosCierre: 10,
+              inicio: '',
+              desarrollo: '',
+              cierre: '',
+              recursos: '',
+              evidencia: '',
+              tipoEvidencia: 'Desempeño',
+              criterio: planTrimestral.indicadores[0] || '',
+              instrumento: planTrimestral.evaluacion.instrumentoSumativo || 'Lista de cotejo',
+            },
+          ],
+      estado: 'Borrador',
+      creadoEn: now,
+      actualizadoEn: now,
+    };
+
+    setPlanEnEdicion(derivado);
+    irAVista('semanal', false);
+    notificar(`Planning semanal (Semana ${numSemana}) derivado del trimestral.`);
   };
 
   const handleExportarProyectoPDF = (proy: ProyectoInterdisciplinario) => {
@@ -466,213 +566,378 @@ export default function App() {
     }
   };
 
-  const navItems: { id: VistaActiva; label: string }[] = [
-    { id: 'catalogo', label: 'Planificar' },
-    { id: 'guardadas', label: 'Mis Planes' },
-    { id: 'cobertura', label: 'Tiempo y Cobertura' },
-    { id: 'instrumentos', label: 'Instrumentos' },
-    { id: 'centro', label: 'Datos Centro' },
+  const planesTrimestrales = planes.filter(
+    (p) => (p.tipo || 'trimestral') === 'trimestral'
+  );
+  const planesSemanales = planes.filter((p) => p.tipo === 'semanal');
+
+  const navGrupos: {
+    titulo: string;
+    items: {
+      id: VistaActiva;
+      label: string;
+      icon: typeof BookOpen;
+      count?: number;
+    }[];
+  }[] = [
+    {
+      titulo: 'Planificación',
+      items: [
+        { id: 'catalogo', label: 'Banco Curricular', icon: BookOpen },
+        {
+          id: 'trimestral',
+          label: 'Planning Trimestral',
+          icon: CalendarRange,
+          count: planesTrimestrales.length,
+        },
+        {
+          id: 'semanal',
+          label: 'Planning Semanal',
+          icon: CalendarDays,
+          count: planesSemanales.length,
+        },
+      ],
+    },
+    {
+      titulo: 'Gestión y Centro',
+      items: [
+        { id: 'cobertura', label: 'Tiempo y Cobertura', icon: Clock },
+        {
+          id: 'instrumentos',
+          label: 'Instrumentos',
+          icon: ClipboardList,
+          count: instrumentos.length,
+        },
+        { id: 'centro', label: 'Datos del Centro', icon: Building2 },
+      ],
+    },
   ];
 
-  const irAVista = (target: VistaActiva) => {
-    setVista(target);
-    setMenuMovilAbierto(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const vistaTitulos: Record<VistaActiva, string> = {
+    catalogo: 'Banco Curricular MEDUCA',
+    trimestral: 'Planning Trimestral',
+    semanal: 'Planning Semanal',
+    cobertura: 'Tiempo y Cobertura',
+    instrumentos: 'Instrumentos de Evaluación',
+    centro: 'Datos del Centro',
   };
 
-  return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Barra superior: contrato estricto de 3 zonas en una fila */}
-      <header className="no-print bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div className="max-w-[1200px] mx-auto px-6 py-3.5 flex items-center justify-between gap-8">
-          {/* Zona 1: Wordmark simple */}
+  const editandoTrimestral =
+    vista === 'trimestral' &&
+    planEnEdicion !== null &&
+    (planEnEdicion.tipo || 'trimestral') === 'trimestral';
+
+  const editandoSemanal =
+    vista === 'semanal' &&
+    planEnEdicion !== null &&
+    planEnEdicion.tipo === 'semanal';
+
+  const renderSidebarContenido = (esMovil = false) => (
+    <div className="flex flex-col h-full">
+      <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => irAVista('catalogo')}
+          className="text-left"
+        >
+          <span className="block text-base font-bold tracking-tight text-slate-900 font-display">
+            Planificador MEDUCA
+          </span>
+          <span className="block text-[11px] text-slate-500 mt-0.5">
+            Primaria · 1.º a 6.º Grado
+          </span>
+        </button>
+        {esMovil && (
           <button
             type="button"
-            onClick={() => irAVista('catalogo')}
-            className="text-lg font-bold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0 text-left"
+            onClick={() => setMenuMovilAbierto(false)}
+            aria-label="Cerrar menú"
+            className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg border border-slate-200"
           >
-            Planificador MEDUCA
+            <X className="w-4 h-4" />
           </button>
+        )}
+      </div>
 
-          {/* Zona 2: Enlaces de navegación de una línea */}
-          <nav
-            aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
-          >
-            {navItems.map((item) => {
-              const active =
-                vista === item.id ||
-                (vista === 'editor' && item.id === 'catalogo');
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => irAVista(item.id)}
-                  className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${
-                    active
-                      ? 'text-blue-700 border-blue-700 font-semibold'
-                      : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Zona 3: Una acción principal + menú móvil */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => irAVista('catalogo')}
-              className="hidden sm:inline-flex px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              Nueva Planificación
-            </button>
-            <button
-              type="button"
-              onClick={() => setMenuMovilAbierto((v) => !v)}
-              aria-label="Abrir menú de navegación"
-              className="md:hidden p-2 text-slate-700 border border-slate-200 rounded-lg"
-            >
-              {menuMovilAbierto ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </button>
+      <nav
+        aria-label="Menú principal"
+        className="flex-1 overflow-y-auto px-3 py-4 space-y-6"
+      >
+        {navGrupos.map((grupo) => (
+          <div key={grupo.titulo}>
+            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              {grupo.titulo}
+            </p>
+            <div className="space-y-1">
+              {grupo.items.map((item) => {
+                const Icon = item.icon;
+                const active = vista === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => irAVista(item.id)}
+                    className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${
+                      active
+                        ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border border-transparent'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          active ? 'text-blue-700' : 'text-slate-400'
+                        }`}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {typeof item.count === 'number' && (
+                      <span
+                        className={`text-xs font-mono tabular-nums shrink-0 ${
+                          active ? 'text-blue-700' : 'text-slate-400'
+                        }`}
+                      >
+                        {item.count}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ))}
+      </nav>
 
-        {/* Menú desplegable móvil */}
-        {menuMovilAbierto && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-6 py-3 space-y-1">
-            {navItems.map((item) => (
+      <div className="p-4 border-t border-slate-200 bg-slate-50/70">
+        <p className="text-xs font-semibold text-slate-800 truncate">
+          {perfil.docente || 'Docente Titular'}
+        </p>
+        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+          {perfil.centroEducativo}
+        </p>
+        <p className="text-[11px] font-mono tabular-nums text-slate-500 mt-1">
+          {perfil.grado || `${gradoActivo}.º Grado`} · {perfil.jornada || 'Matutina'}
+        </p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+      {/* Menú lateral fijo en escritorio */}
+      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
+        {renderSidebarContenido(false)}
+      </aside>
+
+      {/* Menú lateral deslizable en móvil */}
+      {menuMovilAbierto && (
+        <div className="no-print lg:hidden fixed inset-0 z-40 flex">
+          <div
+            onClick={() => setMenuMovilAbierto(false)}
+            className="fixed inset-0 bg-slate-900/40"
+            aria-hidden="true"
+          />
+          <aside className="relative z-50 w-64 max-w-[82vw] bg-white h-full border-r border-slate-200 flex flex-col">
+            {renderSidebarContenido(true)}
+          </aside>
+        </div>
+      )}
+
+      {/* Columna principal */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Cabecera limpia de espacio de trabajo */}
+        <header className="no-print bg-white border-b border-slate-200 sticky top-0 z-20">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
               <button
-                key={item.id}
                 type="button"
-                onClick={() => irAVista(item.id)}
-                className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-                  vista === item.id
-                    ? 'bg-blue-50 text-blue-700 font-semibold'
-                    : 'text-slate-700 hover:bg-slate-50'
-                }`}
+                onClick={() => setMenuMovilAbierto(true)}
+                aria-label="Abrir menú lateral"
+                className="lg:hidden p-2 text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 shrink-0"
               >
-                {item.label}
+                <Menu className="w-4 h-4" />
               </button>
-            ))}
+              <div className="flex items-center gap-2 text-sm min-w-0">
+                <span className="hidden sm:inline text-slate-400 font-medium whitespace-nowrap">
+                  Planificador MEDUCA
+                </span>
+                <span className="hidden sm:inline text-slate-300">/</span>
+                <span className="font-semibold text-slate-900 truncate">
+                  {vistaTitulos[vista]}
+                </span>
+                {(editandoTrimestral || editandoSemanal) && planEnEdicion && (
+                  <>
+                    <span className="text-slate-300">/</span>
+                    <span className="text-xs font-medium text-blue-700 truncate">
+                      {editandoSemanal
+                        ? `Semana ${planEnEdicion.numeroSemanaTrimestre || 1} · ${planEnEdicion.asignaturaNombre}`
+                        : `${planEnEdicion.asignaturaNombre} · ${planEnEdicion.grado}.º`}
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {vista !== 'catalogo' && (
+                <button
+                  type="button"
+                  onClick={() => irAVista('catalogo')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Nueva Planificación</span>
+                </button>
+              )}
+            </div>
           </div>
-        )}
-      </header>
+        </header>
 
-      {/* Contenido principal */}
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-6 py-8">
-        {vista === 'catalogo' && (
-          <CatalogBrowser
-            gradoActivo={gradoActivo}
-            asignaturaActiva={asignaturaActiva}
-            trimestreActivo={trimestreActivo}
-            onChangeGrado={setGradoActivo}
-            onChangeAsignatura={setAsignaturaActiva}
-            onChangeTrimestre={setTrimestreActivo}
-            planesGuardados={planes}
-            perfil={perfil}
-            onIrACentro={() => irAVista('centro')}
-            onSeleccionarObjetivo={handleSeleccionarObjetivo}
-            onCrearInstrumentoDesdeObjetivo={(obj) => {
-              setInstrumentoEnEdicion(crearInstrumentoBase(obj));
-              irAVista('instrumentos');
-            }}
-            onSeleccionarProyecto={handleSeleccionarProyecto}
-            onExportarProyectoPDF={handleExportarProyectoPDF}
-            onCrearInstrumentoDesdeProyecto={(proy) => {
-              setInstrumentoEnEdicion(crearInstrumentoDesdeProyecto(proy));
-              irAVista('instrumentos');
-            }}
-          />
-        )}
+        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+          {vista === 'catalogo' && (
+            <CatalogBrowser
+              gradoActivo={gradoActivo}
+              asignaturaActiva={asignaturaActiva}
+              trimestreActivo={trimestreActivo}
+              onChangeGrado={setGradoActivo}
+              onChangeAsignatura={setAsignaturaActiva}
+              onChangeTrimestre={setTrimestreActivo}
+              planesGuardados={planes}
+              perfil={perfil}
+              onIrACentro={() => irAVista('centro')}
+              onSeleccionarObjetivo={handleSeleccionarObjetivo}
+              onCrearInstrumentoDesdeObjetivo={(obj) => {
+                setInstrumentoEnEdicion(crearInstrumentoBase(obj));
+                irAVista('instrumentos');
+              }}
+              onSeleccionarProyecto={handleSeleccionarProyecto}
+              onExportarProyectoPDF={handleExportarProyectoPDF}
+              onCrearInstrumentoDesdeProyecto={(proy) => {
+                setInstrumentoEnEdicion(crearInstrumentoDesdeProyecto(proy));
+                irAVista('instrumentos');
+              }}
+            />
+          )}
 
-        {vista === 'editor' && planEnEdicion && (
-          <PlanEditor
-            key={planEnEdicion.id ?? planEnEdicion.objetivoId}
-            planInicial={planEnEdicion}
-            onGuardar={handleGuardarPlan}
-            onExportarPDF={handleExportarPlanPDF}
-            onVolver={() => irAVista('catalogo')}
-            onIrACentro={() => irAVista('centro')}
-            onCrearInstrumento={(plan) => {
-              setInstrumentoEnEdicion(crearInstrumentoBase(undefined, plan));
-              irAVista('instrumentos');
-            }}
-          />
-        )}
+          {vista === 'trimestral' &&
+            (editandoTrimestral && planEnEdicion ? (
+              <PlanEditor
+                key={`trim-${planEnEdicion.id ?? planEnEdicion.objetivoId}-${planEnEdicion.creadoEn}`}
+                planInicial={planEnEdicion}
+                onGuardar={handleGuardarPlan}
+                onExportarPDF={handleExportarPlanPDF}
+                onVolver={() => setPlanEnEdicion(null)}
+                labelVolver="Volver a Planning Trimestral"
+                onIrACentro={() => irAVista('centro', false)}
+                onCrearInstrumento={(plan) => {
+                  setInstrumentoEnEdicion(crearInstrumentoBase(undefined, plan));
+                  irAVista('instrumentos');
+                }}
+                onDerivarSemanal={handleDerivarSemanalDesdeTrimestral}
+              />
+            ) : (
+              <SavedPlansView
+                tipoPlan="trimestral"
+                planes={planes}
+                instrumentos={instrumentos}
+                perfil={perfil}
+                onAbrirPlan={(plan) => {
+                  setPlanEnEdicion(plan);
+                  irAVista('trimestral', false);
+                }}
+                onDerivarSemanal={handleDerivarSemanalDesdeTrimestral}
+                onDuplicarPlan={handleDuplicarPlan}
+                onEliminarPlan={handleEliminarPlan}
+                onExportarPDF={handleExportarPlanPDF}
+                onImportarRespaldo={handleImportarRespaldo}
+                onIrACatalogo={() => irAVista('catalogo')}
+              />
+            ))}
 
-        {vista === 'guardadas' && (
-          <SavedPlansView
-            planes={planes}
-            instrumentos={instrumentos}
-            perfil={perfil}
-            onAbrirPlan={(plan) => {
-              setPlanEnEdicion(plan);
-              irAVista('editor');
-            }}
-            onDuplicarPlan={handleDuplicarPlan}
-            onEliminarPlan={handleEliminarPlan}
-            onExportarPDF={handleExportarPlanPDF}
-            onImportarRespaldo={handleImportarRespaldo}
-            onIrACatalogo={() => irAVista('catalogo')}
-          />
-        )}
+          {vista === 'semanal' &&
+            (editandoSemanal && planEnEdicion ? (
+              <PlanEditor
+                key={`sem-${planEnEdicion.id ?? planEnEdicion.objetivoId}-${planEnEdicion.creadoEn}`}
+                planInicial={planEnEdicion}
+                onGuardar={handleGuardarPlan}
+                onExportarPDF={handleExportarPlanPDF}
+                onVolver={() => setPlanEnEdicion(null)}
+                labelVolver="Volver a Planning Semanal"
+                onIrACentro={() => irAVista('centro', false)}
+                onCrearInstrumento={(plan) => {
+                  setInstrumentoEnEdicion(crearInstrumentoBase(undefined, plan));
+                  irAVista('instrumentos');
+                }}
+              />
+            ) : (
+              <SavedPlansView
+                tipoPlan="semanal"
+                planes={planes}
+                planesTrimestralesDisponibles={planesTrimestrales}
+                instrumentos={instrumentos}
+                perfil={perfil}
+                onAbrirPlan={(plan) => {
+                  setPlanEnEdicion(plan);
+                  irAVista('semanal', false);
+                }}
+                onDerivarSemanal={handleDerivarSemanalDesdeTrimestral}
+                onDuplicarPlan={handleDuplicarPlan}
+                onEliminarPlan={handleEliminarPlan}
+                onExportarPDF={handleExportarPlanPDF}
+                onImportarRespaldo={handleImportarRespaldo}
+                onIrACatalogo={() => irAVista('catalogo')}
+              />
+            ))}
 
-        {vista === 'cobertura' && (
-          <CoverageTracker
-            gradoActivo={gradoActivo}
-            onChangeGrado={setGradoActivo}
-            planes={planes}
-            horario={horario}
-            perfil={perfil}
-            onGuardarHorario={handleGuardarHorario}
-            onAbrirFiltroCatalogo={(grado, asigId, trim) => {
-              setGradoActivo(grado);
-              setAsignaturaActiva(asigId);
-              setTrimestreActivo(trim);
-              irAVista('catalogo');
-            }}
-          />
-        )}
+          {vista === 'cobertura' && (
+            <CoverageTracker
+              gradoActivo={gradoActivo}
+              onChangeGrado={setGradoActivo}
+              planes={planes}
+              horario={horario}
+              perfil={perfil}
+              onGuardarHorario={handleGuardarHorario}
+              onAbrirFiltroCatalogo={(grado, asigId, trim) => {
+                setGradoActivo(grado);
+                setAsignaturaActiva(asigId);
+                setTrimestreActivo(trim);
+                irAVista('catalogo');
+              }}
+            />
+          )}
 
-        {vista === 'instrumentos' && (
-          <RubricBuilder
-            key={instrumentoEnEdicion.objetivoCodigo + instrumentoEnEdicion.creadoEn}
-            instrumentoInicial={instrumentoEnEdicion}
-            instrumentosGuardados={instrumentos}
-            perfil={perfil}
-            onGuardarInstrumento={handleGuardarInstrumento}
-            onEliminarInstrumento={handleEliminarInstrumento}
-          />
-        )}
+          {vista === 'instrumentos' && (
+            <RubricBuilder
+              key={instrumentoEnEdicion.objetivoCodigo + instrumentoEnEdicion.creadoEn}
+              instrumentoInicial={instrumentoEnEdicion}
+              instrumentosGuardados={instrumentos}
+              perfil={perfil}
+              onGuardarInstrumento={handleGuardarInstrumento}
+              onEliminarInstrumento={handleEliminarInstrumento}
+            />
+          )}
 
-        {vista === 'centro' && (
-          <CentroProfileView
-            perfil={perfil}
-            onGuardarPerfil={handleGuardarPerfil}
-          />
-        )}
-      </main>
+          {vista === 'centro' && (
+            <CentroProfileView
+              perfil={perfil}
+              onGuardarPerfil={handleGuardarPerfil}
+            />
+          )}
+        </main>
 
-      {/* Pie de página sobrio */}
-      <footer className="no-print border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Planificador Curricular 1.º a 6.º Grado · Educación Básica General · República de Panamá
-          </span>
-          <span>
-            {perfil.centroEducativo} · Jornada {perfil.jornada || 'Matutina'} · Regional {perfil.direccionRegional}
-          </span>
-        </div>
-      </footer>
+        <footer className="no-print border-t border-slate-200 bg-white mt-12">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              Planificador Curricular 1.º a 6.º Grado · Educación Básica General · República de Panamá
+            </span>
+            <span>
+              {perfil.centroEducativo} · Jornada {perfil.jornada || 'Matutina'} · Regional{' '}
+              {perfil.direccionRegional}
+            </span>
+          </div>
+        </footer>
+      </div>
 
-      {/* Notificación discreta */}
       {toastMsg && (
         <div
           role="status"

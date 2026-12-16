@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  CalendarDays,
+  CalendarRange,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -25,6 +27,7 @@ import {
   PlanificacionGuardada,
   ProyectoInterdisciplinario,
   SubjectId,
+  TipoPlanificacion,
   Trimestre,
 } from '../types/meduca';
 
@@ -38,9 +41,9 @@ interface CatalogBrowserProps {
   planesGuardados: PlanificacionGuardada[];
   perfil?: PerfilCentro;
   onIrACentro?: () => void;
-  onSeleccionarObjetivo: (obj: ObjetivoCurricular) => void;
+  onSeleccionarObjetivo: (obj: ObjetivoCurricular, tipo: TipoPlanificacion) => void;
   onCrearInstrumentoDesdeObjetivo: (obj: ObjetivoCurricular) => void;
-  onSeleccionarProyecto: (proy: ProyectoInterdisciplinario) => void;
+  onSeleccionarProyecto: (proy: ProyectoInterdisciplinario, tipo: TipoPlanificacion) => void;
   onExportarProyectoPDF: (proy: ProyectoInterdisciplinario) => void;
   onCrearInstrumentoDesdeProyecto: (proy: ProyectoInterdisciplinario) => void;
 }
@@ -392,14 +395,22 @@ export function CatalogBrowser({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-2">
                     <button
                       type="button"
-                      onClick={() => onSeleccionarProyecto(proy)}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                      onClick={() => onSeleccionarProyecto(proy, 'trimestral')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Planificar proyecto</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <CalendarRange className="w-3.5 h-3.5" />
+                      <span>Planning Trimestral</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSeleccionarProyecto(proy, 'semanal')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <CalendarDays className="w-3.5 h-3.5" />
+                      <span>Planning Semanal</span>
                     </button>
                     <button
                       type="button"
@@ -739,14 +750,22 @@ export function CatalogBrowser({
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
                         <button
                           type="button"
-                          onClick={() => onSeleccionarObjetivo(obj)}
-                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                          onClick={() => onSeleccionarObjetivo(obj, 'trimestral')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
                         >
-                          <span>Planificar objetivo</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <CalendarRange className="w-3.5 h-3.5" />
+                          <span>Planning Trimestral</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSeleccionarObjetivo(obj, 'semanal')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <CalendarDays className="w-3.5 h-3.5" />
+                          <span>Planning Semanal</span>
                         </button>
                         <button
                           type="button"
@@ -800,13 +819,22 @@ export function CatalogBrowser({
                         {obj.objetivo}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onSeleccionarObjetivo(obj)}
-                      className="px-3 py-1.5 text-xs font-semibold text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50 whitespace-nowrap shrink-0"
-                    >
-                      Abrir
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onSeleccionarObjetivo(obj, 'trimestral')}
+                        className="px-2.5 py-1.5 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0"
+                      >
+                        Trimestral
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onSeleccionarObjetivo(obj, 'semanal')}
+                        className="px-2.5 py-1.5 text-xs font-semibold text-blue-700 border border-blue-200 bg-blue-50 rounded-lg hover:bg-blue-100 whitespace-nowrap shrink-0"
+                      >
+                        Semanal
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

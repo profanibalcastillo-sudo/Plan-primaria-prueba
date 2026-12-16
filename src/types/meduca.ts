@@ -124,6 +124,8 @@ export interface AdecuacionNEE {
 export interface PlanificacionGuardada {
   id?: number;
   tipo: TipoPlanificacion;
+  planTrimestralId?: number;
+  numeroSemanaTrimestre?: number;
   esProyectoInterdisciplinario?: boolean;
   grado: GradoId;
   objetivoId: string;
