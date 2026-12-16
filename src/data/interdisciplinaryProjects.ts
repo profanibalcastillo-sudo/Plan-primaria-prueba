@@ -729,8 +729,8 @@ export const PROYECTOS_INTERDISCIPLINARIOS_MEDUCA: ProyectoInterdisciplinario[] 
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Uso Seguro y Creativo de Recursos Digitales',
-        aporte: 'Organización de una presentación breve (3 diapositivas o láminas digitales) con texto e imagen.',
+        area: 'Manejo de Programas',
+        aporte: 'Creación de presentación electrónica (3 diapositivas con texto breve, imagen y transiciones) para apoyar la exposición oral.',
       },
       {
         asignaturaId: 'artistica',
@@ -1319,8 +1319,8 @@ export const PROYECTOS_INTERDISCIPLINARIOS_MEDUCA: ProyectoInterdisciplinario[] 
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Ciudadanía Digital y Convivencia Tecnológica',
-        aporte: 'Verificación de fuentes confiables, respeto de derechos de autor y maquetación de boletín digital o impreso.',
+        area: 'Comunicación y Ciudadanía Digital',
+        aporte: 'Estructuración de encabezado, contenido y pie de página en un blog o boletín digital escolar con información confiable y ética.',
       },
       {
         asignaturaId: 'sociales',

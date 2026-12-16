@@ -1882,121 +1882,135 @@ export const SECUENCIAS_REALES_GRADO_1: Record<string, SemanaModeloGrado1[]> = {
   // ===========================================================================
   'tec-t1-01': [
     {
-      fechaRango: 'Sem. 1 · Partes principales de la computadora o tableta (2 sesiones)',
+      fechaRango: 'Sem. 1 · El ordenador: hardware interno y externo (2 sesiones)',
       inicio:
-        'Sesión 1: Conversación breve "¿Qué aparatos tecnológicos ven en casa o en la escuela?". Sesión 2: Adivinanza visual señalando una parte oculta del equipo.',
+        'Sesión 1: Conversación breve "¿Qué es un computador y qué partes vemos por fuera y por dentro?". Sesión 2: Repaso con lámina abierta del computador y normas de cuidado.',
       desarrollo:
-        'Sesión 1: Exploración directa de monitor/pantalla, teclado, ratón/táctil y CPU explicando de forma sencilla qué hace cada parte. Sesión 2: Armado de rompecabezas de papel y coloreado guiado rotulando las 4 partes básicas.',
+        'Sesión 1: Exploración directa de componentes externos (monitor, teclado, ratón) e internos simples (disco, memoria, placa) mediante piezas o ilustraciones grandes. Sesión 2: Armado guiado en parejas de un collage de componentes de hardware separando internos y externos.',
       cierre:
-        'Repaso coral señalando cada parte en el equipo real o lámina gigante.',
-      recursos: 'Computadora o tableta real, lámina grande, ficha rompecabezas, colores',
-      evidencia: 'Rompecabezas armado y ficha rotulada de partes del equipo.',
-      tipoEvidencia: 'Conocimiento',
-      criterio: 'Identifica y nombra monitor, teclado, ratón y CPU/tableta.',
+        'Presentación oral corta explicando para qué sirve cada componente del collage.',
+      recursos: 'Computadora o lámina abierta de hardware, recortes para collage, goma blanca',
+      evidencia: 'Collage de hardware interno y externo rotulado.',
+      tipoEvidencia: 'Producto',
+      criterio: 'Define oralmente el hardware y distingue componentes internos de externos.',
       instrumento: 'Lista de cotejo',
     },
     {
-      fechaRango: 'Sem. 2 · Cuidado del equipo y postura ergonómica (2 sesiones)',
+      fechaRango: 'Sem. 2 · Usos del ratón, teclado y navegación por el escritorio (2 sesiones)',
       inicio:
-        'Sesión 1: Revisión visual de manos limpias y secas antes de tocar cualquier equipo. Sesión 2: Juego "Postura correcta vs postura cansada" en la silla.',
+        'Sesión 1: Revisión de postura ergonómica y manos limpias antes de usar el equipo. Sesión 2: Juego lúdico identificando botones del ratón y teclas básicas.',
       desarrollo:
-        'Sesión 1: Establecimiento de 4 reglas de oro del rincón tecnológico (manos limpias, cero líquidos cerca, no golpear teclas, pedir ayuda al docente). Sesión 2: Evaluación práctica donde cada niño señala las 4 partes y adopta postura erguida frente a la mesa.',
+        'Sesión 1: Práctica paso a paso de navegación por el escritorio ejecutando selección, clic, doble clic, arrastre y soltar con el ratón. Sesión 2: Transcripción guiada de palabras y oraciones muy cortas usando el teclado y atajos elementales con trabajo colaborativo.',
       cierre:
-        'Compromiso grupal de cuidar los dispositivos escolares.',
-      recursos: 'Equipos del aula o estación modelo, tarjetas de reglas de oro',
-      evidencia: 'Identificación práctica y demostración de postura y cuidado.',
+        'Socialización en parejas verificando qué acciones realizaron en el escritorio.',
+      recursos: 'Computadoras del laboratorio o estación escolar, juegos de arrastrar y soltar',
+      evidencia: 'Práctica de clic/arrastre y texto corto transcrito con teclado.',
       tipoEvidencia: 'Desempeño',
-      criterio: 'Nombra las 4 partes básicas y aplica postura y normas de cuidado.',
+      criterio: 'Diferencia ratón y teclado y ejecuta selección, clic, arrastre y transcripción básica.',
       instrumento: 'Lista de cotejo',
+    },
+    {
+      fechaRango: 'Sem. 3 · El software y uso de software educativo (2 sesiones)',
+      inicio:
+        'Sesión 1: Video corto sobre distintos programas (software) y diálogo "¿En qué se diferencia del hardware?". Sesión 2: Recordatorio de cómo abrir y cerrar programas ordenadamente.',
+      desarrollo:
+        'Sesión 1: Exploración guiada de programas del ordenador (abriendo y cerrando aplicaciones y creando una imagen sencilla en software disponible). Sesión 2: Uso de software educativo interactivo para reforzar temas de lectura o cálculo en 1.º grado.',
+      cierre:
+        'Cierre ordenado de los programas y comentario oral sobre qué aprendieron con el software educativo.',
+      recursos: 'Video introductorio sobre software, software de dibujo y software educativo infantil',
+      evidencia: 'Imagen sencilla creada y desempeño en actividad con software educativo.',
+      tipoEvidencia: 'Desempeño',
+      criterio: 'Explica qué es software y manipula adecuadamente software educativo para aprender.',
+      instrumento: 'Guía de observación',
     },
   ],
 
   'tec-t1-02': [
     {
-      fechaRango: 'Sem. 1 · Algoritmos cotidianos en orden lógico (2 sesiones)',
+      fechaRango: 'Sem. 1 · Pensamiento lógico con seriación, clasificación y pareo (2 sesiones)',
       inicio:
-        'Sesión 1: Pregunta divertida "¿Podemos ponernos los zapatos antes que las medias? ¿Por qué no?". Sesión 2: Repaso de "primero, después, al final".',
+        'Sesión 1: Pregunta motivadora "¿Por qué debemos seguir un orden para resolver un juego o armar algo?". Sesión 2: Observación de patrones y parejas.',
       desarrollo:
-        'Sesión 1: Comprensión de qué es una secuencia de pasos (algoritmo) ordenando 4 tarjetas de rutinas diarias (lavarse las manos, sembrar una semilla). Sesión 2: Ordenamiento individual en cuaderno numerando pasos del 1 al 4.',
+        'Sesión 1: Estaciones prácticas con material concreto para seriar por tamaño/color, clasificar objetos por criterio y parear parejas lógicas. Sesión 2: Resolución en parejas de rompecabezas sencillos, dominó infantil y minicrucigramas ilustrados aplicando orden lógico.',
       cierre:
-        'Comprobación grupal leyendo los pasos en voz alta para verificar que tengan sentido.',
-      recursos: 'Tarjetas de secuencias cotidianas de 4 pasos, cuaderno',
-      evidencia: 'Secuencia de 4 pasos ordenada sin omitir el inicio.',
-      tipoEvidencia: 'Conocimiento',
-      criterio: 'Ordena lógicamente pasos cotidianos desde el inicio hasta el fin.',
+        'Diálogo grupal explicando con sus palabras qué estrategias usaron para ordenar cada juego.',
+      recursos: 'Bloques para seriar y clasificar, rompecabezas, dominó, fichas de pareo',
+      evidencia: 'Resolución ordenada de estaciones de seriación, pareo y rompecabezas.',
+      tipoEvidencia: 'Desempeño',
+      criterio: 'Explica con sus palabras el pensamiento lógico y resuelve seriaciones y pareos en orden.',
       instrumento: 'Lista de cotejo',
     },
     {
-      fechaRango: 'Sem. 2 · "El robot del aula" con comandos direccionales (2 sesiones)',
+      fechaRango: 'Sem. 2 · Juegos interactivos de laberintos y secuencias lógicas (2 sesiones)',
       inicio:
-        'Sesión 1: Dinámica "Programa a tu maestro" donde solo puede dar un paso si le dicen la dirección exacta. Sesión 2: Presentación de tarjetas de flechas (↑, ↓, →, ←).',
+        'Sesión 1: Dinámica corporal "El camino correcto" siguiendo instrucciones secuenciales sin saltarse pasos. Sesión 2: Presentación de desafíos en pantalla o tapete.',
       desarrollo:
-        'Sesión 1: Juego desconectado en parejas sobre cuadrícula dibujada en el piso: un niño es el "programador" con flechas y el otro es el "robot" que camina casilla por casilla. Sesión 2: Cambio de roles cuidando no saltar cuadros.',
+        'Sesión 1: Práctica guiada en juegos interactivos de laberintos y ordenamiento de secuencias (primero, después, al final) paso a paso. Sesión 2: Resolución de juegos interactivos combinando retos lógicos y operaciones numéricas iniciales.',
       cierre:
-        'Diálogo sobre cómo detectar si una flecha estaba al revés y corregirla juntos.',
-      recursos: 'Cuadrícula en piso (cinta o tapete 4×4), tarjetas grandes de flechas',
-      evidencia: 'Ejecución de comandos direccionales en cuadrícula de piso.',
+        'Puesta en común contando al grupo qué error encontraron y cómo lo corrigieron.',
+      recursos: 'Computadoras/tabletas con juegos interactivos de laberinto o tarjetas en cuadrícula',
+      evidencia: 'Desafíos de laberinto y secuencia lógica completados.',
       tipoEvidencia: 'Desempeño',
-      criterio: 'Da y sigue instrucciones direccionales exactas casilla por casilla.',
+      criterio: 'Aplica acciones lógicas ordenadas paso a paso en juegos interactivos.',
       instrumento: 'Guía de observación',
     },
     {
-      fechaRango: 'Sem. 3 · Rutas en cuadrícula 4×4 y detección de errores (2 sesiones)',
+      fechaRango: 'Sem. 3 · Mini proyecto STEAM de lógica y programación inicial (2 sesiones)',
       inicio:
-        'Sesión 1: Reto en tablero: llevar a un personaje de cartón hasta su fruta evitando un obstáculo. Sesión 2: Repaso de la importancia de revisar paso a paso.',
+        'Sesión 1: Planteamiento de un reto STEAM escolar sencillo (ej. guiar un personaje o clasificar residuos en secuencia lógica). Sesión 2: Repaso de normas de trabajo en equipo.',
       desarrollo:
-        'Sesión 1: Resolución guiada en papel colocando o dibujando flechas ordenadas en una cuadrícula 4×4. Sesión 2: Ficha evaluativa con dos rutas cortas (una para completar y otra con un error intencional para corregir).',
+        'Sesión 1: Diseño en equipo de la solución paso a paso usando fichas o bloques lógicos sencillos. Sesión 2: Prueba y demostración final del mini proyecto STEAM ante sus compañeros explicando la secuencia utilizada.',
       cierre:
-        'Verificación paso a paso contando las casillas recorridas.',
-      recursos: 'Fichas de cuadrícula 4×4, personaje de cartón, lápiz',
-      evidencia: 'Ficha gráfica de rutas en cuadrícula 4×4 resuelta.',
+        'Evaluación participativa destacando la colaboración y la claridad del orden lógico.',
+      recursos: 'Tarjetas de secuencia lógica, fichas de colores, materiales del mini proyecto STEAM',
+      evidencia: 'Prototipo o secuencia resuelta del mini proyecto STEAM.',
       tipoEvidencia: 'Producto',
-      criterio: 'Traza rutas con flechas en orden lógico sin saltar casillas ni chocar obstáculos.',
+      criterio: 'Demuestra dominio inicial de acciones lógicas ordenadas en un reto STEAM.',
       instrumento: 'Lista de cotejo',
     },
   ],
 
   'tec-t2-01': [
     {
-      fechaRango: 'Sem. 1 · Movimiento del cursor, clic y arrastre (2 sesiones)',
+      fechaRango: 'Sem. 1 · El procesador de texto: interfaz y botones esenciales (2 sesiones)',
       inicio:
-        'Sesión 1: Demostración lenta en pantalla o pizarra de cómo apoyar el dedo suavemente en el ratón o pantalla táctil. Sesión 2: Normas de turno por parejas.',
+        'Sesión 1: Conversación "¿Para qué sirve escribir y guardar textos en la computadora?". Sesión 2: Reconocimiento visual de los botones Abrir, Guardar y Cerrar.',
       desarrollo:
-        'Sesión 1: Práctica coordinada moviendo el cursor sobre figuras en pantalla o plantilla táctil y haciendo clic suave sin golpear. Sesión 2: Ejercicio de coloreado digital usando la herramienta de cubeta/relleno de color en formas cerradas.',
+        'Sesión 1: Exploración guiada de la interfaz del procesador de texto señalando hoja en blanco, cursor y barras principales, y escritura de un párrafo muy corto (1–2 líneas) sobre qué es el programa. Sesión 2: Experimentación guiada utilizando los botones esenciales Abrir, Guardar y Cerrar con archivos de práctica.',
       cierre:
-        'Guardado o cierre ordenado de la actividad felicitando la paciencia al turnarse.',
-      recursos: 'Computadoras/tabletas con aplicación de dibujo infantil, tapetes de ratón',
-      evidencia: 'Figura coloreada digitalmente mediante clic y selección de color.',
+        'Verificación grupal diferenciando para qué sirve cada botón esencial.',
+      recursos: 'Computadoras con procesador de texto, lámina ampliada de botones Abrir/Guardar/Cerrar',
+      evidencia: 'Párrafo corto guardado y recuperación de archivo mediante Abrir/Guardar/Cerrar.',
       tipoEvidencia: 'Desempeño',
-      criterio: 'Controla el cursor o toque táctil para seleccionar colores y rellenar.',
-      instrumento: 'Guía de observación',
+      criterio: 'Explica funciones básicas del procesador, navega su interfaz y usa Abrir, Guardar y Cerrar.',
+      instrumento: 'Lista de cotejo',
     },
     {
-      fechaRango: 'Sem. 2 · Dibujo creativo digital con formas y lápiz (2 sesiones)',
+      fechaRango: 'Sem. 2 · Herramientas básicas de formato: tamaño, tipo de letra y combinaciones (2 sesiones)',
       inicio:
-        'Sesión 1: Exploración de herramientas básicas (lápiz, borrador, círculo, cuadrado, triángulo). Sesión 2: Planificación breve de una casita o paisaje simple.',
+        'Sesión 1: Comparación en pantalla entre un texto plano y otro con distinto tamaño y tipo de letra. Sesión 2: Lectura oral de pasos para seleccionar texto.',
       desarrollo:
-        'Sesión 1: Práctica guiada trazando formas geométricas simples en el lienzo digital y corrigiendo con el borrador si es necesario. Sesión 2: Creación libre de una escena sencilla integrando al menos 3 colores.',
+        'Sesión 1: Seguimiento guiado de instrucciones para seleccionar una palabra o frase y cambiar tamaño y tipo de letra. Sesión 2: Ejercicios prácticos manipulando textos escolares con formatos combinados (título grande, cuerpo legible, estilo distinto).',
       cierre:
-        'Recorrido respetuoso admirando los dibujos en las pantallas.',
-      recursos: 'Programa de dibujo infantil (Paint / Tux Paint / aplicación escolar)',
-      evidencia: 'Dibujo digital geométrico o paisaje sencillo.',
-      tipoEvidencia: 'Producto',
-      criterio: 'Combina herramienta de formas, pincel y borrador con coordinación básica.',
+        'Comparación amigable con el compañero de al lado mostrando los cambios logrados.',
+      recursos: 'Procesador de texto, textos breves modelo de 1.º grado',
+      evidencia: 'Texto editado aplicando cambios de tamaño, tipo de letra y formatos combinados.',
+      tipoEvidencia: 'Desempeño',
+      criterio: 'Describe oralmente los pasos y aplica correctamente herramientas básicas de formato.',
       instrumento: 'Escala estimativa',
     },
     {
-      fechaRango: 'Sem. 3 · Teclado básico y escritura de su nombre (2 sesiones)',
+      fechaRango: 'Sem. 3 · Creación y compartido de nuestro primer documento sencillo (2 sesiones)',
       inicio:
-        'Sesión 1: Observación en teclado impreso grande de dónde están las vocales, los números, la barra espaciadora y Enter. Sesión 2: Búsqueda en parejas de las letras de su nombre.',
+        'Sesión 1: Elección de un tema de interés personal o cívico (ej. primera estrofa del Himno Nacional de Panamá o frase familiar). Sesión 2: Repaso de los pasos ordenados para crear, formatear y guardar.',
       desarrollo:
-        'Sesión 1: Práctica en teclado impreso o real localizando las vocales y escribiendo números del 1 al 9. Sesión 2: Actividad final escribiendo su nombre propio debajo de su dibujo digital (o completándolo en práctica guiada de teclado).',
+        'Sesión 1: Redacción cuidadosa de su primer documento sencillo en el procesador de texto aplicando tamaño y tipo de letra legible. Sesión 2: Revisión final, guardado con el botón Guardar y presentación compartida de su documento en clase.',
       cierre:
-        'Celebración de sus primeras producciones digitales firmadas.',
-      recursos: 'Teclados impresos de práctica, computadoras/tabletas',
-      evidencia: 'Dibujo digital firmado con su nombre desde el teclado.',
+        'Cierre correcto con el botón Cerrar y valoración respetuosa de los trabajos del grupo.',
+      recursos: 'Procesador de texto, texto guía (estrofa del Himno Nacional u otro tema escolar)',
+      evidencia: 'Primer documento sencillo redactado, formateado y guardado.',
       tipoEvidencia: 'Producto',
-      criterio: 'Localiza letras de su nombre, vocales y barra espaciadora con autonomía inicial.',
+      criterio: 'Aplica ordenadamente los pasos para crear, dar formato, guardar y compartir un documento sencillo.',
       instrumento: 'Escala estimativa',
     },
   ],
@@ -2079,31 +2093,31 @@ export const SECUENCIAS_REALES_GRADO_1: Record<string, SemanaModeloGrado1[]> = {
 
   'tec-t3-01': [
     {
-      fechaRango: 'Sem. 1 · Seguridad digital y semáforo con adulto (2 sesiones)',
+      fechaRango: 'Sem. 1 · Navegación segura en sitios web siguiendo instrucciones (2 sesiones)',
       inicio:
-        'Sesión 1: Conversación "¿A quién le pedimos permiso en casa antes de usar una tableta o teléfono?". Sesión 2: Presentación de tarjetas verde y roja.',
+        'Sesión 1: Conversación "¿Cómo sabemos qué páginas web son seguras para niños y cuándo debemos seguir las indicaciones del docente?". Sesión 2: Revisión de criterios de sitio seguro (candado/dirección aprobada, contenido educativo).',
       desarrollo:
-        'Sesión 1: Reglas simples de autocuidado digital para 6–7 años: siempre con permiso de mamá, papá o docente; nunca decir nombre, escuela ni enviar fotos a desconocidos. Sesión 2: Juego del "semáforo digital" clasificando situaciones (verde = seguro con adulto; rojo = cerrar y avisar de inmediato a un adulto).',
+        'Sesión 1: Visita guiada en parejas a 2 o 3 sitios web escolares entregados previamente por el docente siguiendo instrucciones concretas paso a paso. Sesión 2: Identificación práctica con tarjetas verde/roja señalando qué hace seguro a un sitio web y cuándo avisar de inmediato a un adulto.',
       cierre:
-        'Refuerzo de la confianza para avisar sin miedo si aparece un video extraño.',
-      recursos: 'Tarjetas de situaciones del semáforo digital, láminas de colores verde/rojo',
-      evidencia: 'Clasificación de situaciones en el semáforo digital.',
+        'Repaso oral nombrando dos señales claras de un sitio web seguro.',
+      recursos: 'Sitios web educativos seleccionados por el docente, tarjetas de criterios de sitio seguro',
+      evidencia: 'Registro o señalización de características de sitios seguros visitados.',
       tipoEvidencia: 'Conocimiento',
-      criterio: 'Reconoce que debe pedir permiso adulto y sabe cuándo avisar ante algo extraño.',
+      criterio: 'Identifica claramente características de un sitio seguro siguiendo instrucciones de navegación.',
       instrumento: 'Lista de cotejo',
     },
     {
-      fechaRango: 'Sem. 2 · Equilibrio saludable frente a pantallas (2 sesiones)',
+      fechaRango: 'Sem. 2 · Uso responsable del Internet, normas y consecuencias (2 sesiones)',
       inicio:
-        'Sesión 1: Cuento breve sobre un niño que pasa demasiado tiempo mirando pantalla y olvida jugar y dormir. Sesión 2: Lluvia de ideas de actividades sin pantalla.',
+        'Sesión 1: Lluvia de ideas grupal sobre qué significa ser respetuoso y responsable al usar internet. Sesión 2: Análisis de ejemplos cortos de acciones responsables frente a conductas riesgosas.',
       desarrollo:
-        'Sesión 1: Diálogo sobre cuidar los ojos, descansar temprano y equilibrar pantallas con lectura, deporte y tiempo en familia. Sesión 2: Confección de una tarjeta de compromiso familiar ilustrando 3 actividades saludables sin pantallas.',
+        'Sesión 1: Construcción guiada de una lista ilustrada con normas básicas de uso responsable de internet (pedir permiso, cuidar datos, tratar con respeto, evitar enlaces desconocidos) y sus consecuencias. Sesión 2: Navegación controlada poniendo en práctica las normas acordadas y comentando su reflexión ética.',
       cierre:
-        'Socialización de sus actividades favoritas al aire libre o en familia.',
-      recursos: 'Cuento sobre uso equilibrado de pantallas, cartulina, colores',
-      evidencia: 'Tarjeta ilustrada de compromiso de buen uso tecnológico.',
+        'Socialización de sus compromisos de uso responsable y respetuoso en clase y en casa.',
+      recursos: 'Tarjetas de normas en línea, cartulina o ficha de compromiso digital',
+      evidencia: 'Lista ilustrada de normas responsables y desempeño en navegación guiada.',
       tipoEvidencia: 'Producto',
-      criterio: 'Diferencia hábitos saludables y expresa reglas de equilibrio y supervisión adulta.',
+      criterio: 'Describe normas básicas de uso responsable del internet y consecuencias de conductas irresponsables.',
       instrumento: 'Lista de cotejo',
     },
   ],

@@ -118,15 +118,15 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     notaPlanEstudio:
       'En 1.º y 2.º grado se integra como Informática Educativa / E.C.A. (2 h); de 3.º a 6.º grado forma parte del Plan Oficial obligatorio (3 h en 3.º–4.º y 5 h en 5.º–6.º).',
     areasPrincipales: [
-      'Conocimiento Básico del Equipo',
-      'Uso Seguro y Creativo de Recursos Digitales',
+      'Conceptos Básicos de la Informática y la Computadora',
+      'Manejo de Programas',
+      'Comunicación y Ciudadanía Digital',
       'Lógica y Programación',
-      'Ciudadanía Digital y Convivencia Tecnológica',
       'Familia y Desarrollo Comunitario',
       'Agropecuaria',
       'Artes Industriales',
     ],
-    descripcion: 'Informática educativa (equipo, recursos digitales, lógica/programación, ciudadanía digital) y Tecnologías prácticas (Familia, Agropecuaria y Artes Industriales).',
+    descripcion: 'Programa oficial de Informática 2024 (conceptos básicos, manejo de programas, comunicación y ciudadanía digital, lógica y programación) y Tecnologías prácticas (Familia, Agropecuaria y Artes Industriales).',
   },
 ];
 
@@ -173,6 +173,8 @@ export const COMPETENCIAS_BASICAS: string[] = [
   'Cultural y Artística',
   'Aprender a Aprender',
   'Autonomía e Iniciativa Personal',
+  'Emprendedurismo',
+  'Socioemocional',
 ];
 
 export const EJES_TRANSVERSALES: string[] = [
@@ -220,7 +222,7 @@ export const PLANTILLAS_NEE: { label: string; tipo: 'Acceso' | 'No significativa
 ];
 
 export const BIBLIOGRAFIA_MEDUCA_DEFAULT =
-  'MEDUCA Panamá (2024). Programas de Estudio de Educación Básica General (1.º a 6.º Grado), Programas de Informática Educativa (2024) y Guías de Derechos Fundamentales de Aprendizaje (DFA) MEDUCA.';
+  'MEDUCA Panamá (2024). Programas de Estudio de Educación Básica General (1.º a 6.º Grado), Programa de Estudio de Informática — Primaria 2024 (Dirección Nacional de Currículo y Tecnología Educativa) y Guías de Derechos Fundamentales de Aprendizaje (DFA) MEDUCA.';
 
 export const PERFIL_CENTRO_DEFAULT: PerfilCentro = {
   direccionRegional: 'Panamá Centro',
