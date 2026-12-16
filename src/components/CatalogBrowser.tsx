@@ -66,6 +66,7 @@ export function CatalogBrowser({
 }: CatalogBrowserProps) {
   const [modoVista, setModoVista] = useState<'asignaturas' | 'proyectos'>('asignaturas');
   const [trimestreProyecto, setTrimestreProyecto] = useState<'todos' | Trimestre>('todos');
+  const [busquedaProyecto, setBusquedaProyecto] = useState('');
   const [busqueda, setBusqueda] = useState('');
   const [areaFiltro, setAreaFiltro] = useState<string>('todas');
   const [expandidos, setExpandidos] = useState<Record<string, boolean>>({});
@@ -135,15 +136,31 @@ export function CatalogBrowser({
   );
   const horasAsignaturaActual = getHorasAsignatura(infoAsignatura, gradoActivo);
 
-  const proyectosGrado = useMemo(
-    () =>
-      PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.filter(
-        (p) =>
-          p.grado === gradoActivo &&
-          (trimestreProyecto === 'todos' || p.trimestre === trimestreProyecto)
-      ),
-    [gradoActivo, trimestreProyecto]
+  const totalProyectosGrado = useMemo(
+    () => PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.filter((p) => p.grado === gradoActivo).length,
+    [gradoActivo]
   );
+
+  const proyectosGrado = useMemo(() => {
+    const q = busquedaProyecto.trim().toLowerCase();
+    return PROYECTOS_INTERDISCIPLINARIOS_MEDUCA.filter((p) => {
+      if (p.grado !== gradoActivo) return false;
+      if (trimestreProyecto !== 'todos' && p.trimestre !== trimestreProyecto) return false;
+      if (!q) return true;
+      return (
+        p.titulo.toLowerCase().includes(q) ||
+        p.preguntaRetadora.toLowerCase().includes(q) ||
+        p.ejeTransversal.toLowerCase().includes(q) ||
+        p.objetivoIntegrador.toLowerCase().includes(q) ||
+        p.asignaturasArticuladas.some(
+          (a) =>
+            a.asignaturaNombre.toLowerCase().includes(q) ||
+            a.area.toLowerCase().includes(q) ||
+            a.aporte.toLowerCase().includes(q)
+        )
+      );
+    });
+  }, [gradoActivo, trimestreProyecto, busquedaProyecto]);
 
   return (
     <div className="space-y-6">
@@ -154,7 +171,7 @@ export function CatalogBrowser({
               Banco Curricular · {gradoInfo.nombre} MEDUCA Panamá (2024)
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
-              Contenidos de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y 3 proyectos interdisciplinarios por grado (uno por trimestre).
+              Contenidos de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y {totalProyectosGrado} proyectos interdisciplinarios por grado (2 opciones por trimestre).
             </p>
           </div>
 
@@ -188,7 +205,7 @@ export function CatalogBrowser({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Proyectos por Trimestre (3)
+                Proyectos por Trimestre ({totalProyectosGrado})
               </button>
             </div>
 
@@ -257,45 +274,73 @@ export function CatalogBrowser({
 
       {modoVista === 'proyectos' ? (
         <section className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Proyectos Interdisciplinarios · {gradoInfo.nombre}
-              </h2>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Tres proyectos integradores por grado (I, II y III Trimestre) articulando varias asignaturas oficiales y ejes transversales MEDUCA.
-              </p>
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">
+                  Proyectos Interdisciplinarios · {gradoInfo.nombre}
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {totalProyectosGrado} proyectos integradores por grado (2 propuestas por trimestre) articulando asignaturas oficiales, Informática 2024 y ejes transversales MEDUCA.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+                {(['todos', 1, 2, 3] as const).map((t) => {
+                  const active = trimestreProyecto === t;
+                  return (
+                    <button
+                      key={String(t)}
+                      type="button"
+                      onClick={() => setTrimestreProyecto(t)}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-white text-blue-700 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {t === 'todos'
+                        ? `Todos (${totalProyectosGrado})`
+                        : t === 1
+                          ? 'I Trimestre (2)'
+                          : t === 2
+                            ? 'II Trimestre (2)'
+                            : 'III Trimestre (2)'}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
-              {(['todos', 1, 2, 3] as const).map((t) => {
-                const active = trimestreProyecto === t;
-                return (
-                  <button
-                    key={String(t)}
-                    type="button"
-                    onClick={() => setTrimestreProyecto(t)}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                      active
-                        ? 'bg-white text-blue-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {t === 'todos'
-                      ? 'Todos (3)'
-                      : t === 1
-                        ? 'I Trimestre'
-                        : t === 2
-                          ? 'II Trimestre'
-                          : 'III Trimestre'}
-                  </button>
-                );
-              })}
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={busquedaProyecto}
+                onChange={(e) => setBusquedaProyecto(e.target.value)}
+                placeholder="Buscar proyecto por tema, eje transversal o asignatura (ej. Informática, vial, Big Data, lectura)..."
+                className="w-full pl-9 pr-9 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-blue-600"
+              />
+              {busquedaProyecto && (
+                <button
+                  type="button"
+                  onClick={() => setBusquedaProyecto('')}
+                  aria-label="Limpiar búsqueda de proyectos"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           </div>
 
           <div className="space-y-4">
-            {proyectosGrado.map((proy) => {
+            {proyectosGrado.length === 0 ? (
+              <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">
+                No hay proyectos que coincidan con "{busquedaProyecto}". Limpia el filtro para ver las {totalProyectosGrado} propuestas de {gradoInfo.nombre}.
+              </div>
+            ) : (
+              proyectosGrado.map((proy) => {
               const planesExistentes = planesGuardados.filter(
                 (p) => p.objetivoId === proy.id
               );
@@ -431,7 +476,7 @@ export function CatalogBrowser({
                   </div>
                 </article>
               );
-            })}
+            }))}
           </div>
         </section>
       ) : (

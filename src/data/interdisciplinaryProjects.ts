@@ -1,6 +1,7 @@
 import { ProyectoInterdisciplinario } from '../types/meduca';
+import { PROYECTOS_INTERDISCIPLINARIOS_EXTRA } from './interdisciplinaryProjectsExtra';
 
-export const PROYECTOS_INTERDISCIPLINARIOS_MEDUCA: ProyectoInterdisciplinario[] = [
+const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
   // ============================================================================
   // 1.º GRADO (3 PROYECTOS · I, II Y III TRIMESTRE)
   // ============================================================================
@@ -1793,3 +1794,8 @@ export const PROYECTOS_INTERDISCIPLINARIOS_MEDUCA: ProyectoInterdisciplinario[] 
     ],
   },
 ];
+
+export const PROYECTOS_INTERDISCIPLINARIOS_MEDUCA: ProyectoInterdisciplinario[] = [
+  ...PROYECTOS_INTERDISCIPLINARIOS_BASE,
+  ...PROYECTOS_INTERDISCIPLINARIOS_EXTRA,
+].sort((a, b) => a.grado - b.grado || a.trimestre - b.trimestre);
