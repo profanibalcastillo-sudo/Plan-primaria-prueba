@@ -62,6 +62,10 @@ export function CoverageTracker({
 }: CoverageTrackerProps) {
   const [subvista, setSubvista] = useState<'cobertura' | 'horario'>('cobertura');
 
+  const asignaturasDelGrado = ASIGNATURAS_MEDUCA.filter(
+    (a) => getHorasAsignatura(a, gradoActivo) > 0
+  );
+
   const objetivosGrado = CURRICULUM_PRIMARIA_MEDUCA.filter(
     (o) => o.grado === gradoActivo
   );
@@ -222,7 +226,7 @@ export function CoverageTracker({
             </div>
             <div className="p-5">
               <div className="text-xs font-medium text-slate-500">
-                Carga horaria (8 materias)
+                Carga horaria ({asignaturasDelGrado.length} materias)
               </div>
               <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
                 {totalHorasSemanales} h/sem
@@ -245,7 +249,7 @@ export function CoverageTracker({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-sm">
-                  {ASIGNATURAS_MEDUCA.map((asig) => {
+                  {asignaturasDelGrado.map((asig) => {
                     const objsAsig = objetivosGrado.filter(
                       (o) => o.asignaturaId === asig.id
                     );
@@ -322,7 +326,7 @@ export function CoverageTracker({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {ASIGNATURAS_MEDUCA.map((asig) => (
+              {asignaturasDelGrado.map((asig) => (
                 <div key={asig.id} className="space-y-2 border-b border-slate-100 pb-4 last:border-b-0">
                   <div className="text-sm font-bold text-slate-900">
                     {asig.nombre}
@@ -461,7 +465,12 @@ export function CoverageTracker({
                             }
                             className="w-full px-2 py-2 text-xs border border-slate-200 rounded-md bg-white text-slate-800"
                           >
-                            {OPCIONES_BLOQUE.map((opt) => (
+                            {OPCIONES_BLOQUE.filter(
+                              (opt) =>
+                                opt !== 'tecnologia' ||
+                                gradoActivo >= 3 ||
+                                (horario.bloques[dia][slotIdx] || 'libre') === 'tecnologia'
+                            ).map((opt) => (
                               <option key={opt} value={opt}>
                                 {ETIQUETAS_BLOQUE[opt]}
                               </option>
@@ -506,7 +515,12 @@ export function CoverageTracker({
                             }
                             className="w-full px-2 py-2 text-xs border border-slate-200 rounded-md bg-white text-slate-800"
                           >
-                            {OPCIONES_BLOQUE.map((opt) => (
+                            {OPCIONES_BLOQUE.filter(
+                              (opt) =>
+                                opt !== 'tecnologia' ||
+                                gradoActivo >= 3 ||
+                                (horario.bloques[dia][slotIdx] || 'libre') === 'tecnologia'
+                            ).map((opt) => (
                               <option key={opt} value={opt}>
                                 {ETIQUETAS_BLOQUE[opt]}
                               </option>
@@ -532,7 +546,7 @@ export function CoverageTracker({
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {ASIGNATURAS_MEDUCA.map((asig) => {
+              {asignaturasDelGrado.map((asig) => {
                 const asignadas = contarBloquesAsignatura(asig.id);
                 const requeridas = getHorasAsignatura(asig, gradoActivo);
                 const coincide = asignadas === requeridas;

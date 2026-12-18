@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Save } from 'lucide-react';
-import { DIRECCIONES_REGIONALES, GRADOS_PRIMARIA } from '../data/catalogs';
+import {
+  CALENDARIO_ESCOLAR_2026,
+  DIRECCIONES_REGIONALES,
+  GRADOS_PRIMARIA,
+  ORGANIZACION_DOCENTE_2026,
+} from '../data/catalogs';
 import { GradoId, PerfilCentro, TurnoEscolar } from '../types/meduca';
 
 interface CentroProfileViewProps {
@@ -33,7 +38,7 @@ export function CentroProfileView({
           Datos Oficiales del Centro Educativo, Docente y Tiempo Escolar
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
-          Configura los datos institucionales, jornada escolar, duración de hora clase MEDUCA (40 o 45 minutos) y semanas del trimestre. Se aplican automáticamente a tus planificaciones y PDF.
+          Configura los datos institucionales, jornada escolar, duración de hora clase MEDUCA (40 o 45 minutos) y semanas del trimestre según el Calendario Escolar 2026 (Decreto Ejecutivo N.° 49). Se aplican automáticamente a tus planificaciones y PDF.
         </p>
       </div>
 
@@ -247,6 +252,31 @@ export function CentroProfileView({
               }
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
             />
+          </div>
+        </div>
+
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-slate-900">
+              Referencia Oficial MEDUCA · Calendario Escolar 2026 (Decreto Ejecutivo N.° 49)
+            </span>
+            <span className="text-slate-500">
+              Org. Docente: {ORGANIZACION_DOCENTE_2026}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            {([1, 2, 3] as const).map((t) => {
+              const cal = CALENDARIO_ESCOLAR_2026[t];
+              return (
+                <div key={t} className="bg-white border border-slate-200 rounded-md p-2.5">
+                  <div className="font-semibold text-slate-900">
+                    {cal.nombre} ({cal.semanas} sem.)
+                  </div>
+                  <div className="text-slate-600 mt-0.5">{cal.etiquetaFechas}</div>
+                  <div className="text-slate-400 mt-0.5">{cal.receso}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
 

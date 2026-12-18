@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { FileDown, Plus, Save, Trash2 } from 'lucide-react';
-import { ASIGNATURAS_MEDUCA, GRADOS_PRIMARIA } from '../data/catalogs';
+import {
+  ASIGNATURAS_MEDUCA,
+  GRADOS_PRIMARIA,
+  getHorasAsignatura,
+} from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import { PROYECTOS_INTERDISCIPLINARIOS_MEDUCA } from '../data/interdisciplinaryProjects';
 import {
@@ -215,12 +219,20 @@ export function RubricBuilder({
                 <select
                   aria-label="Grado del instrumento"
                   value={inst.grado || 1}
-                  onChange={(e) =>
-                    setInst((p) => ({
-                      ...p,
-                      grado: Number(e.target.value) as GradoId,
-                    }))
-                  }
+                  onChange={(e) => {
+                    const nuevoGrado = Number(e.target.value) as GradoId;
+                    setInst((p) => {
+                      const resetTecnologia =
+                        nuevoGrado <= 2 && p.asignaturaId === 'tecnologia';
+                      return {
+                        ...p,
+                        grado: nuevoGrado,
+                        ...(resetTecnologia
+                          ? { asignaturaId: 'espanol', asignaturaNombre: 'Español' }
+                          : {}),
+                      };
+                    });
+                  }}
                   className="w-28 px-2 py-2 text-sm border border-slate-200 rounded-lg bg-white"
                 >
                   {GRADOS_PRIMARIA.map((g) => (
@@ -243,7 +255,11 @@ export function RubricBuilder({
                   }}
                   className="flex-1 px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
                 >
-                  {ASIGNATURAS_MEDUCA.map((a) => (
+                  {ASIGNATURAS_MEDUCA.filter(
+                    (a) =>
+                      getHorasAsignatura(a, gradoActual) > 0 ||
+                      a.id === inst.asignaturaId
+                  ).map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.nombre}
                     </option>

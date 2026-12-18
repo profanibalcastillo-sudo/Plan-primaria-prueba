@@ -113,10 +113,10 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
   {
     id: 'tecnologia',
     nombre: 'Tecnologías e Informática',
-    horasSemanales: 2,
-    horasPorGrado: { 1: 2, 2: 2, 3: 3, 4: 3, 5: 5, 6: 5 },
+    horasSemanales: 3,
+    horasPorGrado: { 1: 0, 2: 0, 3: 3, 4: 3, 5: 5, 6: 5 },
     notaPlanEstudio:
-      'En 1.º y 2.º grado se integra como Informática Educativa / E.C.A. (2 h); de 3.º a 6.º grado forma parte del Plan Oficial obligatorio (3 h en 3.º–4.º y 5 h en 5.º–6.º).',
+      'Según el Plan de Estudio EBG (Decreto Ejecutivo N.° 14 de 2025), Tecnologías e Informática se imparte formalmente desde 3.º a 6.º grado (3 h en 3.º–4.º y 5 h en 5.º–6.º). En 1.º y 2.º grado sus competencias digitales se abordan de manera transversal.',
     areasPrincipales: [
       'Conceptos Básicos de la Informática y la Computadora',
       'Manejo de Programas',
@@ -126,7 +126,7 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Agropecuaria',
       'Artes Industriales',
     ],
-    descripcion: 'Programa oficial de Informática 2024 (conceptos básicos, manejo de programas, comunicación y ciudadanía digital, lógica y programación) y Tecnologías prácticas (Familia, Agropecuaria y Artes Industriales).',
+    descripcion: 'Programa oficial de Informática — Primaria 2024 integrado en la Actualización Curricular 2026 (conceptos básicos, manejo de programas, comunicación y ciudadanía digital, lógica y programación) y Tecnologías prácticas (Familia, Agropecuaria y Artes Industriales).',
   },
 ];
 
@@ -180,7 +180,9 @@ export const COMPETENCIAS_BASICAS: string[] = [
 export const EJES_TRANSVERSALES: string[] = [
   'Educación en Valores y Derechos Humanos',
   'Educación para la Salud y Nutrición',
+  'Salud Mental y Bienestar Socioemocional',
   'Educación Ambiental y Desarrollo Sostenible',
+  'Inteligencia Artificial y Ciudadanía Digital',
   'Cultura Nacional y Folklore Panameño',
   'Educación Vial y Prevención de Riesgos',
   'Inclusión y Atención a la Diversidad',
@@ -221,8 +223,66 @@ export const PLANTILLAS_NEE: { label: string; tipo: 'Acceso' | 'No significativa
   },
 ];
 
+export interface TrimestreCalendario2026 {
+  trimestre: 1 | 2 | 3;
+  nombre: string;
+  fechaInicio: string;
+  fechaFin: string;
+  etiquetaFechas: string;
+  receso: string;
+  semanas: number;
+}
+
+export const ORGANIZACION_DOCENTE_2026 =
+  '23 al 27 de febrero de 2026 (Decreto Ejecutivo N.° 49 de 2025)';
+
+export const CALENDARIO_ESCOLAR_2026: Record<1 | 2 | 3, TrimestreCalendario2026> = {
+  1: {
+    trimestre: 1,
+    nombre: 'I Trimestre 2026',
+    fechaInicio: '2026-03-02',
+    fechaFin: '2026-05-29',
+    etiquetaFechas: '2 de marzo al 29 de mayo de 2026',
+    receso: 'Receso: 1 al 5 de junio de 2026',
+    semanas: 13,
+  },
+  2: {
+    trimestre: 2,
+    nombre: 'II Trimestre 2026',
+    fechaInicio: '2026-06-08',
+    fechaFin: '2026-09-04',
+    etiquetaFechas: '8 de junio al 4 de septiembre de 2026',
+    receso: 'Receso: 7 al 11 de septiembre de 2026',
+    semanas: 13,
+  },
+  3: {
+    trimestre: 3,
+    nombre: 'III Trimestre 2026',
+    fechaInicio: '2026-09-14',
+    fechaFin: '2026-12-11',
+    etiquetaFechas: '14 de septiembre al 11 de diciembre de 2026',
+    receso: 'Balance y graduaciones: 14 al 18 de diciembre de 2026',
+    semanas: 13,
+  },
+};
+
+export function getFechasSemana2026(
+  trimestre: 1 | 2 | 3,
+  numeroSemana = 1
+): { fechaInicio: string; fechaFin: string } {
+  const cal = CALENDARIO_ESCOLAR_2026[trimestre];
+  const [y, m, d] = cal.fechaInicio.split('-').map(Number);
+  const semanaSegura = Math.max(1, Math.min(cal.semanas, Math.floor(numeroSemana) || 1));
+  const inicioMs = Date.UTC(y, m - 1, d) + (semanaSegura - 1) * 7 * 86400000;
+  const finMs = inicioMs + 4 * 86400000;
+  return {
+    fechaInicio: new Date(inicioMs).toISOString().slice(0, 10),
+    fechaFin: new Date(finMs).toISOString().slice(0, 10),
+  };
+}
+
 export const BIBLIOGRAFIA_MEDUCA_DEFAULT =
-  'MEDUCA Panamá (2024). Programas de Estudio de Educación Básica General (1.º a 6.º Grado), Programa de Estudio de Informática — Primaria 2024 (Dirección Nacional de Currículo y Tecnología Educativa) y Guías de Derechos Fundamentales de Aprendizaje (DFA) MEDUCA.';
+  'MEDUCA Panamá (2026). Actualización Curricular 2026 – Fase de Validación (Resuelto N.° 425-AL, feb. 2026), Plan de Estudio EBG (Decreto Ejecutivo N.° 14 de 2025), Calendario Escolar 2026 (Decreto Ejecutivo N.° 49 de 2025), Programa de Estudio de Informática — Primaria 2024 y Guías de Derechos Fundamentales de Aprendizaje (DFA).';
 
 export const PERFIL_CENTRO_DEFAULT: PerfilCentro = {
   direccionRegional: 'Panamá Centro',
@@ -254,15 +314,15 @@ export function generarHorarioPorGrado(
   duracionBloqueMin: 40 | 45 = 45
 ): HorarioSemanal {
   if (grado <= 2) {
-    // 1.º y 2.º Grado: Esp 8, Mat 7, Soc 2, Nat 2, Rel 2, Art 3, EdFis 2, Tec/Inf 2 = 28h + Cívico 1 + Consejería/ECA 2 + Libre 4 (35 bloques)
+    // 1.º y 2.º Grado: Esp 8, Mat 7, Soc 2, Nat 2, Rel 2, Art 3, EdFis 2 = 26h oficiales (sin Inglés ni Tecnologías) + Cívico 1 + Consejería/ECA 3 + Libre 5 (35 bloques)
     return {
       turno,
       duracionBloqueMin,
       bloques: {
         Lunes: ['civico', 'espanol', 'espanol', 'matematica', 'matematica', 'sociales', 'artistica'],
-        Martes: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'tecnologia', 'libre'],
+        Martes: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'consejeria', 'libre'],
         Miércoles: ['espanol', 'matematica', 'matematica', 'sociales', 'edfisica', 'artistica', 'consejeria'],
-        Jueves: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'tecnologia', 'libre'],
+        Jueves: ['espanol', 'espanol', 'matematica', 'naturales', 'religion', 'libre', 'libre'],
         Viernes: ['espanol', 'matematica', 'artistica', 'edfisica', 'consejeria', 'libre', 'libre'],
       },
     };

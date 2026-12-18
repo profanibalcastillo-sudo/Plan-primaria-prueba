@@ -14,6 +14,8 @@ import {
 import {
   ASIGNATURAS_MEDUCA,
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
+  CALENDARIO_ESCOLAR_2026,
+  getFechasSemana2026,
   getHorasAsignatura,
 } from './data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from './data/curriculum';
@@ -102,6 +104,16 @@ function crearPlanDesdeObjetivo(
       ? [semanasGrado1 ? { ...semanasGrado1[0], id: `sem-${Date.now()}-1` } : semanaFallback]
       : semanasGrado1 || [semanaFallback];
 
+  const es2026 = (perfil.anioLectivo || '2026').includes('2026');
+  const fechas2026 = es2026
+    ? tipo === 'semanal'
+      ? getFechasSemana2026(obj.trimestre, 1)
+      : {
+          fechaInicio: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaInicio,
+          fechaFin: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaFin,
+        }
+    : { fechaInicio: '', fechaFin: '' };
+
   return {
     tipo,
     numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
@@ -114,8 +126,8 @@ function crearPlanDesdeObjetivo(
     area: obj.area,
     horasSemanales: horas,
     duracionSesionMin: duracion,
-    fechaInicio: '',
-    fechaFin: '',
+    fechaInicio: fechas2026.fechaInicio,
+    fechaFin: fechas2026.fechaFin,
     correlacionAsignaturas: '',
     bibliografia: BIBLIOGRAFIA_MEDUCA_DEFAULT,
     objetivo: obj.objetivo,
@@ -230,6 +242,16 @@ function crearPlanDesdeProyecto(
     instrumento: et.instrumento,
   }));
 
+  const es2026 = (perfil.anioLectivo || '2026').includes('2026');
+  const fechas2026 = es2026
+    ? tipo === 'semanal'
+      ? getFechasSemana2026(proy.trimestre, 1)
+      : {
+          fechaInicio: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaInicio,
+          fechaFin: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaFin,
+        }
+    : { fechaInicio: '', fechaFin: '' };
+
   return {
     tipo,
     numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
@@ -243,8 +265,8 @@ function crearPlanDesdeProyecto(
     area: `Proyecto Interdisciplinario · ${proy.titulo}`,
     horasSemanales: horas,
     duracionSesionMin: duracion,
-    fechaInicio: '',
-    fechaFin: '',
+    fechaInicio: fechas2026.fechaInicio,
+    fechaFin: fechas2026.fechaFin,
     correlacionAsignaturas: proy.asignaturasArticuladas
       .map((a) => `${a.asignaturaNombre} (${a.area})`)
       .join(', '),
@@ -352,6 +374,13 @@ export default function App() {
       });
   }, []);
 
+  const handleChangeGrado = (nuevoGrado: GradoId) => {
+    setGradoActivo(nuevoGrado);
+    if (nuevoGrado <= 2 && asignaturaActiva === 'tecnologia') {
+      setAsignaturaActiva('espanol');
+    }
+  };
+
   const irAVista = (target: VistaActiva, limpiarEdicion = true) => {
     if (limpiarEdicion) {
       setPlanEnEdicion(null);
@@ -386,12 +415,19 @@ export default function App() {
     const semOrigen = planTrimestral.semanas[semanaIdx] || planTrimestral.semanas[0];
     const now = new Date().toISOString();
     const numSemana = semOrigen?.semana || semanaIdx + 1;
+    const es2026 = (planTrimestral.perfilSnapshot.anioLectivo || '2026').includes('2026');
+    const fechasSemana = es2026
+      ? getFechasSemana2026(planTrimestral.trimestre, numSemana)
+      : { fechaInicio: planTrimestral.fechaInicio, fechaFin: planTrimestral.fechaFin };
+
     const derivado: PlanificacionGuardada = {
       ...planTrimestral,
       id: undefined,
       tipo: 'semanal',
       planTrimestralId: planTrimestral.id,
       numeroSemanaTrimestre: numSemana,
+      fechaInicio: fechasSemana.fechaInicio,
+      fechaFin: fechasSemana.fechaFin,
       competencias: [...planTrimestral.competencias],
       dfa: [...planTrimestral.dfa],
       contenidos: { ...planTrimestral.contenidos },
@@ -510,7 +546,7 @@ export default function App() {
   const handleGuardarPerfil = (nuevoPerfil: PerfilCentro) => {
     setPerfil(nuevoPerfil);
     if (nuevoPerfil.gradoId) {
-      setGradoActivo(nuevoPerfil.gradoId);
+      handleChangeGrado(nuevoPerfil.gradoId);
     }
     guardarPerfilCentro(nuevoPerfil);
     if (planEnEdicion) {
@@ -799,7 +835,7 @@ export default function App() {
               gradoActivo={gradoActivo}
               asignaturaActiva={asignaturaActiva}
               trimestreActivo={trimestreActivo}
-              onChangeGrado={setGradoActivo}
+              onChangeGrado={handleChangeGrado}
               onChangeAsignatura={setAsignaturaActiva}
               onChangeTrimestre={setTrimestreActivo}
               planesGuardados={planes}
@@ -892,14 +928,16 @@ export default function App() {
           {vista === 'cobertura' && (
             <CoverageTracker
               gradoActivo={gradoActivo}
-              onChangeGrado={setGradoActivo}
+              onChangeGrado={handleChangeGrado}
               planes={planes}
               horario={horario}
               perfil={perfil}
               onGuardarHorario={handleGuardarHorario}
               onAbrirFiltroCatalogo={(grado, asigId, trim) => {
                 setGradoActivo(grado);
-                setAsignaturaActiva(asigId);
+                setAsignaturaActiva(
+                  grado <= 2 && asigId === 'tecnologia' ? 'espanol' : asigId
+                );
                 setTrimestreActivo(trim);
                 irAVista('catalogo');
               }}

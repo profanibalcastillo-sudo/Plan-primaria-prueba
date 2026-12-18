@@ -19,9 +19,11 @@ import {
 } from 'lucide-react';
 import {
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
+  CALENDARIO_ESCOLAR_2026,
   COMPETENCIAS_BASICAS,
   EJES_TRANSVERSALES,
   FASES_INDAGACION_ECBI,
+  getFechasSemana2026,
   INSTRUMENTOS_EVALUACION,
   PLANTILLAS_NEE,
 } from '../data/catalogs';
@@ -1296,13 +1298,23 @@ export function PlanEditor({
                   value={plan.numeroSemanaTrimestre || 1}
                   onChange={(e) => {
                     const semNum = Math.max(1, Math.min(16, Number(e.target.value) || 1));
-                    setPlan((p) => ({
-                      ...p,
-                      numeroSemanaTrimestre: semNum,
-                      semanas: p.semanas.map((s, idx) =>
-                        idx === 0 ? { ...s, semana: semNum } : s
-                      ),
-                    }));
+                    setPlan((p) => {
+                      const usa2026 =
+                        (p.perfilSnapshot.anioLectivo || '2026').includes('2026') &&
+                        (!p.fechaInicio || p.fechaInicio.startsWith('2026-'));
+                      const nuevasFechas = usa2026
+                        ? getFechasSemana2026(p.trimestre, semNum)
+                        : null;
+                      return {
+                        ...p,
+                        numeroSemanaTrimestre: semNum,
+                        fechaInicio: nuevasFechas ? nuevasFechas.fechaInicio : p.fechaInicio,
+                        fechaFin: nuevasFechas ? nuevasFechas.fechaFin : p.fechaFin,
+                        semanas: p.semanas.map((s, idx) =>
+                          idx === 0 ? { ...s, semana: semNum } : s
+                        ),
+                      };
+                    });
                   }}
                   className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white font-mono tabular-nums"
                 />
@@ -1395,6 +1407,39 @@ export function PlanEditor({
               </select>
             </div>
           </div>
+
+          {(() => {
+            const cal = CALENDARIO_ESCOLAR_2026[plan.trimestre];
+            const aplicarFechasOficiales2026 = () => {
+              const fechas = esSemanal
+                ? getFechasSemana2026(plan.trimestre, plan.numeroSemanaTrimestre || 1)
+                : { fechaInicio: cal.fechaInicio, fechaFin: cal.fechaFin };
+              setPlan((p) => ({
+                ...p,
+                fechaInicio: fechas.fechaInicio,
+                fechaFin: fechas.fechaFin,
+              }));
+            };
+            return (
+              <div className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <div>
+                  <span className="font-semibold text-slate-800">
+                    Calendario Escolar 2026 (Decreto Ejecutivo N.° 49):
+                  </span>{' '}
+                  {cal.nombre} · {cal.etiquetaFechas} ({cal.semanas} sem. · {cal.receso}).
+                </div>
+                <button
+                  type="button"
+                  onClick={aplicarFechasOficiales2026}
+                  className="no-print font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
+                >
+                  {esSemanal
+                    ? `Aplicar Semana ${plan.numeroSemanaTrimestre || 1} (2026)`
+                    : 'Aplicar fechas oficiales 2026'}
+                </button>
+              </div>
+            );
+          })()}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>

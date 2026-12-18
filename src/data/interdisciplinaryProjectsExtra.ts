@@ -9,11 +9,11 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     codigo: 'PROY-1-T1B',
     grado: 1,
     trimestre: 1,
-    titulo: 'Lectores viajeros y diccionario digital del aula',
+    titulo: 'Lectores viajeros y diccionario ilustrado del aula',
     preguntaRetadora:
-      '¿Cómo podemos aprender nuevas palabras de nuestra escuela, ilustrarlas a mano y escribirlas en la computadora?',
+      '¿Cómo podemos descubrir nuevas palabras de nuestra escuela, ilustrarlas y organizarlas en un diccionario del salón?',
     objetivoIntegrador:
-      'Articula la iniciación lectoescritora con el reconocimiento básico del teclado, ratón y procesador de texto para crear un diccionario visual del grupo.',
+      'Articula la iniciación lectoescritora con el reconocimiento del entorno escolar y la expresión plástica para construir un diccionario ilustrado del grupo.',
     asignaturaPrincipalId: 'espanol',
     asignaturasArticuladas: [
       {
@@ -23,10 +23,10 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
         aporte: 'Discriminación de vocales y sílabas directas iniciales (m, p, s, l) para formar palabras significativas.',
       },
       {
-        asignaturaId: 'tecnologia',
-        asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Manejo de Programas',
-        aporte: 'Uso básico del teclado, ratón y procesador de texto (tamaño, color y tipo de letra; abrir y guardar).',
+        asignaturaId: 'sociales',
+        asignaturaNombre: 'Ciencias Sociales',
+        area: 'Convivencia Armónica con el Medio Natural y Social',
+        aporte: 'Vocabulario de lugares, personas y normas de convivencia del entorno escolar y familiar.',
       },
       {
         asignaturaId: 'artistica',
@@ -38,39 +38,39 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
         area: 'Familia y Convivencia',
-        aporte: 'Cooperación en parejas y cuidado respetuoso del equipo escolar.',
+        aporte: 'Cooperación en parejas y cuidado respetuoso de los materiales compartidos.',
       },
     ],
     ejeTransversal: 'Educación en Valores y Derechos Humanos',
     competencias: [
       'Comunicativa',
-      'Tratamiento de la Información y Competencia Digital',
+      'Social y Ciudadana',
       'Aprender a Aprender',
     ],
     dfaClave: [
       'Asocia grafemas iniciales con su sonido y forma palabras cortas del entorno escolar.',
-      'Utiliza de forma elemental el teclado y botones esenciales del procesador de texto.',
+      'Clasifica tarjetas ilustradas siguiendo el orden de vocales y letras iniciales trabajadas.',
     ],
     contenidosIntegrados: {
       conceptual:
-        'Vocales y sílabas iniciales; partes del teclado y botones esenciales del procesador de texto (abrir, guardar, formato).',
+        'Vocales y sílabas iniciales; espacios y miembros de la escuela; técnica básica de ilustración y orden alfabético inicial.',
       procedimental:
-        'Selección de palabras del aula, dibujo ilustrativo, transcripción asistida en procesador de texto y armado de diccionario.',
+        'Selección de palabras del aula, dibujo ilustrativo, escritura guiada en tarjetas móviles y armado de diccionario.',
       actitudinal:
-        'Entusiasmo por leer y escribir, paciencia en el turno de teclado y cuidado de los equipos.',
+        'Entusiasmo por leer y escribir, paciencia al turnarse materiales y cuidado de los libros del aula.',
     },
     productoFinal:
-      'Diccionario ilustrado impreso y digital "Nuestras Primeras Palabras de 1.º Grado" con 15 términos ilustrados y digitados.',
+      'Diccionario ilustrado del aula "Nuestras Primeras Palabras de 1.º Grado" con 15 fichas ilustradas y ordenadas.',
     duracionSemanas: 3,
     recursosSugeridos: [
       'Tarjetas alfabéticas móviles y cartelera de sílabas',
-      'Computadoras o tabletas con procesador de texto sencillo',
+      'Láminas ilustradas de espacios y oficios escolares',
       'Hojas blancas, lápices de colores y carpeta archivadora',
     ],
     criteriosEvaluacion: [
       'Identifica y lee en voz alta las vocales y sílabas de sus tarjetas.',
-      'Ubica teclas de letras y barra espaciadora para transcribir palabras cortas.',
-      'Colabora con su pareja respetando los tiempos de uso del computador.',
+      'Asocia correctamente cada palabra escrita con su dibujo y espacio escolar.',
+      'Colabora con su pareja respetando los turnos y el orden del diccionario.',
     ],
     etapas: [
       {
@@ -84,17 +84,17 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       },
       {
         semana: 2,
-        fase: 'Del papel a la pantalla',
-        inicio: 'Exploración guiada de la interfaz del procesador de texto y postura correcta frente al teclado.',
-        desarrollo: 'En parejas digitan sus palabras cambiando tamaño y color de letra, y practican guardar el archivo.',
-        cierre: 'Verificación de lectura entre pares comparando tarjeta física y pantalla.',
-        evidencia: 'Documento digital guardado con palabras formateadas.',
+        fase: 'Palabras de nuestra comunidad escolar',
+        inicio: 'Recorrido breve por la escuela identificando rótulos y lugares cotidianos.',
+        desarrollo: 'En parejas ilustran nuevas tarjetas, repasan trazos con colores distintos y verifican sílabas iniciales.',
+        cierre: 'Verificación de lectura entre pares comparando dibujo y palabra escrita.',
+        evidencia: 'Fichas rotuladas del entorno escolar.',
         instrumento: 'Lista de cotejo',
       },
       {
         semana: 3,
         fase: 'Armado y lectura del diccionario',
-        inicio: 'Ordenamiento alfabético inicial de las láminas impresas o dibujadas.',
+        inicio: 'Ordenamiento inicial de las láminas según vocales y consonantes trabajadas.',
         desarrollo: 'Encuadernación del diccionario del salón y lectura guiada por mesas.',
         cierre: 'Celebración lectora llevando una ficha de lectura a casa.',
         evidencia: 'Diccionario del aula completo y lectura oral breve.',
@@ -205,24 +205,24 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     codigo: 'PROY-1-T3B',
     grado: 1,
     trimestre: 3,
-    titulo: 'Retos lógicos y convivencia segura en pantalla',
+    titulo: 'Retos lógicos, rutas en cuadrícula y convivencia segura',
     preguntaRetadora:
-      '¿Cómo resolvemos laberintos paso a paso usando lógica y qué reglas debemos seguir al navegar con nuestra familia?',
+      '¿Cómo resolvemos laberintos paso a paso usando secuencias ordenadas y qué hábitos de cuidado seguimos en el aula y en casa?',
     objetivoIntegrador:
-      'Introduce el pensamiento algorítmico inicial mediante juegos de secuencias y fortalece hábitos de navegación segura y respeto.',
-    asignaturaPrincipalId: 'tecnologia',
+      'Fortalece el pensamiento lógico inicial mediante rutas y secuencias espaciales combinando Matemática, Educación Física, Español y Valores (eje transversal digital).',
+    asignaturaPrincipalId: 'matematica',
     asignaturasArticuladas: [
-      {
-        asignaturaId: 'tecnologia',
-        asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
-        aporte: 'Secuencias lógicas ordenadas en laberintos/rompecabezas y normas de navegación segura (Área 3 y 4).',
-      },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
         area: 'Aritmética',
-        aporte: 'Secuencias numéricas, conteo de pasos y relaciones espaciales (arriba, abajo, adelante).',
+        aporte: 'Secuencias numéricas, conteo de pasos y relaciones espaciales (arriba, abajo, adelante, derecha, izquierda).',
+      },
+      {
+        asignaturaId: 'edfisica',
+        asignaturaNombre: 'Educación Física',
+        area: 'Educación Corporal y del Movimiento',
+        aporte: 'Desplazamientos espaciales en cuadrícula física siguiendo instrucciones de dirección y ritmo.',
       },
       {
         asignaturaId: 'espanol',
@@ -234,38 +234,38 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
         area: 'Persona y Dignidad Humana',
-        aporte: 'Uso honesto y respetuoso de dispositivos pidiendo permiso a madres, padres o docentes.',
+        aporte: 'Uso honesto, respetuoso y equilibrado del tiempo y dispositivos con permiso familiar (eje transversal).',
       },
     ],
     ejeTransversal: 'Educación en Población y Convivencia Pacífica',
     competencias: [
-      'Tratamiento de la Información y Competencia Digital',
       'Pensamiento Lógico-Matemático',
+      'Comunicativa',
       'Socioemocional',
     ],
     dfaClave: [
-      'Ordena secuencias simples de instrucciones para resolver un reto espacial o lógico.',
-      'Identifica reglas básicas de seguridad al utilizar computadoras o tabletas con supervisión.',
+      'Ordena secuencias simples de instrucciones espaciales para resolver un reto lógico o laberinto.',
+      'Practica acuerdos básicos de autocuidado y convivencia respetuosa en el aula y el hogar.',
     ],
     contenidosIntegrados: {
       conceptual:
-        'Instrucciones secuenciales y patrones; sitios seguros y normas de uso responsable de internet en 1.º grado.',
+        'Instrucciones secuenciales, direccionalidad y patrones; normas de convivencia y uso acompañado de pantallas en casa.',
       procedimental:
-        'Resolución de laberintos con tarjetas de flechas, conteo de pasos y creación de decálogo ilustrado de uso seguro.',
+        'Resolución de laberintos en piso y papel con tarjetas de flechas, conteo de pasos y creación de semáforo familiar de hábitos.',
       actitudinal:
-        'Perseverancia ante el error, trabajo cooperativo y cuidado del bienestar al usar pantallas.',
+        'Perseverancia ante el error, trabajo cooperativo y respeto por el turno y el bienestar propio.',
     },
     productoFinal:
-      'Cuadernillo de retos lógicos resueltos y semáforo familiar de "Uso Seguro de Computadora e Internet".',
+      'Cuadernillo de retos lógicos resueltos y semáforo familiar de "Acuerdos de Tiempo y Cuidado en Casa".',
     duracionSemanas: 3,
     recursosSugeridos: [
       'Tarjetas impresas con flechas direccionales (avanzar, girar)',
       'Cuadrícula en el piso con cinta adhesiva o tapete lógico',
-      'Juegos educativos digitales de lógica o fichas de rompecabezas',
+      'Fichas de rompecabezas, dominó y laberintos impresos',
     ],
     criteriosEvaluacion: [
       'Construye secuencias correctas de al menos 4 pasos para superar un laberinto.',
-      'Menciona dos reglas concretas de seguridad antes de usar internet.',
+      'Sigue consignas de desplazamiento respetando dirección y conteo.',
       'Corrige un error en su secuencia con ayuda de su equipo.',
     ],
     etapas: [
@@ -273,25 +273,25 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
         semana: 1,
         fase: 'El robot de nuestro salón',
         inicio: 'Juego guiado donde un estudiante da órdenes cortas ("2 pasos adelante, gira") a un compañero.',
-        desarrollo: 'Resolución en cuadrícula del aula usando tarjetas de flechas para llegar a una meta evitando obstáculos.',
+        desarrollo: 'Resolución en cuadrícula del patio o aula usando tarjetas de flechas para llegar a una meta evitando obstáculos.',
         cierre: 'Conversatorio sobre qué pasa cuando una instrucción está desordenada.',
-        evidencia: 'Secuencia de flechas ordenada en mesa.',
+        evidencia: 'Secuencia de flechas ordenada en cuadrícula.',
         instrumento: 'Guía de observación',
       },
       {
         semana: 2,
-        fase: 'Laberintos digitales y sitios seguros',
-        inicio: 'Diálogo sobre qué sitios son seguros y por qué nunca compartir datos ni abrir enlaces solos.',
-        desarrollo: 'Práctica guiada en software educativo o juegos de lógica (seriar, parear, laberintos).',
-        cierre: 'Registro de tres acuerdos de navegación segura en cuaderno.',
-        evidencia: 'Ficha gráfica de acuerdos digitales.',
+        fase: 'Laberintos de papel y acuerdos seguros',
+        inicio: 'Diálogo transversal sobre cuidar la vista, respetar turnos y pedir permiso adulto al usar dispositivos en casa.',
+        desarrollo: 'Práctica guiada resolviendo laberintos impresos, series de figuras y rompecabezas en parejas.',
+        cierre: 'Registro de tres acuerdos de convivencia y autocuidado en cuaderno.',
+        evidencia: 'Ficha de laberintos y acuerdos ilustrados.',
         instrumento: 'Lista de cotejo',
       },
       {
         semana: 3,
-        fase: 'Reto STEAM y compromiso familiar',
+        fase: 'Reto lógico grupal y compromiso familiar',
         inicio: 'Presentación del desafío integrador: crear un mini-laberinto propio para que otro equipo lo resuelva.',
-        desarrollo: 'Intercambio de retos entre mesas y elaboración del semáforo de uso responsable para llevar a casa.',
+        desarrollo: 'Intercambio de retos entre mesas y elaboración del semáforo de acuerdos saludables para llevar a casa.',
         cierre: 'Autoevaluación con caritas sobre cómo trabajaron en equipo.',
         evidencia: 'Mini-laberinto resuelto y semáforo familiar.',
         instrumento: 'Escala estimativa',
@@ -307,24 +307,24 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     codigo: 'PROY-2-T1B',
     grado: 2,
     trimestre: 1,
-    titulo: 'Fábrica de cuentos y listas en el procesador de texto',
+    titulo: 'Fábrica de cuentos de convivencia y revisión entre pares',
     preguntaRetadora:
-      '¿Cómo podemos escribir cuentos cortos sin errores ortográficos y organizarlos con listas y estilos en la computadora?',
+      '¿Cómo podemos escribir cuentos cortos sobre valores de nuestra escuela, revisarlos en equipo y editar nuestra antología ilustrada?',
     objetivoIntegrador:
-      'Combina la producción escrita de cuentos y descripciones en Español con herramientas de edición, viñetas y corrector ortográfico de Informática 2.º.',
+      'Combina la producción escrita de cuentos y listas de personajes en Español con vivencias de convivencia escolar, artes plásticas y valores.',
     asignaturaPrincipalId: 'espanol',
     asignaturasArticuladas: [
       {
         asignaturaId: 'espanol',
         asignaturaNombre: 'Español',
         area: 'Apreciación y Creación Literaria',
-        aporte: 'Redacción de cuento breve con inicio, nudo y desenlace; uso de mayúscula inicial y punto final.',
+        aporte: 'Redacción de cuento breve con inicio, nudo y desenlace; uso de mayúscula inicial, punto final y revisión ortográfica.',
       },
       {
-        asignaturaId: 'tecnologia',
-        asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Manejo de Programas',
-        aporte: 'Opciones de fuente/estilo, listas con viñetas y numeración, y uso del corrector ortográfico (2.º grado).',
+        asignaturaId: 'sociales',
+        asignaturaNombre: 'Ciencias Sociales',
+        area: 'Convivencia Armónica con el Medio Natural y Social',
+        aporte: 'Situaciones reales de respeto, diálogo y resolución pacífica de conflictos en el aula y vecindario.',
       },
       {
         asignaturaId: 'artistica',
@@ -342,39 +342,39 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     ejeTransversal: 'Educación en Valores y Derechos Humanos',
     competencias: [
       'Comunicativa',
-      'Tratamiento de la Información y Competencia Digital',
+      'Social y Ciudadana',
       'Cultural y Artística',
     ],
     dfaClave: [
       'Escribe textos narrativos breves respetando secuencia lógica y uso básico de mayúsculas y signos.',
-      'Aplica herramientas de formato, listas y corrector ortográfico para mejorar un documento.',
+      'Revisa y corrige sus borradores con apoyo de listas de cotejo entre compañeros.',
     ],
     contenidosIntegrados: {
       conceptual:
-        'Partes del cuento y ortografía básica; herramientas de edición, listas/viñetas y corrector ortográfico.',
+        'Partes del cuento, mayúsculas y ortografía básica; normas de convivencia armónica; ilustración narrativa.',
       procedimental:
-        'Borrador manuscrito, digitación en procesador de texto, revisión ortográfica guiada e ilustración de portada.',
+        'Borrador manuscrito, revisión ortográfica entre pares con lista guía, edición final e ilustración de portada.',
       actitudinal:
-        'Cuidado por la buena escritura y valoración creativa del trabajo propio y ajeno.',
+        'Cuidado por la buena escritura, escucha respetuosa y valoración creativa del trabajo propio y ajeno.',
     },
     productoFinal:
-      'Antología digital e impresa "Cuentos de Valores de 2.º Grado" con lista de personajes en viñetas.',
+      'Antología ilustrada del grupo "Cuentos de Valores de 2.º Grado" con índice y lista de personajes.',
     duracionSemanas: 3,
     recursosSugeridos: [
       'Hojas de borrador con guía de inicio-nudo-desenlace',
-      'Computadoras con procesador de texto',
+      'Tarjetas de revisión ortográfica (mayúsculas, punto, tildes comunes)',
       'Cartulina, marcadores y colores para portada de la antología',
     ],
     criteriosEvaluacion: [
       'Redacta un cuento coherente con sus tres partes y moraleja de convivencia.',
-      'Aplica formato de título, lista con viñetas y corrige errores subrayados en el procesador.',
+      'Corrige mayúsculas, punto final y palabras frecuentes usando la guía de revisión.',
       'Presenta su historia con claridad y respeto al escuchar a sus compañeros.',
     ],
     etapas: [
       {
         semana: 1,
         fase: 'Borrador creativo del cuento',
-        inicio: 'Lectura modelo de un cuento breve panameño identificando personajes, problema y solución.',
+        inicio: 'Lectura modelo de un cuento breve panameño identificando personajes, problema y solución pacífica.',
         desarrollo: 'Planificación y escritura en borrador de un cuento corto sobre amistad o respeto en parejas.',
         cierre: 'Lista de personajes y objetos clave del cuento en cuaderno.',
         evidencia: 'Borrador revisado en cuaderno.',
@@ -382,11 +382,11 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       },
       {
         semana: 2,
-        fase: 'Edición digital y corrector ortográfico',
-        inicio: 'Demostración de fuentes, viñetas/numeración y cómo funciona el corrector ortográfico.',
-        desarrollo: 'Digitación del cuento y de la lista de personajes con viñetas; corrección de palabras marcadas.',
-        cierre: 'Guardado seguro del documento en carpeta del grado.',
-        evidencia: 'Archivo digital corregido y formateado.',
+        fase: 'Revisión ortográfica entre pares y edición',
+        inicio: 'Demostración en pizarra de cómo revisar mayúsculas al inicio, nombres propios y punto final.',
+        desarrollo: 'Intercambio de borradores entre parejas para señalar mejoras con lápiz de color y pasar en limpio con título destacado.',
+        cierre: 'Verificación docente y organización de páginas para el índice.',
+        evidencia: 'Versión corregida y pasada en limpio.',
         instrumento: 'Escala estimativa',
       },
       {
@@ -431,10 +431,10 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
         aporte: 'Elaboración de etiquetas de precios, diálogos corteses de compra-venta y recibos sencillos.',
       },
       {
-        asignaturaId: 'tecnologia',
-        asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Familia y Desarrollo Comunitario',
-        aporte: 'Diferenciación entre necesidades y deseos, y confección de alcancía con material reutilizable.',
+        asignaturaId: 'artistica',
+        asignaturaNombre: 'Expresiones Artísticas',
+        area: 'Artes Plásticas',
+        aporte: 'Diseño y confección decorativa de alcancías con envases reutilizables y carteles del mercadito.',
       },
     ],
     ejeTransversal: 'Educación en Valores y Derechos Humanos',
@@ -503,24 +503,24 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     codigo: 'PROY-2-T3B',
     grado: 2,
     trimestre: 3,
-    titulo: 'Juegos lógicos, hardware y danzas de mi tierra',
+    titulo: 'Juegos lógicos, patrones y danzas de mi tierra',
     preguntaRetadora:
-      '¿Cómo funcionan las piezas internas y externas de la computadora y qué patrones lógicos encontramos en los juegos y bailes panameños?',
+      '¿Qué patrones geométricos y secuencias rítmicas encontramos en los juegos de lógica y en las danzas folclóricas de Panamá?',
     objetivoIntegrador:
-      'Une el conocimiento de dispositivos de entrada/salida y patrones de juegos lógicos (Informática 2.º) con secuencias rítmicas folclóricas.',
-    asignaturaPrincipalId: 'tecnologia',
+      'Une el pensamiento geométrico y los patrones en juegos lógicos (sudoku 4x4, laberintos, tangram) con tradiciones comunitarias y secuencias rítmicas folclóricas.',
+    asignaturaPrincipalId: 'matematica',
     asignaturasArticuladas: [
-      {
-        asignaturaId: 'tecnologia',
-        asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Conceptos Básicos de la Informática y la Computadora',
-        aporte: 'Diferencias entre dispositivos de entrada y salida, hardware interno básico y patrones en juegos de lógica.',
-      },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
         area: 'Geometría',
-        aporte: 'Identificación y continuación de patrones gráficos, numéricos y secuencias ordenadas.',
+        aporte: 'Identificación y continuación de patrones gráficos, numéricos, figuras en tangram y secuencias ordenadas.',
+      },
+      {
+        asignaturaId: 'sociales',
+        asignaturaNombre: 'Ciencias Sociales',
+        area: 'Acontecimientos Históricos de los Pueblos',
+        aporte: 'Juegos tradicionales, música y tradiciones culturales que identifican a las comunidades de Panamá.',
       },
       {
         asignaturaId: 'edfisica',
@@ -537,58 +537,58 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     ],
     ejeTransversal: 'Cultura Nacional y Folklore Panameño',
     competencias: [
-      'Tratamiento de la Información y Competencia Digital',
-      'Cultural y Artística',
       'Pensamiento Lógico-Matemático',
+      'Cultural y Artística',
+      'Social y Ciudadana',
     ],
     dfaClave: [
-      'Distingue dispositivos de entrada y salida explicando su función en el computador.',
-      'Identifica y reproduce patrones lógicos y rítmicos en juegos y danzas tradicionales.',
+      'Identifica, completa y crea patrones geométricos o numéricos explicando la regla que siguen.',
+      'Participa en juegos tradicionales y secuencias rítmicas folclóricas de su comunidad.',
     ],
     contenidosIntegrados: {
       conceptual:
-        'Dispositivos de entrada/salida y componentes internos básicos; patrones lógicos; compás y pasos folclóricos.',
+        'Patrones geométricos y numéricos; juegos de lógica y tradición popular; compás y pasos folclóricos.',
       procedimental:
-        'Clasificación de fichas de hardware, resolución de sudokus/laberintos simples y práctica de patrón coreográfico.',
+        'Construcción de diseños con tangram, resolución de sudokus 4x4/laberintos simples y práctica de patrón coreográfico.',
       actitudinal:
-        'Curiosidad tecnológica, aprecio por el folclore nacional y trabajo en equipo.',
+        'Curiosidad matemática, aprecio por el folclore nacional y trabajo en equipo.',
     },
     productoFinal:
-      'Estación STEAM-Folclore: collage de hardware + tablero lógico resuelto + muestra rítmica de patrón folclórico.',
+      'Estación Lúdico-Folclórica: diseños geométricos + tablero lógico resuelto + muestra rítmica de patrón folclórico.',
     duracionSemanas: 3,
     recursosSugeridos: [
-      'Tarjetas ilustradas de hardware (ratón, teclado, pantalla, impresora, CPU, memoria)',
+      'Piezas de tangram en cartulina y fichas de patrones geométricos',
       'Tableros impresos de sudoku infantil 4x4 y laberintos de patrones',
       'Música folclórica panameña (punto, cumbia o tamborito)',
     ],
     criteriosEvaluacion: [
-      'Clasifica correctamente dispositivos de entrada y salida en un collage grupal.',
-      'Resuelve un reto lógico explicando el patrón utilizado.',
+      'Identifica y continúa correctamente un patrón geométrico o numérico.',
+      'Resuelve un reto lógico explicando la estrategia utilizada.',
       'Sigue el patrón rítmico y secuencia de pasos junto a su grupo.',
     ],
     etapas: [
       {
         semana: 1,
-        fase: 'Entrada, salida y patrones',
-        inicio: 'Exploración práctica comparando cómo entran y salen datos en una computadora y en un instrumento musical.',
-        desarrollo: 'Clasificación de tarjetas de entrada/salida y elaboración de collage colaborativo por equipos.',
-        cierre: 'Socialización rápida de tres ejemplos de cada tipo.',
-        evidencia: 'Collage de dispositivos de entrada y salida.',
+        fase: 'Patrones en figuras y sonidos',
+        inicio: 'Exploración práctica comparando secuencias de figuras geométricas y patrones de palmas.',
+        desarrollo: 'Armado de diseños tradicionales con tangram y elaboración de guirnaldas con patrones por equipos.',
+        cierre: 'Socialización rápida explicando qué figura sigue en cada secuencia.',
+        evidencia: 'Diseños geométricos con regla de patrón.',
         instrumento: 'Lista de cotejo',
       },
       {
         semana: 2,
         fase: 'Estrategias en juegos lógicos y ritmo',
         inicio: 'Presentación de retos de lógica (sudoku 4x4 de figuras y secuencias de laberintos).',
-        desarrollo: 'Resolución en parejas identificando patrones y traslado del concepto de "patrón" a palmas y pasos de baile.',
+        desarrollo: 'Resolución en parejas identificando patrones y traslado del concepto de "patrón" a pasos de baile folclórico.',
         cierre: 'Registro de la estrategia que mejor les funcionó.',
         evidencia: 'Ficha de retos lógicos resueltos.',
         instrumento: 'Escala estimativa',
       },
       {
         semana: 3,
-        fase: 'Muestra STEAM-Folclore de 2.º Grado',
-        inicio: 'Montaje de la galería de collages y tableros lógicos en el salón.',
+        fase: 'Muestra Lúdico-Folclórica de 2.º Grado',
+        inicio: 'Montaje de la galería de diseños geométricos y tableros lógicos en el salón.',
         desarrollo: 'Presentación grupal explicando su juego lógico y ejecutando una secuencia breve de danza folclórica.',
         cierre: 'Reconocimiento colectivo del esfuerzo y creatividad.',
         evidencia: 'Exhibición de trabajos y presentación rítmica.',

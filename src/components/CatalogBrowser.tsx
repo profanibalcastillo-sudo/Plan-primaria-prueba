@@ -80,9 +80,17 @@ export function CatalogBrowser({
     [gradoActivo]
   );
 
+  const asignaturasDelGrado = useMemo(
+    () => ASIGNATURAS_MEDUCA.filter((a) => getHorasAsignatura(a, gradoActivo) > 0),
+    [gradoActivo]
+  );
+
   const infoAsignatura = useMemo(
-    () => ASIGNATURAS_MEDUCA.find((a) => a.id === asignaturaActiva)!,
-    [asignaturaActiva]
+    () =>
+      asignaturasDelGrado.find((a) => a.id === asignaturaActiva) ??
+      asignaturasDelGrado[0] ??
+      ASIGNATURAS_MEDUCA[0],
+    [asignaturasDelGrado, asignaturaActiva]
   );
 
   const objetivosGrado = useMemo(
@@ -91,8 +99,8 @@ export function CatalogBrowser({
   );
 
   const objetivosAsignatura = useMemo(
-    () => objetivosGrado.filter((o) => o.asignaturaId === asignaturaActiva),
-    [objetivosGrado, asignaturaActiva]
+    () => objetivosGrado.filter((o) => o.asignaturaId === infoAsignatura.id),
+    [objetivosGrado, infoAsignatura.id]
   );
 
   const objetivosFiltrados = useMemo(() => {
@@ -121,14 +129,14 @@ export function CatalogBrowser({
     if (q.length < 3) return [];
     return CURRICULUM_PRIMARIA_MEDUCA.filter(
       (obj) =>
-        (obj.grado !== gradoActivo || obj.asignaturaId !== asignaturaActiva) &&
+        (obj.grado !== gradoActivo || obj.asignaturaId !== infoAsignatura.id) &&
         (obj.objetivo.toLowerCase().includes(q) ||
           obj.contenidos.conceptual.toLowerCase().includes(q) ||
           obj.contenidos.procedimental.toLowerCase().includes(q) ||
           obj.area.toLowerCase().includes(q) ||
           obj.indicadores.some((ind) => ind.toLowerCase().includes(q)))
     ).slice(0, 6);
-  }, [busqueda, gradoActivo, asignaturaActiva]);
+  }, [busqueda, gradoActivo, infoAsignatura.id]);
 
   const totalHoras = ASIGNATURAS_MEDUCA.reduce(
     (sum, a) => sum + getHorasAsignatura(a, gradoActivo),
@@ -168,10 +176,10 @@ export function CatalogBrowser({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
-              Banco Curricular · {gradoInfo.nombre} MEDUCA Panamá (2024)
+              Banco Curricular · {gradoInfo.nombre} MEDUCA Panamá (2026)
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
-              Contenidos de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y {totalProyectosGrado} proyectos interdisciplinarios por grado (2 opciones por trimestre).
+              Actualización Curricular 2026 (Fase de Validación) de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y {totalProyectosGrado} proyectos interdisciplinarios por grado (2 opciones por trimestre).
             </p>
           </div>
 
@@ -192,7 +200,7 @@ export function CatalogBrowser({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Por Asignatura (8)
+                Por Asignatura ({asignaturasDelGrado.length})
               </button>
               <button
                 type="button"
@@ -281,7 +289,7 @@ export function CatalogBrowser({
                   Proyectos Interdisciplinarios · {gradoInfo.nombre}
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  {totalProyectosGrado} proyectos integradores por grado (2 propuestas por trimestre) articulando asignaturas oficiales, Informática 2024 y ejes transversales MEDUCA.
+                  {totalProyectosGrado} proyectos integradores por grado (2 propuestas por trimestre) articulando asignaturas oficiales del grado, ejes transversales MEDUCA 2026 y Tecnologías desde 3.º grado.
                 </p>
               </div>
 
@@ -485,7 +493,7 @@ export function CatalogBrowser({
         <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
             <h2 className="text-sm font-semibold text-slate-900">
-              Asignaturas (8 áreas curriculares)
+              Asignaturas ({asignaturasDelGrado.length} áreas curriculares)
             </h2>
             <span className="text-xs font-mono tabular-nums text-slate-500">
               {totalHoras} h/sem
@@ -493,8 +501,8 @@ export function CatalogBrowser({
           </div>
 
           <div className="space-y-1">
-            {ASIGNATURAS_MEDUCA.map((asig) => {
-              const active = asig.id === asignaturaActiva;
+            {asignaturasDelGrado.map((asig) => {
+              const active = asig.id === infoAsignatura.id;
               const horasAsig = getHorasAsignatura(asig, gradoActivo);
               const totalObjs = objetivosGrado.filter(
                 (o) => o.asignaturaId === asig.id
@@ -543,6 +551,12 @@ export function CatalogBrowser({
             })}
           </div>
 
+          {gradoActivo <= 2 && (
+            <p className="mt-3 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 leading-relaxed">
+              Plan Oficial EBG 2026 (Decreto Ejecutivo N.° 14 de 2025): Tecnologías e Informática se imparte formalmente desde 3.º grado (en 1.º y 2.º sus habilidades digitales se integran de forma transversal).
+            </p>
+          )}
+
           <div className="mt-4 pt-4 border-t border-slate-200">
             <button
               type="button"
@@ -556,7 +570,7 @@ export function CatalogBrowser({
                     Proyectos Interdisciplinarios
                   </div>
                   <div className="text-xs text-slate-500">
-                    3 por trimestre · {gradoInfo.nombre}
+                    2 por trimestre (6 en total) · {gradoInfo.nombre}
                   </div>
                 </div>
               </div>

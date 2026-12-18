@@ -1,6 +1,10 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { DIAS_SEMANA, ETIQUETAS_BLOQUE } from '../data/catalogs';
+import {
+  CALENDARIO_ESCOLAR_2026,
+  DIAS_SEMANA,
+  ETIQUETAS_BLOQUE,
+} from '../data/catalogs';
 import {
   HorarioSemanal,
   InstrumentoEvaluacion,
@@ -489,7 +493,7 @@ export function exportarProyectoInterdisciplinarioPDF(
       [
         `Proyecto: ${proy.titulo} (${proy.codigo})`,
         `Eje Transversal: ${proy.ejeTransversal}`,
-        `Duración: ${proy.duracionSemanas} semanas`,
+        `Duración: ${proy.duracionSemanas} sem. (${CALENDARIO_ESCOLAR_2026[proy.trimestre].etiquetaFechas})`,
         `Producto Final: ${proy.productoFinal}`,
       ],
     ],
