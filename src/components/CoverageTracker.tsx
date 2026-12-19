@@ -13,6 +13,7 @@ import {
   GRADOS_PRIMARIA,
   generarHorarioPorGrado,
   getHorasAsignatura,
+  getAreasAsignatura,
 } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import {
@@ -264,7 +265,7 @@ export function CoverageTracker({
                             {asig.nombre}
                           </div>
                           <div className="text-xs text-slate-500">
-                            {asig.areasPrincipales.length} áreas: {asig.areasPrincipales.join(' · ')}
+                            {getAreasAsignatura(asig, gradoActivo).length} áreas: {getAreasAsignatura(asig, gradoActivo).join(' · ')}
                           </div>
                         </td>
                         <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
@@ -332,7 +333,7 @@ export function CoverageTracker({
                     {asig.nombre}
                   </div>
                   <div className="space-y-1.5">
-                    {asig.areasPrincipales.map((area) => {
+                    {getAreasAsignatura(asig, gradoActivo).map((area) => {
                       const objsArea = objetivosGrado.filter(
                         (o) => o.asignaturaId === asig.id && o.area === area
                       );

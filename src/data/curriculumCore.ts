@@ -1,52 +1,105 @@
 import { ObjetivoCurricular } from '../types/meduca';
 
+// Grado 1.° — MEDUCA Panamá (Actualización 2026, Fase de Validación)
+// Asignaturas troncales: Español (9 objetivos) y Matemática (8 objetivos)
 export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
-  // ================= ESPAÑOL — TRIMESTRE 1 =================
+  // =========================================================================
+  // ESPAÑOL — 1.º GRADO (8 sesiones/sem · 4 áreas + Fase de Apresto)
+  // =========================================================================
+  {
+    id: 'esp-t1-04',
+    codigo: 'ESP-1-T1-04',
+    asignaturaId: 'espanol',
+    trimestre: 1,
+    area: 'Fase de Apresto',
+    objetivo:
+      'Fortalecer la preparación para la lectoescritura mediante actividades de oralidad y normas básicas de socialización, grafomotricidad, esquema corporal, motricidad gruesa y fina, discriminación viso manual y auditiva, y relaciones espaciales y temporales.',
+    competencias: ['Comunicativa', 'Socioemocional', 'Autonomía e iniciativa personal'],
+    dfa: [
+      'Aplica normas de cortesía ("palabras poderosas") y escucha activa en interacciones grupales.',
+      'Ejecuta trazos precaligráficos con direccionalidad izquierda-derecha y arriba-abajo.',
+      'Ubica objetos y secuencias usando nociones espaciales y temporales básicas.',
+    ],
+    contenidos: {
+      conceptual:
+        'Oralidad y normas básicas de socialización ("palabras poderosas": buenos días, hasta mañana, gracias, permiso, por favor, lo siento). Grafomotricidad (direccionalidad izquierda a derecha, de arriba hacia abajo). Esquema corporal (cabeza: cráneo y cara; tronco: tórax y abdomen; extremidades). Motricidad gruesa y fina. Discriminación viso manual y auditiva. Relaciones temporales (ayer, hoy, mañana), espaciales (cerca/lejos, encima/debajo, derecha/izquierda, arriba/abajo, en medio, dentro/afuera, detrás/delante) y de tiempo y espacio (antes/después, primero/último, inicio/final).',
+      procedimental:
+        'Dramatización de situaciones cotidianas con normas de convivencia y turnos de habla. Ejercicios de rasgado, recorte, bolitas de papel, ensartado, agarre del lápiz y trazos de líneas/laberintos. Reconocimiento del esquema corporal en juegos y rondas. Discriminación de tonos, intensidades y rimas sonoras. Ordenamiento cronológico de secuencias de imágenes y ubicación espacial en el aula.',
+      actitudinal:
+        'Valoración del respeto, la escucha activa y la perseverancia en los ejercicios de preparación para la lectoescritura. Seguridad y cuidado al manipular materiales escolares y al reconocer su cuerpo.',
+    },
+    indicadores: [
+      'Participa en actividades de integración usando las palabras poderosas y respetando turnos.',
+      'Realiza ejercicios de coordinación motora gruesa, fina y trazos con control, márgenes y direccionalidad.',
+      'Distingue partes del cuerpo, características de los sonidos y palabras que riman.',
+      'Aplica nociones temporales (ayer/hoy/mañana, antes/después) y espaciales (arriba/abajo, derecha/izquierda, cerca/lejos, dentro/afuera) en actividades guiadas.',
+    ],
+    evaluacion: {
+      diagnostica: ['Observación inicial del agarre del lápiz, lateralidad y lenguaje oral espontáneo'],
+      formativa: ['Circuitos de motricidad fina/gruesa, juego "Veo, veo" y secuencia de tarjetas'],
+      sumativa: ['Portafolio de aprestamiento: trazos dirigidos, silueta corporal y línea de tiempo ilustrada'],
+    },
+    ejesTransversalesSugeridos: ['Educación en valores', 'Derechos humanos'],
+    recursosSugeridos: [
+      'Carteles con palabras poderosas',
+      'Plastilina, papel de texturas, cuentas para ensartar',
+      'Tarjetas de secuencias temporales y laberintos impresos',
+    ],
+    semanaSugerida: {
+      inicio: 'Ronda de saludo con las palabras poderosas y activación corporal izquierda-derecha.',
+      desarrollo: 'Estaciones de motricidad fina (rasgado, bolitas, ensartado), trazos de izquierda a derecha y juego de ubicación espacial.',
+      cierre: 'Muestra oral de su secuencia temporal (antes/después, ayer/hoy/mañana) y autoevaluación de convivencia.',
+      evidencia: 'Lámina de trazos precaligráficos con direccionalidad y secuencia ordenada de 3 eventos.',
+      criterio: 'Controla el agarre del lápiz, respeta la dirección izquierda-derecha y usa nociones espacio-temporales.',
+      instrumento: 'Escala estimativa de aprestamiento',
+    },
+  },
   {
     id: 'esp-t1-01',
     codigo: 'ESP-1-T1-01',
     asignaturaId: 'espanol',
     trimestre: 1,
     area: 'Comunicación Oral y Escrita',
-    objetivo: 'Expresa oralmente ideas, experiencias y necesidades cotidianas con pronunciación clara, entonación adecuada y respeto por los turnos de conversación.',
-    competencias: ['Comunicativa', 'Social y Ciudadana', 'Autonomía e Iniciativa Personal'],
+    objetivo:
+      'Identificar los elementos de la comunicación y aplicar normas de comunicación verbal, no verbal, descripción y narración oral en situaciones cotidianas y escolares para fortalecer la interacción social.',
+    competencias: ['Comunicativa', 'Social y ciudadana', 'Socioemocional'],
     dfa: [
-      'Participa en diálogos y conversaciones cotidianas escuchando con atención y respetando el turno para hablar.',
-      'Narra experiencias personales y cuentos breves siguiendo una secuencia lógica.',
+      'Distingue emisor, receptor y mensaje en intercambios comunicativos sencillos.',
+      'Interpreta y produce mensajes verbales y no verbales con respeto.',
+      'Describe personas, objetos y animales y narra experiencias en secuencia lógica.',
     ],
     contenidos: {
-      conceptual: 'La comunicación oral: el diálogo, normas de cortesía y escucha activa (saludos, despedidas, por favor, gracias).',
-      procedimental: 'Participación en conversaciones guiadas, narración de anécdotas y dramatización de saludos en el aula.',
-      actitudinal: 'Respeto por la opinión y el turno de sus compañeros durante el intercambio oral.',
+      conceptual:
+        'La comunicación y sus elementos (emisor, receptor, mensaje). Comunicación verbal (mensajes verbales del entorno). Comunicación no verbal (gestos, imágenes, señales, sonidos, colores). Comunicación oral y normas (solicitud del turno para hablar, respeto del espacio verbal). Descripción oral (de personas, objetos y animales). Narración oral (secuencia narrativa de experiencias, relatos e historias).',
+      procedimental:
+        'Identificación de emisor, receptor y mensaje en diálogos y juegos de roles. Interpretación de señales, gestos, colores y sonidos del entorno escolar. Aplicación de normas de diálogo con títeres. Elaboración de descripciones orales y narración secuenciada de vivencias (primero, después, al final).',
+      actitudinal:
+        'Valoración de las formas de comunicación verbal y no verbal en su entorno. Respeto hacia los demás al esperar su turno y escuchar con atención. Seguridad en sus intervenciones orales.',
     },
     indicadores: [
-      'Saluda y se despide utilizando fórmulas de cortesía en el aula.',
-      'Escucha en silencio cuando un compañero o docente interviene.',
-      'Relata vivencias familiares o escolares con oraciones completas.',
+      'Identifica emisor, receptor y mensaje en situaciones cotidianas e historietas breves.',
+      'Distingue códigos no verbales (gestos, imágenes, señales, sonidos, colores) y crea mensajes sencillos.',
+      'Aplica normas de comunicación oral en diálogos y conversaciones guiadas.',
+      'Elabora descripciones orales de personas, objetos y animales y narra historias siguiendo una secuencia temporal.',
     ],
     evaluacion: {
-      diagnostica: [
-        'Conversatorio de bienvenida: ¿Cómo me llamo y qué me gusta hacer?',
-        'Observación de la expresión oral espontánea en rondas iniciales.',
-      ],
-      formativa: [
-        'Juego de roles sobre normas de cortesía en el aula.',
-        'Narración oral de una lámina secuenciada de tres escenas.',
-      ],
-      sumativa: [
-        'Presentación oral breve sobre su familia o mascota favorita.',
-        'Guía de observación de participación en diálogo dirigido.',
-      ],
+      diagnostica: ['Conversatorio sobre cómo nos comunicamos en casa y en la escuela'],
+      formativa: ['Juego "Charadas" (no verbal), diálogos con títeres y adivinanza descriptiva'],
+      sumativa: ['Presentación oral breve describiendo un objeto/animal y narrando una experiencia en 3 pasos'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación en Población y Convivencia Pacífica'],
-    recursosSugeridos: ['Láminas ilustradas', 'Títeres de mano', 'Tarjetas de normas de cortesía'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Derechos humanos'],
+    recursosSugeridos: [
+      'Títeres de calcetín o papel',
+      'Tarjetas de señales viales y gestos',
+      'Secuencias ilustradas de 3 viñetas',
+    ],
     semanaSugerida: {
-      inicio: 'Dinámica de la pelota preguntona para presentarse y recordar las normas de escucha.',
-      desarrollo: 'Lectura dialogada de láminas sobre saludos y práctica en parejas usando títeres del aula.',
-      cierre: 'Puesta en común donde cada niño comparte un mensaje amable a un compañero.',
-      evidencia: 'Participación oral en dramatización de situaciones cotidianas.',
-      criterio: 'Pronuncia con claridad, mira al interlocutor y espera su turno.',
-      instrumento: 'Guía de observación',
+      inicio: 'Dinámica "Charadas" para descubrir mensajes sin palabras y distinguir quién emite y quién recibe.',
+      desarrollo: 'Diálogos en parejas con títeres aplicando normas de turno y juego de adivinanzas descriptivas.',
+      cierre: 'Narración oral de una experiencia personal siguiendo las tarjetas 1-2-3 (primero, después, al final).',
+      evidencia: 'Representación oral con apoyo visual (3 viñetas) y cartel de código no verbal.',
+      criterio: 'Reconoce emisor-receptor-mensaje, respeta turnos y mantiene secuencia al narrar.',
+      instrumento: 'Lista de cotejo de expresión oral',
     },
   },
   {
@@ -54,46 +107,45 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     codigo: 'ESP-1-T1-02',
     asignaturaId: 'espanol',
     trimestre: 1,
-    area: 'Estructura de la Lengua',
-    objetivo: 'Reconoce auditiva y visualmente las vocales y primeras consonantes (m, p, s, l) para asociar fonema y grafema en sílabas y palabras significativas.',
-    competencias: ['Comunicativa', 'Aprender a Aprender'],
+    area: 'Comunicación Oral y Escrita',
+    objetivo:
+      'Desarrollar el proceso inicial de lectoescritura mediante el reconocimiento y trazo de las vocales y consonantes m, p, s y l en mayúscula y minúscula, en letra imprenta y cursiva, formando sílabas directas y palabras significativas.',
+    competencias: ['Comunicativa', 'Aprender a aprender'],
     dfa: [
-      'Identifica los sonidos iniciales y finales de las palabras mediante conciencia fonológica.',
-      'Lee y escribe vocales y palabras sencillas con las primeras consonantes.',
+      'Asocia fonema y grafema de las vocales y consonantes m, p, s, l en imprenta y cursiva.',
+      'Combina sílabas directas (CV) para leer y escribir palabras y frases cortas.',
     ],
     contenidos: {
-      conceptual: 'Las vocales (a, e, i, o, u) y consonantes iniciales (m, p, s, l); relación fonema-grafema y formación de sílabas directas.',
-      procedimental: 'Discriminación auditiva, trazado direccional en cuadrícula o doble raya y lectura de sílabas y palabras cortas.',
-      actitudinal: 'Interés, orden y esmero en el trazo legible de letras y palabras.',
+      conceptual:
+        'Proceso de lectoescritura: las vocales (a, e, i, o, u) y consonantes iniciales (m, p, s, l) en mayúscula y minúscula, letra imprenta y cursiva. Relación fonema-grafema y sílabas directas (CV).',
+      procedimental:
+        'Discriminación, conteo, separación y unión de sonidos vocálicos y consonánticos. Modelado y trazo direccional de vocales y consonantes m, p, s, l en mayúscula/minúscula, imprenta y cursiva. Reconocimiento de la misma palabra escrita en imprenta y en cursiva. Formación de sílabas y palabras en el componedor de palabras.',
+      actitudinal:
+        'Confianza y perseverancia en el aprendizaje de la lectoescritura. Esmero por realizar trazos legibles con direccionalidad y posición adecuada del cuaderno.',
     },
     indicadores: [
-      'Identifica las cinco vocales en mayúscula y minúscula en textos impresos.',
-      'Asocia el sonido de las consonantes m, p, s, l con su grafía.',
-      'Forma y lee palabras bisílabas sencillas (mamá, papá, mesa, loma, sala).',
+      'Identifica los sonidos y grafemas de las vocales y consonantes m, p, s, l en palabras del entorno.',
+      'Traza vocales y consonantes estudiadas en mayúscula y minúscula, imprenta y cursiva, respetando renglón.',
+      'Lee y escribe palabras y oraciones simples con sílabas directas en imprenta y cursiva.',
     ],
     evaluacion: {
-      diagnostica: [
-        'Reconocimiento de letras de su propio nombre en tarjetas.',
-        'Ejercicio de discriminación auditiva con palmadas por sílabas.',
-      ],
-      formativa: [
-        'Modelado de vocales y sílabas con plastilina y trazo en arena o pizarra.',
-        'Armado de palabras con alfabeto móvil e imágenes.',
-      ],
-      sumativa: [
-        'Dictado ilustrado de 6 palabras sencillas con m, p, s, l.',
-        'Lectura individual de tarjetas silábicas y palabras familiares.',
-      ],
+      diagnostica: ['Reconocimiento de vocales y letras en el propio nombre'],
+      formativa: ['Clasificación en cofres (vocales/consonantes), componedor de palabras y bingo de sonidos'],
+      sumativa: ['Dictado ilustrado de palabras y frases cortas + transcripción imprenta-cursiva'],
     },
-    ejesTransversalesSugeridos: ['Inclusión y Atención a la Diversidad', 'Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Alfabeto móvil', 'Tarjetas silábicas ilustradas', 'Cuaderno doble raya', 'Plastilina'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Cartelera fonológica',
+      'Componedor de palabras (tarjetas móviles)',
+      'Caja sensorial (arena/harina) y hojas de renglón caligráfico',
+    ],
     semanaSugerida: {
-      inicio: 'Canción de las vocales y búsqueda de objetos del salón cuyo nombre inicia con /m/ o /p/.',
-      desarrollo: 'Presentación del fonema y grafía en pizarra, trazo guiado en el aire y formación de sílabas con tarjetas.',
-      cierre: 'Juego de bingo silábico y lectura grupal de las palabras formadas.',
-      evidencia: 'Cuaderno con trazos y armado de palabras en el alfabeto móvil.',
-      criterio: 'Traza correctamente la direccionalidad y lee sílabas directas sin omitir sonidos.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Canción fonética del fonema en estudio y caza de sonidos en el aula.',
+      desarrollo: 'Modelado en plastilina/arena, trazo en mayúscula/minúscula (imprenta y cursiva) y armado en el componedor.',
+      cierre: 'Dictado breve ilustrado de 5 palabras y lectura coral en pareja.',
+      evidencia: 'Producción en cuaderno con trazos en imprenta/cursiva y lectura en voz alta de sílabas y palabras.',
+      criterio: 'Corresponde fonema-grafema, diferencia imprenta/cursiva y lee sílabas directas sin silabeo excesivo.',
+      instrumento: 'Rúbrica de lectoescritura inicial',
     },
   },
   {
@@ -102,73 +154,90 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'espanol',
     trimestre: 1,
     area: 'Comprensión Lectora',
-    objetivo: 'Comprende el sentido global de cuentos cortos, rimas y adivinanzas escuchados en lectura en voz alta, identificando personajes y acciones principales.',
-    competencias: ['Comunicativa', 'Cultural y Artística', 'Aprender a Aprender'],
+    objetivo:
+      'Potenciar la comprensión lectora a nivel literal de textos literarios y no literarios sencillos, interpretando paratextos (título, autor e imágenes) para anticipar y recuperar información explícita.',
+    competencias: ['Comunicativa', 'Aprender a aprender', 'Cultural y artística'],
     dfa: [
-      'Comprende textos literarios breves respondiendo preguntas literales e inferenciales sencillas.',
+      'Anticipa el tema de un texto a partir del título, autor e imágenes de portada.',
+      'Responde preguntas literales (qué, quién, cuándo, dónde) en lecturas guiadas.',
     ],
     contenidos: {
-      conceptual: 'El cuento infantil, la rima y la adivinanza: personajes, lugar y secuencia (inicio, desarrollo y final).',
-      procedimental: 'Anticipación del contenido a partir de ilustraciones y ordenamiento cronológico de escenas.',
-      actitudinal: 'Disfrute por la lectura compartida y cuidado de los libros del rincón de lectura.',
+      conceptual:
+        'Lectura comprensiva de textos literarios y no literarios (nivel literal: información explícita, personajes, lugares y acciones). Los paratextos: título, autor e imágenes.',
+      procedimental:
+        'Exploración de portadas del rincón de lectura para señalar título, autor e ilustraciones. Predicción oral del contenido a partir de paratextos. Respuesta a preguntas literales (¿qué?, ¿quién?, ¿cuándo?, ¿dónde?) y ordenamiento de la secuencia narrativa en textos literarios y no literarios (ej. invitaciones).',
+      actitudinal:
+        'Disfrute por las actividades de lectura. Respeto hacia la autoría de los textos y curiosidad por explorar distintos libros.',
     },
     indicadores: [
-      'Identifica el personaje principal y el lugar donde ocurre el cuento.',
-      'Ordena tres imágenes según el inicio, desarrollo y final de la historia.',
+      'Identifica los paratextos (título, autor e imágenes) en portadas de libros escolares.',
+      'Relaciona el título y las imágenes con el tema del texto antes y después de leer.',
+      'Responde preguntas literales (qué, quién, cuándo, dónde) sobre textos literarios y no literarios breves.',
     ],
     evaluacion: {
-      diagnostica: ['Predicción de una historia observando únicamente la portada del libro.'],
-      formativa: ['Dibujo del personaje favorito y explicación oral de lo que hizo.'],
-      sumativa: ['Ficha gráfica de secuenciación de 3 escenas con preguntas orales.'],
+      diagnostica: ['Exploración libre de portadas para predecir de qué trata el libro'],
+      formativa: ['Lectura dialógica con tarjetas de preguntas (qué, quién, cuándo, dónde)'],
+      sumativa: ['Ficha ilustrada de comprensión literal e identificación de paratextos'],
     },
-    ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
-    recursosSugeridos: ['Cuentos ilustrados panameños', 'Rincón de lectura', 'Hojas de secuencia gráfica'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Libros ilustrados del rincón de lectura',
+      'Tarjetas con preguntas literales (qué, quién, cuándo, dónde)',
+      'Invitaciones y avisos escolares cortos',
+    ],
     semanaSugerida: {
-      inicio: 'Exploración de la portada y título del cuento para formular predicciones.',
-      desarrollo: 'Lectura expresiva en voz alta por el docente con pausas para preguntas de comprensión.',
-      cierre: 'Ordenamiento de láminas de inicio, desarrollo y final en pequeños grupos.',
-      evidencia: 'Lámina secuenciada y dibujo comentado del cuento.',
-      criterio: 'Identifica correctamente el orden de los sucesos y al menos dos personajes.',
-      instrumento: 'Escala estimativa',
+      inicio: 'Observación de portada: señalar título, autor e imagen y formular hipótesis orales.',
+      desarrollo: 'Lectura guiada en voz alta, juego de preguntas literales y ubicación de datos explícitos en una invitación.',
+      cierre: 'Dibujo y etiqueta del personaje, lugar y momento clave de la lectura.',
+      evidencia: 'Ficha gráfica de paratextos y respuestas literales correctas.',
+      criterio: 'Identifica título, autor e imágenes y responde acertadamente qué, quién, cuándo y dónde.',
+      instrumento: 'Lista de cotejo de comprensión literal',
     },
   },
-
-  // ================= ESPAÑOL — TRIMESTRE 2 =================
   {
     id: 'esp-t2-01',
     codigo: 'ESP-1-T2-01',
     asignaturaId: 'espanol',
     trimestre: 2,
-    area: 'Estructura de la Lengua',
-    objetivo: 'Amplía el dominio del código alfabético incorporando nuevas consonantes (t, d, n, r, c, b, v, f) para leer y escribir oraciones cortas con sentido completo.',
-    competencias: ['Comunicativa', 'Aprender a Aprender'],
+    area: 'Comunicación Oral y Escrita',
+    objetivo:
+      'Consolidar la decodificación y escritura de las consonantes t, d, n, r, c, b, v y f en imprenta y cursiva mediante sílabas directas (CV), inversas (VC) y mixtas (CVC), síntesis fonémica y producción de frases en la comunicación escrita.',
+    competencias: ['Comunicativa', 'Aprender a aprender'],
     dfa: [
-      'Decodifica palabras y oraciones simples aplicando la correspondencia fonema-grafema.',
-      'Escribe oraciones breves respetando la separación entre palabras.',
+      'Lee y escribe palabras con t, d, n, r, c, b, v, f en sílabas CV, VC y CVC.',
+      'Aplica síntesis fonémica para construir y separar palabras en oraciones simples.',
     ],
     contenidos: {
-      conceptual: 'Consonantes t, d, n, r suave/fuerte, c (ca-co-cu), b, v, f; noción de palabra y oración simple.',
-      procedimental: 'Lectura fluida de frases cortas y escritura al dictado cuidando la separación entre palabras.',
-      actitudinal: 'Perseverancia y confianza al leer en voz alta frente al grupo.',
+      conceptual:
+        'Consonantes t, d, n, r, c, b, v, f en mayúscula y minúscula, imprenta y cursiva. Combinaciones silábicas: sílabas directas (CV), inversas (VC: al, en, in, is, or) y mixtas (CVC: sol, mar, par, can). Síntesis fonémica y comunicación escrita (concepto, características y función en la vida diaria).',
+      procedimental:
+        'Ejercitación de síntesis fonémica (conteo, separación, unión, omisión, adición y sustitución de fonemas). Lectura y dictado de palabras, seudopalabras y oraciones de tres o más palabras en imprenta y cursiva. Reconocimiento de la función social de la comunicación escrita en notas, carteles y etiquetas.',
+      actitudinal:
+        'Dedicación y esmero al formar palabras y separar espacios entre vocablos. Interés por mejorar su caligrafía y expresión escrita.',
     },
     indicadores: [
-      'Lee oraciones cortas de 4 a 6 palabras con entonación comprensible.',
-      'Separa adecuadamente las palabras al copiar o escribir una oración simple.',
+      'Realiza síntesis fonémica al reconocer y formar palabras a partir de fonemas individuales.',
+      'Lee y escribe palabras con sílabas directas (CV), inversas (VC) y mixtas (CVC) en imprenta y cursiva.',
+      'Produce frases de tres o más palabras respetando separación entre vocablos e identifica la función de la escritura cotidiana.',
     ],
     evaluacion: {
-      diagnostica: ['Lectura rápida de banco de palabras aprendidas en el I Trimestre.'],
-      formativa: ['Construcción de oraciones recortando y pegando palabras en orden lógico.'],
-      sumativa: ['Dictado de 3 oraciones cortas y lectura individual de un párrafo breve.'],
+      diagnostica: ['Lectura rápida de palabras con sílabas CV del trimestre anterior'],
+      formativa: ['Componedor de palabras, cambio de fonema (gata-rata-lata-pata) y lectura de seudopalabras'],
+      sumativa: ['Dictado de palabras CV/VC/CVC y redacción de dos oraciones ilustradas sobre un tema escolar'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Tarjetas de palabras', 'Tiras de oraciones', 'Cuaderno de caligrafía'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Cartelera fonológica y componedor de palabras',
+      'Rompecabezas de sílabas CV, VC y CVC',
+      'Muestras reales de etiquetas, avisos y notas cortas',
+    ],
     semanaSugerida: {
-      inicio: 'Repaso lúdico de sílabas anteriores y presentación de la nueva consonante mediante un trabalenguas.',
-      desarrollo: 'Lectura coral e individual de palabras nuevas y formación de oraciones en tiras de papel.',
-      cierre: 'Autocorrección guiada de la separación entre palabras en el cuaderno.',
-      evidencia: 'Oraciones escritas y lectura oral registrada.',
-      criterio: 'Lee sin silabeo excesivo y deja espacio claro entre palabras.',
-      instrumento: 'Rúbrica analítica',
+      inicio: 'Juego auditivo de síntesis fonémica ("¿qué palabra esconden estos sonidos?") y palmadas silábicas.',
+      desarrollo: 'Armado de palabras CV, VC y CVC en el componedor, transcripción imprenta/cursiva y escritura de frases cortas.',
+      cierre: 'Elaboración de una nota o aviso breve para el aula explicando para qué sirve escribir.',
+      evidencia: 'Oraciones escritas con separación adecuada y dictado con sílabas CV, VC y CVC.',
+      criterio: 'Decodifica y escribe con precisión las sílabas trabajadas y respeta espacios entre palabras.',
+      instrumento: 'Rúbrica de fluidez y escritura',
     },
   },
   {
@@ -177,73 +246,139 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'espanol',
     trimestre: 2,
     area: 'Comprensión Lectora',
-    objetivo: 'Lee comprensivamente textos breves informativos e instructivos (notas, listas, recetas sencillas) identificando su propósito comunicativo.',
-    competencias: ['Comunicativa', 'Autonomía e Iniciativa Personal'],
+    objetivo:
+      'Analizar textos normativos breves (reglas escolares, recetas y reglamentos) reconociendo su estructura y utilidad para fomentar el cumplimiento de normas de convivencia en el entorno.',
+    competencias: ['Comunicativa', 'Social y ciudadana', 'Autonomía e iniciativa personal'],
     dfa: [
-      'Identifica información explícita en textos cotidianos breves como avisos, listas y recados.',
+      'Reconoce la estructura básica de textos normativos como recetas y reglamentos de aula.',
+      'Distingue acciones permitidas e indicadas de acciones prohibidas en normas escritas.',
     ],
     contenidos: {
-      conceptual: 'Textos funcionales cotidianos: el recado, la lista de útiles o compras y la instrucción simple.',
-      procedimental: 'Lectura guiada de recados y seguimiento de instrucciones escritas de dos o tres pasos.',
-      actitudinal: 'Valoración de la lectura como herramienta útil en la vida diaria.',
+      conceptual:
+        'Tipología textual: textos normativos (reglas escolares o de aula, recetas sencillas y reglamentos de juego). Estructura básica (título, ingredientes/preparación; título, reglas numeradas).',
+      procedimental:
+        'Lectura guiada de textos normativos breves (receta sencilla, reglamento de parque infantil). Identificación de acciones indicadas o prohibidas. Reconstrucción colaborativa de la estructura de una receta y creación de un cartel con reglas del aula.',
+      actitudinal:
+        'Valoración del cumplimiento de las normas establecidas para convivir en armonía en la escuela y la comunidad.',
     },
     indicadores: [
-      'Sigue instrucciones escritas breves en actividades del aula.',
-      'Identifica quién envía y quién recibe un recado escolar.',
+      'Lee textos normativos breves (recetas y reglamentos) con apoyo del docente.',
+      'Identifica las partes de una receta (título, ingredientes, preparación) y de un reglamento (título, reglas numeradas).',
+      'Propone y representa reglas claras para la convivencia del aula.',
     ],
     evaluacion: {
-      diagnostica: ['Conversación sobre mensajes o listas que usan en casa.'],
-      formativa: ['Lectura y ejecución de tres instrucciones escritas en tarjetas de reto.'],
-      sumativa: ['Redacción guiada de un recado corto para la familia.'],
+      diagnostica: ['Lluvia de ideas: ¿qué pasaría si no hubiera reglas en el juego?'],
+      formativa: ['Rompecabezas de receta y clasificación de acciones permitidas/prohibidas'],
+      sumativa: ['Cartel en equipo: "Nuestro reglamento del aula" ilustrado y numerado'],
     },
-    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
-    recursosSugeridos: ['Modelos de recados', 'Tarjetas de instrucciones', 'Papel de carta'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Derechos humanos'],
+    recursosSugeridos: [
+      'Recetas infantiles ilustradas en cartulina',
+      'Tarjetas de normas del salón y del parque',
+      'Pliegos de papel manila y marcadores',
+    ],
     semanaSugerida: {
-      inicio: 'Lectura de un recado sorpresa dejado en el tablero del salón.',
-      desarrollo: 'Análisis de las partes del recado (saludo, mensaje, firma) y redacción guiada.',
-      cierre: 'Intercambio y lectura de recados entre compañeros.',
-      evidencia: 'Recado escrito por el estudiante con sus tres partes.',
-      criterio: 'Incluye destinatario, mensaje claro y firma.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Lectura comparativa de una receta sencilla y un reglamento de parque infantil.',
+      desarrollo: 'Armado en equipos de rompecabezas textual identificando título, pasos y normas numeradas.',
+      cierre: 'Construcción y firma colectiva del cartel del reglamento del aula.',
+      evidencia: 'Cartel del reglamento del aula con estructura normativa clara.',
+      criterio: 'Reconoce la estructura y propósito de textos normativos y redacta normas pertinentes.',
+      instrumento: 'Escala estimativa de producto grupal',
     },
   },
-
-  // ================= ESPAÑOL — TRIMESTRE 3 =================
+  {
+    id: 'esp-t2-03',
+    codigo: 'ESP-1-T2-03',
+    asignaturaId: 'espanol',
+    trimestre: 2,
+    area: 'Estructura de la Lengua',
+    objetivo:
+      'Utilizar correctamente el sustantivo, el artículo definido (el, la) con apoyo visual y el verbo como expresión de acción (pasado, presente y futuro) en la construcción de oraciones simples orales y escritas.',
+    competencias: ['Comunicativa', 'Aprender a aprender'],
+    dfa: [
+      'Clasifica sustantivos que nombran personas, animales, objetos y lugares.',
+      'Aplica el artículo definido (el, la) en concordancia con el sustantivo con apoyo visual.',
+      'Reconoce verbos como acciones y los usa en pasado (ayer), presente (hoy) y futuro (mañana).',
+    ],
+    contenidos: {
+      conceptual:
+        'El sustantivo (palabra que nombra personas, animales, objetos y lugares). El artículo definido (el, la) como acompañante del sustantivo con apoyo visual. El verbo como acción y noción temporal básica: pasado (ayer), presente (hoy) y futuro (mañana).',
+      procedimental:
+        'Identificación y clasificación de sustantivos en sopas de letras y lecturas. Pareo visual entre artículos definidos (el, la) y sustantivos ilustrados. Juegos de mímica y memoria con verbos de uso frecuente. Producción de oraciones simples que integren artículo, sustantivo y verbo en ayer, hoy y mañana.',
+      actitudinal:
+        'Interés y valoración por el uso correcto de las categorías gramaticales básicas en la comunicación oral y escrita.',
+    },
+    indicadores: [
+      'Identifica y clasifica sustantivos de personas, animales, objetos y lugares en oraciones y textos.',
+      'Relaciona y utiliza correctamente los artículos definidos "el" y "la" con sustantivos mediante apoyo visual.',
+      'Identifica verbos de acción y redacta oraciones sencillas situando acciones en ayer, hoy y mañana.',
+    ],
+    evaluacion: {
+      diagnostica: ['Juego oral "La pelota preguntona" para nombrar objetos y acciones cotidianas'],
+      formativa: ['Tabla visual el/la, mímica de acciones y memoria de tarjetas de verbos'],
+      sumativa: ['Cuadernillo práctico: clasificación de sustantivos, concordancia el/la y 3 oraciones (ayer/hoy/mañana)'],
+    },
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Tarjetas ilustradas de sustantivos y artículos (el, la)',
+      'Sopa de letras impresa',
+      'Tarjetas de verbos con pictogramas de ayer, hoy y mañana',
+    ],
+    semanaSugerida: {
+      inicio: 'Mímica grupal de acciones cotidianas y clasificación de nombres en la pizarra (persona, animal, objeto, lugar).',
+      desarrollo: 'Pareo visual de artículos "el" / "la" con sustantivos y armado de oraciones en pasado, presente y futuro.',
+      cierre: 'Exposición breve leyendo una oración ilustrada con artículo, sustantivo y verbo señalados con colores.',
+      evidencia: 'Producción escrita de 3 oraciones con código de color (artículo, sustantivo, verbo).',
+      criterio: 'Aplica concordancia el/la + sustantivo y distingue acciones de ayer, hoy y mañana.',
+      instrumento: 'Lista de cotejo gramatical',
+    },
+  },
   {
     id: 'esp-t3-01',
     codigo: 'ESP-1-T3-01',
     asignaturaId: 'espanol',
     trimestre: 3,
-    area: 'Estructura de la Lengua',
-    objetivo: 'Consolida el conocimiento alfabético mediante el uso de dígrafos (ch, ll, rr), sílabas trabadas e inversas, mayúscula inicial y punto final.',
-    competencias: ['Comunicativa', 'Aprender a Aprender'],
+    area: 'Comunicación Oral y Escrita',
+    objetivo:
+      'Leer y redactar palabras y oraciones con sílabas complejas (CCV) y dígrafos (rr, ll, ch, qu), aplicando el uso de la mayúscula, signos de puntuación (punto y seguido, punto final, coma en enumeración) y nociones básicas de acentuación.',
+    competencias: ['Comunicativa', 'Aprender a aprender'],
     dfa: [
-      'Lee y escribe palabras con dígrafos y sílabas trabadas frecuentes.',
-      'Utiliza la letra mayúscula al inicio de oración y en nombres propios, además del punto final.',
+      'Decodifica y escribe palabras con sílabas CV, VC, CVC, CCV y dígrafos rr, ll, ch, qu.',
+      'Aplica mayúscula inicial, en nombres propios y después de punto, junto con punto y coma en enumeración.',
+      'Reconoce la sílaba tónica, átona y la tilde en palabras conocidas.',
     ],
     contenidos: {
-      conceptual: 'Dígrafos (ch, ll, rr), sílabas inversas y trabadas básicas (bl, br, pr, pl, tr); uso de mayúscula y punto final.',
-      procedimental: 'Lectura de textos cortos y revisión ortográfica inicial de mayúsculas y punto.',
-      actitudinal: 'Responsabilidad al revisar sus propios escritos antes de entregarlos.',
+      conceptual:
+        'Consolidación silábica: CV, VC, CVC, sílabas complejas (CCV: bre, blo, pri, pli, dre, fre, flo, gru, glo, cle, cro) y dígrafos (rr, ll, ch, qu). La mayúscula (inicio de oración, nombres propios de personas, lugares y mascotas, después de punto). Signos de puntuación: punto y seguido, punto final y la coma en enumeración. La acentuación (acento ortográfico o tilde, sílaba tónica y sílabas átonas).',
+      procedimental:
+        'Formación de palabras y oraciones con sílabas complejas y dígrafos en imprenta y cursiva. Juego "Detectives de mayúsculas" y armado de oraciones con tiras de signos de puntuación. Redacción de listas/enumeraciones usando comas. Pronunciación enfática y subrayado de la sílaba tónica, encerrado de sílabas átonas y uso de tilde en palabras frecuentes.',
+      actitudinal:
+        'Esmero por la ortografía convencional, la claridad en los textos escritos y la disposición para autocorregir sus producciones.',
     },
     indicadores: [
-      'Lee palabras con ch, ll, rr y grupos consonánticos frecuentes.',
-      'Escribe nombres propios y el inicio de oraciones con mayúscula y coloca el punto final.',
+      'Forma y lee palabras con sílabas directas, inversas, mixtas, complejas (CCV) y dígrafos rr, ll, ch, qu.',
+      'Emplea correctamente la mayúscula al inicio, en nombres propios (personas, lugares, mascotas) y después de punto.',
+      'Utiliza punto y seguido, punto final y coma para separar elementos de una enumeración.',
+      'Distingue de forma oral y escrita la sílaba tónica, las sílabas átonas y la tilde en palabras conocidas.',
     ],
     evaluacion: {
-      diagnostica: ['Juego de clasificación de palabras con y sin mayúscula inicial.'],
-      formativa: ['Caza de palabras con ch, ll, rr en revistas o cuentos del aula.'],
-      sumativa: ['Prueba corta de lectura comprensiva y escritura de 4 oraciones con mayúscula y punto.'],
+      diagnostica: ['Revisión de oraciones breves para detectar mayúsculas y puntos conocidos'],
+      formativa: ['Detectives de mayúsculas, rompecabezas de punto/coma y clasificación tónica/átona con palmadas'],
+      sumativa: ['Producción de un párrafo breve (3 oraciones) con sílabas CCV/dígrafos, mayúsculas, punto, coma y tilde'],
     },
-    ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
-    recursosSugeridos: ['Fichas de dígrafos', 'Lápiz rojo para mayúsculas y puntos', 'Cuentos breves'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Emprendimiento'],
+    recursosSugeridos: [
+      'Tiras de papel con palabras, puntos y comas',
+      'Láminas de frutas, animales y útiles para enumeraciones',
+      'Tarjetas de palabras con sílaba tónica destacada',
+    ],
     semanaSugerida: {
-      inicio: 'Lectura de un texto breve sobre tradiciones panameñas destacando palabras con ch y ll.',
-      desarrollo: 'Práctica de lectura en parejas y resaltado de mayúsculas iniciales y puntos finales.',
-      cierre: 'Dictado corto y autoverificación con lápiz de color.',
-      evidencia: 'Texto breve copiado y completado con signos básicos.',
-      criterio: 'Aplica mayúscula inicial, punto final y lee correctamente dígrafos.',
-      instrumento: 'Rúbrica analítica',
+      inicio: 'Dinámica "Detectives de mayúsculas" y palmada fuerte en la sílaba tónica de palabras rimadas.',
+      desarrollo: 'Práctica de sílabas CCV y dígrafos (rr, ll, ch, qu), uso de la coma en enumeración y armado de oraciones con punto y seguido/final.',
+      cierre: 'Autocorrección en parejas de un texto breve de 3 oraciones sobre "La tienda de mi clase".',
+      evidencia: 'Texto breve autocorregido con uso observable de mayúsculas, punto, coma en enumeración y tilde.',
+      criterio: 'Aplica consistentemente reglas de mayúscula, puntuación básica, dígrafos y reconocimiento tónico.',
+      instrumento: 'Rúbrica de redacción inicial',
     },
   },
   {
@@ -252,83 +387,97 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'espanol',
     trimestre: 3,
     area: 'Apreciación y Creación Literaria',
-    objetivo: 'Produce textos creativos cortos (descripciones, cuentos de tres oraciones o tarjetas) integrando ilustraciones y vocabulario propio de su entorno.',
-    competencias: ['Comunicativa', 'Cultural y Artística', 'Autonomía e Iniciativa Personal'],
+    objetivo:
+      'Fomentar la apreciación y creación literaria mediante la participación en textos lúdicos, la lectura y creación de cuentos, poemas sencillos y dramatizaciones escolares para expresar emociones y fortalecer la identidad cultural.',
+    competencias: ['Comunicativa', 'Cultural y artística', 'Socioemocional'],
     dfa: [
-      'Produce textos cortos con coherencia básica para comunicar ideas o crear historias sencillas.',
+      'Identifica las características de textos lúdicos, cuentos, poemas y dramatizaciones.',
+      'Crea y representa historias breves destacando personajes, acciones, lugar y emociones.',
     ],
     contenidos: {
-      conceptual: 'Creación escrita libre y guiada: título, descripción sencilla y relación texto-imagen.',
-      procedimental: 'Planificación oral de ideas, redacción de un minicuento ilustrado y socialización.',
-      actitudinal: 'Orgullo y respeto ante las creaciones literarias propias y de sus compañeros.',
+      conceptual:
+        'Textos lúdicos (juegos y rondas, cantos, chistes, trabalenguas, adivinanzas). El cuento y sus elementos (personajes, acciones y lugar). Textos poéticos (rima, ritmo y expresión de emociones). La dramatización y sus elementos (actores, público, vestuario y argumento).',
+      procedimental:
+        'Participación en juegos, rondas, cantos, chistes, trabalenguas y adivinanzas. Identificación de personajes, acciones y lugar en cuentos escuchados y creación de cuentos cortos con secuencias de imágenes. Recitación coral de poemas expresando emociones y ritmo. Representación de dramatizaciones escolares integrando voz, gestos y vestuario simbólico.',
+      actitudinal:
+        'Valoración de la colaboración, el juego respetuoso, la sensibilidad poética y el cuidado del vestuario y materiales escénicos.',
     },
     indicadores: [
-      'Escribe al menos tres oraciones relacionadas con una imagen o tema elegido.',
-      'Comparte su producción escrita con entonación audible ante el grupo.',
+      'Identifica y participa con entusiasmo en textos lúdicos (rondas, cantos, chistes, trabalenguas y adivinanzas).',
+      'Distingue personajes, acciones y lugar en cuentos y construye historias cortas a partir de imágenes.',
+      'Reconoce la rima y el ritmo al recitar poemas transmitiendo emociones.',
+      'Identifica los elementos de la dramatización (actores, público, vestuario, argumento) y participa en representaciones.',
     ],
     evaluacion: {
-      diagnostica: ['Lluvia de ideas sobre animales o lugares de Panamá para crear una historia.'],
-      formativa: ['Borrador ilustrado del minicuento con apoyo docente.'],
-      sumativa: ['Presentación del librito viajero o cartel literario de 1.º grado.'],
+      diagnostica: ['Ronda y conversatorio sobre cuentos, poemas o adivinanzas favoritas de la familia'],
+      formativa: ['Festival de trabalenguas/adivinanzas y recitación guiada de versos con emociones'],
+      sumativa: ['Libro ilustrado de cuentos del aula y dramatización grupal con vestuario sencillo'],
     },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
-    recursosSugeridos: ['Hojas blancas dobladas tipo libro', 'Colores', 'Mural de exposiciones'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Educación ambiental'],
+    recursosSugeridos: [
+      'Antología de cuentos, poemas, adivinanzas y trabalenguas infantiles',
+      'Secuencias de imágenes para crear cuentos',
+      'Accesorios y vestuario reciclado para dramatización',
+    ],
     semanaSugerida: {
-      inicio: 'Observación de ejemplos de minilibros elaborados y elección de tema.',
-      desarrollo: 'Redacción guiada de tres oraciones (inicio, acción y final) e ilustración.',
-      cierre: 'Galería de lectura donde cada niño presenta su libro.',
-      evidencia: 'Minilibro ilustrado de creación propia.',
-      criterio: 'Mantiene coherencia entre dibujo y texto con escritura legible.',
-      instrumento: 'Portafolio de evidencias',
+      inicio: 'Recital lúdico de adivinanzas, trabalenguas y lectura de un poema breve con rima.',
+      desarrollo: 'Identificación de personajes, acciones y lugar en un cuento y ensayo de dramatización por equipos.',
+      cierre: 'Presentación del festival de cuentos ilustrados y dramatizaciones ante el grupo.',
+      evidencia: 'Cuento corto ilustrado y representación dramática con roles definidos.',
+      criterio: 'Integra elementos del cuento y del teatro, expresa emociones y participa colaborativamente.',
+      instrumento: 'Rúbrica de apreciación y creación literaria',
     },
   },
 
-  // ================= MATEMÁTICA — TRIMESTRE 1 =================
+  // =========================================================================
+  // MATEMÁTICA — 1.º GRADO (7 sesiones/sem · 5 áreas oficiales 2026)
+  // =========================================================================
   {
     id: 'mat-t1-01',
     codigo: 'MAT-1-T1-01',
     asignaturaId: 'matematica',
     trimestre: 1,
     area: 'Aritmética',
-    objetivo: 'Emplea números naturales menores de 100 para contar, leer, escribir y comparar cantidades en situaciones cotidianas del hogar y la escuela.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Aprender a Aprender'],
+    objetivo:
+      'Establecer la representatividad, orden y valor posicional (unidad y decena) de los números naturales hasta 100 mediante material concreto, semirrecta numérica y símbolos >, < e = en situaciones cotidianas.',
+    competencias: ['Pensamiento lógico-matemático', 'Aprender a aprender'],
     dfa: [
-      'Cuenta, lee y escribe números naturales menores de 100 de forma progresiva y regresiva.',
-      'Identifica el valor posicional de unidades y decenas en números de dos cifras.',
+      'Relaciona cantidad, numeral y palabra de los números naturales hasta 100.',
+      'Realiza conteos progresivos y regresivos de 1 en 1 y de 10 en 10 en la semirrecta numérica.',
+      'Compara números menores de 100 usando >, < e = y descompone en decenas y unidades.',
     ],
     contenidos: {
-      conceptual: 'Números naturales del 0 al 100: lectura, escritura, conteo de 1 en 1 y de 10 en 10, unidades y decenas.',
-      procedimental: 'Agrupamiento de objetos concretos en decenas y unidades; comparación utilizando mayor que, menor que e igual.',
-      actitudinal: 'Valoración de la utilidad de los números para ordenar y contar en la vida diaria.',
+      conceptual:
+        'El conjunto de números naturales hasta 100 (en cantidad y en número). Conteo progresivo y regresivo en la semirrecta numérica (de 1 en 1 y de 10 en 10). Relación de orden (<, >, =). Valor relativo o posicional en naturales menores de 100: la unidad y la decena.',
+      procedimental:
+        'Conteo y asociación concreto-pictórico-simbólico (CPA) primero hasta 10 y luego hasta 100 con agrupaciones de 10 en 10. Desplazamiento sobre una semirrecta numérica en el piso. Comparación de colecciones con tapitas y tarjetas de >, < e =. Composición y descomposición con bloques base diez.',
+      actitudinal:
+        'Curiosidad por el uso cotidiano de los números, respeto por los turnos al comparar y entusiasmo al manipular material base diez.',
     },
     indicadores: [
-      'Lee y escribe correctamente números del 0 al 50 y avanza progresivamente hasta el 100.',
-      'Agrupa elementos en decenas y representa unidades sueltas con material concreto.',
-      'Compara dos cantidades determinando cuál es mayor, menor o igual.',
+      'Cuenta y representa cantidades hasta 100 relacionando objeto, pictograma y numeral.',
+      'Ubica números y realiza conteos progresivos/regresivos de 1 en 1 y de 10 en 10 en la semirrecta numérica.',
+      'Utiliza correctamente los símbolos >, < e = para comparar números menores de 100.',
+      'Identifica, compone y descompone unidades y decenas en números menores de 100 con bloques base diez.',
     ],
     evaluacion: {
-      diagnostica: [
-        'Conteo oral espontáneo con tapitas o palitos de paleta.',
-        'Identificación de números observados en el calendario o reloj del aula.',
-      ],
-      formativa: [
-        'Agrupamiento de palitos en paquetes de 10 para formar decenas.',
-        'Hoja práctica de completado en la tabla numérica hasta el 50/100.',
-      ],
-      sumativa: [
-        'Prueba práctica: dictado de números y representación en ábaco o caja de valores.',
-        'Ejercicio ilustrado de comparación de cantidades.',
-      ],
+      diagnostica: ['Conteo oral y correspondencia uno a uno con objetos del aula'],
+      formativa: ['Mercado matemático (>, <, =) y saltos en la semirrecta numérica del piso'],
+      sumativa: ['Taller práctico CPA: representación, orden y tabla de decenas/unidades hasta 99'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Tapitas plásticas', 'Palitos agrupados en decenas', 'Ábaco vertical', 'Tabla del 100'],
+    ejesTransversalesSugeridos: ['Emprendimiento'],
+    recursosSugeridos: [
+      'Tapitas, palitos, frijoles y ligas para agrupar decenas',
+      'Bloques base diez y tarjetas de símbolos >, <, =',
+      'Cinta adhesiva para semirrecta numérica en el piso',
+    ],
     semanaSugerida: {
-      inicio: 'Juego de conteo rápido con objetos del salón y exploración de números en la recta numérica.',
-      desarrollo: 'Formación de decenas amarrando grupos de 10 palitos y ubicación en la caja de valores (D y U).',
-      cierre: 'Reto por parejas para adivinar y escribir números dictados en el tablero.',
-      evidencia: 'Representación en caja de valores y tabla numérica completada.',
-      criterio: 'Diferencia correctamente la posición de las decenas y las unidades.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Conteo colectivo en la semirrecta numérica del piso (de 1 en 1 y de 10 en 10).',
+      desarrollo: 'Agrupaciones de 10 en 10 con material concreto, comparación con tarjetas >, <, = y descomposición en tabla D/U.',
+      cierre: 'Explicación oral de un número formado con bloques (ej. 42 = 4 decenas y 2 unidades).',
+      evidencia: 'Ficha CPA de representación, comparación y valor posicional hasta 99.',
+      criterio: 'Asocia cantidad-símbolo, ordena con >, <, = y distingue correctamente decenas y unidades.',
+      instrumento: 'Lista de cotejo aritmética',
     },
   },
   {
@@ -337,34 +486,42 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'matematica',
     trimestre: 1,
     area: 'Aritmética',
-    objetivo: 'Utiliza los números ordinales del 1.º al 12.º para indicar posición y orden en filas, competencias, fechas y actividades cotidianas.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Social y Ciudadana'],
+    objetivo:
+      'Identificar y utilizar los números ordinales hasta 10.º para describir posiciones en filas, secuencias, juegos y rutinas diarias escolares.',
+    competencias: ['Pensamiento lógico-matemático', 'Social y ciudadana'],
     dfa: [
-      'Utiliza números ordinales del 1.º al 12.º en contextos reales para expresar orden o posición.',
+      'Lee, escribe y aplica números ordinales del 1.º al 10.º en situaciones cotidianas.',
     ],
     contenidos: {
-      conceptual: 'Números ordinales del 1.º (primero) al 12.º (duodécimo): notación y lectura.',
-      procedimental: 'Ubicación de objetos, personas o eventos según su orden en filas y secuencias.',
-      actitudinal: 'Respeto por el turno y el orden establecido en actividades escolares.',
+      conceptual:
+        'Números ordinales hasta 10.º (primero a décimo: 1.º, 2.º, 3.º, 4.º, 5.º, 6.º, 7.º, 8.º, 9.º, 10.º).',
+      procedimental:
+        'Lectura y escritura de números ordinales en secuencias organizadas. Ubicación corporal en columnas y ordenamiento de útiles escolares según consignas ordinales. Juego de carreras cortas identificando la posición de llegada hasta el décimo lugar.',
+      actitudinal:
+        'Atención a la posición de objetos y personas y participación respetuosa en rutinas de orden.',
     },
     indicadores: [
-      'Nombra y escribe los símbolos ordinales del 1.º al 12.º.',
-      'Señala la posición que ocupa un objeto en una serie ordenada.',
+      'Posiciona su cuerpo y objetos del aula siguiendo instrucciones ordinales del 1.º al 10.º.',
+      'Lee y escribe correctamente los números ordinales hasta 10.º en rutinas escolares y juegos.',
     ],
     evaluacion: {
-      diagnostica: ['Formar filas en el patio y preguntar quién está primero, segundo y último.'],
-      formativa: ['Carrera de carritos o animalitos de juguete registrando el orden de llegada.'],
-      sumativa: ['Ficha gráfica para colorear objetos según la posición ordinal indicada.'],
+      diagnostica: ['Preguntas orales sobre quién está primero y quién último en la fila'],
+      formativa: ['Carrera lúdica en el patio y ubicación de 10 útiles según orden dictado'],
+      sumativa: ['Ficha ilustrada de secuencia ordinal hasta el 10.º lugar'],
     },
-    ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos', 'Educación en Población y Convivencia Pacífica'],
-    recursosSugeridos: ['Tarjetas ordinales 1.º-12.º', 'Figuras de animales', 'Pista de papel'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Tarjetas ordinales del 1.º al 10.º',
+      'Objetos escolares variados para seriación',
+      'Conos o cinta para meta en el patio',
+    ],
     semanaSugerida: {
-      inicio: 'Organización de una fila de 10 estudiantes y lectura oral de sus posiciones.',
-      desarrollo: 'Asociación de tarjetas (1.º - primero) con una fila de animalitos ilustrados en la pizarra.',
-      cierre: 'Actividad individual de ubicación ordinal en el cuaderno.',
-      evidencia: 'Ficha resuelta de posiciones ordinales.',
-      criterio: 'Asocia correctamente el símbolo ordinal con la posición exacta desde el punto de partida.',
-      instrumento: 'Escala estimativa',
+      inicio: 'Juego de formación en fila usando tarjetas grandes del 1.º al 10.º.',
+      desarrollo: 'Mini carrera en el patio y ubicación de 10 objetos escolares según consignas ordinales.',
+      cierre: 'Resolución y revisión de ficha pictórica uniendo cada objeto con su lugar del 1.º al 10.º.',
+      evidencia: 'Actividad gráfica ordinal completa del 1.º al 10.º.',
+      criterio: 'Reconoce, lee y escribe correctamente el orden hasta 10.º sin confundir cantidad con posición.',
+      instrumento: 'Escala estimativa de desempeño',
     },
   },
   {
@@ -372,74 +529,89 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     codigo: 'MAT-1-T1-03',
     asignaturaId: 'matematica',
     trimestre: 1,
-    area: 'Aritmética',
-    objetivo: 'Reconoce, reproduce y crea patrones de repetición en secuencias gráficas, de colores y numéricas simples.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Cultural y Artística'],
+    area: 'Álgebra',
+    objetivo:
+      'Construir y continuar patrones repetitivos de secuencias de figuras, colores, objetos y sonidos en contextos lúdicos y reales para desarrollar habilidades iniciales de predicción y razonamiento algebraico.',
+    competencias: ['Pensamiento lógico-matemático', 'Aprender a aprender'],
     dfa: [
-      'Identifica la regla de formación de un patrón sencillo y lo continúa de forma coherente.',
+      'Identifica regularidades en secuencias y anticipa el elemento siguiente.',
+      'Crea patrones propios usando objetos concretos, dibujos o sonidos.',
     ],
     contenidos: {
-      conceptual: 'Patrones y secuencias de repetición por color, forma, tamaño y número.',
-      procedimental: 'Observación, continuación y creación de series lógicas con bloques o dibujos.',
-      actitudinal: 'Curiosidad y atención al descubrir regularidades en su entorno.',
+      conceptual: 'Patrones de secuencias de figuras, objetos y sonidos (regularidad y repetición).',
+      procedimental:
+        'Reconocimiento y continuación de patrones repetitivos (AB, AAB, ABB, ABC) con palitos de colores, bloques y palmadas/sonidos. Creación de secuencias propias para retar a los compañeros a descubrir la regla.',
+      actitudinal:
+        'Interés y disfrute por descubrir y organizar secuencias regulares en su entorno.',
     },
     indicadores: [
-      'Completa secuencias gráficas respetando el patrón dado.',
-      'Inventa una secuencia propia utilizando dos o tres atributos.',
+      'Reconoce patrones repetitivos en secuencias de sonidos, colores, figuras u objetos y anticipa el elemento siguiente.',
+      'Construye secuencias propias siguiendo una regla de repetición clara.',
     ],
     evaluacion: {
-      diagnostica: ['Observación de patrones en baldosas, camisas o ritmos con palmadas.'],
-      formativa: ['Ensartado de cuentas o armado de trenes con bloques lógicos.'],
-      sumativa: ['Creación y explicación de un patrón propio en tira de cartulina.'],
+      diagnostica: ['Palmada-silencio-palmada para explorar ritmo y repetición'],
+      formativa: ['Completado de collares de cuentas y secuencias con paletas de colores'],
+      sumativa: ['Ficha y creación manipulativa de un patrón original explicando la regla'],
     },
-    ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño'],
-    recursosSugeridos: ['Bloques lógicos', 'Cuentas de colores', 'Tiras de cartulina'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Bloques lógicos, cuentas y palitos de colores',
+      'Instrumentos de percusión menor o palmadas',
+      'Tiras de papel para dibujar patrones',
+    ],
     semanaSugerida: {
-      inicio: 'Juego rítmico con palmadas y chasquidos para descubrir el patrón sonoro.',
-      desarrollo: 'Manipulación de bloques lógicos siguiendo modelos AB y ABC propuestos.',
-      cierre: 'Diseño individual de una cenefa decorativa con patrón propio.',
-      evidencia: 'Cenefa con patrón de repetición completo.',
-      criterio: 'Mantiene la regla de repetición al menos en tres ciclos completos.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Juego rítmico corporal (palmada-suave-palmada-suave) para descubrir lo que se repite.',
+      desarrollo: 'Armado y extensión de patrones con objetos concretos y reto entre parejas.',
+      cierre: 'Diseño gráfico de un patrón propio y explicación oral del elemento que sigue.',
+      evidencia: 'Tira de secuencia creativa correctamente repetida.',
+      criterio: 'Identifica la unidad de repetición y continúa o crea secuencias sin errores.',
+      instrumento: 'Lista de cotejo de patrones',
     },
   },
-
-  // ================= MATEMÁTICA — TRIMESTRE 2 =================
   {
     id: 'mat-t2-01',
     codigo: 'MAT-1-T2-01',
     asignaturaId: 'matematica',
     trimestre: 2,
     area: 'Aritmética',
-    objetivo: 'Resuelve operaciones y problemas sencillos de adición y sustracción con números menores de 100 (sin llevar y sin pedir) en situaciones cotidianas.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Autonomía e Iniciativa Personal'],
+    objetivo:
+      'Aplicar estrategias concretas, pictóricas y simbólicas (enfoque CPA) para resolver adiciones y sustracciones con totales y números menores de 100 en situaciones cotidianas escolares y familiares.',
+    competencias: ['Pensamiento lógico-matemático', 'Emprendimiento'],
     dfa: [
-      'Resuelve adiciones y sustracciones con números de una y dos cifras sin reagrupación.',
-      'Interpreta situaciones problema sencillas eligiendo la operación adecuada.',
+      'Comprende la adición como unión/agrupación y la sustracción como disminución/diferencia.',
+      'Resuelve sumas y restas con totales y números menores de 100 en problemas del entorno.',
     ],
     contenidos: {
-      conceptual: 'La adición (juntar, agregar) y la sustracción (quitar, comparar); signos +, − e =; cálculo vertical y horizontal.',
-      procedimental: 'Resolución de sumas y restas usando material concreto, recta numérica y algoritmo vertical por unidades y decenas.',
-      actitudinal: 'Orden al alinear unidades debajo de unidades y decenas debajo de decenas.',
+      conceptual:
+        'Operaciones básicas con números naturales menores de 100: algoritmo de la suma (adición con totales < 100) y algoritmo de la resta (sustracción con números < 100). Signos + y −.',
+      procedimental:
+        'Resolución de adiciones y sustracciones siguiendo el enfoque CPA (concreto con tapitas/bloques, pictórico con dibujos y simbólico en algoritmo vertical). Situaciones simuladas de "La tiendita escolar" y tablero numérico del 0 al 100.',
+      actitudinal:
+        'Cooperación al resolver problemas con compañeros y perseverancia para comprobar resultados.',
     },
     indicadores: [
-      'Efectúa adiciones y sustracciones sin reagrupación ubicando correctamente U y D.',
-      'Resuelve problemas verbales sencillos explicando si debe sumar o restar.',
+      'Reconoce la suma como unión y la resta como disminución o diferencia, distinguiendo los signos + y −.',
+      'Resuelve adiciones con totales menores de 100 en situaciones escolares y familiares.',
+      'Resuelve sustracciones con números menores de 100 usando material concreto y representación numérica.',
     ],
     evaluacion: {
-      diagnostica: ['Resolución oral de sumas rápidas hasta 10 con los dedos o fichas.'],
-      formativa: ['Juego de la tiendita escolar sumando y restando fichas.'],
-      sumativa: ['Prueba escrita ilustrada con 6 operaciones y 2 problemas cortos.'],
+      diagnostica: ['Cálculo mental manipulativo con agrupaciones hasta 10'],
+      formativa: ['Juego "La tiendita escolar" (sumar) y tablero regresivo del 100 al 0 (restar)'],
+      sumativa: ['Resolución de 6 problemas cotidianos sencillos (< 100) con dibujo y operación'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Fichas de conteo', 'Recta numérica de mesa', 'Tablero posicional D-U'],
+    ejesTransversalesSugeridos: ['Emprendimiento'],
+    recursosSugeridos: [
+      'Bloques base diez y tapitas contadoras',
+      'Tablero de números del 0 al 100',
+      'Productos simulados y etiquetas de precios exactos',
+    ],
     semanaSugerida: {
-      inicio: 'Planteamiento de una situación cotidiana del aula: llegaron más cuadernos o se prestaron lápices.',
-      desarrollo: 'Resolución primero con material concreto y luego registro vertical en la cuadrícula D-U.',
-      cierre: 'Verificación grupal en el tablero explicando por qué se inicia siempre por las unidades.',
-      evidencia: 'Ejercicios y problemas resueltos en el cuaderno cuadriculado.',
-      criterio: 'Alinea unidades y decenas y obtiene el resultado correcto.',
-      instrumento: 'Prueba escrita ilustrada',
+      inicio: 'Planteamiento de una compra sencilla para diferenciar cuándo juntamos (+) y cuándo quitamos (−).',
+      desarrollo: 'Práctica CPA de sumas y restas menores de 100 en parejas y en el juego de la tiendita.',
+      cierre: 'Socialización de estrategias usadas para resolver un problema del mercado escolar.',
+      evidencia: 'Taller resuelto de adiciones y sustracciones contextualizadas (< 100).',
+      criterio: 'Elige la operación adecuada (+ o −), ejecuta el procedimiento y obtiene totales/diferencias exactos.',
+      instrumento: 'Rúbrica de resolución de problemas',
     },
   },
   {
@@ -448,74 +620,135 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'matematica',
     trimestre: 2,
     area: 'Geometría',
-    objetivo: 'Identifica figuras geométricas planas (círculo, cuadrado, triángulo, rectángulo) y líneas básicas en objetos de su entorno escolar y comunitario.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Conocimiento e Interacción con el Mundo Físico'],
+    objetivo:
+      'Clasificar líneas según su forma y posición, y distinguir figuras geométricas bidimensionales o planas (triángulo, cuadrado, rectángulo y círculo) presentes en el entorno cercano.',
+    competencias: ['Pensamiento lógico-matemático', 'Cultural y artística'],
     dfa: [
-      'Reconoce y nombra figuras geométricas planas según sus lados y vértices básicos.',
+      'Diferencia líneas rectas, curvas, quebradas, mixtas, abiertas y cerradas, y su posición.',
+      'Identifica y representa triángulos, cuadrados, rectángulos y círculos en el aula.',
     ],
     contenidos: {
-      conceptual: 'Líneas rectas y curvas (abiertas y cerradas); figuras planas: círculo, cuadrado, triángulo y rectángulo.',
-      procedimental: 'Clasificación de objetos del aula por su forma geométrica y trazado de figuras con regla o plantillas.',
-      actitudinal: 'Apreciación de las formas geométricas presentes en la naturaleza y construcciones.',
+      conceptual:
+        'Las líneas según su forma (rectas, curvas, quebradas, mixtas, abiertas y cerradas) y líneas rectas según su posición (verticales, horizontales e inclinadas). Nociones básicas de figuras geométricas bidimensionales o planas: triángulo, cuadrado, rectángulo y círculo.',
+      procedimental:
+        'Manipulación de cuerdas, lana y palitos para formar tipos de líneas sobre el piso o mesa. Búsqueda y clasificación de objetos del aula con forma de figuras 2D. Construcción de figuras planas con limpiapipas o palitos describiendo lados y curvas.',
+      actitudinal:
+        'Atención a las indicaciones de trazado, trabajo colaborativo y valoración del orden al representar formas.',
     },
     indicadores: [
-      'Diferencia líneas rectas y curvas en trazos y dibujos.',
-      'Nombra y clasifica círculo, cuadrado, triángulo y rectángulo por número de lados.',
+      'Clasifica y representa líneas rectas, curvas, quebradas, mixtas, abiertas/cerradas, verticales, horizontales e inclinadas.',
+      'Reconoce y dibuja triángulos, cuadrados, rectángulos y círculos en objetos del entorno escolar.',
     ],
     evaluacion: {
-      diagnostica: ['Búsqueda visual en el aula: ¿Qué forma tiene la puerta, el reloj o la escuadra?'],
-      formativa: ['Construcción de un robot o casa usando recortes de figuras geométricas.'],
-      sumativa: ['Tabla de clasificación y conteo de figuras dentro de una lámina compleja.'],
+      diagnostica: ['Exploración visual: señalar líneas y formas en ventanas, pizarra y reloj'],
+      formativa: ['Modelado de líneas con cuerdas/lana y caza de figuras planas en el salón'],
+      sumativa: ['Collage geométrico identificando tipos de líneas y las 4 figuras planas'],
     },
-    ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
-    recursosSugeridos: ['Bloques lógicos', 'Tangram básico', 'Papel construcción', 'Regla corta'],
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Cuerdas, estambre/lana y palitos de paleta',
+      'Limpiapipas y figuras geométricas recortadas',
+      'Cartulinas de colores',
+    ],
     semanaSugerida: {
-      inicio: 'Caminata de observación en el aula para hallar formas parecidas a señales de tránsito.',
-      desarrollo: 'Conteo de lados y esquinas en plantillas manipulables y armado de un collage geométrico.',
-      cierre: 'Exposición breve identificando cada figura utilizada.',
-      evidencia: 'Collage geométrico etiquetado.',
-      criterio: 'Nombra las cuatro figuras básicas y distingue lados rectos de curvos.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Caminata exploratoria por el salón identificando líneas rectas, curvas y figuras planas.',
+      desarrollo: 'Construcción de líneas (vertical, horizontal, inclinada) con lana y figuras 2D con limpiapipas.',
+      cierre: 'Exposición breve explicando cuántos lados rectos o curvas tiene cada figura construida.',
+      evidencia: 'Muestrario táctil de líneas y figuras bidimensionales etiquetadas.',
+      criterio: 'Clasifica correctamente forma/posición de líneas y atributos de las 4 figuras 2D.',
+      instrumento: 'Lista de cotejo geométrica',
     },
   },
-
-  // ================= MATEMÁTICA — TRIMESTRE 3 =================
+  {
+    id: 'mat-t2-03',
+    codigo: 'MAT-1-T2-03',
+    asignaturaId: 'matematica',
+    trimestre: 2,
+    area: 'Geometría',
+    objetivo:
+      'Explorar, construir y diferenciar cuerpos geométricos tridimensionales (cilindro, cono, esfera y cubo) mediante material concreto, estableciendo diferencias básicas frente a las figuras planas.',
+    competencias: ['Pensamiento lógico-matemático', 'Aprender a aprender'],
+    dfa: [
+      'Reconoce cilindro, cono, esfera y cubo en objetos reales y modelos manipulativos.',
+      'Explica diferencias básicas entre una figura plana (2D) y un cuerpo geométrico (3D).',
+    ],
+    contenidos: {
+      conceptual:
+        'Formas geométricas tridimensionales o cuerpos geométricos: cilindro, cono, esfera y cubo. Representación y comparación con figuras planas.',
+      procedimental:
+        'Agrupación de tarjetas de figuras planas (2D) y objetos tangibles tridimensionales (3D). Construcción manual de cuerpos geométricos con plastilina, cartulina reciclada o palillos. Identificación de la posición de líneas en objetos y estructuras del aula.',
+      actitudinal:
+        'Curiosidad por descubrir cuerpos geométricos en el entorno y respeto por los materiales de trabajo.',
+    },
+    indicadores: [
+      'Clasifica elementos según sean figuras planas (2D) o cuerpos tridimensionales (3D: cilindro, cono, esfera, cubo).',
+      'Representa y describe cuerpos geométricos usando material concreto o dibujos sencillos.',
+    ],
+    evaluacion: {
+      diagnostica: ['Juego táctil "La caja misteriosa": describir si un objeto rueda o tiene caras planas'],
+      formativa: ['Clasificación de envases reciclados (lata=cilindro, dado=cubo, bola=esfera, gorro=cono)'],
+      sumativa: ['Maqueta grupal de cuerpos 3D explicando su diferencia con las figuras 2D'],
+    },
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Envases reciclados (cajas, latas, conos de papel, pelotas)',
+      'Plastilina y palillos sin punta',
+      'Tarjetas comparativas 2D vs. 3D',
+    ],
+    semanaSugerida: {
+      inicio: 'Caja misteriosa para palpar objetos y predecir si ruedan o se apilan.',
+      desarrollo: 'Clasificación de objetos del entorno en cilindro, cono, esfera y cubo; modelado con plastilina.',
+      cierre: 'Comparación oral mostrando una tarjeta 2D junto a un cuerpo 3D y explicando su diferencia.',
+      evidencia: 'Colección/maqueta de 4 cuerpos geométricos correctamente nombrados.',
+      criterio: 'Identifica cilindro, cono, esfera y cubo y los distingue de figuras planas.',
+      instrumento: 'Escala estimativa de geometría 3D',
+    },
+  },
   {
     id: 'mat-t3-01',
     codigo: 'MAT-1-T3-01',
     asignaturaId: 'matematica',
     trimestre: 3,
-    area: 'Sistemas de Medidas',
-    objetivo: 'Utiliza medidas no convencionales y convencionales básicas (longitud, tiempo y moneda nacional de Panamá: Balboa y centésimos) en situaciones prácticas.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Autonomía e Iniciativa Personal'],
+    area: 'Sistema de Medidas',
+    objetivo:
+      'Establecer nociones básicas de secuencia temporal diaria, reconocer el balboa y dólar (B/.) con sus monedas y equivalencias simples, y comparar longitudes usando unidades no convencionales en situaciones de la vida diaria.',
+    competencias: ['Pensamiento lógico-matemático', 'Emprendimiento'],
     dfa: [
-      'Estima y mide longitudes usando unidades arbitrarias y el centímetro.',
-      'Lee la hora en punto y media hora en reloj de manecillas, y reconoce las monedas de circulación en Panamá.',
+      'Ordena actividades y eventos diarios siguiendo una secuencia temporal coherente.',
+      'Reconoce monedas y billetes panameños (B/.) y forma equivalencias simples.',
+      'Compara longitudes usando unidades no convencionales (más largo que, más corto que, igual que).',
     ],
     contenidos: {
-      conceptual: 'Longitud (largo/corto, palmo, pie, centímetro); el tiempo (días de la semana, meses del año, hora en punto y media); moneda panameña (1, 5, 10, 25, 50 centésimos y B/. 1.00).',
-      procedimental: 'Medición directa de útiles escolares, lectura de relojes didácticos y simulación de compras con monedas.',
-      actitudinal: 'Hábito del ahorro, puntualidad y uso responsable del dinero.',
+      conceptual:
+        'El tiempo: secuencia del tiempo, actividades y eventos que suceden en el día. La unidad monetaria: el balboa y el dólar, denominaciones, símbolo B/. y monedas con sus equivalencias básicas (ej. 5 monedas de B/.0.01 = B/.0.05; 25 centésimos = 2 de B/.0.10 y 1 de B/.0.05). Medidas de longitud no convencionales: más largo que, más corto que, igual que.',
+      procedimental:
+        'Ordenamiento de tarjetas con rutinas diarias (levantarse, desayunar, ir a la escuela, jugar, dormir) y narración usando "primero... después...". Identificación y juego de compra-venta con réplicas de monedas/billetes formando equivalencias simples. Medición y comparación de mesas, cuadernos y lápices con palmas, bloques, lápices o cinta.',
+      actitudinal:
+        'Valoración del buen uso del tiempo, responsabilidad en el manejo simbólico del dinero y colaboración en actividades prácticas de medición.',
     },
     indicadores: [
-      'Lee horas en punto y media hora en un reloj analógico.',
-      'Identifica el valor de las monedas de 1, 5, 10, 25, 50 centavos y B/. 1.00.',
-      'Ordena los días de la semana y los meses del año en el calendario.',
+      'Organiza y explica oralmente la secuencia diaria de actividades y eventos cotidianos.',
+      'Identifica monedas y billetes panameños (símbolo B/.) y representa equivalencias simples entre monedas.',
+      'Compara y clasifica longitudes usando unidades no convencionales (más largo que, más corto que, igual que).',
     ],
     evaluacion: {
-      diagnostica: ['Conversación sobre la hora de entrada a la escuela y monedas que usan en la merienda.'],
-      formativa: ['Taller del reloj con manecillas móviles y juego de tiendita panameña.'],
-      sumativa: ['Práctica evaluada: marcar horas dadas y combinar monedas para pagar un artículo.'],
+      diagnostica: ['Conversación sobre qué hacen primero al despertar y qué monedas conocen'],
+      formativa: ['Juego de compras con monedas de papel y medición del aula con lápices y palmas'],
+      sumativa: ['Circuito de 3 estaciones: ordenar día típico, pagar con equivalencia en B/. y comparar 3 longitudes'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Reloj didáctico de cartón', 'Monedas didácticas de Panamá', 'Calendario escolar', 'Regla'],
+    ejesTransversalesSugeridos: ['Emprendimiento', 'Educación en valores'],
+    recursosSugeridos: [
+      'Tarjetas ilustradas de rutina diaria',
+      'Réplicas de monedas y billetes de B/.0.01, B/.0.05, B/.0.10, B/.0.25, B/.0.50 y B/.1.00',
+      'Palmas, bloques encajables, lápices y cintas de papel',
+    ],
     semanaSugerida: {
-      inicio: 'Exploración de monedas didácticas panameñas reconociendo sus valores y personajes.',
-      desarrollo: 'Simulación de compra en el mercadito escolar pagando precios exactos hasta B/. 1.00.',
-      cierre: 'Puesta en común sobre equivalencias sencillas (ej. dos monedas de 5¢ hacen 10¢).',
-      evidencia: 'Registro de compras y combinaciones de monedas en ficha.',
-      criterio: 'Suma valores monetarios correctamente hasta B/. 1.00.',
-      instrumento: 'Escala estimativa',
+      inicio: 'Ordenamiento en grupo de tarjetas de un día escolar (primero me levanto, después...).',
+      desarrollo: 'Simulación de compras formando equivalencias con monedas B/. y comparación de longitudes con lápices y bloques.',
+      cierre: 'Puesta en común indicando qué objeto es más largo que, más corto que o igual que otro.',
+      evidencia: 'Registro ilustrado de secuencia diaria, equivalencias monetarias y tabla de comparación de longitudes.',
+      criterio: 'Secuencia eventos diarios, arma equivalencias en B/. y compara longitudes con unidades no convencionales.',
+      instrumento: 'Lista de cotejo de medidas',
     },
   },
   {
@@ -524,34 +757,43 @@ export const CURRICULUM_CORE: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'matematica',
     trimestre: 3,
     area: 'Estadística y Probabilidad',
-    objetivo: 'Organiza e interpreta datos sencillos de su entorno escolar en tablas de conteo y pictogramas simples.',
-    competencias: ['Pensamiento Lógico-Matemático', 'Tratamiento de la Información y Competencia Digital'],
+    objetivo:
+      'Recolectar datos sencillos mediante preguntas, organizarlos en tablas pictográficas e interpretar imágenes y pictogramas para comunicar información relevante sobre el entorno escolar y familiar.',
+    competencias: ['Pensamiento lógico-matemático', 'Tratamiento de la información y competencia digital'],
     dfa: [
-      'Recopila datos mediante encuestas simples y los representa en tablas de conteo y pictogramas.',
+      'Recolecta datos de preferencias del grupo mediante preguntas simples.',
+      'Organiza e interpreta pictogramas identificando cuál tiene más, menos o igual cantidad.',
     ],
     contenidos: {
-      conceptual: 'Recolección de datos, marcas de conteo (palotes) y pictograma sencillo.',
-      procedimental: 'Realización de encuesta en el aula (fruta favorita, color o medio de transporte) y lectura de resultados.',
-      actitudinal: 'Honestidad al registrar datos reales sin alterarlos.',
+      conceptual: 'Introducción a la estadística: datos por medio de imágenes y pictogramas.',
+      procedimental:
+        'Formulación de preguntas sencillas de encuesta (fruta o color favorito). Registro de respuestas con dibujos o pegatinas en una tabla pictográfica. Interpretación comparativa (más, menos, igual) y comunicación oral de conclusiones.',
+      actitudinal:
+        'Interés por explorar datos de su entorno, participación activa en encuestas grupales y escucha atenta a las ideas de los compañeros.',
     },
     indicadores: [
-      'Registra respuestas en una tabla utilizando marcas de conteo.',
-      'Responde qué categoría tiene mayor o menor frecuencia en un pictograma.',
+      'Observa pictogramas sencillos e identifica qué categoría tiene más, menos o cantidades iguales.',
+      'Registra datos recolectados en tablas pictográficas con apoyo docente.',
+      'Comunica conclusiones simples a partir de imágenes o dibujos estadísticos.',
     ],
     evaluacion: {
-      diagnostica: ['Votación rápida a mano alzada sobre la fruta preferida del salón.'],
-      formativa: ['Construcción colectiva de un pictograma pegando caritas o frutas en papelógrafo.'],
-      sumativa: ['Interpretación individual de un pictograma respondiendo 3 preguntas escritas.'],
+      diagnostica: ['Conteo visual con tarjetas de la fruta preferida del día'],
+      formativa: ['Encuesta grupal de color favorito con pegatinas en el tablero'],
+      sumativa: ['Mini proyecto de pictograma: encuestar 5 compañeros, construir tabla y explicar el resultado'],
     },
-    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
-    recursosSugeridos: ['Papelógrafo cuadriculado', 'Figuras adhesivas', 'Ficha de encuesta'],
+    ejesTransversalesSugeridos: ['Emprendimiento'],
+    recursosSugeridos: [
+      'Pegatinas o dibujos recortados (frutas, colores, mascotas)',
+      'Papelógrafo cuadriculado para pictogramas',
+      'Fichas de encuesta visual',
+    ],
     semanaSugerida: {
-      inicio: 'Pregunta generadora: ¿Cuál es la fruta panameña favorita de 1.º grado?',
-      desarrollo: 'Conteo con palotes en la pizarra y construcción del pictograma grupal.',
-      cierre: 'Lectura de conclusiones: cuál ganó, cuál tuvo menos votos y total de votantes.',
-      evidencia: 'Pictograma grupal y respuestas individuales.',
-      criterio: 'Cuenta correctamente las marcas e identifica mayor y menor cantidad.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Lectura guiada de un pictograma de frutas favoritas identificando la mayor y menor cantidad.',
+      desarrollo: 'Encuesta rápida sobre color o mascota favorita y llenado colectivo de la tabla pictográfica.',
+      cierre: 'Comunicación oral de los resultados comparando cuántos votos más o menos obtuvo cada opción.',
+      evidencia: 'Tabla pictográfica terminada con conclusión oral o dibujada.',
+      criterio: 'Representa 1 voto por imagen correctamente e interpreta cuál opción tiene más, menos o igual.',
+      instrumento: 'Rúbrica de pictograma sencillo',
     },
   },
 ];

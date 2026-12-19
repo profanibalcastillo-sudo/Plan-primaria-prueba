@@ -440,7 +440,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     ejeTransversal: 'Educación en Valores y Derechos Humanos',
     competencias: [
       'Pensamiento Lógico-Matemático',
-      'Emprendedurismo',
+      'Emprendimiento',
       'Social y Ciudadana',
     ],
     dfaClave: [
@@ -1633,7 +1633,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
     competencias: [
       'Tratamiento de la Información y Competencia Digital',
       'Conocimiento e Interacción con el Mundo Físico',
-      'Emprendedurismo',
+      'Emprendimiento',
     ],
     dfaClave: [
       'Diseña y programa un prototipo de videojuego integrando escenarios, sonidos, bucles y sensores condicionales.',

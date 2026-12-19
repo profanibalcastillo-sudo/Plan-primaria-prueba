@@ -40,6 +40,7 @@ export interface AsignaturaInfo {
   horasPorGrado: Record<GradoId, number>;
   notaPlanEstudio?: string;
   areasPrincipales: string[];
+  areasPorGrado?: Partial<Record<GradoId, string[]>>;
   descripcion: string;
 }
 

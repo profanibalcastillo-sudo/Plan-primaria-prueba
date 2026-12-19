@@ -29,6 +29,15 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Comprensión Lectora',
       'Apreciación y Creación Literaria',
     ],
+    areasPorGrado: {
+      1: [
+        'Fase de Apresto',
+        'Comunicación Oral y Escrita',
+        'Estructura de la Lengua',
+        'Comprensión Lectora',
+        'Apreciación y Creación Literaria',
+      ],
+    },
     descripcion: 'Comunicación oral, estructura gramatical y ortográfica, comprensión lectora y creación literaria.',
   },
   {
@@ -42,6 +51,15 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Geometría',
       'Estadística y Probabilidad',
     ],
+    areasPorGrado: {
+      1: [
+        'Aritmética',
+        'Álgebra',
+        'Sistema de Medidas',
+        'Geometría',
+        'Estadística y Probabilidad',
+      ],
+    },
     descripcion: 'Numeración, operaciones, fracciones y decimales, geometría, medidas y análisis de datos.',
   },
   {
@@ -55,6 +73,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Convivencia Armónica con el Medio Natural y Social',
       'Acontecimientos Históricos de los Pueblos',
     ],
+    areasPorGrado: {
+      1: [
+        'Naturaleza y Sociedad en el Espacio',
+        'Interacción del Ser Humano con el Ambiente Natural y Social',
+        'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+      ],
+    },
     descripcion: 'Geografía de Panamá y el mundo, economía, civismo, derechos humanos e historia nacional.',
   },
   {
@@ -68,6 +93,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'La Materia, la Energía y sus Interacciones',
       'El Planeta Tierra y el Universo',
     ],
+    areasPorGrado: {
+      1: [
+        'Ciencias de la Vida',
+        'Ciencias Físicas y Químicas',
+        'Ciencias de la Tierra y el Universo',
+      ],
+    },
     descripcion: 'Sistemas del cuerpo humano, ecosistemas de Panamá, materia, energía, Tierra y universo.',
   },
   {
@@ -81,6 +113,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Familia y Convivencia',
       'Comunidad y Servicio',
     ],
+    areasPorGrado: {
+      1: [
+        'Persona',
+        'Familia, Comunidad, Escuela e Iglesia',
+        'Naturaleza - Dios',
+      ],
+    },
     descripcion: 'Aprecio por la creación, dignidad humana, ética cotidiana, familia, cultura de paz y servicio.',
   },
   {
@@ -94,6 +133,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Teatro y Expresión Corporal',
       'Danza y Folklore Nacional',
     ],
+    areasPorGrado: {
+      1: [
+        'Creatividad y Artes Visuales',
+        'Lenguaje Corporal en la Danza y Expresión Teatral',
+        'Lenguaje Musical',
+      ],
+    },
     descripcion: 'Artes plásticas, lectura y apreciación musical, teatro escolar y danzas folclóricas de Panamá.',
   },
   {
@@ -108,6 +154,15 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Danzas y Bailes Folklóricos',
       'Educación Deportiva',
     ],
+    areasPorGrado: {
+      1: [
+        'Recreación y Desarrollo Motor',
+        'Fisiología e Higiene para la Salud y la Actividad Física',
+        'Educación Corporal y del Movimiento',
+        'Bailes y Danzas Folklóricos',
+        'Educación Deportiva',
+      ],
+    },
     descripcion: 'Esquema corporal, fisiología e higiene, recreación y juegos tradicionales, danzas folclóricas y educación deportiva.',
   },
   {
@@ -136,6 +191,14 @@ export function getHorasAsignatura(
 ): number {
   if (!asig) return 2;
   return asig.horasPorGrado?.[grado] ?? asig.horasSemanales;
+}
+
+export function getAreasAsignatura(
+  asig: AsignaturaInfo | undefined,
+  grado: GradoId
+): string[] {
+  if (!asig) return [];
+  return asig.areasPorGrado?.[grado] ?? asig.areasPrincipales;
 }
 
 export const FASES_INDAGACION_ECBI: FaseIndagacion[] = [
@@ -173,8 +236,8 @@ export const COMPETENCIAS_BASICAS: string[] = [
   'Cultural y Artística',
   'Aprender a Aprender',
   'Autonomía e Iniciativa Personal',
-  'Emprendedurismo',
   'Socioemocional',
+  'Emprendimiento',
 ];
 
 export const EJES_TRANSVERSALES: string[] = [

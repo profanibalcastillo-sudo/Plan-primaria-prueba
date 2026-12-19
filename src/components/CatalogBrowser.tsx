@@ -16,6 +16,7 @@ import {
   ASIGNATURAS_MEDUCA,
   GRADOS_PRIMARIA,
   getHorasAsignatura,
+  getAreasAsignatura,
 } from '../data/catalogs';
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import { getDuracionSugeridaGrado1 } from '../data/grade1WeeklySequences';
@@ -534,7 +535,7 @@ export function CatalogBrowser({
                         active ? 'text-blue-100' : 'text-slate-500'
                       }`}
                     >
-                      {horasAsig} h/sem · {asig.areasPrincipales.length} áreas · {totalObjs} obj.
+                      {horasAsig} h/sem · {getAreasAsignatura(asig, gradoActivo).length} áreas · {totalObjs} obj.
                     </div>
                   </div>
                   {plannedCount > 0 && (
@@ -588,7 +589,7 @@ export function CatalogBrowser({
                   {infoAsignatura.nombre} · {gradoInfo.nombre}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  {gradoInfo.ciclo} · {horasAsignaturaActual} horas semanales (Plan Oficial MEDUCA) · {infoAsignatura.areasPrincipales.length} áreas del programa oficial
+                  {gradoInfo.ciclo} · {horasAsignaturaActual} horas semanales (Plan Oficial MEDUCA) · {getAreasAsignatura(infoAsignatura, gradoActivo).length} áreas del programa oficial
                 </p>
                 {infoAsignatura.notaPlanEstudio && (
                   <p className="text-xs text-slate-500 mt-1">
@@ -635,7 +636,7 @@ export function CatalogBrowser({
                 >
                   Por trimestre ({trimestreActivo}.º)
                 </button>
-                {infoAsignatura.areasPrincipales.map((area) => {
+                {getAreasAsignatura(infoAsignatura, gradoActivo).map((area) => {
                   const countArea = objetivosAsignatura.filter(
                     (o) => o.area === area
                   ).length;

@@ -1,41 +1,54 @@
 import { ObjetivoCurricular } from '../types/meduca';
 
+// Grado 1.° — MEDUCA Panamá (Actualización 2026, Fase de Validación)
+// Ciencias Sociales (6 objetivos) y Ciencias Naturales (6 objetivos)
 export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
-  // ================= CIENCIAS SOCIALES — TRIMESTRE 1 =================
+  // =========================================================================
+  // CIENCIAS SOCIALES — 1.º GRADO (2 sesiones/sem · 3 áreas oficiales 2026)
+  // =========================================================================
   {
     id: 'soc-t1-01',
     codigo: 'SOC-1-T1-01',
     asignaturaId: 'sociales',
     trimestre: 1,
-    area: 'Convivencia Armónica con el Medio Natural y Social',
-    objetivo: 'Valora su identidad personal y familiar reconociendo sus datos básicos, deberes y derechos dentro del hogar y la escuela.',
-    competencias: ['Social y Ciudadana', 'Autonomía e Iniciativa Personal'],
+    area: 'Naturaleza y Sociedad en el Espacio',
+    objetivo:
+      'Distinguir con respeto los conceptos de familia, hogar y comunidad, los valores que los fortalecen y los tipos de familia (nuclear, desintegrada y otras) para favorecer la convivencia armónica.',
+    competencias: ['Social y ciudadana', 'Socioemocional'],
     dfa: [
-      'Se identifica como persona única con nombre, historia familiar, derechos y responsabilidades.',
+      'Define de manera sencilla familia, hogar y comunidad.',
+      'Reconoce los diferentes tipos de familia y los valores que fortalecen la convivencia.',
     ],
     contenidos: {
-      conceptual: 'Identidad personal (nombre completo, edad, fecha de nacimiento), la familia: miembros, roles y normas de convivencia.',
-      procedimental: 'Elaboración de árbol genealógico sencillo y descripción de tareas colaborativas en casa.',
-      actitudinal: 'Amor, respeto y gratitud hacia los miembros de su familia y compañeros.',
+      conceptual:
+        'La familia: concepto, el hogar y la comunidad. Valores que fortalecen la familia. Tipos y características de la familia: nuclear, desintegrada y otras.',
+      procedimental:
+        'Diálogo sobre quiénes integran su hogar y su comunidad. Definición oral de familia, hogar y comunidad. Elaboración de árbol genealógico, dibujo de un momento feliz y minimural o collage familiar.',
+      actitudinal: 'Participación con respeto, empatía y tolerancia hacia la diversidad de familias de su comunidad.',
     },
     indicadores: [
-      'Menciona su nombre completo y el de sus padres o acudientes.',
-      'Identifica acciones de colaboración y respeto dentro de la familia y el aula.',
+      'Define de manera sencilla los términos familia, hogar y comunidad.',
+      'Nombra con respeto los tipos de familia (nuclear, desintegrada y otras) presentes en su comunidad.',
+      'Identifica valores que fortalecen la convivencia en el hogar.',
     ],
     evaluacion: {
-      diagnostica: ['Ronda oral: ¿Quiénes viven en mi casa?'],
-      formativa: ['Dibujo de la familia señalando cómo ayuda cada integrante.'],
-      sumativa: ['Presentación de mini-álbum o ficha de identidad personal y familiar.'],
+      diagnostica: ['Conversatorio: ¿quiénes viven en mi casa y cómo nos ayudamos?'],
+      formativa: ['Árbol genealógico sencillo y dibujo de un momento feliz en familia'],
+      sumativa: ['Minimural o collage familiar presentado oralmente destacando valores del hogar'],
     },
-    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación en Población y Convivencia Pacífica'],
-    recursosSugeridos: ['Cartulina', 'Fotografías o dibujos familiares', 'Lámina de derechos del niño'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Derechos humanos'],
+    recursosSugeridos: [
+      'Plantilla de árbol genealógico',
+      'Fotos o dibujos de la familia',
+      'Cartulina, goma y recortes',
+    ],
     semanaSugerida: {
-      inicio: 'Cuento corto sobre la diversidad de familias y su importancia.',
-      desarrollo: 'Elaboración guiada de la ficha "Así soy yo y esta es mi familia".',
-      cierre: 'Compartir en círculo una cualidad positiva de un compañero.',
-      evidencia: 'Ficha ilustrada de identidad y familia.',
-      criterio: 'Identifica datos personales básicos y al menos dos deberes en el hogar.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Diálogo afectivo sobre las personas que nos cuidan en casa y en la comunidad.',
+      desarrollo: 'Armado del árbol genealógico y reconocimiento respetuoso de los distintos tipos de familia.',
+      cierre: 'Exposición breve de un valor que hace feliz a su hogar.',
+      evidencia: 'Minimural o árbol genealógico ilustrado con valores familiares.',
+      criterio: 'Diferencia familia, hogar y comunidad y muestra respeto por la diversidad familiar.',
+      instrumento: 'Lista de cotejo socioemocional',
     },
   },
   {
@@ -44,150 +57,277 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     asignaturaId: 'sociales',
     trimestre: 1,
     area: 'Naturaleza y Sociedad en el Espacio',
-    objetivo: 'Reconoce la escuela como espacio de aprendizaje y convivencia, identificando sus dependencias, personal y normas de orden y seguridad.',
-    competencias: ['Social y Ciudadana', 'Conocimiento e Interacción con el Mundo Físico'],
+    objetivo:
+      'Describir los tipos de vivienda según sus materiales de construcción, su ubicación espacial respecto a la escuela y su importancia para la seguridad y protección frente a las inclemencias del tiempo.',
+    competencias: ['Social y ciudadana', 'Conocimiento e interacción con el mundo físico'],
     dfa: [
-      'Ubica los principales espacios de su centro educativo y practica las normas escolares.',
+      'Diferencia tipos de vivienda según sus materiales de construcción.',
+      'Ubica su vivienda en un croquis sencillo tomando la escuela como referencia y valora medidas de seguridad.',
     ],
     contenidos: {
-      conceptual: 'La escuela: nombre, dependencias (dirección, aulas, biblioteca, comedor, sanitarios), personal escolar y reglamento de convivencia.',
-      procedimental: 'Recorrido guiado por el centro educativo y ubicación espacial básica (cerca, lejos, derecha, izquierda).',
-      actitudinal: 'Cuidado de las instalaciones escolares y trato respetuoso a todo el personal.',
+      conceptual:
+        'La vivienda: concepto, ubicación espacial de la vivienda en la comunidad, tipos y características según el material de construcción, importancia, seguridad y protección de las inclemencias del tiempo.',
+      procedimental:
+        'Observación de videos e imágenes de viviendas panameñas. Elaboración de un miniálbum acordeón de materiales de construcción. Trazado en un croquis comunitario de la vivienda respecto a la escuela y recreación de medidas de seguridad en el hogar.',
+      actitudinal:
+        'Interés por conocer los materiales de una vivienda segura y responsabilidad al aplicar medidas de protección familiar.',
     },
     indicadores: [
-      'Dice el nombre completo de su escuela y el de su maestro(a).',
-      'Cumple normas básicas de seguridad y aseo en las áreas del plantel.',
+      'Diferencia los tipos de vivienda de acuerdo con los materiales utilizados en su construcción.',
+      'Ubica su vivienda con referencia a la escuela en un croquis sencillo de la comunidad.',
+      'Recrea y explica medidas de seguridad y protección frente a las inclemencias del tiempo en el hogar.',
     ],
     evaluacion: {
-      diagnostica: ['Preguntas previas sobre los lugares que ya conocen en la escuela.'],
-      formativa: ['Recorrido exploratorio y dibujo del lugar favorito de la escuela.'],
-      sumativa: ['Asociación ilustrada entre trabajadores escolares y su labor.'],
+      diagnostica: ['Lluvia de ideas: ¿de qué materiales está hecha mi casa y por qué nos protege?'],
+      formativa: ['Miniálbum acordeón de viviendas y croquis camino a la escuela'],
+      sumativa: ['Muestrario colaborativo "Así construyo mi vivienda" con medidas de seguridad'],
     },
-    ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
-    recursosSugeridos: ['Croquis sencillo de la escuela', 'Láminas de servidores escolares'],
+    ejesTransversalesSugeridos: ['Educación ambiental', 'Educación en valores'],
+    recursosSugeridos: [
+      'Imágenes/videos de viviendas de Panamá (bloque, madera, quincha, bambú, paja)',
+      'Hoja de croquis sencillo con punto de referencia escolar',
+      'Muestras seguras de materiales o papel/cartón para acordeón',
+    ],
     semanaSugerida: {
-      inicio: 'Conversación sobre cómo cuidar nuestra escuela para mantenerla limpia y segura.',
-      desarrollo: 'Recorrido organizado por dirección, biblioteca, patio y zonas seguras de evacuación.',
-      cierre: 'Elaboración de un mural con tres acuerdos de convivencia del salón.',
-      evidencia: 'Dibujo de una dependencia escolar y acuerdos firmados con huella.',
-      criterio: 'Reconoce funciones del personal y expresa normas claras.',
-      instrumento: 'Guía de observación',
+      inicio: 'Observación de imágenes de viviendas de distintas regiones de Panamá y sus materiales.',
+      desarrollo: 'Elaboración del miniálbum acordeón y trazo de la ruta casa–escuela en un croquis sencillo.',
+      cierre: 'Socialización oral de una regla de seguridad para protegerse dentro de la vivienda ante lluvia o viento.',
+      evidencia: 'Miniálbum acordeón y croquis básico casa–escuela.',
+      criterio: 'Clasifica viviendas por material, orienta su ubicación respecto a la escuela y nombra medidas de seguridad.',
+      instrumento: 'Escala estimativa',
     },
   },
-
-  // ================= CIENCIAS SOCIALES — TRIMESTRE 2 =================
   {
     id: 'soc-t2-01',
     codigo: 'SOC-1-T2-01',
     asignaturaId: 'sociales',
     trimestre: 2,
-    area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
-    objetivo: 'Identifica las características de su comunidad o corregimiento, sus instituciones, oficios y medios de transporte y comunicación.',
-    competencias: ['Social y Ciudadana', 'Conocimiento e Interacción con el Mundo Físico'],
+    area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
+    objetivo:
+      'Apreciar la diversidad de los grupos étnicos, el valor del trabajo y ocupaciones de la comunidad, así como los medios de transporte, vías de comunicación y normas básicas de seguridad vial.',
+    competencias: ['Social y ciudadana', 'Cultural y artística'],
     dfa: [
-      'Reconoce servidores públicos, oficios y servicios básicos de su comunidad.',
+      'Identifica los grupos étnicos de la comunidad y respeta sus aportes culturales.',
+      'Reconoce ocupaciones comunitarias y clasifica medios y vías de transporte aplicando seguridad vial.',
     ],
     contenidos: {
-      conceptual: 'La comunidad y el corregimiento: servicios públicos, oficios y profesiones; medios de transporte (terrestre, acuático, aéreo) y comunicación.',
-      procedimental: 'Clasificación de medios de transporte y representación de oficios comunitarios.',
-      actitudinal: 'Respeto por todas las profesiones y oficios que benefician a la comunidad.',
+      conceptual:
+        'Los grupos étnicos: originarios, afrodescendientes y otros (importancia y características). El trabajo como elemento fundamental y ocupaciones de la comunidad. Medios de transporte y vías de comunicación (terrestres, acuáticos y aéreos) y medidas de seguridad vial y de usuarios.',
+      procedimental:
+        'Observación de videos y participación en miniferias culturales de grupos étnicos y del trabajo. Clasificación con tarjetas ilustradas de transportes terrestres, acuáticos y aéreos. Participación en circuito vial en el aula o patio como peatones y conductores.',
+      actitudinal:
+        'Valoración respetuosa de las culturas, tradiciones, trabajos de la comunidad y cumplimiento de normas de seguridad vial.',
     },
     indicadores: [
-      'Nombra al menos tres servidores públicos de su comunidad y su labor.',
-      'Clasifica medios de transporte en terrestres, acuáticos y aéreos.',
+      'Identifica grupos étnicos (originarios, afrodescendientes y otros) mostrando respeto por la diversidad cultural.',
+      'Explica la importancia del trabajo y de diversas ocupaciones para el desarrollo de la comunidad.',
+      'Clasifica vías y medios de transporte (terrestres, acuáticos y aéreos) y aplica medidas básicas de seguridad vial.',
     ],
     evaluacion: {
-      diagnostica: ['¿Cómo llegamos a la escuela hoy? Lluvia de ideas.'],
-      formativa: ['Clasificación de recortes en mural de transportes y medios de comunicación.'],
-      sumativa: ['Exposición breve "Cuando sea grande quiero servir a mi comunidad como...".'],
+      diagnostica: ['Conversatorio: ¿en qué trabajan mis familiares y cómo llego a la escuela?'],
+      formativa: ['Collage de ocupaciones y juego de clasificación de medios de transporte'],
+      sumativa: ['Participación en miniferia del trabajo y circuito vial aplicando señales básicas'],
     },
-    ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
-    recursosSugeridos: ['Revistas para recortar', 'Láminas de oficios', 'Semáforo didáctico'],
+    ejesTransversalesSugeridos: ['Derechos humanos', 'Educación en valores'],
+    recursosSugeridos: [
+      'Tarjetas de grupos étnicos, ocupaciones y transportes',
+      'Señales de tránsito y semáforo de cartulina',
+      'Cinta adhesiva para marcar pasos peatonales',
+    ],
     semanaSugerida: {
-      inicio: 'Adivinanzas sobre bomberos, enfermeras, agricultores, maestros y policías.',
-      desarrollo: 'Clasificación de medios de transporte y normas básicas al cruzar la calle.',
-      cierre: 'Presentación oral con dibujo del oficio elegido.',
-      evidencia: 'Mural de clasificación y dibujo expuesto.',
-      criterio: 'Distingue medios de transporte y explica el servicio de cada oficio.',
-      instrumento: 'Escala estimativa',
+      inicio: 'Muestra visual de aportes de grupos étnicos y oficios esenciales de la comunidad.',
+      desarrollo: 'Clasificación de transportes (terrestres, acuáticos, aéreos) y montaje de circuito vial en el aula.',
+      cierre: 'Recorrido como peatones responsables y reflexión oral sobre la importancia de cada ocupación.',
+      evidencia: 'Mural clasificatorio de transportes y desempeño en el circuito vial.',
+      criterio: 'Respeta la diversidad étnica y laboral, clasifica transportes y sigue señales viales básicas.',
+      instrumento: 'Lista de cotejo de desempeño',
     },
   },
-
-  // ================= CIENCIAS SOCIALES — TRIMESTRE 3 =================
+  {
+    id: 'soc-t2-02',
+    codigo: 'SOC-1-T2-02',
+    asignaturaId: 'sociales',
+    trimestre: 2,
+    area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
+    objetivo:
+      'Reconocer los recursos naturales de la comunidad (agua, suelo, flora y fauna), su clasificación en renovables y no renovables, las medidas de conservación y las actividades económicas primarias (agricultura, pesca y ganadería).',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Social y ciudadana', 'Emprendimiento'],
+    dfa: [
+      'Distingue recursos naturales renovables y no renovables y propone acciones para conservarlos.',
+      'Clasifica actividades económicas primarias (agricultura, pesca y ganadería) de su comunidad.',
+    ],
+    contenidos: {
+      conceptual:
+        'Los recursos naturales de la comunidad: agua, suelo, flora y fauna; clasificación (renovables y no renovables) y medidas de conservación. Actividades económicas primarias: agricultura, pesca y ganadería (concepto e importancia).',
+      procedimental:
+        'Caminata guiada alrededor de la escuela para identificar recursos naturales visibles. Diseño de un lapbook sobre recursos naturales y su conservación. Elaboración de un friso desplegable de agricultura, pesca y ganadería.',
+      actitudinal:
+        'Interés y responsabilidad hacia el cuidado de los recursos naturales y valoración del trabajo productivo primario.',
+    },
+    indicadores: [
+      'Describe los recursos naturales (agua, suelo, flora, fauna) y los clasifica en renovables y no renovables.',
+      'Ejemplifica medidas concretas para conservar los recursos naturales de su comunidad.',
+      'Clasifica y valora las actividades económicas primarias (agricultura, pesca y ganadería).',
+    ],
+    evaluacion: {
+      diagnostica: ['Lluvia de ideas: ¿qué alimentos vienen de la tierra, del mar o de las fincas?'],
+      formativa: ['Caminata de observación y registro de recursos naturales del entorno escolar'],
+      sumativa: ['Lapbook de recursos naturales y friso ilustrado de actividades primarias'],
+    },
+    ejesTransversalesSugeridos: ['Educación ambiental', 'Emprendimiento'],
+    recursosSugeridos: [
+      'Cartulinas dobladas para lapbook y friso',
+      'Recortes de agua, suelo, plantas, animales y faenas agrícolas/pesqueras/ganaderas',
+      'Colores y goma',
+    ],
+    semanaSugerida: {
+      inicio: 'Caminata corta por los alrededores escolares identificando agua, suelo, flora y fauna.',
+      desarrollo: 'Armado del lapbook (renovables / no renovables + conservación) y friso de agricultura, pesca y ganadería.',
+      cierre: 'Compromiso oral de una acción diaria para cuidar un recurso natural de la comunidad.',
+      evidencia: 'Lapbook y friso desplegable ilustrados.',
+      criterio: 'Clasifica recursos naturales, propone medidas de cuidado y distingue agricultura, pesca y ganadería.',
+      instrumento: 'Rúbrica de producto gráfico',
+    },
+  },
   {
     id: 'soc-t3-01',
     codigo: 'SOC-1-T3-01',
     asignaturaId: 'sociales',
     trimestre: 3,
-    area: 'Acontecimientos Históricos de los Pueblos',
-    objetivo: 'Reconoce y respeta los símbolos patrios de la República de Panamá, fechas históricas de noviembre y expresiones culturales de su país.',
-    competencias: ['Social y Ciudadana', 'Cultural y Artística'],
+    area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+    objetivo:
+      'Describir con respeto los principales hechos históricos de Panamá, los Símbolos de la Nación y los elementos representativos de la nacionalidad para fortalecer la identidad y el orgullo patrio.',
+    competencias: ['Social y ciudadana', 'Cultural y artística'],
     dfa: [
-      'Identifica los símbolos de la Nación panameña y demuestra respeto en actos cívicos.',
+      'Ordena hechos históricos clave y reconoce la Bandera, el Himno y el Escudo Nacional.',
+      'Identifica los elementos representativos de la nacionalidad panameña.',
     ],
     contenidos: {
-      conceptual: 'Símbolos de la Nación: Bandera Nacional (colores y estrellas), Escudo Nacional e Himno Nacional; elementos representativos (Flor del Espíritu Santo, Águila Arpía, Pollera); fiestas patrias (3, 4, 5, 10 y 28 de noviembre).',
-      procedimental: 'Interpretación respetuosa del Himno Nacional, confección de la Bandera y narración sencilla de fechas patrias.',
-      actitudinal: 'Civismo, postura respetuosa durante los actos cívicos y orgullo por la identidad panameña.',
+      conceptual:
+        'Hechos históricos de la nación: 15 de agosto de 1519, 15 de agosto de 1914, 3, 5, 10 y 28 de noviembre, Día de los Símbolos Patrios (Bandera Nacional, Himno Nacional y Escudo Nacional). Elementos representativos de la nacionalidad: Flor del Espíritu Santo, la moneda, la pollera y el montuno, y el águila arpía.',
+      procedimental:
+        'Observación de videos infantiles de historia patria. Ordenamiento cronológico de tarjetas ilustrativas de hechos históricos. Coloreado y exposición mural de los Símbolos de la Nación. Elaboración de un lapbook de los elementos representativos de la nacionalidad.',
+      actitudinal: 'Respeto, orgullo y participación cívica en los actos y celebraciones de los días patrios.',
     },
     indicadores: [
-      'Explica el significado sencillo de los colores y estrellas de la Bandera panameña.',
-      'Mantiene postura de respeto al entonar el Himno Nacional.',
-      'Identifica las principales fechas patrias del mes de noviembre.',
+      'Describe y ordena hechos históricos relevantes de Panamá (15 de agosto de 1519 y 1914; 3, 5, 10 y 28 de noviembre).',
+      'Identifica con respeto los Símbolos de la Nación: Bandera Nacional, Himno Nacional y Escudo Nacional.',
+      'Reconoce los elementos representativos de la nacionalidad: Flor del Espíritu Santo, la moneda, la pollera y el montuno, y el águila arpía.',
     ],
     evaluacion: {
-      diagnostica: ['Observación de los símbolos patrios presentes en el acto cívico escolar.'],
-      formativa: ['Confección guiada de la Bandera Nacional con papel construcción respetando sus cuadrantes.'],
-      sumativa: ['Muestra cívica oral y ficha ilustrada de símbolos patrios y elementos representativos.'],
+      diagnostica: ['Reconocimiento visual de la Bandera y preguntas sobre fiestas patrias en noviembre'],
+      formativa: ['Ordenamiento cronológico de tarjetas de fechas patrias y canto respetuoso del Himno'],
+      sumativa: ['Lapbook "Elementos representativos de Panamá" y mural de los Símbolos Patrios'],
     },
-    ejesTransversalesSugeridos: ['Cultura Nacional y Folklore Panameño', 'Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Bandera Nacional', 'Audio del Himno Nacional', 'Láminas de la Flor del Espíritu Santo y Águila Arpía'],
+    ejesTransversalesSugeridos: ['Educación en valores', 'Derechos humanos'],
+    recursosSugeridos: [
+      'Tarjetas cronológicas de hechos históricos (1519, 1914 y fechas de noviembre)',
+      'Láminas de la Bandera, Escudo y letra del Himno Nacional',
+      'Imágenes de la Flor del Espíritu Santo, la moneda, la pollera, el montuno y el águila arpía',
+    ],
     semanaSugerida: {
-      inicio: 'Audición atenta del Himno Nacional practicando la postura cívica.',
-      desarrollo: 'Explicación ilustrada de los colores blanco, azul y rojo de la Bandera y armado paso a paso.',
-      cierre: 'Recorrido por las fechas de noviembre en una línea de tiempo ilustrada.',
-      evidencia: 'Bandera armada correctamente y ficha de símbolos.',
-      criterio: 'Ubica sin error los cuadrantes y estrellas de la Bandera Nacional.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Video corto sobre nuestra historia patria y postura de respeto ante los Símbolos Nacionales.',
+      desarrollo: 'Línea de tiempo con tarjetas (15 de agosto de 1519, 1914; 3, 5, 10 y 28 de noviembre) y creación de lapbook de elementos representativos.',
+      cierre: 'Muestra cívica en el aula presentando su lapbook y cantando una estrofa del Himno con respeto.',
+      evidencia: 'Lapbook de nacionalidad y secuencia cronológica correcta.',
+      criterio: 'Reconoce fechas patrias (sin errores), los 3 Símbolos Patrios y los 4 elementos representativos.',
+      instrumento: 'Lista de cotejo cívica',
+    },
+  },
+  {
+    id: 'soc-t3-02',
+    codigo: 'SOC-1-T3-02',
+    asignaturaId: 'sociales',
+    trimestre: 3,
+    area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+    objetivo:
+      'Reconocer la evolución y tradiciones culturales de la comunidad (antes y ahora) y relacionar situaciones cotidianas con los deberes y derechos de los niños para fomentar la convivencia respetuosa.',
+    competencias: ['Social y ciudadana', 'Socioemocional', 'Cultural y artística'],
+    dfa: [
+      'Compara cómo era su comunidad antes y ahora e identifica sus tradiciones y folklore.',
+      'Distingue deberes y derechos básicos de los niños en la familia, escuela y comunidad.',
+    ],
+    contenidos: {
+      conceptual:
+        'Evolución de la comunidad: fundación, cambios a través del tiempo (antes y ahora), forma de vida de nuestros antepasados (folklore, juegos, cuentos y leyendas). Deberes y derechos de los niños y normas de convivencia.',
+      procedimental:
+        'Entrevista sencilla a un familiar sobre cómo era la comunidad antes. Cuadro comparativo ilustrado "antes y ahora". Juego de roles "Así vivían antes". Clasificación de tarjetas ilustradas de deberes y derechos y sociodrama de convivencia.',
+      actitudinal:
+        'Aceptación de los cambios positivos de la comunidad, aprecio por las tradiciones y responsabilidad en el cumplimiento de deberes y respeto de derechos.',
+    },
+    indicadores: [
+      'Describe la evolución de la comunidad (viviendas, transporte, servicios) comparando antes y ahora.',
+      'Identifica elementos culturales locales (vestidos, bailes, juegos, comidas, cuentos y leyendas).',
+      'Explica y clasifica derechos y deberes de los niños en situaciones del hogar, la escuela y la comunidad.',
+    ],
+    evaluacion: {
+      diagnostica: ['Comparación de fotos antiguas y actuales de una escuela o calle'],
+      formativa: ['Clasificación de tarjetas ("Tengo derecho a..." / "Debo...")'],
+      sumativa: ['Cuadro comparativo "Antes y ahora" + sociodrama breve de deberes y derechos'],
+    },
+    ejesTransversalesSugeridos: ['Derechos humanos', 'Educación en valores'],
+    recursosSugeridos: [
+      'Imágenes comparativas antiguo/moderno',
+      'Tarjetas ilustradas de deberes y derechos',
+      'Guía breve de entrevista familiar',
+    ],
+    semanaSugerida: {
+      inicio: 'Diálogo sobre fotos antiguas y actuales: ¿qué cambió y qué sigue igual en la comunidad?',
+      desarrollo: 'Elaboración del cuadro "antes y ahora", relato de un juego tradicional y clasificación de deberes/derechos.',
+      cierre: 'Sociodrama en grupos mostrando un derecho junto al deber correspondiente.',
+      evidencia: 'Cuadro comparativo ilustrado y participación en sociodrama.',
+      criterio: 'Compara cambios temporales de la comunidad y distingue deberes de derechos.',
+      instrumento: 'Escala estimativa de convivencia',
     },
   },
 
-  // ================= CIENCIAS NATURALES — TRIMESTRE 1 =================
+  // =========================================================================
+  // CIENCIAS NATURALES — 1.º GRADO (2 sesiones/sem · 3 áreas oficiales 2026)
+  // =========================================================================
   {
     id: 'nat-t1-01',
     codigo: 'NAT-1-T1-01',
     asignaturaId: 'naturales',
     trimestre: 1,
-    area: 'Los Seres Vivos y sus Funciones',
-    objetivo: 'Identifica las partes externas del cuerpo humano y los órganos de los sentidos, practicando hábitos diarios de higiene y alimentación saludable.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Autonomía e Iniciativa Personal'],
+    area: 'Ciencias de la Vida',
+    objetivo:
+      'Explorar el entorno utilizando los cinco sentidos con hábitos de cuidado e higiene, y distinguir hábitos de vida saludable (plato de la alimentación saludable, consumo de agua, actividad física e higiene) para cuidar la salud.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Socioemocional'],
     dfa: [
-      'Reconoce las partes principales de su cuerpo, los cinco sentidos y medidas básicas de autocuidado.',
+      'Asocia cada uno de los cinco sentidos con su órgano y practica su cuidado e higiene.',
+      'Clasifica alimentos del plato saludable y valora la hidratación, el ejercicio, el descanso y la higiene.',
     ],
     contenidos: {
-      conceptual: 'Partes del cuerpo humano (cabeza, tronco, extremidades); los cinco sentidos (vista, oído, olfato, gusto, tacto); higiene personal y lonchera saludable.',
-      procedimental: 'Exploración sensorial guiada con objetos seguros y clasificación de alimentos nutritivos.',
-      actitudinal: 'Cuidado y respeto por su propio cuerpo y práctica del lavado de manos y cepillado dental.',
+      conceptual:
+        'Los sentidos (vista, audición, olfato, gusto y tacto) y cuidado e higiene de los sentidos. Hábitos de vida saludable: plato de la alimentación saludable, consumo de agua, actividad física e higiene personal (descanso y sueño).',
+      procedimental:
+        'Exploración sensorial guiada en el aula y patio (colores, sonidos, texturas, olores seguros). Clasificación de alimentos según el plato de la alimentación saludable (mayor, menor u ocasional). Registro gráfico de vasos de agua diarios y práctica de lavado de manos y dientes.',
+      actitudinal:
+        'Curiosidad respetuosa al explorar el entorno, autocuidado de los órganos de los sentidos y responsabilidad por su salud física y bienestar.',
     },
     indicadores: [
-      'Señala cabeza, tronco y extremidades en su propio cuerpo y en láminas.',
-      'Relaciona cada sentido con su órgano y función principal.',
-      'Distingue hábitos diarios de aseo y alimentos saludables.',
+      'Identifica los órganos de los cinco sentidos, describe el entorno mediante ellos y practica hábitos para cuidarlos.',
+      'Reconoce y clasifica alimentos según el plato de la alimentación saludable (más, menos, ocasional).',
+      'Registra su consumo de agua y aplica hábitos de higiene y actividad física diaria.',
     ],
     evaluacion: {
-      diagnostica: ['Canción "Cabeza, hombros, rodillas y pies" para explorar conocimientos previos.'],
-      formativa: ['Caja misteriosa de los sentidos para adivinar olores, texturas y sonidos.'],
-      sumativa: ['Silueta corporal etiquetada y clasificación de alimentos en plato saludable.'],
+      diagnostica: ['Tarjetas flash de los 5 sentidos y preguntas sobre lo que desayunaron'],
+      formativa: ['Estaciones sensoriales y clasificación de recortes en el plato saludable'],
+      sumativa: ['Rutina ilustrada de cuidado de los sentidos, plato saludable y registro de agua'],
     },
-    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
-    recursosSugeridos: ['Lámina del cuerpo humano', 'Caja sensorial (algodón, lija, campana, fruta)', 'Plato del buen comer'],
+    ejesTransversalesSugeridos: ['Educación en valores'],
+    recursosSugeridos: [
+      'Tarjetas de los 5 sentidos y objetos con texturas/olores seguros',
+      'Lámina del plato de la alimentación saludable (MINSA)',
+      'Recortes de alimentos y registro gráfico de vasos de agua',
+    ],
     semanaSugerida: {
-      inicio: 'Dinámica "Simón dice" señalando partes del cuerpo y órganos de los sentidos.',
-      desarrollo: 'Estaciones sensoriales para experimentar tacto, olfato y oído con los ojos vendados.',
-      cierre: 'Compromiso gráfico de higiene diaria (lavado de manos antes de merendar).',
-      evidencia: 'Ficha de asociación sentido-órgano y dibujo de rutina de aseo.',
-      criterio: 'Relaciona correctamente los 5 sentidos con sus órganos.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Exploración sensorial guiada asociando cada percepción con el órgano del sentido.',
+      desarrollo: 'Armado del plato saludable (más, menos, ocasional), registro de vasos de agua y práctica de lavado de manos.',
+      cierre: 'Reflexión sobre cómo el ejercicio, el descanso y la higiene fortalecen nuestro cuerpo.',
+      evidencia: 'Plato de la alimentación saludable clasificado y rutina ilustrada de higiene.',
+      criterio: 'Relaciona sentidos-órganos-cuidado y clasifica correctamente alimentos saludables e hidratación.',
+      instrumento: 'Lista de cotejo de salud',
     },
   },
   {
@@ -195,111 +335,178 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     codigo: 'NAT-1-T1-02',
     asignaturaId: 'naturales',
     trimestre: 1,
-    area: 'Los Seres Vivos y su Ambiente',
-    objetivo: 'Diferencia entre seres vivos (personas, animales, plantas) y elementos inertes de la naturaleza según sus características vitales.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Aprender a Aprender'],
+    area: 'Ciencias de la Vida',
+    objetivo:
+      'Distinguir los seres vivos de los elementos no vivos en el entorno escolar y describir sus necesidades básicas (refugio, agua, aire y alimento) para promover el cuidado de su hábitat.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Aprender a aprender'],
     dfa: [
-      'Distingue seres vivos de elementos no vivos por su ciclo de vida (nacen, crecen, se reproducen y mueren).',
+      'Diferencia seres vivos y elementos no vivos según características observables.',
+      'Reconoce que los seres vivos necesitan agua, aire, alimento y refugio para sobrevivir.',
     ],
     contenidos: {
-      conceptual: 'Seres vivos y materia inerte; ciclo vital y necesidades básicas (agua, aire, luz, alimento).',
-      procedimental: 'Observación directa en el patio escolar y clasificación en tabla comparativa ilustrada.',
-      actitudinal: 'Respeto y protección hacia toda forma de vida en el entorno escolar.',
+      conceptual:
+        'Necesidades básicas de los seres vivos: lugar donde habita o refugio, agua, aire y alimento. Vivo y no vivo (diferencias observables).',
+      procedimental:
+        'Exploración del patio escolar para identificar plantas, animales y objetos inertes. Clasificación de recortes en dos grupos: vivos y no vivos. Dibujo de un ser vivo en su hábitat rodeado de sus cuatro necesidades básicas.',
+      actitudinal: 'Interés, curiosidad y respeto hacia todos los seres vivos y el cuidado de su entorno natural.',
     },
     indicadores: [
-      'Clasifica imágenes u objetos en seres vivos y seres no vivos.',
-      'Menciona las etapas básicas del ciclo de vida.',
+      'Distingue y clasifica correctamente elementos vivos y no vivos mediante observación directa o imágenes.',
+      'Identifica agua, aire, alimento y refugio como necesidades básicas de los seres vivos en su hábitat.',
     ],
     evaluacion: {
-      diagnostica: ['Comparación entre una planta del jardín y una piedra del patio.'],
-      formativa: ['Recorrido de observación con lupa por el jardín de la escuela.'],
-      sumativa: ['Cuadro ilustrado de clasificación (vivo / inerte) con 6 ejemplos.'],
+      diagnostica: ['Comparación rápida entre una planta real y una piedra del patio'],
+      formativa: ['Clasificación de recortes en "Vivos" y "No vivos" justificando oralmente'],
+      sumativa: ['Dibujo rotulado de un ser vivo mostrando agua, aire, alimento y refugio'],
     },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
-    recursosSugeridos: ['Lupas escolares', 'Tarjetas de flora, fauna y objetos inertes'],
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Revistas y recortes de seres vivos y objetos inertes',
+      'Lupas escolares para exploración de patio',
+      'Hojas de trabajo de hábitats',
+    ],
     semanaSugerida: {
-      inicio: 'Observación en el patio: ¿Qué cosas respiran, crecen o necesitan agua?',
-      desarrollo: 'Clasificación guiada en el tablero comparando una mariposa, una planta y una mochila.',
-      cierre: 'Explicación oral de por qué debemos cuidar los seres vivos.',
-      evidencia: 'Tabla gráfica de seres vivos y elementos inertes.',
-      criterio: 'Clasifica correctamente al menos 5 de 6 elementos.',
+      inicio: 'Caminata corta al patio para listar cosas vivas y no vivas que observan.',
+      desarrollo: 'Clasificación de recortes y discusión guiada sobre qué necesitan los animales y plantas para vivir.',
+      cierre: 'Presentación del dibujo de un ser vivo señalando sus 4 necesidades: agua, aire, alimento y refugio.',
+      evidencia: 'Clasificación correcta (vivo/no vivo) e ilustración de necesidades básicas.',
+      criterio: 'Diferencia vivos de inertes y representa agua, aire, alimento y refugio.',
       instrumento: 'Escala estimativa',
     },
   },
-
-  // ================= CIENCIAS NATURALES — TRIMESTRE 2 =================
   {
     id: 'nat-t2-01',
     codigo: 'NAT-1-T2-01',
     asignaturaId: 'naturales',
     trimestre: 2,
-    area: 'Los Seres Vivos y su Ambiente',
-    objetivo: 'Reconoce las partes principales de una planta y las características de los animales según su hábitat, cubierta corporal y utilidad para el ser humano.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico'],
+    area: 'Ciencias de la Vida',
+    objetivo:
+      'Describir y secuenciar las etapas del ciclo de vida de plantas y animales (nacimiento, crecimiento, reproducción y muerte) mediante observación directa y experimentos sencillos como la germinación.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Aprender a aprender'],
     dfa: [
-      'Identifica las partes de la planta (raíz, tallo, hojas, flor, fruto) y clasifica animales domésticos y silvestres.',
+      'Ordena las etapas del ciclo de vida de una planta y de un animal.',
+      'Observa y registra los cambios en la germinación de una semilla.',
     ],
     contenidos: {
-      conceptual: 'La planta y sus partes; germinación; animales domésticos, silvestres y de granja; hábitat terrestre y acuático.',
-      procedimental: 'Experimento de germinación de semilla de poroto/frijol y registro de crecimiento.',
-      actitudinal: 'Cuidado de las plantas del huerto escolar y trato compasivo hacia los animales.',
+      conceptual: 'Ciclo de vida de los seres vivos: etapas de la vida de plantas y animales (nacimiento, crecimiento, reproducción y muerte). Germinación.',
+      procedimental:
+        'Observación de secuencias visuales de ciclos de vida (mariposa, pollo, planta). Ordenamiento de tarjetas secuenciales. Experimento sencillo de germinación de semilla en algodón húmedo con registro semanal de cambios.',
+      actitudinal: 'Curiosidad científica, paciencia y respeto por las plantas y animales durante la observación experimental.',
     },
     indicadores: [
-      'Señala raíz, tallo, hojas, flor y fruto en un dibujo o planta real.',
-      'Clasifica animales según vivan en tierra o agua y según su utilidad o cuidado.',
+      'Identifica y nombra las etapas principales del ciclo de vida (nacimiento, crecimiento, reproducción, muerte).',
+      'Ordena correctamente secuencias visuales del desarrollo de plantas y animales.',
+      'Registra mediante dibujos los cambios observados en una semilla durante la germinación.',
     ],
     evaluacion: {
-      diagnostica: ['Observación de una planta completa traída al salón.'],
-      formativa: ['Bitácora ilustrada de germinación de una semilla en vasito transparente.'],
-      sumativa: ['Maqueta o lámina rotulada de la planta y clasificación de fauna panameña.'],
+      diagnostica: ['Conversación: ¿cómo era un árbol grande antes de crecer?'],
+      formativa: ['Ordenamiento de tarjetas del ciclo de una planta y de un animal'],
+      sumativa: ['Diario gráfico de germinación (antes, durante y después) y explicación oral del ciclo'],
     },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Cultura Nacional y Folklore Panameño'],
-    recursosSugeridos: ['Semillas de poroto', 'Algodón y vasos transparentes', 'Láminas de fauna de Panamá'],
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Vasos transparentes, algodón, agua y semillas de frijol',
+      'Tarjetas secuenciales de ciclos de vida',
+      'Hojas de registro de observación semanal',
+    ],
     semanaSugerida: {
-      inicio: 'Exploración de semillas y preguntas sobre qué necesita una planta para nacer.',
-      desarrollo: 'Siembra experimental en vaso con algodón húmedo y etiquetado de las partes de la planta.',
-      cierre: 'Registro del día 1 en su cuaderno de observación.',
-      evidencia: 'Experimento de germinación y esquema rotulado.',
-      criterio: 'Identifica las cinco partes de la planta y cuida su experimento.',
-      instrumento: 'Rúbrica analítica',
+      inicio: 'Observación de tarjetas mezcladas de una semilla y una planta grande para anticipar el orden.',
+      desarrollo: 'Montaje del vaso de germinación y comparación de ciclos de plantas y animales en equipo.',
+      cierre: 'Dibujo y explicación de los cambios observados y de las 4 etapas del ciclo de vida.',
+      evidencia: 'Rueda del ciclo de vida y bitácora gráfica de germinación.',
+      criterio: 'Secuencia nacimiento, crecimiento, reproducción y muerte y registra cambios reales de la semilla.',
+      instrumento: 'Rúbrica de observación experimental',
     },
   },
-
-  // ================= CIENCIAS NATURALES — TRIMESTRE 3 =================
   {
     id: 'nat-t3-01',
     codigo: 'NAT-1-T3-01',
     asignaturaId: 'naturales',
     trimestre: 3,
-    area: 'La Materia, la Energía y sus Interacciones',
-    objetivo: 'Identifica propiedades básicas de la materia, los estados físicos del agua (sólido, líquido, gaseoso) y la importancia de su uso racional.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    area: 'Ciencias Físicas y Químicas',
+    objetivo:
+      'Comparar las características físicas observables de distintos materiales del entorno (brillo, textura, flotabilidad y dureza) mediante la exploración sensorial y experiencias prácticas sencillas.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Aprender a aprender'],
     dfa: [
-      'Identifica los estados del agua (líquido, sólido, gaseoso) mediante observación de cambios cotidianos.',
+      'Describe objetos cotidianos según su brillo, textura, dureza y flotabilidad.',
+      'Predice y comprueba experimentalmente qué objetos flotan o se hunden en el agua.',
     ],
     contenidos: {
-      conceptual: 'La materia en objetos del entorno (duro, blando, liso, áspero); el agua: estados sólido, líquido y gaseoso; ahorro y cuidado del agua.',
-      procedimental: 'Observación directa del derretimiento de hielo y comparación sensorial de materiales.',
-      actitudinal: 'Ahorro consciente del agua en la escuela y el hogar.',
+      conceptual: 'Características físicas de los materiales: brillo (brillante/opaco), textura (liso/rugoso), flotabilidad (flota/se hunde) y dureza (duro/suave).',
+      procedimental:
+        'Exploración con vista y tacto de objetos del aula y hogar. Predicción y comprobación en un recipiente con agua para registrar cuáles flotan y cuáles se hunden. Clasificación de objetos según brillo, textura, dureza y flotabilidad.',
+      actitudinal:
+        'Curiosidad por experimentar con materiales, cuidado de los implementos usados y respeto por las observaciones de sus compañeros.',
     },
     indicadores: [
-      'Nombra los tres estados del agua con ejemplos cotidianos.',
-      'Propone acciones sencillas para evitar el desperdicio de agua potable.',
+      'Describe características físicas (brillo, textura, dureza, flotabilidad) de diversos materiales.',
+      'Predice y comprueba experimentalmente si un objeto flota o se hunde, registrando sus resultados.',
+      'Clasifica objetos o imágenes según sus propiedades físicas observables.',
     ],
     evaluacion: {
-      diagnostica: ['¿Dónde encontramos agua en la naturaleza y en qué formas la hemos visto?'],
-      formativa: ['Registro ilustrado del experimento "Del hielo al agua líquida".'],
-      sumativa: ['Ficha de asociación de estados del agua y compromiso gráfico de ahorro.'],
+      diagnostica: ['Tocar dos objetos distintos (esponja y piedra) y describir qué sienten'],
+      formativa: ['Predicción oral antes de sumergir objetos en la bandeja de agua'],
+      sumativa: ['Tabla ilustrada de clasificación: brillante/opaco, liso/rugoso, duro/suave, flota/se hunde'],
     },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
-    recursosSugeridos: ['Cubos de hielo en vaso transparente', 'Agua líquida', 'Láminas de vapor y nubes'],
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Recipiente plástico grande con agua',
+      'Objetos seguros: piedra, esponja, hoja, tapa plástica, cuchara metálica, trozo de madera',
+      'Tabla pictórica de registro',
+    ],
     semanaSugerida: {
-      inicio: 'Observación de un cubo de hielo en un vaso transparente y predicción de lo que sucederá.',
-      desarrollo: 'Registro visual del cambio de sólido a líquido y diálogo sobre el cuidado del agua potable.',
-      cierre: 'Elaboración de un recordatorio ilustrado sobre cerrar la llave del agua.',
-      evidencia: 'Registro experimental del agua en sus estados.',
-      criterio: 'Identifica ejemplos de agua sólida, líquida y gaseosa y propone una acción de ahorro.',
-      instrumento: 'Lista de cotejo',
+      inicio: 'Caja de exploración táctil y visual para comparar brillo, textura y dureza.',
+      desarrollo: 'Experimento "¿flota o se hunde?" formulando predicciones previas y registrando resultados.',
+      cierre: 'Socialización de los hallazgos agrupando los objetos en las 4 propiedades físicas.',
+      evidencia: 'Tabla experimental completada con dibujos y símbolos.',
+      criterio: 'Predice, comprueba y clasifica correctamente brillo, textura, dureza y flotabilidad.',
+      instrumento: 'Lista de cotejo experimental',
+    },
+  },
+  {
+    id: 'nat-t3-03',
+    codigo: 'NAT-1-T3-03',
+    asignaturaId: 'naturales',
+    trimestre: 3,
+    area: 'Ciencias Físicas y Químicas',
+    objetivo:
+      'Experimentar la importancia de la luz para ver, distinguir fuentes naturales y artificiales, clasificar materiales transparentes, traslúcidos y opacos, y observar cómo se forman y cambian las sombras según la distancia y posición de la fuente de luz.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Aprender a aprender'],
+    dfa: [
+      'Reconoce la importancia de la luz para ver y distingue fuentes naturales y artificiales.',
+      'Clasifica materiales en transparentes, traslúcidos y opacos y explica la formación de sombras.',
+    ],
+    contenidos: {
+      conceptual:
+        'Luz y sombra: importancia de la luz para ver; fuentes naturales y artificiales de luz; materiales que dejan o no dejan pasar la luz (transparentes, traslúcidos y opacos); formación de sombras según distancia y posición de la fuente de luz.',
+      procedimental:
+        'Observación y comparación de fuentes de luz (Sol, lámpara, linterna). Experimento frente a una linterna con vidrio/plástico claro, papel y cartón para clasificar paso de la luz. Práctica en rincón oscurecido moviendo la linterna para comprobar cómo cambia el tamaño y forma de la sombra.',
+      actitudinal:
+        'Curiosidad por investigar la luz y la sombra, trabajo ordenado durante experimentos y cuidado de la vista ante luces intensas.',
+    },
+    indicadores: [
+      'Reconoce que la luz es necesaria para ver y diferencia fuentes naturales y artificiales.',
+      'Clasifica materiales en transparentes, traslúcidos y opacos mediante experimentos sencillos.',
+      'Explica cómo se forman las sombras y cómo cambian de tamaño o forma según distancia y posición de la fuente de luz.',
+    ],
+    evaluacion: {
+      diagnostica: ['Conversatorio: ¿qué vemos cuando está todo oscuro y qué usamos para alumbrar?'],
+      formativa: ['Prueba de la linterna con materiales transparentes, traslúcidos y opacos'],
+      sumativa: ['Registro dibujado de fuentes de luz, clasificación de 3 materiales y cambio de sombra'],
+    },
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Linternas seguras (sin apuntar a los ojos)',
+      'Láminas de plástico transparente, papel mantequilla/hoja blanca y cartón',
+      'Siluetas de cartón para proyectar sombras',
+    ],
+    semanaSugerida: {
+      inicio: 'Identificación visual de fuentes naturales (Sol) y artificiales (linterna, lámpara).',
+      desarrollo: 'Experimento de paso de luz (transparente, traslúcido, opaco) y juego de sombras cambiando distancia/posición de la linterna.',
+      cierre: 'Conclusión grupal sobre por qué se forman las sombras y cuidado de los ojos frente a luces fuertes.',
+      evidencia: 'Ficha ilustrada de clasificación óptica y observación de sombras.',
+      criterio: 'Distingue fuentes, clasifica paso de la luz y relaciona posición de la luz con tamaño de sombra.',
+      instrumento: 'Escala estimativa de indagación',
     },
   },
   {
@@ -307,35 +514,44 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     codigo: 'NAT-1-T3-02',
     asignaturaId: 'naturales',
     trimestre: 3,
-    area: 'El Planeta Tierra y el Universo',
-    objetivo: 'Reconoce el Sol como fuente principal de luz y calor para la Tierra, la sucesión del día y la noche y las estaciones climáticas de Panamá (seca y lluviosa).',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Aprender a Aprender'],
+    area: 'Ciencias de la Tierra y el Universo',
+    objetivo:
+      'Distinguir los principales cuerpos celestes (el planeta Tierra, el Sol, la Luna y las estrellas) y relacionar la presencia o ausencia del Sol con el día y la noche, la luminosidad y la sensación térmica.',
+    competencias: ['Conocimiento e interacción con el mundo físico', 'Aprender a aprender'],
     dfa: [
-      'Diferencia características del día y la noche y relaciona las estaciones seca y lluviosa de Panamá con hábitos cotidianos.',
+      'Identifica la Tierra, el Sol, la Luna y las estrellas como cuerpos celestes.',
+      'Compara el día y la noche considerando luminosidad, sensación térmica y cuerpos celestes visibles.',
     ],
     contenidos: {
-      conceptual: 'El planeta Tierra, el Sol y la Luna; el día y la noche; estaciones climáticas de Panamá: estación seca (verano) y estación lluviosa (invierno).',
-      procedimental: 'Demostración concreta con linterna y esfera (Tierra-Sol) y registro semanal del estado del tiempo.',
-      actitudinal: 'Cuidado ante la exposición solar y prevención durante lluvias fuertes.',
+      conceptual:
+        'Cuerpos celestes: el planeta Tierra, el Sol, la Luna y las estrellas. Relación con el día y la noche (amanecer, día, anochecer, noche), cambios de luminosidad y sensación térmica.',
+      procedimental:
+        'Observación guiada del cielo diurno y comparación con imágenes del cielo nocturno. Construcción de un modelo sencillo de los cuerpos celestes. Registro en dibujos de las características del día y la noche (luz, calor y astros visibles).',
+      actitudinal: 'Curiosidad y asombro por los cuerpos celestes y disposición para participar en observaciones y diálogos.',
     },
     indicadores: [
-      'Identifica el Sol, la Luna y la Tierra en esquemas sencillos.',
-      'Distingue actividades y vestimenta adecuadas para la estación seca y la estación lluviosa en Panamá.',
+      'Identifica los cuerpos celestes (planeta Tierra, Sol, Luna y estrellas) y su relación con la vida en la Tierra.',
+      'Asocia la salida del Sol con el amanecer/día y su puesta con el anochecer/noche, notando cambios de luminosidad.',
+      'Compara el día y la noche según los astros visibles, la luz y la sensación térmica mediante dibujos o descripciones.',
     ],
     evaluacion: {
-      diagnostica: ['¿Qué observamos en el cielo de día y qué vemos de noche?'],
-      formativa: ['Calendario del clima dibujado diariamente durante una semana en el rincón de ciencias.'],
-      sumativa: ['Cuadro comparativo ilustrado de las estaciones seca y lluviosa de Panamá.'],
+      diagnostica: ['Lluvia de ideas: ¿qué vemos en el cielo cuando vamos a la escuela y cuando dormimos?'],
+      formativa: ['Clasificación de imágenes de cielo diurno y nocturno y sensaciones de luz/calor'],
+      sumativa: ['Modelo o mural partido "Día y noche" destacando Tierra, Sol, Luna y estrellas'],
     },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación Vial y Prevención de Riesgos'],
-    recursosSugeridos: ['Linterna', 'Pelota o globo terráqueo', 'Ruleta del clima', 'Imágenes de vestimenta'],
+    ejesTransversalesSugeridos: ['Educación ambiental'],
+    recursosSugeridos: [
+      'Imágenes/videos del planeta Tierra, Sol, Luna y estrellas',
+      'Cartulina azul oscura/celeste, papel amarillo y plateado',
+      'Plastilina para modelo sencillo de astros',
+    ],
     semanaSugerida: {
-      inicio: 'Experimento demostrativo con linterna y pelota sobre cómo se produce el día y la noche.',
-      desarrollo: 'Observación de imágenes sobre la estación seca y la lluviosa en Panamá y clasificación de vestimenta.',
-      cierre: 'Socialización del registro semanal del clima en el salón.',
-      evidencia: 'Cuadro comparativo de día/noche y estaciones de Panamá.',
-      criterio: 'Diferencia las dos estaciones climáticas panameñas y reconoce la función del Sol.',
-      instrumento: 'Escala estimativa',
+      inicio: 'Observación guiada del cielo real (sin mirar directo al Sol) e imágenes del cielo nocturno.',
+      desarrollo: 'Construcción de un modelo/mural de la Tierra, Sol, Luna y estrellas comparando día y noche (luz y calor).',
+      cierre: 'Explicación oral de qué cambia en luminosidad y sensación térmica del amanecer al anochecer.',
+      evidencia: 'Modelo o mural comparativo día/noche con los 4 cuerpos celestes.',
+      criterio: 'Identifica Tierra, Sol, Luna y estrellas y compara correctamente luminosidad y calor entre día y noche.',
+      instrumento: 'Lista de cotejo de ciencias de la Tierra',
     },
   },
 ];
