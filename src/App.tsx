@@ -11,6 +11,8 @@ import {
   Plus,
   X,
 } from 'lucide-react';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import {
   ASIGNATURAS_MEDUCA,
   BIBLIOGRAFIA_MEDUCA_DEFAULT,
@@ -815,6 +817,7 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <PWAInstallButton />
               {vista !== 'catalogo' && (
                 <button
                   type="button"
@@ -975,6 +978,8 @@ export default function App() {
           </div>
         </footer>
       </div>
+
+      <OfflineIndicator />
 
       {toastMsg && (
         <div
