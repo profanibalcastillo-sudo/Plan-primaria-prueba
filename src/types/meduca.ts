@@ -73,6 +73,11 @@ export interface SemanaPlan {
   tipoEvidencia: 'Conocimiento' | 'Desempeño' | 'Producto';
   criterio: string;
   instrumento: string;
+  areaAlineada?: string;
+  contenidoConceptual?: string;
+  contenidoProcedimental?: string;
+  contenidoActitudinal?: string;
+  indicadorAlineado?: string;
 }
 
 export interface ObjetivoCurricular {

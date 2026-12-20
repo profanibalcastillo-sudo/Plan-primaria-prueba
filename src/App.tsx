@@ -53,6 +53,12 @@ import {
   exportarPlanificacionPDF,
   exportarProyectoInterdisciplinarioPDF,
 } from './utils/pdfExporter';
+import {
+  alinearSemanasExistentes,
+  construirSemanaAlineada,
+  extraerFocoSemanal,
+  generarSecuencia3SemanasAlineada,
+} from './utils/weeklyAlignment';
 import { CatalogBrowser } from './components/CatalogBrowser';
 import { PlanEditor } from './components/PlanEditor';
 import { SavedPlansView } from './components/SavedPlansView';
@@ -76,35 +82,62 @@ function crearPlanDesdeObjetivo(
   const asigInfo = ASIGNATURAS_MEDUCA.find((a) => a.id === obj.asignaturaId);
   const horas = getHorasAsignatura(asigInfo, obj.grado);
   const duracion = perfil.duracionHoraClase || 45;
-  const ritmo = getDistribucionMinutosReal(obj.asignaturaId, duracion);
-  const semanasGrado1 =
+  const semanasGrado1Raw =
     obj.grado === 1
       ? construirSemanasRealesGrado1(obj.id, horas, obj.asignaturaId, duracion)
       : null;
+  const semanasGrado1 = semanasGrado1Raw
+    ? alinearSemanasExistentes(
+        semanasGrado1Raw,
+        obj.area,
+        obj.contenidos,
+        obj.indicadores
+      )
+    : null;
   const now = new Date().toISOString();
 
-  const semanaFallback = {
+  const evaluacionBase = {
+    diagnostica: obj.evaluacion.diagnostica[0],
+    formativa: obj.evaluacion.formativa[0],
+    sumativa: obj.evaluacion.sumativa[0],
+    instrumentoSumativo: obj.semanaSugerida.instrumento,
+  };
+
+  const semanaAlineada = construirSemanaAlineada({
     id: `sem-${Date.now()}-1`,
     semana: 1,
-    fechaRango: '',
-    sesionesSemana: horas,
-    minutosInicio: ritmo.inicio,
-    minutosDesarrollo: ritmo.desarrollo,
-    minutosCierre: ritmo.cierre,
-    inicio: obj.semanaSugerida.inicio,
-    desarrollo: obj.semanaSugerida.desarrollo,
-    cierre: obj.semanaSugerida.cierre,
+    totalSemanas: 1,
+    area: obj.area,
+    contenidos: obj.contenidos,
+    indicadores: obj.indicadores,
+    horasSemanales: horas,
+    asignaturaId: obj.asignaturaId,
+    duracionSesionMin: duracion,
     recursos: obj.recursosSugeridos.join(', '),
-    evidencia: obj.semanaSugerida.evidencia,
-    tipoEvidencia: 'Desempeño' as const,
-    criterio: obj.semanaSugerida.criterio,
-    instrumento: obj.semanaSugerida.instrumento,
-  };
+    semanaSugerida: obj.semanaSugerida,
+    evaluacion: evaluacionBase,
+  });
 
   const semanasIniciales =
     tipo === 'semanal'
-      ? [semanasGrado1 ? { ...semanasGrado1[0], id: `sem-${Date.now()}-1` } : semanaFallback]
-      : semanasGrado1 || [semanaFallback];
+      ? [
+          semanasGrado1
+            ? { ...semanasGrado1[0], id: `sem-${Date.now()}-1` }
+            : semanaAlineada,
+        ]
+      : semanasGrado1 ||
+        generarSecuencia3SemanasAlineada({
+          area: obj.area,
+          contenidos: obj.contenidos,
+          indicadores: obj.indicadores,
+          horasSemanales: horas,
+          asignaturaId: obj.asignaturaId,
+          duracionSesionMin: duracion,
+          recursos: obj.recursosSugeridos.join(', '),
+          grado: obj.grado,
+          semanaSugerida: obj.semanaSugerida,
+          evaluacion: evaluacionBase,
+        });
 
   const es2026 = (perfil.anioLectivo || '2026').includes('2026');
   const fechas2026 = es2026
@@ -442,30 +475,50 @@ export default function App() {
         : undefined,
       semanas: semOrigen
         ? [
-            {
-              ...semOrigen,
-              id: `sem-der-${Date.now()}`,
-              semana: numSemana,
-            },
+            (() => {
+              const focoOrigen = extraerFocoSemanal(
+                planTrimestral.area,
+                planTrimestral.contenidos,
+                planTrimestral.indicadores,
+                semanaIdx,
+                Math.max(1, planTrimestral.semanas.length)
+              );
+              return {
+                ...semOrigen,
+                id: `sem-der-${Date.now()}`,
+                semana: numSemana,
+                areaAlineada: semOrigen.areaAlineada?.trim()
+                  ? semOrigen.areaAlineada
+                  : focoOrigen.areaAlineada,
+                contenidoConceptual: semOrigen.contenidoConceptual?.trim()
+                  ? semOrigen.contenidoConceptual
+                  : focoOrigen.contenidoConceptual,
+                contenidoProcedimental: semOrigen.contenidoProcedimental?.trim()
+                  ? semOrigen.contenidoProcedimental
+                  : focoOrigen.contenidoProcedimental,
+                contenidoActitudinal: semOrigen.contenidoActitudinal?.trim()
+                  ? semOrigen.contenidoActitudinal
+                  : focoOrigen.contenidoActitudinal,
+                indicadorAlineado: semOrigen.indicadorAlineado?.trim()
+                  ? semOrigen.indicadorAlineado
+                  : focoOrigen.indicadorAlineado,
+              };
+            })(),
           ]
         : [
-            {
+            construirSemanaAlineada({
               id: `sem-der-${Date.now()}`,
               semana: 1,
-              fechaRango: '',
-              sesionesSemana: planTrimestral.horasSemanales,
-              minutosInicio: 10,
-              minutosDesarrollo: Math.max(15, (planTrimestral.duracionSesionMin || 45) - 20),
-              minutosCierre: 10,
-              inicio: '',
-              desarrollo: '',
-              cierre: '',
+              totalSemanas: 1,
+              area: planTrimestral.area,
+              contenidos: planTrimestral.contenidos,
+              indicadores: planTrimestral.indicadores,
+              horasSemanales: planTrimestral.horasSemanales,
+              asignaturaId: planTrimestral.asignaturaId,
+              duracionSesionMin: planTrimestral.duracionSesionMin || 45,
               recursos: '',
-              evidencia: '',
-              tipoEvidencia: 'Desempeño',
-              criterio: planTrimestral.indicadores[0] || '',
-              instrumento: planTrimestral.evaluacion.instrumentoSumativo || 'Lista de cotejo',
-            },
+              evaluacion: planTrimestral.evaluacion,
+            }),
           ],
       estado: 'Borrador',
       creadoEn: now,

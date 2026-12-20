@@ -85,9 +85,9 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
     autoTable(doc, {
       startY,
       theme: 'grid',
-      styles: { fontSize: 7.7, cellPadding: 2.3, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
+      styles: { fontSize: 7.2, cellPadding: 2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
       headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
-      head: [['Semana y Tiempo', 'Inicio', 'Desarrollo', 'Cierre', 'Recursos y Evidencia MEDUCA']],
+      head: [['Semana y Tiempo', 'Área y Contenidos (C/P/A) / Indicador', 'Inicio', 'Desarrollo', 'Cierre', 'Recursos y Evaluación MEDUCA']],
       body: plan.semanas.map((s) => {
         const mIni = s.minutosInicio ?? 10;
         const mDes = s.minutosDesarrollo ?? 25;
@@ -97,8 +97,14 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
           plan.metodologia === 'Indagación guiada (ECBI)' && s.faseIndagacion
             ? `\n[${s.faseIndagacion}]`
             : '';
+        const areaTxt = s.areaAlineada || plan.area || '—';
+        const concTxt = s.contenidoConceptual || plan.contenidos.conceptual || '—';
+        const procTxt = s.contenidoProcedimental || plan.contenidos.procedimental || '—';
+        const actTxt = s.contenidoActitudinal || plan.contenidos.actitudinal || '—';
+        const indTxt = s.indicadorAlineado || plan.indicadores[0] || '—';
         return [
           `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')${faseExtra}`,
+          `Área: ${areaTxt}\nC: ${concTxt}\nP: ${procTxt}\nA: ${actTxt}\nInd.: ${indTxt}`,
           s.inicio || '—',
           s.desarrollo || '—',
           s.cierre || '—',
@@ -106,11 +112,12 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
         ];
       }),
       columnStyles: {
-        0: { cellWidth: 32 },
+        0: { cellWidth: 27 },
         1: { cellWidth: 46 },
-        2: { cellWidth: 64 },
-        3: { cellWidth: 44 },
-        4: { cellWidth: 'auto' },
+        2: { cellWidth: 38 },
+        3: { cellWidth: 54 },
+        4: { cellWidth: 36 },
+        5: { cellWidth: 'auto' },
       },
     });
     return (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;

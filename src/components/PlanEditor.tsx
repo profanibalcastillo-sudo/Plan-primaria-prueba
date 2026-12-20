@@ -13,6 +13,7 @@ import {
   FileDown,
   Plus,
   Printer,
+  RefreshCw,
   Save,
   Sparkles,
   Trash2,
@@ -42,6 +43,14 @@ import {
   RutaIndagacion,
   SemanaPlan,
 } from '../types/meduca';
+import {
+  alinearSemanasExistentes,
+  extraerFocoSemanal,
+  generarSecuencia3SemanasAlineada,
+  generarSecuenciaIndagacion4FasesAlineada,
+  segmentarContenidos,
+  sincronizarSemanaConContenidos,
+} from '../utils/weeklyAlignment';
 
 interface PlanEditorProps {
   planInicial: PlanificacionGuardada;
@@ -58,9 +67,10 @@ function crearRutaIndagacionInicial(
   plan: PlanificacionGuardada,
   objetivoRef?: ObjetivoCurricular
 ): RutaIndagacion {
-  const temaCorto = plan.contenidos.conceptual.split(';')[0]?.trim() || plan.area;
+  const temaCorto =
+    segmentarContenidos(plan.contenidos.conceptual)[0]?.trim() || plan.area;
   const accionProc =
-    plan.contenidos.procedimental.split('.')[0]?.trim() ||
+    segmentarContenidos(plan.contenidos.procedimental)[0]?.trim() ||
     'exploración práctica guiada';
 
   if (plan.asignaturaId === 'naturales') {
@@ -132,14 +142,19 @@ export function PlanEditor({
     rutaIndagacion:
       planInicial.rutaIndagacion ||
       crearRutaIndagacionInicial(planInicial, objetivoRefInicial),
-    semanas: planInicial.semanas.map((s) => ({
-      ...s,
-      sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
-      minutosInicio: s.minutosInicio ?? ritmoInicial.inicio,
-      minutosDesarrollo: s.minutosDesarrollo ?? ritmoInicial.desarrollo,
-      minutosCierre: s.minutosCierre ?? ritmoInicial.cierre,
-      tipoEvidencia: s.tipoEvidencia || 'Desempeño',
-    })),
+    semanas: alinearSemanasExistentes(
+      planInicial.semanas.map((s) => ({
+        ...s,
+        sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
+        minutosInicio: s.minutosInicio ?? ritmoInicial.inicio,
+        minutosDesarrollo: s.minutosDesarrollo ?? ritmoInicial.desarrollo,
+        minutosCierre: s.minutosCierre ?? ritmoInicial.cierre,
+        tipoEvidencia: s.tipoEvidencia || 'Desempeño',
+      })),
+      planInicial.area,
+      planInicial.contenidos,
+      planInicial.indicadores
+    ),
   });
 
   const [plan, setPlan] = useState<PlanificacionGuardada>(construirEstadoInicial);
@@ -240,6 +255,13 @@ export function PlanEditor({
   const agregarSemana = () => {
     const num = plan.semanas.length + 1;
     const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
+    const foco = extraerFocoSemanal(
+      plan.area,
+      plan.contenidos,
+      plan.indicadores,
+      num - 1,
+      num
+    );
 
     setPlan((prev) => ({
       ...prev,
@@ -259,8 +281,9 @@ export function PlanEditor({
           recursos: objetivoRef?.recursosSugeridos.join(', ') || '',
           evidencia: '',
           tipoEvidencia: 'Desempeño',
-          criterio: '',
+          criterio: foco.indicadorAlineado,
           instrumento: 'Lista de cotejo',
+          ...foco,
         },
       ],
     }));
@@ -281,86 +304,30 @@ export function PlanEditor({
         setPlan((prev) => ({
           ...prev,
           metodologia: 'Secuencia didáctica MEDUCA',
-          semanas: reales,
+          semanas: alinearSemanasExistentes(
+            reales,
+            prev.area,
+            prev.contenidos,
+            prev.indicadores
+          ),
         }));
         return;
       }
     }
 
     const rec = objetivoRef?.recursosSugeridos.join(', ') || 'Material concreto y láminas';
-    const base = Date.now();
-    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
-
-    const semanasSecuencia: SemanaPlan[] = [
-      {
-        id: `sem-${base}-1`,
-        semana: 1,
-        fechaRango: 'Semana 1 (Introducción y exploración)',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        inicio:
-          plan.evaluacion.diagnostica ||
-          objetivoRef?.semanaSugerida.inicio ||
-          'Activación de saberes previos mediante pregunta generadora y diálogo inicial.',
-        desarrollo:
-          objetivoRef?.semanaSugerida.desarrollo ||
-          `Presentación y desarrollo inicial del contenido: ${plan.contenidos.conceptual}`,
-        cierre: 'Puesta en común en plenaria aclarando dudas e ideas iniciales.',
-        recursos: rec,
-        evidencia: 'Participación oral y ejercicio diagnóstico inicial.',
-        tipoEvidencia: 'Conocimiento',
-        criterio: plan.indicadores[0] || 'Identifica los conceptos básicos del tema.',
-        instrumento: 'Guía de observación',
-      },
-      {
-        id: `sem-${base}-2`,
-        semana: 2,
-        fechaRango: 'Semana 2 (Desarrollo y práctica)',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        inicio: 'Repaso breve de los conceptos abordados en la Semana 1.',
-        desarrollo:
-          plan.contenidos.procedimental ||
-          'Ejecución de actividades prácticas individuales y colaborativas aplicando el contenido programático.',
-        cierre:
-          plan.evaluacion.formativa ||
-          'Revisión formativa de avances y retroalimentación grupal.',
-        recursos: rec,
-        evidencia: 'Actividad práctica o taller formativo en aula.',
-        tipoEvidencia: 'Desempeño',
-        criterio: plan.indicadores[1] || plan.indicadores[0] || 'Aplica el procedimiento esperado.',
-        instrumento: 'Lista de cotejo',
-      },
-      {
-        id: `sem-${base}-3`,
-        semana: 3,
-        fechaRango: 'Semana 3 (Consolidación y evaluación)',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        inicio: 'Organización de materiales y socialización de criterios de evaluación.',
-        desarrollo:
-          'Integración y aplicación del aprendizaje en situaciones cotidianas del contexto escolar y comunitario.',
-        cierre:
-          objetivoRef?.semanaSugerida.cierre ||
-          'Síntesis final y reflexión sobre lo aprendido durante el período.',
-        recursos: rec,
-        evidencia:
-          plan.evaluacion.sumativa ||
-          objetivoRef?.semanaSugerida.evidencia ||
-          'Producción o prueba final.',
-        tipoEvidencia: 'Producto',
-        criterio:
-          objetivoRef?.semanaSugerida.criterio ||
-          'Demuestra dominio del indicador de logro.',
-        instrumento: plan.evaluacion.instrumentoSumativo || 'Escala estimativa',
-      },
-    ];
+    const semanasSecuencia = generarSecuencia3SemanasAlineada({
+      area: plan.area,
+      contenidos: plan.contenidos,
+      indicadores: plan.indicadores,
+      horasSemanales: plan.horasSemanales,
+      asignaturaId: plan.asignaturaId,
+      duracionSesionMin: plan.duracionSesionMin,
+      recursos: rec,
+      grado: plan.grado,
+      semanaSugerida: objetivoRef?.semanaSugerida,
+      evaluacion: plan.evaluacion,
+    });
 
     setPlan((prev) => ({
       ...prev,
@@ -373,117 +340,22 @@ export function PlanEditor({
     const rec =
       objetivoRef?.recursosSugeridos.join(', ') ||
       'Material concreto de bajo costo y cuaderno de registro';
-    const base = Date.now();
     const ruta =
       plan.rutaIndagacion || crearRutaIndagacionInicial(plan, objetivoRef);
-    const ritmo = getDistribucionMinutosReal(plan.asignaturaId, plan.duracionSesionMin);
-    const esGrado1 = plan.grado === 1;
-    const prefijoSesiones =
-      plan.horasSemanales <= 2
-        ? `Sesiones 1–2 (${plan.duracionSesionMin}' c/u): `
-        : `Sesiones 1–${plan.horasSemanales} (ritmo con pausas activas): `;
 
-    const semanasIndagacion: SemanaPlan[] = [
-      {
-        id: `sem-ind-${base}-1`,
-        semana: 1,
-        fechaRango: 'Fase 1 · Focalización',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        faseIndagacion: FASES_INDAGACION_ECBI[0],
-        inicio:
-          plan.evaluacion.diagnostica ||
-          'Situación desencadenante o demostración breve para despertar curiosidad sobre el tema.',
-        desarrollo: `${prefijoSesiones}Planteamiento guiado de la pregunta investigable: "${ruta.preguntaInvestigable}". ${
-          esGrado1
-            ? 'Los estudiantes dibujan o expresan oralmente lo que creen que ocurrirá (predicción inicial de 6–7 años).'
-            : ruta.prediccionHipotesis
-        }`,
-        cierre:
-          'Socialización de predicciones iniciales sin juzgar errores, registrándolas en el mural o cuaderno.',
-        recursos: rec,
-        evidencia: esGrado1
-          ? 'Dibujo o expresión oral de su predicción inicial.'
-          : 'Registro de pregunta investigable y predicción/hipótesis inicial.',
-        tipoEvidencia: 'Conocimiento',
-        criterio: 'Formula una predicción coherente relacionada con la pregunta investigable.',
-        instrumento: 'Guía de observación',
-      },
-      {
-        id: `sem-ind-${base}-2`,
-        semana: 2,
-        fechaRango: 'Fase 2 · Exploración',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        faseIndagacion: FASES_INDAGACION_ECBI[1],
-        inicio:
-          'Revisión rápida de la pregunta investigable y normas de manejo seguro de materiales concretos.',
-        desarrollo: `${prefijoSesiones}${ruta.exploracionEvidencias} El docente media con preguntas cortas ("¿Qué observas si cambias...?") cuidando pausas de atención.`,
-        cierre: esGrado1
-          ? 'Registro ordenado con dibujos, marcas de conteo o palabras clave obtenidas en equipo.'
-          : 'Organización ordenada de datos, dibujos o tablas de observación obtenidos por equipo.',
-        recursos: rec,
-        evidencia: 'Dibujo, tabla o bitácora gráfica de evidencias recolectadas.',
-        tipoEvidencia: 'Desempeño',
-        criterio: plan.indicadores[0] || 'Registra observaciones fieles durante la exploración.',
-        instrumento: 'Lista de cotejo',
-      },
-      {
-        id: `sem-ind-${base}-3`,
-        semana: 3,
-        fechaRango: 'Fase 3 · Reflexión',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        faseIndagacion: FASES_INDAGACION_ECBI[2],
-        inicio:
-          'Comparación directa entre las predicciones de la Fase 1 y las evidencias recogidas en la Fase 2.',
-        desarrollo: `${prefijoSesiones}${ruta.conclusionesComunicacion} Formalización sencilla (${plan.contenidos.conceptual.split(';')[0] || plan.area}) a partir de lo observado.`,
-        cierre:
-          plan.evaluacion.formativa ||
-          (esGrado1
-            ? 'Dictado al docente en el tablero de una conclusión colectiva ("Descubrimos que... porque vimos...").'
-            : 'Redacción colectiva de una explicación con la estructura: "Afirmamos que... porque observamos...".'),
-        recursos: rec,
-        evidencia: 'Explicación oral o gráfica sustentada con evidencias.',
-        tipoEvidencia: 'Conocimiento',
-        criterio: plan.indicadores[1] || plan.indicadores[0] || 'Explica el fenómeno usando evidencias.',
-        instrumento: 'Escala estimativa',
-      },
-      {
-        id: `sem-ind-${base}-4`,
-        semana: 4,
-        fechaRango: 'Fase 4 · Aplicación',
-        sesionesSemana: plan.horasSemanales,
-        minutosInicio: ritmo.inicio,
-        minutosDesarrollo: ritmo.desarrollo,
-        minutosCierre: ritmo.cierre,
-        faseIndagacion: FASES_INDAGACION_ECBI[3],
-        inicio:
-          'Presentación de un nuevo reto o caso cotidiano vinculado a la escuela o familia para transferir lo aprendido.',
-        desarrollo: `${prefijoSesiones}${
-          objetivoRef?.semanaSugerida.desarrollo ||
-          `Resolución práctica aplicando el saber procedimental: ${plan.contenidos.procedimental}`
-        }`,
-        cierre:
-          'Autoevaluación amigable de indagación: ¿Qué descubrí que antes no sabía y qué nueva pregunta tengo?',
-        recursos: rec,
-        evidencia:
-          plan.evaluacion.sumativa ||
-          objetivoRef?.semanaSugerida.evidencia ||
-          'Producto o demostración aplicada.',
-        tipoEvidencia: 'Producto',
-        criterio:
-          objetivoRef?.semanaSugerida.criterio ||
-          'Aplica la explicación construida a una situación cotidiana nueva.',
-        instrumento: plan.evaluacion.instrumentoSumativo || 'Rúbrica analítica',
-      },
-    ];
+    const semanasIndagacion = generarSecuenciaIndagacion4FasesAlineada({
+      area: plan.area,
+      contenidos: plan.contenidos,
+      indicadores: plan.indicadores,
+      horasSemanales: plan.horasSemanales,
+      asignaturaId: plan.asignaturaId,
+      duracionSesionMin: plan.duracionSesionMin,
+      recursos: rec,
+      grado: plan.grado,
+      rutaIndagacion: ruta,
+      semanaSugerida: objetivoRef?.semanaSugerida,
+      evaluacion: plan.evaluacion,
+    });
 
     setPlan((prev) => ({
       ...prev,
@@ -505,6 +377,13 @@ export function PlanEditor({
 
   const cargarSugerenciaSemana = (index: number) => {
     if (!objetivoRef) return;
+    const foco = extraerFocoSemanal(
+      plan.area,
+      plan.contenidos,
+      plan.indicadores,
+      index,
+      plan.semanas.length
+    );
     actualizarSemana(index, {
       inicio: objetivoRef.semanaSugerida.inicio,
       desarrollo: objetivoRef.semanaSugerida.desarrollo,
@@ -513,6 +392,7 @@ export function PlanEditor({
       evidencia: objetivoRef.semanaSugerida.evidencia,
       criterio: objetivoRef.semanaSugerida.criterio,
       instrumento: objetivoRef.semanaSugerida.instrumento,
+      ...foco,
     });
   };
 
@@ -906,6 +786,98 @@ export function PlanEditor({
                       Ajustar a {plan.duracionSesionMin} min
                     </button>
                   )}
+                </div>
+              </div>
+
+              <div className="bg-paper border border-petrol/15 rounded-lg p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-petrol-subtle">
+                      Alineación con el Área y Contenidos (MEDUCA)
+                    </span>
+                    <span className="text-xs font-semibold text-petrol bg-aqua/30 px-2 py-0.5 rounded truncate max-w-xs sm:max-w-md">
+                      Área: {sem.areaAlineada || plan.area}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      actualizarSemana(
+                        idx,
+                        sincronizarSemanaConContenidos(
+                          sem,
+                          plan.area,
+                          plan.contenidos,
+                          plan.indicadores,
+                          idx,
+                          plan.semanas.length
+                        )
+                      )
+                    }
+                    className="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-petrol bg-aqua/40 hover:bg-aqua-hover rounded-md transition-colors shrink-0"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Sincronizar con área</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-petrol-muted mb-1">
+                      Contenido conceptual de la semana
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={sem.contenidoConceptual ?? ''}
+                      onChange={(e) =>
+                        actualizarSemana(idx, { contenidoConceptual: e.target.value })
+                      }
+                      placeholder="Saber conceptual del área abordado esta semana..."
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-petrol-muted mb-1">
+                      Contenido procedimental
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={sem.contenidoProcedimental ?? ''}
+                      onChange={(e) =>
+                        actualizarSemana(idx, { contenidoProcedimental: e.target.value })
+                      }
+                      placeholder="Saber hacer o práctica guiada del área..."
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-petrol-muted mb-1">
+                      Contenido actitudinal
+                    </label>
+                    <input
+                      type="text"
+                      value={sem.contenidoActitudinal ?? ''}
+                      onChange={(e) =>
+                        actualizarSemana(idx, { contenidoActitudinal: e.target.value })
+                      }
+                      placeholder="Valor o actitud del área..."
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-petrol-muted mb-1">
+                      Indicador de logro de la semana
+                    </label>
+                    <input
+                      type="text"
+                      value={sem.indicadorAlineado ?? ''}
+                      onChange={(e) =>
+                        actualizarSemana(idx, { indicadorAlineado: e.target.value })
+                      }
+                      placeholder="Indicador verificable del área..."
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    />
+                  </div>
                 </div>
               </div>
 

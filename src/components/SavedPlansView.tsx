@@ -381,6 +381,13 @@ export function SavedPlansView({
                   {plan.objetivo}
                 </h3>
 
+                <p className="text-xs text-petrol-muted truncate">
+                  Área: {plan.area}
+                  {!esTrimestral && plan.semanas[0]?.contenidoConceptual
+                    ? ` · Foco: ${plan.semanas[0].contenidoConceptual}`
+                    : ''}
+                </p>
+
                 <div className="text-xs text-petrol-subtle font-mono tabular-nums">
                   {!esTrimestral && plan.semanas[0]?.fechaRango
                     ? `${plan.semanas[0].fechaRango} · `
