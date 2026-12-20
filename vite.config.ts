@@ -19,8 +19,8 @@ export default defineConfig(() => {
           short_name: 'PlanMEDUCA',
           description:
             'Planificador curricular de primaria según los programas oficiales del MEDUCA Panamá. Funciona sin conexión.',
-          theme_color: '#1d4ed8',
-          background_color: '#f8fafc',
+          theme_color: '#0F2A30',
+          background_color: '#F5F1E8',
           display: 'standalone',
           start_url: '/',
           scope: '/',

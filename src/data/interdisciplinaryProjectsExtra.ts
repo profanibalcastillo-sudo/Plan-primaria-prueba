@@ -323,19 +323,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Situaciones reales de respeto, diálogo y resolución pacífica de conflictos en el aula y vecindario.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Diseño de portada ilustrada y personajes en papel para acompañar la antología.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Mensajes positivos sobre amistad, perdón y respeto en las historias creadas.',
       },
     ],
@@ -344,6 +344,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       'Comunicativa',
       'Social y Ciudadana',
       'Cultural y Artística',
+      'Socioemocional',
     ],
     dfaClave: [
       'Escribe textos narrativos breves respetando secuencia lógica y uso básico de mayúsculas y signos.',
@@ -415,13 +416,13 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
-        area: 'Sistemas de Medidas',
+        area: 'Sistema de Medidas',
         aporte: 'Equivalencias de monedas panameñas (centésimos y balboa), sumas con reagrupación y noción de libra/litro.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Productos agrícolas, artesanales y comerciales de la comunidad y valor del trabajo honesto.',
       },
       {
@@ -433,7 +434,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Diseño y confección decorativa de alcancías con envases reutilizables y carteles del mercadito.',
       },
     ],
@@ -519,19 +520,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Acontecimientos Históricos de los Pueblos',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Juegos tradicionales, música y tradiciones culturales que identifican a las comunidades de Panamá.',
       },
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Danzas y Bailes Folklóricos',
+        area: 'Bailes y Danzas Folklóricos',
         aporte: 'Ejecución de secuencias repetitivas de pasos folclóricos siguiendo el ritmo.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Educación Musical',
+        area: 'Lenguaje Musical',
         aporte: 'Acompañamiento de patrones rítmicos con palmas, tambor o claves.',
       },
     ],
@@ -540,6 +541,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       'Pensamiento Lógico-Matemático',
       'Cultural y Artística',
       'Social y Ciudadana',
+      'Socioemocional',
     ],
     dfaClave: [
       'Identifica, completa y crea patrones geométricos o numéricos explicando la regla que siguen.',

@@ -37,6 +37,12 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Comprensión Lectora',
         'Apreciación y Creación Literaria',
       ],
+      2: [
+        'Comunicación Oral y Escrita',
+        'Estructura de la Lengua',
+        'Comprensión Lectora',
+        'Apreciación y Creación Literaria',
+      ],
     },
     descripcion: 'Comunicación oral, estructura gramatical y ortográfica, comprensión lectora y creación literaria.',
   },
@@ -53,6 +59,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     ],
     areasPorGrado: {
       1: [
+        'Aritmética',
+        'Álgebra',
+        'Sistema de Medidas',
+        'Geometría',
+        'Estadística y Probabilidad',
+      ],
+      2: [
         'Aritmética',
         'Álgebra',
         'Sistema de Medidas',
@@ -79,6 +92,11 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Interacción del Ser Humano con el Ambiente Natural y Social',
         'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
       ],
+      2: [
+        'Naturaleza y Sociedad en el Espacio',
+        'Interacción del Ser Humano con el Ambiente Natural y Social',
+        'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+      ],
     },
     descripcion: 'Geografía de Panamá y el mundo, economía, civismo, derechos humanos e historia nacional.',
   },
@@ -95,6 +113,11 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     ],
     areasPorGrado: {
       1: [
+        'Ciencias de la Vida',
+        'Ciencias Físicas y Químicas',
+        'Ciencias de la Tierra y el Universo',
+      ],
+      2: [
         'Ciencias de la Vida',
         'Ciencias Físicas y Químicas',
         'Ciencias de la Tierra y el Universo',
@@ -119,6 +142,11 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Familia, Comunidad, Escuela e Iglesia',
         'Naturaleza - Dios',
       ],
+      2: [
+        'Persona',
+        'Familia, Comunidad, Escuela e Iglesia',
+        'Naturaleza - Dios',
+      ],
     },
     descripcion: 'Aprecio por la creación, dignidad humana, ética cotidiana, familia, cultura de paz y servicio.',
   },
@@ -135,6 +163,11 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     ],
     areasPorGrado: {
       1: [
+        'Creatividad y Artes Visuales',
+        'Lenguaje Corporal en la Danza y Expresión Teatral',
+        'Lenguaje Musical',
+      ],
+      2: [
         'Creatividad y Artes Visuales',
         'Lenguaje Corporal en la Danza y Expresión Teatral',
         'Lenguaje Musical',
@@ -156,6 +189,13 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
     ],
     areasPorGrado: {
       1: [
+        'Recreación y Desarrollo Motor',
+        'Fisiología e Higiene para la Salud y la Actividad Física',
+        'Educación Corporal y del Movimiento',
+        'Bailes y Danzas Folklóricos',
+        'Educación Deportiva',
+      ],
+      2: [
         'Recreación y Desarrollo Motor',
         'Fisiología e Higiene para la Salud y la Actividad Física',
         'Educación Corporal y del Movimiento',

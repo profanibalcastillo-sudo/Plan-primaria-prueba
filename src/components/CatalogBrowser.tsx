@@ -173,13 +173,13 @@ export function CatalogBrowser({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 pb-5 space-y-4">
+      <div className="border-b border-petrol/15 pb-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
+            <h1 className="text-2xl font-bold tracking-tight text-petrol text-balance">
               Banco Curricular · {gradoInfo.nombre} MEDUCA Panamá (2026)
             </h1>
-            <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
+            <p className="mt-1.5 text-sm text-petrol-muted max-w-3xl">
               Actualización Curricular 2026 (Fase de Validación) de 1.º a 6.º grado con todas las áreas oficiales por asignatura (sin Inglés), Derechos Fundamentales de Aprendizaje (DFA) y {totalProyectosGrado} proyectos interdisciplinarios por grado (2 opciones por trimestre).
             </p>
           </div>
@@ -188,7 +188,7 @@ export function CatalogBrowser({
             <div
               role="tablist"
               aria-label="Modo del banco curricular"
-              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0"
+              className="inline-flex items-center gap-1 p-1 bg-aqua/45 border border-petrol/15 rounded-lg shrink-0"
             >
               <button
                 type="button"
@@ -197,8 +197,8 @@ export function CatalogBrowser({
                 onClick={() => setModoVista('asignaturas')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   modoVista === 'asignaturas'
-                    ? 'bg-white text-blue-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                    : 'text-petrol/80 hover:text-petrol'
                 }`}
               >
                 Por Asignatura ({asignaturasDelGrado.length})
@@ -210,8 +210,8 @@ export function CatalogBrowser({
                 onClick={() => setModoVista('proyectos')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   modoVista === 'proyectos'
-                    ? 'bg-white text-blue-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                    : 'text-petrol/80 hover:text-petrol'
                 }`}
               >
                 Proyectos por Trimestre ({totalProyectosGrado})
@@ -221,7 +221,7 @@ export function CatalogBrowser({
             <div
               role="tablist"
               aria-label="Seleccionar grado escolar"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-aqua/45 border border-petrol/15 rounded-lg shrink-0"
             >
               {GRADOS_PRIMARIA.map((g) => {
                 const active = g.id === gradoActivo;
@@ -237,8 +237,8 @@ export function CatalogBrowser({
                     }}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-blue-700 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-petrol text-cream shadow-xs'
+                        : 'text-petrol/85 hover:text-petrol hover:bg-cream/50'
                     }`}
                   >
                     {g.nombre}
@@ -250,27 +250,27 @@ export function CatalogBrowser({
         </div>
 
         {/* Guía rápida de flujo y datos activos del centro */}
-        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-600">
+        <div className="bg-aqua/35 border border-petrol/15 rounded-xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-petrol">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-semibold text-slate-900">Cómo planificar:</span>
+            <span className="font-bold text-petrol">Cómo planificar:</span>
             <span>1. Selecciona grado y materia o proyecto</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span aria-hidden="true" className="text-petrol/40">·</span>
             <span>2. Revisa los saberes y ajusta tiempos</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span aria-hidden="true" className="text-petrol/40">·</span>
             <span>3. Guarda o descarga el PDF oficial</span>
           </div>
           {perfil && (
-            <div className="flex flex-wrap items-center gap-2 shrink-0 text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 text-petrol/85">
               <span className="truncate max-w-[260px]">
                 {perfil.docente} · {perfil.centroEducativo} · {perfil.duracionHoraClase || 45} min/clase
               </span>
               {onIrACentro && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
+                  <span aria-hidden="true" className="text-petrol/40">·</span>
                   <button
                     type="button"
                     onClick={onIrACentro}
-                    className="font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
+                    className="font-bold text-petrol underline decoration-petrol/40 hover:decoration-petrol whitespace-nowrap shrink-0"
                   >
                     Editar centro
                   </button>
@@ -283,18 +283,18 @@ export function CatalogBrowser({
 
       {modoVista === 'proyectos' ? (
         <section className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="bg-paper border border-petrol/15 rounded-xl p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-petrol">
                   Proyectos Interdisciplinarios · {gradoInfo.nombre}
                 </h2>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-petrol-muted mt-0.5">
                   {totalProyectosGrado} proyectos integradores por grado (2 propuestas por trimestre) articulando asignaturas oficiales del grado, ejes transversales MEDUCA 2026 y Tecnologías desde 3.º grado.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-aqua/45 border border-petrol/15 rounded-lg shrink-0">
                 {(['todos', 1, 2, 3] as const).map((t) => {
                   const active = trimestreProyecto === t;
                   return (
@@ -304,8 +304,8 @@ export function CatalogBrowser({
                       onClick={() => setTrimestreProyecto(t)}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-white text-blue-700 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                          : 'text-petrol/80 hover:text-petrol'
                       }`}
                     >
                       {t === 'todos'
@@ -322,20 +322,20 @@ export function CatalogBrowser({
             </div>
 
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-petrol-subtle absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={busquedaProyecto}
                 onChange={(e) => setBusquedaProyecto(e.target.value)}
                 placeholder="Buscar proyecto por tema, eje transversal o asignatura (ej. Informática, vial, Big Data, lectura)..."
-                className="w-full pl-9 pr-9 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-blue-600"
+                className="w-full pl-9 pr-9 py-2 text-xs bg-cream text-petrol placeholder:text-petrol-subtle border border-petrol/20 rounded-lg focus:outline-none focus:bg-paper focus:ring-2 focus:ring-petrol"
               />
               {busquedaProyecto && (
                 <button
                   type="button"
                   onClick={() => setBusquedaProyecto('')}
                   aria-label="Limpiar búsqueda de proyectos"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-petrol-subtle hover:text-petrol"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -345,7 +345,7 @@ export function CatalogBrowser({
 
           <div className="space-y-4">
             {proyectosGrado.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">
+              <div className="bg-paper border border-petrol/15 rounded-xl p-8 text-center text-sm text-petrol-subtle">
                 No hay proyectos que coincidan con "{busquedaProyecto}". Limpia el filtro para ver las {totalProyectosGrado} propuestas de {gradoInfo.nombre}.
               </div>
             ) : (
@@ -357,15 +357,15 @@ export function CatalogBrowser({
               return (
                 <article
                   key={proy.id}
-                  className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+                  className="bg-paper border border-petrol/15 rounded-xl p-6 space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-petrol-subtle">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-slate-800">
+                      <span className="font-mono font-semibold text-petrol">
                         {proy.codigo}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-medium text-blue-700">
+                      <span className="font-semibold text-petrol bg-aqua px-2 py-0.5 rounded">
                         {proy.trimestre === 1
                           ? 'I Trimestre'
                           : proy.trimestre === 2
@@ -380,7 +380,7 @@ export function CatalogBrowser({
                       <span>Eje: {proy.ejeTransversal}</span>
                     </div>
                     {planesExistentes.length > 0 && (
-                      <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                      <span className="inline-flex items-center gap-1 text-petrol bg-aqua px-2.5 py-0.5 rounded font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Planificado ({planesExistentes.length})
                       </span>
@@ -388,60 +388,60 @@ export function CatalogBrowser({
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900">
+                    <h3 className="text-lg font-bold text-petrol">
                       {proy.titulo}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-700">
-                      <span className="font-semibold text-slate-900">Pregunta retadora:</span>{' '}
+                    <p className="mt-1 text-sm text-petrol-muted">
+                      <span className="font-semibold text-petrol">Pregunta retadora:</span>{' '}
                       {proy.preguntaRetadora}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 pt-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-petrol-muted pt-1">
                     <div>
-                      <span className="font-semibold text-slate-800">Objetivo integrador:</span>{' '}
+                      <span className="font-semibold text-petrol">Objetivo integrador:</span>{' '}
                       {proy.objetivoIntegrador}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-800">Producto final integrador:</span>{' '}
+                      <span className="font-semibold text-petrol">Producto final integrador:</span>{' '}
                       {proy.productoFinal}
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-200 pt-4 space-y-2">
-                    <div className="text-xs font-semibold text-slate-800">
+                  <div className="border-t border-petrol/15 pt-4 space-y-2">
+                    <div className="text-xs font-semibold text-petrol">
                       Articulación por asignaturas ({proy.asignaturasArticuladas.length} materias MEDUCA)
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {proy.asignaturasArticuladas.map((item) => (
                         <div
                           key={`${proy.id}-${item.asignaturaId}`}
-                          className="bg-slate-50 rounded-lg p-3 text-xs space-y-1"
+                          className="bg-aqua/25 border border-petrol/10 rounded-lg p-3 text-xs space-y-1"
                         >
-                          <div className="font-semibold text-slate-900">
-                            {item.asignaturaNombre} · <span className="font-normal text-slate-600">{item.area}</span>
+                          <div className="font-semibold text-petrol">
+                            {item.asignaturaNombre} · <span className="font-normal text-petrol-muted">{item.area}</span>
                           </div>
-                          <p className="text-slate-600 leading-relaxed">{item.aporte}</p>
+                          <p className="text-petrol-muted leading-relaxed">{item.aporte}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-200 pt-4 space-y-2">
-                    <div className="text-xs font-semibold text-slate-800">
+                  <div className="border-t border-petrol/15 pt-4 space-y-2">
+                    <div className="text-xs font-semibold text-petrol">
                       Fases semanales del proyecto
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {proy.etapas.map((et) => (
                         <div
                           key={`${proy.id}-s${et.semana}`}
-                          className="border border-slate-200 rounded-lg p-3 text-xs space-y-1"
+                          className="bg-cream border border-petrol/15 rounded-lg p-3 text-xs space-y-1"
                         >
-                          <div className="font-semibold text-slate-900 font-mono">
+                          <div className="font-semibold text-petrol font-mono">
                             Semana {et.semana} · {et.fase}
                           </div>
-                          <p className="text-slate-600 leading-relaxed">{et.desarrollo}</p>
-                          <div className="text-slate-500 pt-1">
+                          <p className="text-petrol-muted leading-relaxed">{et.desarrollo}</p>
+                          <div className="text-petrol-subtle pt-1">
                             Evidencia: {et.evidencia}
                           </div>
                         </div>
@@ -453,7 +453,7 @@ export function CatalogBrowser({
                     <button
                       type="button"
                       onClick={() => onSeleccionarProyecto(proy, 'trimestral')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors whitespace-nowrap shrink-0"
                     >
                       <CalendarRange className="w-3.5 h-3.5" />
                       <span>Planning Trimestral</span>
@@ -461,7 +461,7 @@ export function CatalogBrowser({
                     <button
                       type="button"
                       onClick={() => onSeleccionarProyecto(proy, 'semanal')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover transition-colors whitespace-nowrap shrink-0"
                     >
                       <CalendarDays className="w-3.5 h-3.5" />
                       <span>Planning Semanal</span>
@@ -469,7 +469,7 @@ export function CatalogBrowser({
                     <button
                       type="button"
                       onClick={() => onExportarProyectoPDF(proy)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 transition-colors whitespace-nowrap shrink-0"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>Descargar ficha PDF</span>
@@ -477,7 +477,7 @@ export function CatalogBrowser({
                     <button
                       type="button"
                       onClick={() => onCrearInstrumentoDesdeProyecto(proy)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 transition-colors whitespace-nowrap shrink-0"
                     >
                       <ClipboardList className="w-3.5 h-3.5" />
                       <span>Crear rúbrica</span>
@@ -491,12 +491,12 @@ export function CatalogBrowser({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna izquierda: selector de asignaturas */}
-        <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-            <h2 className="text-sm font-semibold text-slate-900">
+        <aside className="lg:col-span-4 bg-paper border border-petrol/15 rounded-xl p-4">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-petrol/15">
+            <h2 className="text-sm font-semibold text-petrol">
               Asignaturas ({asignaturasDelGrado.length} áreas curriculares)
             </h2>
-            <span className="text-xs font-mono tabular-nums text-slate-500">
+            <span className="text-xs font-mono tabular-nums text-petrol-subtle">
               {totalHoras} h/sem
             </span>
           </div>
@@ -522,8 +522,8 @@ export function CatalogBrowser({
                   }}
                   className={`w-full text-left px-3 py-2.5 rounded-lg transition-colors flex items-center justify-between gap-3 ${
                     active
-                      ? 'bg-blue-700 text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-petrol text-cream'
+                      : 'text-petrol hover:bg-aqua/35'
                   }`}
                 >
                   <div className="min-w-0">
@@ -532,7 +532,7 @@ export function CatalogBrowser({
                     </div>
                     <div
                       className={`text-xs font-mono tabular-nums ${
-                        active ? 'text-blue-100' : 'text-slate-500'
+                        active ? 'text-aqua' : 'text-petrol-subtle'
                       }`}
                     >
                       {horasAsig} h/sem · {getAreasAsignatura(asig, gradoActivo).length} áreas · {totalObjs} obj.
@@ -541,7 +541,9 @@ export function CatalogBrowser({
                   {plannedCount > 0 && (
                     <span
                       className={`text-xs font-mono tabular-nums shrink-0 ${
-                        active ? 'text-white' : 'text-emerald-700'
+                        active
+                          ? 'text-petrol bg-aqua px-2 py-0.5 rounded font-semibold'
+                          : 'text-petrol bg-aqua/60 px-2 py-0.5 rounded font-medium'
                       }`}
                     >
                       {plannedCount} plan.
@@ -553,52 +555,52 @@ export function CatalogBrowser({
           </div>
 
           {gradoActivo <= 2 && (
-            <p className="mt-3 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 leading-relaxed">
+            <p className="mt-3 text-xs text-petrol bg-aqua/25 border border-petrol/15 rounded-lg px-3 py-2 leading-relaxed">
               Plan Oficial EBG 2026 (Decreto Ejecutivo N.° 14 de 2025): Tecnologías e Informática se imparte formalmente desde 3.º grado (en 1.º y 2.º sus habilidades digitales se integran de forma transversal).
             </p>
           )}
 
-          <div className="mt-4 pt-4 border-t border-slate-200">
+          <div className="mt-4 pt-4 border-t border-petrol/15">
             <button
               type="button"
               onClick={() => setModoVista('proyectos')}
-              className="w-full text-left px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-blue-800 transition-colors flex items-center justify-between gap-2"
+              className="w-full text-left px-3 py-2.5 rounded-lg bg-aqua hover:bg-aqua-hover text-petrol border border-petrol/15 transition-colors flex items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Layers3 className="w-4 h-4 text-blue-700 shrink-0" />
+                <Layers3 className="w-4 h-4 text-petrol shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold truncate">
+                  <div className="text-xs font-bold truncate">
                     Proyectos Interdisciplinarios
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-petrol/80">
                     2 por trimestre (6 en total) · {gradoInfo.nombre}
                   </div>
                 </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-petrol" />
             </button>
           </div>
         </aside>
 
         {/* Columna derecha: trimestre, áreas, búsqueda y lista de objetivos */}
         <section className="lg:col-span-8 space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="bg-paper border border-petrol/15 rounded-xl p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-petrol/15 pb-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-petrol">
                   {infoAsignatura.nombre} · {gradoInfo.nombre}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-petrol-subtle mt-0.5">
                   {gradoInfo.ciclo} · {horasAsignaturaActual} horas semanales (Plan Oficial MEDUCA) · {getAreasAsignatura(infoAsignatura, gradoActivo).length} áreas del programa oficial
                 </p>
                 {infoAsignatura.notaPlanEstudio && (
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-petrol-subtle mt-1">
                     Nota del plan de estudio: {infoAsignatura.notaPlanEstudio}
                   </p>
                 )}
               </div>
 
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+              <div className="flex items-center gap-1 p-1 bg-aqua/45 border border-petrol/15 rounded-lg shrink-0">
                 {([1, 2, 3] as Trimestre[]).map((t) => (
                   <button
                     key={t}
@@ -609,8 +611,8 @@ export function CatalogBrowser({
                     }}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       areaFiltro === 'todas' && trimestreActivo === t
-                        ? 'bg-white text-blue-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                        : 'text-petrol/80 hover:text-petrol'
                     }`}
                   >
                     {t === 1 ? 'I Trimestre' : t === 2 ? 'II Trimestre' : 'III Trimestre'}
@@ -621,7 +623,7 @@ export function CatalogBrowser({
 
             {/* Selector por Área oficial de la asignatura */}
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-slate-700">
+              <div className="text-xs font-semibold text-petrol">
                 Áreas de {infoAsignatura.nombre}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -630,8 +632,8 @@ export function CatalogBrowser({
                   onClick={() => setAreaFiltro('todas')}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors ${
                     areaFiltro === 'todas'
-                      ? 'bg-blue-700 text-white border-blue-700'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      ? 'bg-petrol text-cream border-petrol'
+                      : 'bg-cream text-petrol border-petrol/20 hover:bg-aqua/35'
                   }`}
                 >
                   Por trimestre ({trimestreActivo}.º)
@@ -648,8 +650,8 @@ export function CatalogBrowser({
                       onClick={() => setAreaFiltro(area)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors ${
                         active
-                          ? 'bg-blue-700 text-white border-blue-700'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                          ? 'bg-petrol text-cream border-petrol'
+                          : 'bg-cream text-petrol border-petrol/20 hover:bg-aqua/35'
                       }`}
                     >
                       {area} ({countArea})
@@ -660,20 +662,20 @@ export function CatalogBrowser({
             </div>
 
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-petrol-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 placeholder="Buscar por tema, objetivo, indicador, DFA o área..."
-                className="w-full pl-9 pr-9 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                className="w-full pl-9 pr-9 py-2 text-sm bg-cream text-petrol placeholder:text-petrol-subtle border border-petrol/20 rounded-lg focus:outline-none focus:bg-paper focus:ring-2 focus:ring-petrol"
               />
               {busqueda && (
                 <button
                   type="button"
                   aria-label="Limpiar búsqueda"
                   onClick={() => setBusqueda('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-petrol-subtle hover:text-petrol"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -682,7 +684,7 @@ export function CatalogBrowser({
 
             {objetivosFiltrados.length === 0 ? (
               <div className="py-10 text-center space-y-3">
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-petrol-subtle">
                   No se encontraron objetivos con los filtros actuales.
                 </p>
                 {(busqueda || areaFiltro !== 'todas') && (
@@ -692,14 +694,14 @@ export function CatalogBrowser({
                       setBusqueda('');
                       setAreaFiltro('todas');
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover"
                   >
                     Limpiar búsqueda y filtros
                   </button>
                 )}
               </div>
             ) : (
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-petrol/15">
                 {objetivosFiltrados.map((obj) => {
                   const planesExistentes = planesGuardados.filter(
                     (p) => p.objetivoId === obj.id
@@ -708,15 +710,15 @@ export function CatalogBrowser({
 
                   return (
                     <article key={obj.id} className="py-5 first:pt-1 last:pb-1 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-petrol-subtle">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono font-medium text-slate-700">
+                          <span className="font-mono font-semibold text-petrol">
                             {obj.codigo}
                           </span>
                           <span aria-hidden="true">·</span>
                           <span>{obj.trimestre}.º Trimestre</span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-medium text-slate-700">{obj.area}</span>
+                          <span className="font-medium text-petrol">{obj.area}</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono tabular-nums">
                             {obj.dfa.length} DFA · {obj.indicadores.length} indicadores
@@ -726,85 +728,85 @@ export function CatalogBrowser({
                           </span>
                         </div>
                         {planesExistentes.length > 0 && (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                          <span className="inline-flex items-center gap-1 text-petrol bg-aqua px-2.5 py-0.5 rounded font-semibold">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Planificado ({planesExistentes.length})
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-base font-semibold text-slate-900 leading-snug">
+                      <h3 className="text-base font-semibold text-petrol leading-snug">
                         {obj.objetivo}
                       </h3>
 
-                      <div className="text-xs text-slate-600 space-y-1.5">
+                      <div className="text-xs text-petrol-muted space-y-1.5">
                         <p>
-                          <span className="font-semibold text-slate-700">DFA clave:</span>{' '}
+                          <span className="font-semibold text-petrol">DFA clave:</span>{' '}
                           {obj.dfa[0]}
                         </p>
                         <p>
-                          <span className="font-semibold text-slate-700">Contenidos:</span>{' '}
+                          <span className="font-semibold text-petrol">Contenidos:</span>{' '}
                           {obj.contenidos.conceptual}
                         </p>
                       </div>
 
                       {abierto && (
-                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3 text-xs text-slate-700">
+                        <div className="bg-aqua/25 border border-petrol/15 rounded-lg p-4 space-y-3 text-xs text-petrol">
                           <div>
-                            <div className="font-semibold text-slate-900 mb-1">
+                            <div className="font-semibold text-petrol mb-1">
                               Derechos Fundamentales de Aprendizaje (DFA)
                             </div>
-                            <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
+                            <ul className="list-disc pl-4 space-y-0.5 text-petrol-muted">
                               {obj.dfa.map((d, i) => (
                                 <li key={i}>{d}</li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200 pt-3">
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-petrol/15 pt-3">
                             <div>
-                              <div className="font-semibold text-slate-900 mb-0.5">
+                              <div className="font-semibold text-petrol mb-0.5">
                                 Saber Conceptual
                               </div>
-                              <p className="text-slate-600">{obj.contenidos.conceptual}</p>
+                              <p className="text-petrol-muted">{obj.contenidos.conceptual}</p>
                             </div>
                             <div>
-                              <div className="font-semibold text-slate-900 mb-0.5">
+                              <div className="font-semibold text-petrol mb-0.5">
                                 Saber Procedimental
                               </div>
-                              <p className="text-slate-600">{obj.contenidos.procedimental}</p>
+                              <p className="text-petrol-muted">{obj.contenidos.procedimental}</p>
                             </div>
                             <div>
-                              <div className="font-semibold text-slate-900 mb-0.5">
+                              <div className="font-semibold text-petrol mb-0.5">
                                 Saber Actitudinal
                               </div>
-                              <p className="text-slate-600">{obj.contenidos.actitudinal}</p>
+                              <p className="text-petrol-muted">{obj.contenidos.actitudinal}</p>
                             </div>
                           </div>
 
-                          <div className="border-t border-slate-200 pt-3">
-                            <div className="font-semibold text-slate-900 mb-1">
+                          <div className="border-t border-petrol/15 pt-3">
+                            <div className="font-semibold text-petrol mb-1">
                               Indicadores de logro observables
                             </div>
-                            <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
+                            <ul className="list-disc pl-4 space-y-0.5 text-petrol-muted">
                               {obj.indicadores.map((ind, i) => (
                                 <li key={i}>{ind}</li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200 pt-3">
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-petrol/15 pt-3">
                             <div>
-                              <span className="font-semibold text-slate-900">Evaluación diagnóstica:</span>{' '}
-                              <span className="text-slate-600">{obj.evaluacion.diagnostica[0]}</span>
+                              <span className="font-semibold text-petrol">Evaluación diagnóstica:</span>{' '}
+                              <span className="text-petrol-muted">{obj.evaluacion.diagnostica[0]}</span>
                             </div>
                             <div>
-                              <span className="font-semibold text-slate-900">Evaluación formativa:</span>{' '}
-                              <span className="text-slate-600">{obj.evaluacion.formativa[0]}</span>
+                              <span className="font-semibold text-petrol">Evaluación formativa:</span>{' '}
+                              <span className="text-petrol-muted">{obj.evaluacion.formativa[0]}</span>
                             </div>
                             <div>
-                              <span className="font-semibold text-slate-900">Evaluación sumativa:</span>{' '}
-                              <span className="text-slate-600">{obj.evaluacion.sumativa[0]}</span>
+                              <span className="font-semibold text-petrol">Evaluación sumativa:</span>{' '}
+                              <span className="text-petrol-muted">{obj.evaluacion.sumativa[0]}</span>
                             </div>
                           </div>
                         </div>
@@ -814,7 +816,7 @@ export function CatalogBrowser({
                         <button
                           type="button"
                           onClick={() => onSeleccionarObjetivo(obj, 'trimestral')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors whitespace-nowrap shrink-0"
                         >
                           <CalendarRange className="w-3.5 h-3.5" />
                           <span>Planning Trimestral</span>
@@ -822,7 +824,7 @@ export function CatalogBrowser({
                         <button
                           type="button"
                           onClick={() => onSeleccionarObjetivo(obj, 'semanal')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover transition-colors whitespace-nowrap shrink-0"
                         >
                           <CalendarDays className="w-3.5 h-3.5" />
                           <span>Planning Semanal</span>
@@ -830,7 +832,7 @@ export function CatalogBrowser({
                         <button
                           type="button"
                           onClick={() => onCrearInstrumentoDesdeObjetivo(obj)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 transition-colors whitespace-nowrap shrink-0"
                         >
                           <ClipboardList className="w-3.5 h-3.5" />
                           <span>Crear instrumento</span>
@@ -838,7 +840,7 @@ export function CatalogBrowser({
                         <button
                           type="button"
                           onClick={() => toggleDetalle(obj.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-petrol-muted hover:text-petrol transition-colors whitespace-nowrap shrink-0"
                         >
                           {abierto ? (
                             <>
@@ -861,21 +863,21 @@ export function CatalogBrowser({
           </div>
 
           {objetivosGlobalesBusqueda.length > 0 && (
-            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-700">
+            <div className="bg-paper border border-petrol/15 rounded-xl p-4 space-y-2">
+              <div className="text-xs font-semibold text-petrol">
                 También encontrado en otros grados o asignaturas:
               </div>
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-petrol/15">
                 {objetivosGlobalesBusqueda.map((obj) => (
                   <div
                     key={obj.id}
                     className="py-2 flex items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-petrol-subtle">
                         {obj.grado}.º Grado · {obj.codigo} · Trimestre {obj.trimestre} · {obj.area}
                       </div>
-                      <div className="text-sm font-medium text-slate-800 truncate">
+                      <div className="text-sm font-medium text-petrol truncate">
                         {obj.objetivo}
                       </div>
                     </div>
@@ -883,14 +885,14 @@ export function CatalogBrowser({
                       <button
                         type="button"
                         onClick={() => onSeleccionarObjetivo(obj, 'trimestral')}
-                        className="px-2.5 py-1.5 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0"
+                        className="px-2.5 py-1.5 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover whitespace-nowrap shrink-0"
                       >
                         Trimestral
                       </button>
                       <button
                         type="button"
                         onClick={() => onSeleccionarObjetivo(obj, 'semanal')}
-                        className="px-2.5 py-1.5 text-xs font-semibold text-blue-700 border border-blue-200 bg-blue-50 rounded-lg hover:bg-blue-100 whitespace-nowrap shrink-0"
+                        className="px-2.5 py-1.5 text-xs font-semibold text-petrol border border-petrol/15 bg-aqua rounded-lg hover:bg-aqua-hover whitespace-nowrap shrink-0"
                       >
                         Semanal
                       </button>

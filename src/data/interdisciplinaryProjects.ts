@@ -321,13 +321,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y sus Funciones',
+        area: 'Ciencias de la Vida',
         aporte: 'Clasificación de alimentos según su función (energéticos, constructores, reguladores) e higiene.',
       },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
-        area: 'Sistemas de Medidas',
+        area: 'Sistema de Medidas',
         aporte: 'Uso de monedas y precios sencillos en balboas/centésimos para sumar el costo de una merienda.',
       },
       {
@@ -339,7 +339,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Alimentos producidos en la comunidad y hábitos familiares de consumo saludable evitando envases desechables.',
       },
     ],
@@ -348,6 +348,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       'Conocimiento e Interacción con el Mundo Físico',
       'Pensamiento Lógico-Matemático',
       'Autonomía e Iniciativa Personal',
+      'Emprendimiento',
     ],
     dfaClave: [
       'Distingue alimentos naturales nutritivos de productos ultraprocesados para su bienestar.',
@@ -419,13 +420,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'La Materia, la Energía y sus Interacciones',
+        area: 'Ciencias Físicas y Químicas',
         aporte: 'Estados del agua (líquido, sólido, gaseoso) y protección de fuentes hídricas.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Uso responsable del agua en la comunidad y cuidado de quebradas o ríos cercanos.',
       },
       {
@@ -437,7 +438,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Elaboración de maqueta o afiche con materiales reciclados representando el ciclo del agua.',
       },
     ],
@@ -535,7 +536,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Comunidad y Servicio',
+        area: 'Familia, Comunidad, Escuela e Iglesia',
         aporte: 'Respeto y gratitud hacia todos los oficios que sirven al bien común.',
       },
     ],

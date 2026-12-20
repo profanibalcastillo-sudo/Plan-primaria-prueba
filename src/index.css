@@ -1,22 +1,41 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #F5F1E8;
+  --color-paper: #FBF9F4;
+  --color-aqua: #85CED1;
+  --color-aqua-hover: #6FC1C5;
+  --color-aqua-soft: #D3ECEB;
+  --color-petrol: #0F2A30;
+  --color-petrol-hover: #183E46;
+  --color-petrol-muted: #2F4F55;
+  --color-petrol-subtle: #4A686E;
+}
+
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --palette-cream: #F5F1E8;
+    --palette-aqua: #85CED1;
+    --palette-petrol: #0F2A30;
   }
 
   body {
     font-family: var(--font-body);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #F5F1E8;
+    color: #0F2A30;
     font-size: 15px;
     line-height: 1.55;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+  }
+
+  input[type='checkbox'] {
+    accent-color: #0F2A30;
   }
 
   .font-mono, .tabular-nums {

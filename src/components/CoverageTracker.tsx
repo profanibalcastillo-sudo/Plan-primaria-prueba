@@ -137,12 +137,12 @@ export function CoverageTracker({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-petrol/15 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-petrol">
             Cobertura Curricular y Gestión del Tiempo · {gradoActivo}.º Grado
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
+          <p className="mt-1.5 text-sm text-petrol-muted max-w-3xl">
             Verifica la dosificación trimestral por asignatura y área oficial MEDUCA (1.º a 6.º grado), y administra tu horario semanal en bloques de {horario.duracionBloqueMin} minutos.
           </p>
         </div>
@@ -152,7 +152,7 @@ export function CoverageTracker({
             aria-label="Seleccionar grado"
             value={gradoActivo}
             onChange={(e) => onChangeGrado(Number(e.target.value) as GradoId)}
-            className="px-3 py-2 text-xs font-semibold border border-slate-200 rounded-lg bg-white text-slate-800"
+            className="px-3 py-2 text-xs font-semibold border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
           >
             {GRADOS_PRIMARIA.map((g) => (
               <option key={g.id} value={g.id}>
@@ -161,14 +161,14 @@ export function CoverageTracker({
             ))}
           </select>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+          <div className="flex items-center gap-1 p-1 bg-aqua/45 border border-petrol/15 rounded-lg shrink-0">
             <button
               type="button"
               onClick={() => setSubvista('cobertura')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subvista === 'cobertura'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                  : 'text-petrol/80 hover:text-petrol'
               }`}
             >
               Cobertura y Dosificación
@@ -178,8 +178,8 @@ export function CoverageTracker({
               onClick={() => setSubvista('horario')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subvista === 'horario'
-                  ? 'bg-white text-blue-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-paper text-petrol shadow-xs border border-petrol/15'
+                  : 'text-petrol/80 hover:text-petrol'
               }`}
             >
               Horario Semanal (L–V)
@@ -191,56 +191,56 @@ export function CoverageTracker({
       {subvista === 'cobertura' ? (
         <>
           {/* Resumen cuantitativo tabular */}
-          <div className="bg-white border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <div className="bg-paper border border-petrol/15 rounded-xl grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-petrol/15">
             <div className="p-5">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+              <div className="flex items-center justify-between text-xs font-medium text-petrol-subtle">
                 <span>Objetivos cubiertos ({gradoActivo}.º)</span>
-                <span className="font-mono tabular-nums font-semibold text-blue-700">
+                <span className="font-mono tabular-nums font-bold text-petrol bg-aqua px-2 py-0.5 rounded">
                   {porcentajeCobertura}%
                 </span>
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
+              <div className="mt-1 text-2xl font-bold text-petrol font-mono tabular-nums">
                 {totalCubiertos} / {totalObjetivos}
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div className="mt-2 h-1.5 w-full bg-aqua/40 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-blue-700 transition-all"
+                  className="h-full bg-petrol transition-all"
                   style={{ width: `${porcentajeCobertura}%` }}
                 />
               </div>
             </div>
             <div className="p-5">
-              <div className="text-xs font-medium text-slate-500">
+              <div className="text-xs font-medium text-petrol-subtle">
                 Planes listos ({gradoActivo}.º / Total)
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
+              <div className="mt-1 text-2xl font-bold text-petrol font-mono tabular-nums">
                 {planesListos} / {planesGrado.length}
               </div>
             </div>
             <div className="p-5">
-              <div className="text-xs font-medium text-slate-500">
+              <div className="text-xs font-medium text-petrol-subtle">
                 Semanas secuenciadas
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
+              <div className="mt-1 text-2xl font-bold text-petrol font-mono tabular-nums">
                 {totalSemanasPlanificadas} sem.
               </div>
             </div>
             <div className="p-5">
-              <div className="text-xs font-medium text-slate-500">
+              <div className="text-xs font-medium text-petrol-subtle">
                 Carga horaria ({asignaturasDelGrado.length} materias)
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 font-mono tabular-nums">
+              <div className="mt-1 text-2xl font-bold text-petrol font-mono tabular-nums">
                 {totalHorasSemanales} h/sem
               </div>
             </div>
           </div>
 
           {/* Tabla de cobertura por asignatura y trimestre */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="bg-paper border border-petrol/15 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
+                  <tr className="border-b border-petrol/20 bg-aqua text-xs font-bold text-petrol">
                     <th className="py-3 px-4">Asignatura</th>
                     <th className="py-3 px-4 text-right">Horas/Sem</th>
                     <th className="py-3 px-4 text-center">I Trimestre</th>
@@ -249,7 +249,7 @@ export function CoverageTracker({
                     <th className="py-3 px-4 text-right">Avance Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-petrol/15 text-sm">
                   {asignaturasDelGrado.map((asig) => {
                     const objsAsig = objetivosGrado.filter(
                       (o) => o.asignaturaId === asig.id
@@ -259,16 +259,16 @@ export function CoverageTracker({
                     ).length;
 
                     return (
-                      <tr key={asig.id} className="hover:bg-slate-50/70 transition-colors">
+                      <tr key={asig.id} className="hover:bg-aqua/15 transition-colors">
                         <td className="py-3 px-4">
-                          <div className="font-semibold text-slate-900">
+                          <div className="font-semibold text-petrol">
                             {asig.nombre}
                           </div>
-                          <div className="text-xs text-slate-500">
+                          <div className="text-xs text-petrol-subtle">
                             {getAreasAsignatura(asig, gradoActivo).length} áreas: {getAreasAsignatura(asig, gradoActivo).join(' · ')}
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-petrol-muted">
                           {getHorasAsignatura(asig, gradoActivo)} h
                         </td>
                         {([1, 2, 3] as Trimestre[]).map((t) => {
@@ -286,22 +286,22 @@ export function CoverageTracker({
                                 onClick={() => onAbrirFiltroCatalogo(gradoActivo, asig.id, t)}
                                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono tabular-nums border transition-colors ${
                                   completo
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                                    ? 'border-petrol bg-petrol text-cream hover:bg-petrol-hover'
                                     : cubiertosTrim > 0
-                                      ? 'border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100'
-                                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                                      ? 'border-petrol/20 bg-aqua text-petrol font-semibold hover:bg-aqua-hover'
+                                      : 'border-petrol/20 bg-cream text-petrol hover:bg-aqua/35'
                                 }`}
                               >
-                                {completo && <CheckCircle2 className="w-3.5 h-3.5" />}
+                                {completo && <CheckCircle2 className="w-3.5 h-3.5 text-aqua" />}
                                 <span>
                                   {cubiertosTrim}/{objsTrim.length}
                                 </span>
-                                <ArrowUpRight className="w-3 h-3 opacity-70" />
+                                <ArrowUpRight className="w-3 h-3 opacity-80" />
                               </button>
                             </td>
                           );
                         })}
-                        <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums font-bold text-petrol">
                           {objsAsig.length > 0
                             ? Math.round((cubiertosAsig / objsAsig.length) * 100)
                             : 0}
@@ -316,20 +316,20 @@ export function CoverageTracker({
           </div>
 
           {/* Desglose completo por todas las áreas de cada asignatura */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <div className="border-b border-slate-200 pb-3">
-              <h2 className="text-base font-bold text-slate-900">
+          <div className="bg-paper border border-petrol/15 rounded-xl p-6 space-y-4">
+            <div className="border-b border-petrol/15 pb-3">
+              <h2 className="text-base font-bold text-petrol">
                 Cobertura por Áreas Oficiales de Cada Asignatura
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-petrol-subtle mt-0.5">
                 Verificación curricular de todas las áreas contempladas en cada materia de {gradoActivo}.º grado.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {asignaturasDelGrado.map((asig) => (
-                <div key={asig.id} className="space-y-2 border-b border-slate-100 pb-4 last:border-b-0">
-                  <div className="text-sm font-bold text-slate-900">
+                <div key={asig.id} className="space-y-2 border-b border-petrol/10 pb-4 last:border-b-0">
+                  <div className="text-sm font-bold text-petrol">
                     {asig.nombre}
                   </div>
                   <div className="space-y-1.5">
@@ -344,12 +344,14 @@ export function CoverageTracker({
                       return (
                         <div
                           key={area}
-                          className="flex items-center justify-between gap-3 text-xs text-slate-600"
+                          className="flex items-center justify-between gap-3 text-xs text-petrol-muted"
                         >
                           <span className="truncate">{area}</span>
                           <span
                             className={`font-mono tabular-nums shrink-0 ${
-                              cubiertosArea > 0 ? 'text-emerald-700 font-semibold' : 'text-slate-500'
+                              cubiertosArea > 0
+                                ? 'text-petrol bg-aqua px-2 py-0.5 rounded font-semibold'
+                                : 'text-petrol-subtle'
                             }`}
                           >
                             {cubiertosArea}/{objsArea.length} plan.
@@ -366,10 +368,10 @@ export function CoverageTracker({
       ) : (
         <div className="space-y-6">
           {/* Controles del horario semanal */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-paper border border-petrol/15 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <Calendar className="w-4 h-4 text-blue-700" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-petrol">
+                <Calendar className="w-4 h-4 text-petrol" />
                 <span>Horario Semanal · {perfil.grado || `${gradoActivo}.º Grado`} ({perfil.seccion})</span>
               </div>
 
@@ -381,7 +383,7 @@ export function CoverageTracker({
                     turno: e.target.value as 'Matutina' | 'Vespertina',
                   })
                 }
-                className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg bg-white"
+                className="px-3 py-1.5 text-xs font-medium border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value="Matutina">Jornada Matutina</option>
                 <option value="Vespertina">Jornada Vespertina</option>
@@ -395,7 +397,7 @@ export function CoverageTracker({
                     duracionBloqueMin: Number(e.target.value) as 40 | 45,
                   })
                 }
-                className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg bg-white font-mono tabular-nums"
+                className="px-3 py-1.5 text-xs font-medium border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value={45}>Bloques de 45 min</option>
                 <option value={40}>Bloques de 40 min</option>
@@ -414,7 +416,7 @@ export function CoverageTracker({
                     )
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Aplicar horario oficial ({gradoActivo}.º grado)</span>
@@ -422,7 +424,7 @@ export function CoverageTracker({
               <button
                 type="button"
                 onClick={() => exportarHorarioPDF(horario, perfil)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover"
               >
                 <FileDown className="w-3.5 h-3.5" />
                 <span>Exportar Horario PDF</span>
@@ -431,11 +433,11 @@ export function CoverageTracker({
           </div>
 
           {/* Cuadrícula de Horario Lunes a Viernes */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="bg-paper border border-petrol/15 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
+                  <tr className="border-b border-petrol/20 bg-aqua text-xs font-bold text-petrol">
                     <th className="py-3 px-4 w-36">Bloque / Hora</th>
                     {DIAS_SEMANA.map((dia) => (
                       <th key={dia} className="py-3 px-3">
@@ -444,11 +446,11 @@ export function CoverageTracker({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs">
+                <tbody className="divide-y divide-petrol/15 text-xs">
                   {[0, 1, 2].map((slotIdx) => (
                     <tr key={slotIdx}>
-                      <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 bg-slate-50/50">
-                        <div className="font-semibold text-slate-800">
+                      <td className="py-2.5 px-4 font-mono tabular-nums text-petrol-muted bg-aqua/20">
+                        <div className="font-semibold text-petrol">
                           Bloque {slotIdx + 1}
                         </div>
                         <div>{horasLabels[slotIdx]}</div>
@@ -464,7 +466,7 @@ export function CoverageTracker({
                                 e.target.value as BloqueActividad
                               )
                             }
-                            className="w-full px-2 py-2 text-xs border border-slate-200 rounded-md bg-white text-slate-800"
+                            className="w-full px-2 py-2 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                           >
                             {OPCIONES_BLOQUE.filter(
                               (opt) =>
@@ -483,13 +485,13 @@ export function CoverageTracker({
                   ))}
 
                   {/* Recreo oficial */}
-                  <tr className="bg-slate-50 text-slate-500">
-                    <td className="py-2 px-4 font-mono tabular-nums font-medium">
+                  <tr className="bg-aqua/45 text-petrol">
+                    <td className="py-2 px-4 font-mono tabular-nums font-semibold">
                       {horario.turno === 'Matutina' ? '9:15 – 9:45' : '2:45 – 3:15'}
                     </td>
                     <td
                       colSpan={5}
-                      className="py-2 px-4 text-center font-medium text-slate-600"
+                      className="py-2 px-4 text-center font-semibold text-petrol"
                     >
                       Merienda Escolar y Recreo Supervisado (30 minutos)
                     </td>
@@ -497,8 +499,8 @@ export function CoverageTracker({
 
                   {[3, 4, 5, 6].map((slotIdx) => (
                     <tr key={slotIdx}>
-                      <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 bg-slate-50/50">
-                        <div className="font-semibold text-slate-800">
+                      <td className="py-2.5 px-4 font-mono tabular-nums text-petrol-muted bg-aqua/20">
+                        <div className="font-semibold text-petrol">
                           Bloque {slotIdx + 1}
                         </div>
                         <div>{horasLabels[slotIdx]}</div>
@@ -514,7 +516,7 @@ export function CoverageTracker({
                                 e.target.value as BloqueActividad
                               )
                             }
-                            className="w-full px-2 py-2 text-xs border border-slate-200 rounded-md bg-white text-slate-800"
+                            className="w-full px-2 py-2 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                           >
                             {OPCIONES_BLOQUE.filter(
                               (opt) =>
@@ -537,12 +539,12 @@ export function CoverageTracker({
           </div>
 
           {/* Verificación automática de carga horaria semanal */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+          <div className="bg-paper border border-petrol/15 rounded-xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-petrol">
                 Balance de Horas Semanales Asignadas vs. Plan de Estudio MEDUCA ({gradoActivo}.º Grado)
               </h2>
-              <span className="text-xs font-mono tabular-nums text-slate-500">
+              <span className="text-xs font-mono tabular-nums text-petrol-subtle">
                 Total plan oficial (sin Inglés): {totalHorasSemanales} h/sem
               </span>
             </div>
@@ -554,14 +556,18 @@ export function CoverageTracker({
                 return (
                   <div
                     key={asig.id}
-                    className="border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2"
+                    className={`border rounded-lg p-3 flex items-center justify-between gap-2 ${
+                      coincide
+                        ? 'bg-aqua/30 border-petrol/20'
+                        : 'bg-amber-50 border-amber-300'
+                    }`}
                   >
-                    <span className="text-xs font-medium text-slate-800 truncate">
+                    <span className="text-xs font-medium text-petrol truncate">
                       {asig.nombre}
                     </span>
                     <span
-                      className={`text-xs font-mono tabular-nums font-semibold shrink-0 ${
-                        coincide ? 'text-emerald-700' : 'text-amber-700'
+                      className={`text-xs font-mono tabular-nums font-bold shrink-0 ${
+                        coincide ? 'text-petrol' : 'text-amber-900'
                       }`}
                     >
                       {asignadas}/{requeridas} h

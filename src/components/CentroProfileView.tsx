@@ -33,22 +33,22 @@ export function CentroProfileView({
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div className="border-b border-slate-200 pb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+      <div className="border-b border-petrol/15 pb-5">
+        <h1 className="text-2xl font-bold tracking-tight text-petrol">
           Datos Oficiales del Centro Educativo, Docente y Tiempo Escolar
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-sm text-petrol-muted">
           Configura los datos institucionales, jornada escolar, duración de hora clase MEDUCA (40 o 45 minutos) y semanas del trimestre según el Calendario Escolar 2026 (Decreto Ejecutivo N.° 49). Se aplican automáticamente a tus planificaciones y PDF.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-5"
+        className="bg-paper border border-petrol/15 rounded-xl p-6 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Dirección Regional de Educación
             </label>
             <select
@@ -56,7 +56,7 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, direccionRegional: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             >
               {DIRECCIONES_REGIONALES.map((reg) => (
                 <option key={reg} value={reg}>
@@ -67,7 +67,7 @@ export function CentroProfileView({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Código SIACE del plantel
             </label>
             <input
@@ -76,12 +76,12 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, codigoSiace: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Nombre del Centro Educativo
             </label>
             <input
@@ -91,12 +91,12 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, centroEducativo: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Nombre completo del Docente
             </label>
             <input
@@ -106,13 +106,13 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, docente: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-petrol mb-1">
                 Grado principal
               </label>
               <select
@@ -127,7 +127,7 @@ export function CentroProfileView({
                     seccion: p.seccion.match(/^\d\.º\s/) ? `${id}.º ${p.seccion.split(' ')[1] || 'A'}` : p.seccion,
                   }));
                 }}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 {GRADOS_PRIMARIA.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -137,7 +137,7 @@ export function CentroProfileView({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-petrol mb-1">
                 Sección
               </label>
               <input
@@ -146,11 +146,11 @@ export function CentroProfileView({
                 onChange={(e) =>
                   setForm((p) => ({ ...p, seccion: e.target.value }))
                 }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-petrol mb-1">
                 Año
               </label>
               <input
@@ -159,14 +159,14 @@ export function CentroProfileView({
                 onChange={(e) =>
                   setForm((p) => ({ ...p, anioLectivo: e.target.value }))
                 }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
           </div>
 
           {/* Parámetros de jornada y manejo de tiempo MEDUCA */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Jornada / Turno
             </label>
             <select
@@ -177,7 +177,7 @@ export function CentroProfileView({
                   jornada: e.target.value as TurnoEscolar,
                 }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             >
               <option value="Matutina">Jornada Matutina</option>
               <option value="Vespertina">Jornada Vespertina</option>
@@ -186,7 +186,7 @@ export function CentroProfileView({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-petrol mb-1">
                 Hora clase (min)
               </label>
               <select
@@ -197,14 +197,14 @@ export function CentroProfileView({
                     duracionHoraClase: Number(e.target.value) as 40 | 45,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white font-mono tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value={45}>45 min (Estándar)</option>
                 <option value={40}>40 min</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-petrol mb-1">
                 Sem. / Trimestre
               </label>
               <input
@@ -218,13 +218,13 @@ export function CentroProfileView({
                     semanasTrimestre: Math.max(8, Math.min(16, Number(e.target.value) || 13)),
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg font-mono tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Director(a) del Centro (Vo. Bo.)
             </label>
             <input
@@ -233,12 +233,12 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, director: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-petrol mb-1">
               Coordinador(a) / Supervisor(a)
             </label>
             <input
@@ -250,17 +250,17 @@ export function CentroProfileView({
                   coordinadorSupervisor: e.target.value,
                 }))
               }
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
         </div>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+        <div className="bg-aqua/35 border border-petrol/15 rounded-lg p-4 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-petrol">
               Referencia Oficial MEDUCA · Calendario Escolar 2026 (Decreto Ejecutivo N.° 49)
             </span>
-            <span className="text-slate-500">
+            <span className="text-petrol/80 font-medium">
               Org. Docente: {ORGANIZACION_DOCENTE_2026}
             </span>
           </div>
@@ -268,12 +268,12 @@ export function CentroProfileView({
             {([1, 2, 3] as const).map((t) => {
               const cal = CALENDARIO_ESCOLAR_2026[t];
               return (
-                <div key={t} className="bg-white border border-slate-200 rounded-md p-2.5">
-                  <div className="font-semibold text-slate-900">
+                <div key={t} className="bg-paper border border-petrol/15 rounded-md p-2.5">
+                  <div className="font-semibold text-petrol">
                     {cal.nombre} ({cal.semanas} sem.)
                   </div>
-                  <div className="text-slate-600 mt-0.5">{cal.etiquetaFechas}</div>
-                  <div className="text-slate-400 mt-0.5">{cal.receso}</div>
+                  <div className="text-petrol-muted mt-0.5">{cal.etiquetaFechas}</div>
+                  <div className="text-petrol-subtle mt-0.5">{cal.receso}</div>
                 </div>
               );
             })}
@@ -282,14 +282,14 @@ export function CentroProfileView({
 
         <div className="pt-2 flex flex-wrap items-center justify-end gap-4">
           {guardado && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol bg-aqua px-3 py-1.5 rounded-lg">
               <CheckCircle2 className="w-4 h-4" />
               <span>Cambios guardados y aplicados a tus plantillas</span>
             </span>
           )}
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>Guardar datos del centro</span>

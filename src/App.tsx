@@ -672,16 +672,16 @@ export default function App() {
 
   const renderSidebarContenido = (esMovil = false) => (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+      <div className="px-5 py-4 border-b border-petrol/20 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => irAVista('catalogo')}
           className="text-left"
         >
-          <span className="block text-base font-bold tracking-tight text-slate-900 font-display">
+          <span className="block text-base font-bold tracking-tight text-petrol font-display">
             Planificador MEDUCA
           </span>
-          <span className="block text-[11px] text-slate-500 mt-0.5">
+          <span className="block text-[11px] font-medium text-petrol/80 mt-0.5">
             Primaria · 1.º a 6.º Grado
           </span>
         </button>
@@ -690,7 +690,7 @@ export default function App() {
             type="button"
             onClick={() => setMenuMovilAbierto(false)}
             aria-label="Cerrar menú"
-            className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg border border-slate-200"
+            className="p-1.5 text-petrol hover:bg-aqua-hover rounded-lg border border-petrol/25 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -703,7 +703,7 @@ export default function App() {
       >
         {navGrupos.map((grupo) => (
           <div key={grupo.titulo}>
-            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-petrol/75">
               {grupo.titulo}
             </p>
             <div className="space-y-1">
@@ -717,22 +717,22 @@ export default function App() {
                     onClick={() => irAVista(item.id)}
                     className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${
                       active
-                        ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border border-transparent'
+                        ? 'bg-cream text-petrol font-semibold border border-petrol/20 shadow-xs'
+                        : 'text-petrol hover:bg-cream/55 font-medium border border-transparent'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          active ? 'text-blue-700' : 'text-slate-400'
-                        }`}
+                        className="w-4 h-4 shrink-0 text-petrol"
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
                     {typeof item.count === 'number' && (
                       <span
                         className={`text-xs font-mono tabular-nums shrink-0 ${
-                          active ? 'text-blue-700' : 'text-slate-400'
+                          active
+                            ? 'text-petrol font-semibold'
+                            : 'text-petrol/80 font-medium'
                         }`}
                       >
                         {item.count}
@@ -746,14 +746,14 @@ export default function App() {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-slate-200 bg-slate-50/70">
-        <p className="text-xs font-semibold text-slate-800 truncate">
+      <div className="p-4 border-t border-petrol/20 bg-aqua-hover/40">
+        <p className="text-xs font-semibold text-petrol truncate">
           {perfil.docente || 'Docente Titular'}
         </p>
-        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+        <p className="text-[11px] text-petrol/85 truncate mt-0.5">
           {perfil.centroEducativo}
         </p>
-        <p className="text-[11px] font-mono tabular-nums text-slate-500 mt-1">
+        <p className="text-[11px] font-mono tabular-nums text-petrol/85 mt-1">
           {perfil.grado || `${gradoActivo}.º Grado`} · {perfil.jornada || 'Matutina'}
         </p>
       </div>
@@ -761,9 +761,9 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex bg-cream text-petrol">
       {/* Menú lateral fijo en escritorio */}
-      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
+      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-aqua text-petrol border-r border-petrol/20 sticky top-0 h-screen">
         {renderSidebarContenido(false)}
       </aside>
 
@@ -772,10 +772,10 @@ export default function App() {
         <div className="no-print lg:hidden fixed inset-0 z-40 flex">
           <div
             onClick={() => setMenuMovilAbierto(false)}
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-petrol/45"
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-64 max-w-[82vw] bg-white h-full border-r border-slate-200 flex flex-col">
+          <aside className="relative z-50 w-64 max-w-[82vw] bg-aqua text-petrol h-full border-r border-petrol/20 flex flex-col">
             {renderSidebarContenido(true)}
           </aside>
         </div>
@@ -784,29 +784,29 @@ export default function App() {
       {/* Columna principal */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Cabecera limpia de espacio de trabajo */}
-        <header className="no-print bg-white border-b border-slate-200 sticky top-0 z-20">
+        <header className="no-print bg-paper border-b border-petrol/15 sticky top-0 z-20">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMenuMovilAbierto(true)}
                 aria-label="Abrir menú lateral"
-                className="lg:hidden p-2 text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 shrink-0"
+                className="lg:hidden p-2 text-petrol bg-aqua border border-petrol/20 rounded-lg hover:bg-aqua-hover shrink-0"
               >
                 <Menu className="w-4 h-4" />
               </button>
               <div className="flex items-center gap-2 text-sm min-w-0">
-                <span className="hidden sm:inline text-slate-400 font-medium whitespace-nowrap">
+                <span className="hidden sm:inline text-petrol-subtle font-medium whitespace-nowrap">
                   Planificador MEDUCA
                 </span>
-                <span className="hidden sm:inline text-slate-300">/</span>
-                <span className="font-semibold text-slate-900 truncate">
+                <span className="hidden sm:inline text-petrol/30">/</span>
+                <span className="font-semibold text-petrol truncate">
                   {vistaTitulos[vista]}
                 </span>
                 {(editandoTrimestral || editandoSemanal) && planEnEdicion && (
                   <>
-                    <span className="text-slate-300">/</span>
-                    <span className="text-xs font-medium text-blue-700 truncate">
+                    <span className="text-petrol/30">/</span>
+                    <span className="text-xs font-semibold text-petrol bg-aqua px-2 py-0.5 rounded truncate">
                       {editandoSemanal
                         ? `Semana ${planEnEdicion.numeroSemanaTrimestre || 1} · ${planEnEdicion.asignaturaNombre}`
                         : `${planEnEdicion.asignaturaNombre} · ${planEnEdicion.grado}.º`}
@@ -822,7 +822,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => irAVista('catalogo')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors whitespace-nowrap shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Nueva Planificación</span>
@@ -966,8 +966,8 @@ export default function App() {
           )}
         </main>
 
-        <footer className="no-print border-t border-slate-200 bg-white mt-12">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <footer className="no-print border-t border-petrol/20 bg-aqua/40 mt-12">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-petrol font-medium">
             <span>
               Planificador Curricular 1.º a 6.º Grado · Educación Básica General · República de Panamá
             </span>
@@ -985,9 +985,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"
+          className="no-print fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-petrol text-cream border border-aqua/40 text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"
         >
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-aqua shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
