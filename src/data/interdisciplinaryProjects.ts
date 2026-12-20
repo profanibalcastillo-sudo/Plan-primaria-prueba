@@ -626,13 +626,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y su Ambiente',
+        area: 'Ciencias de la Vida',
         aporte: 'Descomposición orgánica, organismos del suelo y conservación de la fertilidad.',
       },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
-        area: 'Sistemas de Medidas',
+        area: 'Sistema de Medidas',
         aporte: 'Medición exacta con cinta métrica en centímetros y cálculo de perímetro de cajas o canteros.',
       },
       {
@@ -731,13 +731,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Manejo de Programas',
+        area: 'Herramientas Digitales Creativas',
         aporte: 'Creación de presentación electrónica (3 diapositivas con texto breve, imagen y transiciones) para apoyar la exposición oral.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Elaboración de mapa en relieve con pasta de sal, plastilina o cartón reciclado.',
       },
     ],
@@ -817,19 +817,19 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Recreación y Vida al Aire Libre',
+        area: 'Recreación y Desarrollo Motor',
         aporte: 'Organización de circuitos motrices y rescate de juegos tradicionales panameños en el patio.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Normas de educación vial para peatones y pasajeros, y significado de señales de tránsito.',
       },
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'La Materia, la Energía y sus Interacciones',
+        area: 'Ciencias Físicas y Químicas',
         aporte: 'Propagación de la luz y el sonido aplicados a semáforos, chalecos reflectantes y silbatos.',
       },
       {
@@ -937,7 +937,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Danza y Folklore Nacional',
+        area: 'Lenguaje Corporal en la Danza y Expresión Teatral',
         aporte: 'Apreciación de vestuarios, artesanías (molas, chácaras, sombreros) y expresiones culturales regionales.',
       },
     ],
@@ -1017,7 +1017,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y su Ambiente',
+        area: 'Ciencias de la Vida',
         aporte: 'Componentes de ecosistemas panameños (manglar, bosque tropical, arrecife) y cadenas alimentarias.',
       },
       {
@@ -1029,7 +1029,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
+        area: 'Pensamiento Computacional',
         aporte: 'Creación de secuencia interactiva o trivia con condicionales ("si... entonces") sobre cuidado ambiental.',
       },
       {
@@ -1133,7 +1133,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Familia y Convivencia',
+        area: 'Familia, Comunidad, Escuela e Iglesia',
         aporte: 'Solidaridad familiar, austeridad responsable y cuidado de los bienes del hogar.',
       },
     ],

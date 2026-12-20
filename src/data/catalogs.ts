@@ -43,6 +43,18 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Comprensión Lectora',
         'Apreciación y Creación Literaria',
       ],
+      3: [
+        'Comunicación Oral y Escrita',
+        'Estructura de la Lengua',
+        'Comprensión Lectora',
+        'Apreciación y Creación Literaria',
+      ],
+      4: [
+        'Comunicación Oral y Escrita',
+        'Estructura de la Lengua',
+        'Comprensión Lectora',
+        'Apreciación y Creación Literaria',
+      ],
     },
     descripcion: 'Comunicación oral, estructura gramatical y ortográfica, comprensión lectora y creación literaria.',
   },
@@ -66,6 +78,20 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Estadística y Probabilidad',
       ],
       2: [
+        'Aritmética',
+        'Álgebra',
+        'Sistema de Medidas',
+        'Geometría',
+        'Estadística y Probabilidad',
+      ],
+      3: [
+        'Aritmética',
+        'Álgebra',
+        'Sistema de Medidas',
+        'Geometría',
+        'Estadística y Probabilidad',
+      ],
+      4: [
         'Aritmética',
         'Álgebra',
         'Sistema de Medidas',
@@ -97,6 +123,16 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Interacción del Ser Humano con el Ambiente Natural y Social',
         'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
       ],
+      3: [
+        'Naturaleza y Sociedad en el Espacio',
+        'Interacción del Ser Humano con el Ambiente Natural y Social',
+        'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+      ],
+      4: [
+        'Naturaleza y Sociedad en el Espacio',
+        'Interacción del Ser Humano con el Ambiente Natural y Social',
+        'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
+      ],
     },
     descripcion: 'Geografía de Panamá y el mundo, economía, civismo, derechos humanos e historia nacional.',
   },
@@ -118,6 +154,16 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Ciencias de la Tierra y el Universo',
       ],
       2: [
+        'Ciencias de la Vida',
+        'Ciencias Físicas y Químicas',
+        'Ciencias de la Tierra y el Universo',
+      ],
+      3: [
+        'Ciencias de la Vida',
+        'Ciencias Físicas y Químicas',
+        'Ciencias de la Tierra y el Universo',
+      ],
+      4: [
         'Ciencias de la Vida',
         'Ciencias Físicas y Químicas',
         'Ciencias de la Tierra y el Universo',
@@ -147,6 +193,16 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Familia, Comunidad, Escuela e Iglesia',
         'Naturaleza - Dios',
       ],
+      3: [
+        'Persona',
+        'Familia, Comunidad, Escuela e Iglesia',
+        'Naturaleza - Dios',
+      ],
+      4: [
+        'Persona',
+        'Familia, Comunidad, Escuela e Iglesia',
+        'Naturaleza - Dios',
+      ],
     },
     descripcion: 'Aprecio por la creación, dignidad humana, ética cotidiana, familia, cultura de paz y servicio.',
   },
@@ -168,6 +224,16 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Lenguaje Musical',
       ],
       2: [
+        'Creatividad y Artes Visuales',
+        'Lenguaje Corporal en la Danza y Expresión Teatral',
+        'Lenguaje Musical',
+      ],
+      3: [
+        'Creatividad y Artes Visuales',
+        'Lenguaje Corporal en la Danza y Expresión Teatral',
+        'Lenguaje Musical',
+      ],
+      4: [
         'Creatividad y Artes Visuales',
         'Lenguaje Corporal en la Danza y Expresión Teatral',
         'Lenguaje Musical',
@@ -202,6 +268,20 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
         'Bailes y Danzas Folklóricos',
         'Educación Deportiva',
       ],
+      3: [
+        'Recreación y Desarrollo Motor',
+        'Fisiología e Higiene para la Salud y la Actividad Física',
+        'Educación Corporal y del Movimiento',
+        'Bailes y Danzas Folklóricos',
+        'Educación Deportiva',
+      ],
+      4: [
+        'Recreación y Desarrollo Motor',
+        'Fisiología e Higiene para la Salud y la Actividad Física',
+        'Educación Corporal y del Movimiento',
+        'Bailes y Danzas Folklóricos',
+        'Educación Deportiva',
+      ],
     },
     descripcion: 'Esquema corporal, fisiología e higiene, recreación y juegos tradicionales, danzas folclóricas y educación deportiva.',
   },
@@ -221,7 +301,25 @@ export const ASIGNATURAS_MEDUCA: AsignaturaInfo[] = [
       'Agropecuaria',
       'Artes Industriales',
     ],
-    descripcion: 'Programa oficial de Informática — Primaria 2024 integrado en la Actualización Curricular 2026 (conceptos básicos, manejo de programas, comunicación y ciudadanía digital, lógica y programación) y Tecnologías prácticas (Familia, Agropecuaria y Artes Industriales).',
+    areasPorGrado: {
+      3: [
+        'Ciudadanía y Cultura Digital',
+        'Herramientas Digitales Creativas',
+        'Pensamiento Computacional',
+        'Familia y Desarrollo Comunitario',
+        'Agropecuaria',
+        'Artes Industriales',
+      ],
+      4: [
+        'Ciudadanía y Cultura Digital',
+        'Herramientas Digitales Creativas',
+        'Pensamiento Computacional',
+        'Familia y Desarrollo Comunitario',
+        'Agropecuaria',
+        'Artes Industriales',
+      ],
+    },
+    descripcion: 'Actualización Curricular 2026 de Tecnologías e Informática (3.º a 6.º): Informática 2025–2026 (Ciudadanía y Cultura Digital, Herramientas Digitales Creativas y Pensamiento Computacional), Familia y Desarrollo Comunitario, Agropecuaria y Artes Industriales.',
   },
 ];
 
@@ -385,7 +483,7 @@ export function getFechasSemana2026(
 }
 
 export const BIBLIOGRAFIA_MEDUCA_DEFAULT =
-  'MEDUCA Panamá (2026). Actualización Curricular 2026 – Fase de Validación (Resuelto N.° 425-AL, feb. 2026), Plan de Estudio EBG (Decreto Ejecutivo N.° 14 de 2025), Calendario Escolar 2026 (Decreto Ejecutivo N.° 49 de 2025), Programa de Estudio de Informática — Primaria 2024 y Guías de Derechos Fundamentales de Aprendizaje (DFA).';
+  'MEDUCA Panamá (2026). Actualización Curricular 2026 – Fase de Validación (Resuelto N.° 425-AL, feb. 2026), Plan de Estudio EBG (Decreto Ejecutivo N.° 14 de 2025), Calendario Escolar 2026 (Decreto Ejecutivo N.° 49 de 2025), Programa Curricular de Informática 3.º–6.º (2025–2026) y Guías de Derechos Fundamentales de Aprendizaje (DFA).';
 
 export const PERFIL_CENTRO_DEFAULT: PerfilCentro = {
   direccionRegional: 'Panamá Centro',

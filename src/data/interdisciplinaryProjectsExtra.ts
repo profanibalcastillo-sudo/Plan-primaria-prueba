@@ -617,7 +617,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
+        area: 'Pensamiento Computacional',
         aporte: 'Bloques de movimiento, apariencia, sonido y control para animar historias; netiqueta y prevención del ciberbullying.',
       },
       {
@@ -629,13 +629,13 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Empatía, trato digno y defensa pacífica ante burlas o exclusiones en entornos físicos y digitales.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Teatro y Expresión Corporal',
+        area: 'Lenguaje Corporal en la Danza y Expresión Teatral',
         aporte: 'Diseño de personajes y escenarios expresivos con intención comunicativa.',
       },
     ],
@@ -715,7 +715,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'El Planeta Tierra y el Universo',
+        area: 'Ciencias de la Tierra y el Universo',
         aporte: 'Fenómenos atmosféricos y geológicos locales (lluvias intensas, inundaciones, sismos) y medidas de autoprotección.',
       },
       {
@@ -727,7 +727,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Recreación y Vida al Aire Libre',
+        area: 'Recreación y Desarrollo Motor',
         aporte: 'Desplazamiento calmado en fila, posturas de protección y evacuación ordenada hacia punto de encuentro.',
       },
       {
@@ -813,19 +813,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Educación Musical',
+        area: 'Lenguaje Musical',
         aporte: 'Apreciación de paisajes sonoros naturales e instrumentos tradicionales panameños (mejorana, tambor, caja).',
       },
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Manejo de Programas',
+        area: 'Herramientas Digitales Creativas',
         aporte: 'Creación de presentaciones electrónicas simples, transiciones visuales y exposición oral con apoyo digital.',
       },
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y su Ambiente',
+        area: 'Ciencias de la Vida',
         aporte: 'Características, hábitat y conservación de fauna emblemática de Panamá (águila harpía, rana dorada, perezoso).',
       },
       {
@@ -915,7 +915,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Comunicación y Ciudadanía Digital',
+        area: 'Ciudadanía y Cultura Digital',
         aporte: 'Uso del correo institucional (sesión, asunto, destinatario), datos sensibles y prevención de phishing o riesgos.',
       },
       {
@@ -927,13 +927,13 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Comunidad y Servicio',
+        area: 'Familia, Comunidad, Escuela e Iglesia',
         aporte: 'Veracidad, prudencia al comunicarse y respeto por la privacidad propia y ajena.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Derechos de la niñez a la protección e identidad segura en la comunidad.',
       },
     ],
@@ -1013,7 +1013,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Acontecimientos Históricos de los Pueblos',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Ubicación y aportes de los pueblos indígenas (Guna, Ngäbe, Buglé, Emberá, Wounaan, Bri Bri, Naso Tjër Di) y herencia afro.',
       },
       {
@@ -1025,13 +1025,13 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Representación plástica inspirada en diseños de mola, chaquira, cestería o vestuario congo.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Respeto intercultural, rechazo a toda forma de discriminación y valoración de la igualdad humana.',
       },
     ],
@@ -1111,7 +1111,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
+        area: 'Pensamiento Computacional',
         aporte: 'Conceptos y aplicaciones cotidianas de IA y programación de personajes usando ciclos de repetición (bucles).',
       },
       {
@@ -1123,7 +1123,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'La Materia, la Energía y sus Interacciones',
+        area: 'Ciencias Físicas y Químicas',
         aporte: 'Clasificación de materiales reciclables como ejemplo de cómo un sistema inteligente ordena objetos.',
       },
       {
