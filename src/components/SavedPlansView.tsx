@@ -353,7 +353,12 @@ export function SavedPlansView({
                     <>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono font-semibold text-petrol bg-aqua px-2 py-0.5 rounded">
-                        Semana {plan.numeroSemanaTrimestre || plan.semanas[0]?.semana || 1}
+                        Semana {plan.numeroSemanaTrimestre || plan.semanas[0]?.semana || 1} de{' '}
+                        {plan.totalSemanasTrimestre ||
+                          plan.perfilSnapshot.semanasTrimestre ||
+                          plan.numeroSemanaTrimestre ||
+                          plan.semanas[0]?.semana ||
+                          1}
                       </span>
                     </>
                   )}
@@ -378,14 +383,14 @@ export function SavedPlansView({
                 </div>
 
                 <h3 className="text-base font-semibold text-petrol leading-snug">
-                  {plan.objetivo}
+                  {!esTrimestral
+                    ? plan.tema || plan.semanas[0]?.tema || plan.area
+                    : plan.objetivo}
                 </h3>
 
                 <p className="text-xs text-petrol-muted truncate">
                   Área: {plan.area}
-                  {!esTrimestral && plan.semanas[0]?.contenidoConceptual
-                    ? ` · Foco: ${plan.semanas[0].contenidoConceptual}`
-                    : ''}
+                  {!esTrimestral && plan.objetivo ? ` · ${plan.objetivo}` : ''}
                 </p>
 
                 <div className="text-xs text-petrol-subtle font-mono tabular-nums">

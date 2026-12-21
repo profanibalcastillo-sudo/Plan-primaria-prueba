@@ -1,4 +1,4 @@
-import { FASES_INDAGACION_ECBI } from '../data/catalogs';
+import { CALENDARIO_ESCOLAR_2026, FASES_INDAGACION_ECBI } from '../data/catalogs';
 import { getDistribucionMinutosReal } from '../data/grade1WeeklySequences';
 import {
   GradoId,
@@ -7,6 +7,8 @@ import {
   Saberes,
   SemanaPlan,
   SubjectId,
+  TemaSemanal,
+  Trimestre,
 } from '../types/meduca';
 
 export interface FocoSemanalAlineado {
@@ -15,6 +17,693 @@ export interface FocoSemanalAlineado {
   contenidoProcedimental: string;
   contenidoActitudinal: string;
   indicadorAlineado: string;
+}
+
+const TEMAS_CACHE_PREFIX = 'meduca_temas_cache_v1:';
+
+const STOPWORDS_ES = new Set([
+  'para', 'como', 'entre', 'sobre', 'desde', 'hasta', 'donde', 'cuando',
+  'esta', 'este', 'estos', 'estas', 'unos', 'unas', 'cada', 'todo', 'toda',
+  'todos', 'todas', 'con', 'sin', 'por', 'del', 'las', 'los', 'una', 'uno',
+  'que', 'sus', 'mas', 'más', 'pero', 'sino', 'solo', 'sólo', 'ante', 'bajo',
+  'tras', 'hacia', 'mediante', 'segun', 'según', 'traves', 'través', 'forma',
+  'partir', 'nivel', 'grado', 'area', 'área', 'tema', 'uso', 'usos', 'tipo',
+  'tipos', 'base', 'valor', 'ejemplo', 'ejemplos', 'aula', 'clase', 'escolar',
+]);
+
+function normalizarTextoClave(texto: string): string[] {
+  return (texto || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((tok) => tok.length >= 4 && !STOPWORDS_ES.has(tok));
+}
+
+function hashDeterministic(input: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
+function limpiarTituloTema(raw: string, numero: number, areaFallback?: string): string {
+  const limpio = (raw || '')
+    .replace(/^(\d+(?:\.\d+)*[.)\-–—:\s]+)+/, '')
+    .replace(/^[-–—•▪·\s]+/, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.;:,]+$/, '');
+
+  if (!limpio) {
+    return areaFallback?.trim() ? `${areaFallback.trim()} · Tema ${numero}` : `Tema ${numero}`;
+  }
+
+  // Tomar la primera cláusula significativa si viene con explicación larga
+  const primeraClausula = limpio.split(/(?:\s*:\s*|\s+–\s+|\s+—\s+)/)[0].trim();
+  const base = primeraClausula.length >= 6 ? primeraClausula : limpio;
+  if (base.length <= 92) return base;
+  const corte = base.slice(0, 92);
+  const idx = corte.lastIndexOf(' ');
+  return `${(idx > 36 ? corte.slice(0, idx) : corte).trim()}…`;
+}
+
+function toIsoDateUTC(date: Date): string {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function parseIsoDateUTC(iso: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso || '').trim());
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (
+    date.getUTCFullYear() !== y ||
+    date.getUTCMonth() !== m - 1 ||
+    date.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  return date;
+}
+
+function addDaysUTC(date: Date, days: number): Date {
+  const next = new Date(date.getTime());
+  next.setUTCDate(next.getUTCDate() + days);
+  return next;
+}
+
+function primerLunesDeMesUTC(year: number, monthIndex: number): Date {
+  const first = new Date(Date.UTC(year, monthIndex, 1));
+  const day = first.getUTCDay(); // 0=Dom, 1=Lun
+  const offset = day === 1 ? 0 : day === 0 ? 1 : 8 - day;
+  return addDaysUTC(first, offset);
+}
+
+/**
+ * Calcula dinámicamente la fecha de inicio (lunes) y fin (viernes) de cualquier
+ * semana del trimestre para cualquier año lectivo (sin hardcodear un año fijo).
+ * Si el año es 2026 y no se entrega fechaInicioBase, usa el calendario oficial 2026.
+ */
+export function calcularFechasSemanaDinamica(
+  anioLectivo: string | number,
+  trimestre: Trimestre,
+  numeroSemana: number,
+  semanasTrimestre: number,
+  fechaInicioBase?: string
+): { fechaInicio: string; fechaFin: string; etiquetaRango: string } {
+  const safeTotal = Math.max(1, Math.min(30, Math.floor(Number(semanasTrimestre) || 1)));
+  const safeSem = Math.max(1, Math.min(safeTotal, Math.floor(Number(numeroSemana) || 1)));
+  const anioStr = String(anioLectivo || new Date().getFullYear()).trim();
+  const parsedYear = Number(anioStr.match(/\d{4}/)?.[0]);
+  const year =
+    Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
+      ? parsedYear
+      : new Date().getFullYear();
+
+  let baseDate: Date | null = fechaInicioBase ? parseIsoDateUTC(fechaInicioBase) : null;
+
+  if (!baseDate) {
+    if (year === 2026 && CALENDARIO_ESCOLAR_2026[trimestre]) {
+      baseDate = parseIsoDateUTC(CALENDARIO_ESCOLAR_2026[trimestre].fechaInicio);
+    }
+    if (!baseDate) {
+      // Referencia universal por trimestre: Mar (T1), Jun (T2), Sep (T3)
+      const monthIdx = trimestre === 1 ? 2 : trimestre === 2 ? 5 : 8;
+      baseDate = primerLunesDeMesUTC(year, monthIdx);
+    }
+  }
+
+  const start = addDaysUTC(baseDate, (safeSem - 1) * 7);
+  const end = addDaysUTC(start, 4);
+  const fechaInicio = toIsoDateUTC(start);
+  const fechaFin = toIsoDateUTC(end);
+
+  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const f1 = `${start.getUTCDate()} ${meses[start.getUTCMonth()]}`;
+  const f2 = `${end.getUTCDate()} ${meses[end.getUTCMonth()]} ${end.getUTCFullYear()}`;
+  return {
+    fechaInicio,
+    fechaFin,
+    etiquetaRango: `${f1} – ${f2}`,
+  };
+}
+
+export function construirObjetivoEspecificoTema(
+  titulo: string,
+  contenidoConceptual: string,
+  contenidoProcedimental: string,
+  area?: string
+): string {
+  const foco = (titulo || contenidoConceptual || area || 'el tema de la semana').trim();
+  const proc = (contenidoProcedimental || '')
+    .replace(/^[-–—•▪·\d.)\s]+/, '')
+    .replace(/[.]+$/, '')
+    .trim();
+
+  if (proc.length >= 10) {
+    const procCorto = resumirTexto(proc, 125);
+    const procMinus = procCorto.charAt(0).toLowerCase() + procCorto.slice(1);
+    return `Comprender y aplicar "${foco}" mediante ${procMinus}${
+      area?.trim() ? `, en el área de ${area.trim()}` : ''
+    }.`;
+  }
+
+  return `Explicar y aplicar los conceptos esenciales de "${foco}" en situaciones prácticas${
+    area?.trim() ? ` del área de ${area.trim()}` : ''
+  }.`;
+}
+
+function leerTemasCache(key: string): TemaSemanal[] | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(TEMAS_CACHE_PREFIX + key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as TemaSemanal[];
+    if (!Array.isArray(parsed) || parsed.length === 0) return null;
+    return parsed.map((t, i) => ({
+      ...t,
+      numero: i + 1,
+      origen: 'cache' as const,
+    }));
+  } catch {
+    return null;
+  }
+}
+
+function guardarTemasCache(key: string, temas: TemaSemanal[]): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(TEMAS_CACHE_PREFIX + key, JSON.stringify(temas));
+  } catch {
+    // Ignorar errores de cuota de almacenamiento local
+  }
+}
+
+export function generarClaveCacheTemas(
+  contenidos: Saberes,
+  indicadores: string[],
+  semanasTrimestre: number,
+  area?: string
+): string {
+  const payload = JSON.stringify({
+    a: (area || '').trim(),
+    c: (contenidos?.conceptual || '').trim(),
+    p: (contenidos?.procedimental || '').trim(),
+    t: (contenidos?.actitudinal || '').trim(),
+    i: (indicadores || []).map((x) => x.trim()).filter(Boolean),
+    s: Math.max(1, Math.floor(Number(semanasTrimestre) || 1)),
+  });
+  return hashDeterministic(payload);
+}
+
+/**
+ * Determina si los contenidos vienen en un bloque sin separadores claros
+ * y conviene ofrecer refinamiento opcional con Gemini.
+ */
+export function necesitaGeminiParaDesglose(
+  contenidos: Saberes,
+  indicadores: string[],
+  semanasTrimestre: number
+): boolean {
+  const safeSemanas = Math.max(1, Math.floor(Number(semanasTrimestre) || 1));
+  if (safeSemanas <= 1) return false;
+  const concSegs = segmentarContenidos(contenidos?.conceptual);
+  const indSegs = (indicadores || []).map((i) => i.trim()).filter(Boolean);
+  const conceptualTexto = (contenidos?.conceptual || '').trim();
+
+  if (concSegs.length <= 1 && (indSegs.length >= 2 || conceptualTexto.length > 120)) {
+    return true;
+  }
+  if (concSegs.some((seg) => seg.length > 180)) {
+    return true;
+  }
+  return false;
+}
+
+function repartirSecuencial<T>(items: T[], buckets: number): T[][] {
+  const out: T[][] = Array.from({ length: buckets }, () => []);
+  if (items.length === 0 || buckets <= 0) return out;
+  if (items.length >= buckets) {
+    for (let b = 0; b < buckets; b += 1) {
+      const start = Math.floor((b * items.length) / buckets);
+      const end = Math.floor(((b + 1) * items.length) / buckets);
+      out[b] = items.slice(start, Math.max(start + 1, end));
+    }
+    return out;
+  }
+  for (let b = 0; b < buckets; b += 1) {
+    out[b] = [items[b % items.length]];
+  }
+  return out;
+}
+
+function asignarIndicadoresPorAfinidad(
+  indicadores: string[],
+  temasBase: Array<{ conceptual: string; procedimental: string; actitudinal: string }>
+): string[][] {
+  const n = temasBase.length;
+  const resultado: string[][] = Array.from({ length: n }, () => []);
+  const indLimpios = (indicadores || []).map((i) => i.trim()).filter(Boolean);
+  if (indLimpios.length === 0 || n === 0) return resultado;
+  if (n === 1) {
+    resultado[0] = indLimpios;
+    return resultado;
+  }
+
+  const tokensPorTema = temasBase.map((t) =>
+    new Set(normalizarTextoClave(`${t.conceptual} ${t.procedimental} ${t.actitudinal}`))
+  );
+
+  indLimpios.forEach((ind, idx) => {
+    const indTokens = normalizarTextoClave(ind);
+    let bestIdx = -1;
+    let bestScore = 0;
+
+    for (let t = 0; t < n; t += 1) {
+      let score = 0;
+      for (const tok of indTokens) {
+        if (tokensPorTema[t].has(tok)) score += 1;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = t;
+      }
+    }
+
+    if (bestIdx >= 0 && bestScore > 0) {
+      resultado[bestIdx].push(ind);
+    } else {
+      const fallbackIdx = Math.min(n - 1, Math.floor((idx * n) / indLimpios.length));
+      resultado[fallbackIdx].push(ind);
+    }
+  });
+
+  // Garantizar que ningún tema quede sin indicador si hay al menos 1 por tema
+  for (let t = 0; t < n; t += 1) {
+    if (resultado[t].length === 0) {
+      const fallbackInd = indLimpios[Math.min(indLimpios.length - 1, Math.floor((t * indLimpios.length) / n))];
+      resultado[t].push(fallbackInd);
+    }
+  }
+
+  return resultado;
+}
+
+export interface OpcionesDesgloseTemas {
+  area?: string;
+  asignatura?: string;
+  grado?: GradoId | string;
+  objetivoGeneral?: string;
+  usarCache?: boolean;
+  forzarGemini?: boolean;
+}
+
+/**
+ * Desglosa los contenidos generales del trimestre en TEMAS coherentes
+ * (conceptual + procedimental + actitudinal + indicadores alineados)
+ * usando separadores locales y afinidad léxica. 100% offline y síncrona.
+ */
+export function desglosarContenidosEnTemas(
+  contenidos: Saberes,
+  indicadores: string[],
+  semanasTrimestre: number,
+  opciones?: Pick<OpcionesDesgloseTemas, 'area' | 'usarCache'>
+): TemaSemanal[] {
+  const safeSemanas = Math.max(1, Math.min(30, Math.floor(Number(semanasTrimestre) || 1)));
+  const area = (opciones?.area || '').trim();
+  const indLimpios = (indicadores || []).map((i) => i.trim()).filter(Boolean);
+
+  if (opciones?.usarCache !== false) {
+    const cacheKey = generarClaveCacheTemas(contenidos, indLimpios, safeSemanas, area);
+    const cached = leerTemasCache(cacheKey);
+    if (cached && cached.length > 0) {
+      return cached;
+    }
+  }
+
+  let concSegs = segmentarContenidos(contenidos?.conceptual);
+  const procSegs = segmentarContenidos(contenidos?.procedimental);
+  const actSegs = segmentarContenidos(contenidos?.actitudinal);
+
+  // Si conceptual viene en un solo bloque con comas y hay varias semanas, dividir suavemente
+  if (concSegs.length === 1 && safeSemanas >= 2 && concSegs[0].includes(',')) {
+    const porComa = splitTopLevelCommas(concSegs[0]).filter((p) => p.length >= 4);
+    if (porComa.length >= 2) {
+      concSegs = porComa;
+    }
+  }
+
+  const baseCount = Math.max(
+    concSegs.length,
+    concSegs.length === 0 ? procSegs.length : 0,
+    concSegs.length === 0 && procSegs.length === 0 ? indLimpios.length : 0,
+    1
+  );
+  const numTemas = Math.max(1, Math.min(baseCount, safeSemanas));
+
+  const concBuckets = repartirSecuencial(
+    concSegs.length > 0 ? concSegs : [(contenidos?.conceptual || area || 'Tema principal').trim()],
+    numTemas
+  );
+  const procBuckets = repartirSecuencial(
+    procSegs.length > 0 ? procSegs : [contenidos?.procedimental?.trim() || ''],
+    numTemas
+  );
+  const actBuckets = repartirSecuencial(
+    actSegs.length > 0 ? actSegs : [contenidos?.actitudinal?.trim() || ''],
+    numTemas
+  );
+
+  const temasBase = Array.from({ length: numTemas }, (_, idx) => ({
+    conceptual: concBuckets[idx].filter(Boolean).join('; '),
+    procedimental: procBuckets[idx].filter(Boolean).join('; '),
+    actitudinal: actBuckets[idx].filter(Boolean).join('; '),
+  }));
+
+  const indBuckets = asignarIndicadoresPorAfinidad(indLimpios, temasBase);
+
+  // Distribuir semanas reales 1..safeSemanas de forma dinámica y equitativa
+  const semanasPorTema: number[][] = Array.from({ length: numTemas }, () => []);
+  for (let semana = 1; semana <= safeSemanas; semana += 1) {
+    const temaIdx = Math.min(numTemas - 1, Math.floor(((semana - 1) * numTemas) / safeSemanas));
+    semanasPorTema[temaIdx].push(semana);
+  }
+
+  return temasBase.map((base, idx) => {
+    const numero = idx + 1;
+    const rawTitulo = concBuckets[idx][0] || procBuckets[idx][0] || area || `Tema ${numero}`;
+    const titulo = limpiarTituloTema(rawTitulo, numero, area);
+    const objetivoEspecifico = construirObjetivoEspecificoTema(
+      titulo,
+      base.conceptual,
+      base.procedimental,
+      area
+    );
+
+    return {
+      numero,
+      titulo,
+      objetivoEspecifico,
+      contenidoConceptual: base.conceptual,
+      contenidoProcedimental: base.procedimental,
+      contenidoActitudinal: base.actitudinal,
+      indicadores:
+        indBuckets[idx].length > 0
+          ? indBuckets[idx]
+          : [`Evidencia el logro esperado sobre "${titulo}".`],
+      semanasAsignadas: semanasPorTema[idx],
+      origen: 'separadores',
+    };
+  });
+}
+
+/**
+ * Fallback asíncrono con caché hacia /api/desglosar-temas (Gemini plan gratuito).
+ * Nunca se llama en cada render: solo cuando el docente lo solicita o cuando
+ * no hay separadores claros y se invoca explícitamente desde una acción.
+ */
+export async function desglosarContenidosEnTemasConGemini(
+  contenidos: Saberes,
+  indicadores: string[],
+  semanasTrimestre: number,
+  opciones?: OpcionesDesgloseTemas
+): Promise<{ temas: TemaSemanal[]; origen: 'cache' | 'separadores' | 'gemini'; aviso?: string }> {
+  const safeSemanas = Math.max(1, Math.min(30, Math.floor(Number(semanasTrimestre) || 1)));
+  const indLimpios = (indicadores || []).map((i) => i.trim()).filter(Boolean);
+  const area = (opciones?.area || '').trim();
+  const cacheKey = generarClaveCacheTemas(contenidos, indLimpios, safeSemanas, area);
+
+  if (opciones?.usarCache !== false && !opciones?.forzarGemini) {
+    const cached = leerTemasCache(cacheKey);
+    if (cached && cached.length > 0) {
+      return { temas: cached, origen: 'cache' };
+    }
+  }
+
+  const requiereIA =
+    Boolean(opciones?.forzarGemini) ||
+    necesitaGeminiParaDesglose(contenidos, indLimpios, safeSemanas);
+
+  if (!requiereIA) {
+    const locales = desglosarContenidosEnTemas(contenidos, indLimpios, safeSemanas, {
+      area,
+      usarCache: false,
+    });
+    guardarTemasCache(cacheKey, locales);
+    return { temas: locales, origen: 'separadores' };
+  }
+
+  try {
+    const response = await fetch('/api/desglosar-temas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contenidos: {
+          conceptuales: contenidos?.conceptual || '',
+          procedimentales: contenidos?.procedimental || '',
+          actitudinales: contenidos?.actitudinal || '',
+        },
+        indicadores: indLimpios,
+        semanasTrimestre: safeSemanas,
+        area,
+        asignatura: opciones?.asignatura || '',
+        grado: opciones?.grado ?? '',
+        objetivoGeneral: opciones?.objetivoGeneral || '',
+      }),
+    });
+
+    if (!response.ok) {
+      const errBody = (await response.json().catch(() => ({}))) as { error?: string };
+      const locales = desglosarContenidosEnTemas(contenidos, indLimpios, safeSemanas, {
+        area,
+        usarCache: false,
+      });
+      return {
+        temas: locales,
+        origen: 'separadores',
+        aviso:
+          errBody.error ||
+          'No se pudo conectar con la IA; se mantuvo el desglose local por separadores.',
+      };
+    }
+
+    const data = (await response.json()) as { temas?: TemaSemanal[] };
+    if (!Array.isArray(data?.temas) || data.temas.length === 0) {
+      const locales = desglosarContenidosEnTemas(contenidos, indLimpios, safeSemanas, {
+        area,
+        usarCache: false,
+      });
+      return {
+        temas: locales,
+        origen: 'separadores',
+        aviso: 'Se mantuvo el desglose local porque la respuesta de IA estuvo vacía.',
+      };
+    }
+
+    const temasGemini: TemaSemanal[] = data.temas.map((t, idx) => ({
+      numero: idx + 1,
+      titulo: (t.titulo || `Tema ${idx + 1}`).trim(),
+      objetivoEspecifico:
+        (t.objetivoEspecifico || '').trim() ||
+        construirObjetivoEspecificoTema(
+          t.titulo || `Tema ${idx + 1}`,
+          t.contenidoConceptual || '',
+          t.contenidoProcedimental || '',
+          area
+        ),
+      contenidoConceptual: (t.contenidoConceptual || '').trim(),
+      contenidoProcedimental: (t.contenidoProcedimental || '').trim(),
+      contenidoActitudinal: (t.contenidoActitudinal || '').trim(),
+      indicadores: Array.isArray(t.indicadores)
+        ? t.indicadores.map((i) => i.trim()).filter(Boolean)
+        : [],
+      semanasAsignadas: Array.isArray(t.semanasAsignadas)
+        ? t.semanasAsignadas.filter((n) => Number.isInteger(n) && n >= 1 && n <= safeSemanas)
+        : [Math.min(safeSemanas, idx + 1)],
+      origen: 'gemini',
+    }));
+
+    guardarTemasCache(cacheKey, temasGemini);
+    return { temas: temasGemini, origen: 'gemini' };
+  } catch {
+    const locales = desglosarContenidosEnTemas(contenidos, indLimpios, safeSemanas, {
+      area,
+      usarCache: false,
+    });
+    return {
+      temas: locales,
+      origen: 'separadores',
+      aviso: 'Sin conexión para optimizar con IA; se usó el desglose local por separadores.',
+    };
+  }
+}
+
+export function obtenerTemaParaSemana(
+  temas: TemaSemanal[],
+  numeroSemana: number,
+  totalSemanas: number
+): TemaSemanal {
+  const safeTotal = Math.max(1, totalSemanas);
+  const safeSem = Math.max(1, Math.min(safeTotal, numeroSemana));
+  const exacto = temas.find((t) => t.semanasAsignadas.includes(safeSem));
+  if (exacto) return exacto;
+  const idx = Math.min(
+    Math.max(0, temas.length - 1),
+    Math.floor(((safeSem - 1) * Math.max(1, temas.length)) / safeTotal)
+  );
+  return temas[idx];
+}
+
+export interface ParamsPlanSemanalPorTemas {
+  idSemana?: string;
+  area: string;
+  contenidosTrimestre: Saberes;
+  indicadoresTrimestre: string[];
+  semanasTrimestre: number;
+  numeroSemana: number;
+  anioLectivo: string | number;
+  trimestre: Trimestre;
+  fechaInicioTrimestre?: string;
+  horasSemanales: number;
+  asignaturaId: SubjectId;
+  duracionSesionMin: 40 | 45;
+  recursos: string;
+  semanaSugerida?: ObjetivoCurricular['semanaSugerida'];
+  evaluacion?: {
+    diagnostica?: string;
+    formativa?: string;
+    sumativa?: string;
+    instrumentoSumativo?: string;
+  };
+  temasExistentes?: TemaSemanal[];
+}
+
+export interface ResultadoPlanSemanalPorTemas {
+  tema: string;
+  temaNumero: number;
+  totalSemanasTrimestre: number;
+  objetivo: string;
+  contenidos: Saberes;
+  indicadores: string[];
+  fechaInicio: string;
+  fechaFin: string;
+  temasDesglosados: TemaSemanal[];
+  semanaPlan: SemanaPlan;
+}
+
+/**
+ * Genera el planeamiento SEMANAL estrictamente POR TEMAS.
+ * Asigna únicamente el tema, objetivo específico, C/P/A e indicadores de la semana
+ * solicitada, sin copiar el contenido general del trimestre.
+ */
+export function generarPlanSemanalPorTemas(
+  params: ParamsPlanSemanalPorTemas
+): ResultadoPlanSemanalPorTemas {
+  const totalSemanas = Math.max(
+    1,
+    Math.min(30, Math.floor(Number(params.semanasTrimestre) || 1))
+  );
+  const numeroSemana = Math.max(
+    1,
+    Math.min(totalSemanas, Math.floor(Number(params.numeroSemana) || 1))
+  );
+  const area = (params.area || '').trim();
+
+  const temasDesglosados =
+    params.temasExistentes && params.temasExistentes.length > 0
+      ? params.temasExistentes
+      : desglosarContenidosEnTemas(
+          params.contenidosTrimestre,
+          params.indicadoresTrimestre,
+          totalSemanas,
+          { area }
+        );
+
+  const temaAsignado = obtenerTemaParaSemana(
+    temasDesglosados,
+    numeroSemana,
+    totalSemanas
+  );
+
+  const { fechaInicio, fechaFin, etiquetaRango } = calcularFechasSemanaDinamica(
+    params.anioLectivo,
+    params.trimestre,
+    numeroSemana,
+    totalSemanas,
+    params.fechaInicioTrimestre
+  );
+
+  const ritmo = getDistribucionMinutosReal(
+    params.asignaturaId,
+    params.duracionSesionMin
+  );
+
+  const contenidosTema: Saberes = {
+    conceptual: temaAsignado.contenidoConceptual || temaAsignado.titulo,
+    procedimental: temaAsignado.contenidoProcedimental || '',
+    actitudinal: temaAsignado.contenidoActitudinal || '',
+  };
+
+  const indicadoresTema =
+    temaAsignado.indicadores.length > 0
+      ? temaAsignado.indicadores
+      : [`Evidencia desempeño esperado en "${temaAsignado.titulo}".`];
+
+  const concCorto = resumirTexto(contenidosTema.conceptual, 100);
+  const procCorto = resumirTexto(contenidosTema.procedimental, 110);
+  const actCorto = resumirTexto(contenidosTema.actitudinal, 95);
+  const indPrincipal = indicadoresTema[0];
+
+  const semanaPlan: SemanaPlan = {
+    id: params.idSemana || `sem-${Date.now()}-${numeroSemana}`,
+    semana: numeroSemana,
+    fechaRango: etiquetaRango,
+    sesionesSemana: params.horasSemanales,
+    minutosInicio: ritmo.inicio,
+    minutosDesarrollo: ritmo.desarrollo,
+    minutosCierre: ritmo.cierre,
+    inicio: `Activación de saberes previos en ${area || 'el área'} sobre "${temaAsignado.titulo}" mediante preguntas guiadas y ejemplos cotidianos.`,
+    desarrollo: `Estudio guiado de "${concCorto}" aplicando: ${procCorto || 'práctica guiada del tema'}${
+      actCorto ? `. Se fortalece la actitud: ${actCorto}.` : '.'
+    }`,
+    cierre: `Síntesis grupal de "${temaAsignado.titulo}" y verificación del indicador: ${resumirTexto(indPrincipal, 130)}.`,
+    recursos: params.recursos || 'Material concreto del aula, cuaderno y láminas.',
+    evidencia:
+      params.evaluacion?.formativa?.trim() ||
+      `Actividad práctica alineada con "${temaAsignado.titulo}".`,
+    tipoEvidencia: 'Desempeño',
+    criterio: indPrincipal,
+    instrumento: params.evaluacion?.instrumentoSumativo?.trim() || 'Lista de cotejo',
+    areaAlineada: area,
+    tema: temaAsignado.titulo,
+    temaNumero: temaAsignado.numero,
+    contenidoConceptual: contenidosTema.conceptual,
+    contenidoProcedimental: contenidosTema.procedimental,
+    contenidoActitudinal: contenidosTema.actitudinal,
+    indicadorAlineado: indPrincipal,
+  };
+
+  return {
+    tema: temaAsignado.titulo,
+    temaNumero: temaAsignado.numero,
+    totalSemanasTrimestre: totalSemanas,
+    objetivo: temaAsignado.objetivoEspecifico,
+    contenidos: contenidosTema,
+    indicadores: indicadoresTema,
+    fechaInicio,
+    fechaFin,
+    temasDesglosados,
+    semanaPlan,
+  };
 }
 
 const ABREVIATURAS_REGEX =

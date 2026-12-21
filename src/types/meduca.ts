@@ -56,6 +56,18 @@ export interface EvaluacionSugerida {
   sumativa: string[];
 }
 
+export interface TemaSemanal {
+  numero: number;
+  titulo: string;
+  objetivoEspecifico: string;
+  contenidoConceptual: string;
+  contenidoProcedimental: string;
+  contenidoActitudinal: string;
+  indicadores: string[];
+  semanasAsignadas: number[];
+  origen?: 'separadores' | 'gemini' | 'cache';
+}
+
 export interface SemanaPlan {
   id: string;
   semana: number;
@@ -74,6 +86,8 @@ export interface SemanaPlan {
   criterio: string;
   instrumento: string;
   areaAlineada?: string;
+  tema?: string;
+  temaNumero?: number;
   contenidoConceptual?: string;
   contenidoProcedimental?: string;
   contenidoActitudinal?: string;
@@ -132,6 +146,10 @@ export interface PlanificacionGuardada {
   tipo: TipoPlanificacion;
   planTrimestralId?: number;
   numeroSemanaTrimestre?: number;
+  totalSemanasTrimestre?: number;
+  tema?: string;
+  temaNumero?: number;
+  temasDesglosados?: TemaSemanal[];
   esProyectoInterdisciplinario?: boolean;
   grado: GradoId;
   objetivoId: string;

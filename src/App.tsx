@@ -55,8 +55,8 @@ import {
 } from './utils/pdfExporter';
 import {
   alinearSemanasExistentes,
-  construirSemanaAlineada,
-  extraerFocoSemanal,
+  calcularFechasSemanaDinamica,
+  generarPlanSemanalPorTemas,
   generarSecuencia3SemanasAlineada,
 } from './utils/weeklyAlignment';
 import { CatalogBrowser } from './components/CatalogBrowser';
@@ -103,55 +103,119 @@ function crearPlanDesdeObjetivo(
     instrumentoSumativo: obj.semanaSugerida.instrumento,
   };
 
-  const semanaAlineada = construirSemanaAlineada({
-    id: `sem-${Date.now()}-1`,
-    semana: 1,
-    totalSemanas: 1,
-    area: obj.area,
-    contenidos: obj.contenidos,
-    indicadores: obj.indicadores,
-    horasSemanales: horas,
-    asignaturaId: obj.asignaturaId,
-    duracionSesionMin: duracion,
-    recursos: obj.recursosSugeridos.join(', '),
-    semanaSugerida: obj.semanaSugerida,
-    evaluacion: evaluacionBase,
-  });
+  const anioLectivo = perfil.anioLectivo || String(new Date().getFullYear());
+  const es2026 = anioLectivo.includes('2026');
+  const semanasTrimestreReal = Math.max(
+    1,
+    Math.min(30, perfil.semanasTrimestre || semanasGrado1?.length || 12)
+  );
+
+  if (tipo === 'semanal') {
+    const planSem = generarPlanSemanalPorTemas({
+      idSemana: `sem-${Date.now()}-1`,
+      area: obj.area,
+      contenidosTrimestre: obj.contenidos,
+      indicadoresTrimestre: obj.indicadores,
+      semanasTrimestre: semanasTrimestreReal,
+      numeroSemana: 1,
+      anioLectivo,
+      trimestre: obj.trimestre,
+      fechaInicioTrimestre: es2026
+        ? CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaInicio
+        : undefined,
+      horasSemanales: horas,
+      asignaturaId: obj.asignaturaId,
+      duracionSesionMin: duracion,
+      recursos: obj.recursosSugeridos.join(', '),
+      semanaSugerida: obj.semanaSugerida,
+      evaluacion: evaluacionBase,
+    });
+
+    return {
+      tipo: 'semanal',
+      numeroSemanaTrimestre: 1,
+      totalSemanasTrimestre: planSem.totalSemanasTrimestre,
+      tema: planSem.tema,
+      temaNumero: planSem.temaNumero,
+      temasDesglosados: planSem.temasDesglosados,
+      grado: obj.grado,
+      objetivoId: obj.id,
+      codigo: obj.codigo,
+      asignaturaId: obj.asignaturaId,
+      asignaturaNombre: asigInfo?.nombre || 'Asignatura',
+      trimestre: obj.trimestre,
+      area: obj.area,
+      horasSemanales: horas,
+      duracionSesionMin: duracion,
+      fechaInicio: planSem.fechaInicio,
+      fechaFin: planSem.fechaFin,
+      correlacionAsignaturas: '',
+      bibliografia: BIBLIOGRAFIA_MEDUCA_DEFAULT,
+      objetivo: planSem.objetivo,
+      competencias: [...obj.competencias],
+      dfa: [...obj.dfa],
+      contenidos: planSem.contenidos,
+      indicadores: planSem.indicadores,
+      ejesTransversales: [...obj.ejesTransversalesSugeridos],
+      metodologia: 'Secuencia didáctica MEDUCA',
+      evaluacion: {
+        diagnostica: obj.evaluacion.diagnostica[0] || '',
+        formativa: obj.evaluacion.formativa[0] || '',
+        sumativa: obj.evaluacion.sumativa[0] || '',
+        instrumentoSumativo: obj.semanaSugerida.instrumento || 'Lista de cotejo',
+      },
+      adecuacionNEE: {
+        aplica: false,
+        tipo: 'Acceso',
+        descripcion: '',
+      },
+      semanas: [planSem.semanaPlan],
+      observacionesDocente: '',
+      perfilSnapshot: { ...perfil, anioLectivo, semanasTrimestre: semanasTrimestreReal },
+      estado: 'Borrador',
+      creadoEn: now,
+      actualizadoEn: now,
+    };
+  }
 
   const semanasIniciales =
-    tipo === 'semanal'
-      ? [
-          semanasGrado1
-            ? { ...semanasGrado1[0], id: `sem-${Date.now()}-1` }
-            : semanaAlineada,
-        ]
-      : semanasGrado1 ||
-        generarSecuencia3SemanasAlineada({
-          area: obj.area,
-          contenidos: obj.contenidos,
-          indicadores: obj.indicadores,
-          horasSemanales: horas,
-          asignaturaId: obj.asignaturaId,
-          duracionSesionMin: duracion,
-          recursos: obj.recursosSugeridos.join(', '),
-          grado: obj.grado,
-          semanaSugerida: obj.semanaSugerida,
-          evaluacion: evaluacionBase,
-        });
+    semanasGrado1 ||
+    generarSecuencia3SemanasAlineada({
+      area: obj.area,
+      contenidos: obj.contenidos,
+      indicadores: obj.indicadores,
+      horasSemanales: horas,
+      asignaturaId: obj.asignaturaId,
+      duracionSesionMin: duracion,
+      recursos: obj.recursosSugeridos.join(', '),
+      grado: obj.grado,
+      semanaSugerida: obj.semanaSugerida,
+      evaluacion: evaluacionBase,
+    });
 
-  const es2026 = (perfil.anioLectivo || '2026').includes('2026');
-  const fechas2026 = es2026
-    ? tipo === 'semanal'
-      ? getFechasSemana2026(obj.trimestre, 1)
-      : {
-          fechaInicio: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaInicio,
-          fechaFin: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaFin,
-        }
-    : { fechaInicio: '', fechaFin: '' };
+  const fechasTrimestre = es2026
+    ? {
+        fechaInicio: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaInicio,
+        fechaFin: CALENDARIO_ESCOLAR_2026[obj.trimestre].fechaFin,
+      }
+    : {
+        fechaInicio: calcularFechasSemanaDinamica(
+          anioLectivo,
+          obj.trimestre,
+          1,
+          semanasTrimestreReal
+        ).fechaInicio,
+        fechaFin: calcularFechasSemanaDinamica(
+          anioLectivo,
+          obj.trimestre,
+          semanasTrimestreReal,
+          semanasTrimestreReal
+        ).fechaFin,
+      };
 
   return {
     tipo,
-    numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
+    totalSemanasTrimestre: semanasTrimestreReal,
     grado: obj.grado,
     objetivoId: obj.id,
     codigo: obj.codigo,
@@ -161,8 +225,8 @@ function crearPlanDesdeObjetivo(
     area: obj.area,
     horasSemanales: horas,
     duracionSesionMin: duracion,
-    fechaInicio: fechas2026.fechaInicio,
-    fechaFin: fechas2026.fechaFin,
+    fechaInicio: fechasTrimestre.fechaInicio,
+    fechaFin: fechasTrimestre.fechaFin,
     correlacionAsignaturas: '',
     bibliografia: BIBLIOGRAFIA_MEDUCA_DEFAULT,
     objetivo: obj.objetivo,
@@ -185,7 +249,7 @@ function crearPlanDesdeObjetivo(
     },
     semanas: semanasIniciales,
     observacionesDocente: '',
-    perfilSnapshot: { ...perfil },
+    perfilSnapshot: { ...perfil, anioLectivo, semanasTrimestre: semanasTrimestreReal },
     estado: 'Borrador',
     creadoEn: now,
     actualizadoEn: now,
@@ -277,19 +341,117 @@ function crearPlanDesdeProyecto(
     instrumento: et.instrumento,
   }));
 
-  const es2026 = (perfil.anioLectivo || '2026').includes('2026');
-  const fechas2026 = es2026
-    ? tipo === 'semanal'
-      ? getFechasSemana2026(proy.trimestre, 1)
-      : {
-          fechaInicio: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaInicio,
-          fechaFin: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaFin,
-        }
-    : { fechaInicio: '', fechaFin: '' };
+  const anioLectivo = perfil.anioLectivo || String(new Date().getFullYear());
+  const es2026 = anioLectivo.includes('2026');
+  const semanasTrimestreReal = Math.max(
+    1,
+    Math.min(30, perfil.semanasTrimestre || etapasMapeadas.length || 12)
+  );
+  const evaluacionProyecto = {
+    diagnostica: proy.etapas[0]?.inicio || 'Exploración inicial de saberes previos.',
+    formativa: proy.etapas[1]?.evidencia || 'Seguimiento formativo del avance por equipos.',
+    sumativa: proy.productoFinal,
+    instrumentoSumativo:
+      proy.etapas[proy.etapas.length - 1]?.instrumento || 'Rúbrica analítica',
+  };
+
+  if (tipo === 'semanal') {
+    const planSem = generarPlanSemanalPorTemas({
+      idSemana: `sem-proy-${Date.now()}-1`,
+      area: `Proyecto Interdisciplinario · ${proy.titulo}`,
+      contenidosTrimestre: proy.contenidosIntegrados,
+      indicadoresTrimestre: proy.criteriosEvaluacion,
+      semanasTrimestre: semanasTrimestreReal,
+      numeroSemana: 1,
+      anioLectivo,
+      trimestre: proy.trimestre,
+      fechaInicioTrimestre: es2026
+        ? CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaInicio
+        : undefined,
+      horasSemanales: horas,
+      asignaturaId: proy.asignaturaPrincipalId,
+      duracionSesionMin: duracion,
+      recursos: proy.recursosSugeridos.join(', '),
+      evaluacion: evaluacionProyecto,
+    });
+
+    return {
+      tipo: 'semanal',
+      numeroSemanaTrimestre: 1,
+      totalSemanasTrimestre: planSem.totalSemanasTrimestre,
+      tema: planSem.tema,
+      temaNumero: planSem.temaNumero,
+      temasDesglosados: planSem.temasDesglosados,
+      esProyectoInterdisciplinario: true,
+      grado: proy.grado,
+      objetivoId: proy.id,
+      codigo: proy.codigo,
+      asignaturaId: proy.asignaturaPrincipalId,
+      asignaturaNombre: asigInfo?.nombre || 'Proyecto Interdisciplinario',
+      trimestre: proy.trimestre,
+      area: `Proyecto Interdisciplinario · ${proy.titulo}`,
+      horasSemanales: horas,
+      duracionSesionMin: duracion,
+      fechaInicio: planSem.fechaInicio,
+      fechaFin: planSem.fechaFin,
+      correlacionAsignaturas: proy.asignaturasArticuladas
+        .map((a) => `${a.asignaturaNombre} (${a.area})`)
+        .join(', '),
+      bibliografia: BIBLIOGRAFIA_MEDUCA_DEFAULT,
+      objetivo: planSem.objetivo,
+      competencias: [...proy.competencias],
+      dfa: [...proy.dfaClave],
+      contenidos: planSem.contenidos,
+      indicadores: planSem.indicadores,
+      ejesTransversales: [proy.ejeTransversal],
+      metodologia: 'Indagación guiada (ECBI)',
+      rutaIndagacion: {
+        preguntaInvestigable: proy.preguntaRetadora,
+        prediccionHipotesis:
+          'Activación de saberes previos del grupo e hipótesis inicial sobre cómo resolver el reto interdisciplinario.',
+        exploracionEvidencias: proy.asignaturasArticuladas
+          .map((a) => `${a.asignaturaNombre}: ${a.aporte}`)
+          .join(' '),
+        conclusionesComunicacion: `Socialización y defensa del producto integrador: ${proy.productoFinal}`,
+      },
+      evaluacion: evaluacionProyecto,
+      adecuacionNEE: {
+        aplica: false,
+        tipo: 'Acceso',
+        descripcion: '',
+      },
+      semanas: [planSem.semanaPlan],
+      observacionesDocente: `Producto final integrador: ${proy.productoFinal}`,
+      perfilSnapshot: { ...perfil, anioLectivo, semanasTrimestre: semanasTrimestreReal },
+      estado: 'Borrador',
+      creadoEn: now,
+      actualizadoEn: now,
+    };
+  }
+
+  const fechasTrimestre = es2026
+    ? {
+        fechaInicio: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaInicio,
+        fechaFin: CALENDARIO_ESCOLAR_2026[proy.trimestre].fechaFin,
+      }
+    : {
+        fechaInicio: calcularFechasSemanaDinamica(
+          anioLectivo,
+          proy.trimestre,
+          1,
+          semanasTrimestreReal
+        ).fechaInicio,
+        fechaFin: calcularFechasSemanaDinamica(
+          anioLectivo,
+          proy.trimestre,
+          semanasTrimestreReal,
+          semanasTrimestreReal
+        ).fechaFin,
+      };
 
   return {
     tipo,
-    numeroSemanaTrimestre: tipo === 'semanal' ? 1 : undefined,
+    totalSemanasTrimestre: semanasTrimestreReal,
     esProyectoInterdisciplinario: true,
     grado: proy.grado,
     objetivoId: proy.id,
@@ -300,8 +462,8 @@ function crearPlanDesdeProyecto(
     area: `Proyecto Interdisciplinario · ${proy.titulo}`,
     horasSemanales: horas,
     duracionSesionMin: duracion,
-    fechaInicio: fechas2026.fechaInicio,
-    fechaFin: fechas2026.fechaFin,
+    fechaInicio: fechasTrimestre.fechaInicio,
+    fechaFin: fechasTrimestre.fechaFin,
     correlacionAsignaturas: proy.asignaturasArticuladas
       .map((a) => `${a.asignaturaNombre} (${a.area})`)
       .join(', '),
@@ -322,21 +484,15 @@ function crearPlanDesdeProyecto(
         .join(' '),
       conclusionesComunicacion: `Socialización y defensa del producto integrador: ${proy.productoFinal}`,
     },
-    evaluacion: {
-      diagnostica: proy.etapas[0]?.inicio || 'Exploración inicial de saberes previos.',
-      formativa: proy.etapas[1]?.evidencia || 'Seguimiento formativo del avance por equipos.',
-      sumativa: proy.productoFinal,
-      instrumentoSumativo:
-        proy.etapas[proy.etapas.length - 1]?.instrumento || 'Rúbrica analítica',
-    },
+    evaluacion: evaluacionProyecto,
     adecuacionNEE: {
       aplica: false,
       tipo: 'Acceso',
       descripcion: '',
     },
-    semanas: tipo === 'semanal' ? [etapasMapeadas[0]] : etapasMapeadas,
+    semanas: etapasMapeadas,
     observacionesDocente: `Producto final integrador: ${proy.productoFinal}`,
-    perfilSnapshot: { ...perfil },
+    perfilSnapshot: { ...perfil, anioLectivo, semanasTrimestre: semanasTrimestreReal },
     estado: 'Borrador',
     creadoEn: now,
     actualizadoEn: now,
@@ -449,11 +605,45 @@ export default function App() {
   ) => {
     const semOrigen = planTrimestral.semanas[semanaIdx] || planTrimestral.semanas[0];
     const now = new Date().toISOString();
-    const numSemana = semOrigen?.semana || semanaIdx + 1;
-    const es2026 = (planTrimestral.perfilSnapshot.anioLectivo || '2026').includes('2026');
-    const fechasSemana = es2026
-      ? getFechasSemana2026(planTrimestral.trimestre, numSemana)
-      : { fechaInicio: planTrimestral.fechaInicio, fechaFin: planTrimestral.fechaFin };
+    const totalSemanasTrimestre = Math.max(
+      1,
+      Math.min(
+        30,
+        planTrimestral.totalSemanasTrimestre ||
+          planTrimestral.perfilSnapshot.semanasTrimestre ||
+          planTrimestral.semanas.length ||
+          12
+      )
+    );
+    const numSemana = Math.max(
+      1,
+      Math.min(totalSemanasTrimestre, semOrigen?.semana || semanaIdx + 1)
+    );
+    const anioLectivo =
+      planTrimestral.perfilSnapshot.anioLectivo || String(new Date().getFullYear());
+    const es2026 = anioLectivo.includes('2026');
+
+    const planSem = generarPlanSemanalPorTemas({
+      idSemana: `sem-der-${Date.now()}`,
+      area: planTrimestral.area,
+      contenidosTrimestre: planTrimestral.contenidos,
+      indicadoresTrimestre: planTrimestral.indicadores,
+      semanasTrimestre: totalSemanasTrimestre,
+      numeroSemana: numSemana,
+      anioLectivo,
+      trimestre: planTrimestral.trimestre,
+      fechaInicioTrimestre:
+        planTrimestral.fechaInicio ||
+        (es2026
+          ? CALENDARIO_ESCOLAR_2026[planTrimestral.trimestre].fechaInicio
+          : undefined),
+      horasSemanales: planTrimestral.horasSemanales,
+      asignaturaId: planTrimestral.asignaturaId,
+      duracionSesionMin: planTrimestral.duracionSesionMin || 45,
+      recursos: semOrigen?.recursos || '',
+      evaluacion: planTrimestral.evaluacion,
+      temasExistentes: planTrimestral.temasDesglosados,
+    });
 
     const derivado: PlanificacionGuardada = {
       ...planTrimestral,
@@ -461,65 +651,24 @@ export default function App() {
       tipo: 'semanal',
       planTrimestralId: planTrimestral.id,
       numeroSemanaTrimestre: numSemana,
-      fechaInicio: fechasSemana.fechaInicio,
-      fechaFin: fechasSemana.fechaFin,
+      totalSemanasTrimestre: planSem.totalSemanasTrimestre,
+      tema: planSem.tema,
+      temaNumero: planSem.temaNumero,
+      temasDesglosados: planSem.temasDesglosados,
+      fechaInicio: planSem.fechaInicio,
+      fechaFin: planSem.fechaFin,
+      objetivo: planSem.objetivo,
       competencias: [...planTrimestral.competencias],
       dfa: [...planTrimestral.dfa],
-      contenidos: { ...planTrimestral.contenidos },
-      indicadores: [...planTrimestral.indicadores],
+      contenidos: planSem.contenidos,
+      indicadores: planSem.indicadores,
       ejesTransversales: [...planTrimestral.ejesTransversales],
       evaluacion: { ...planTrimestral.evaluacion },
       adecuacionNEE: { ...planTrimestral.adecuacionNEE },
       rutaIndagacion: planTrimestral.rutaIndagacion
         ? { ...planTrimestral.rutaIndagacion }
         : undefined,
-      semanas: semOrigen
-        ? [
-            (() => {
-              const focoOrigen = extraerFocoSemanal(
-                planTrimestral.area,
-                planTrimestral.contenidos,
-                planTrimestral.indicadores,
-                semanaIdx,
-                Math.max(1, planTrimestral.semanas.length)
-              );
-              return {
-                ...semOrigen,
-                id: `sem-der-${Date.now()}`,
-                semana: numSemana,
-                areaAlineada: semOrigen.areaAlineada?.trim()
-                  ? semOrigen.areaAlineada
-                  : focoOrigen.areaAlineada,
-                contenidoConceptual: semOrigen.contenidoConceptual?.trim()
-                  ? semOrigen.contenidoConceptual
-                  : focoOrigen.contenidoConceptual,
-                contenidoProcedimental: semOrigen.contenidoProcedimental?.trim()
-                  ? semOrigen.contenidoProcedimental
-                  : focoOrigen.contenidoProcedimental,
-                contenidoActitudinal: semOrigen.contenidoActitudinal?.trim()
-                  ? semOrigen.contenidoActitudinal
-                  : focoOrigen.contenidoActitudinal,
-                indicadorAlineado: semOrigen.indicadorAlineado?.trim()
-                  ? semOrigen.indicadorAlineado
-                  : focoOrigen.indicadorAlineado,
-              };
-            })(),
-          ]
-        : [
-            construirSemanaAlineada({
-              id: `sem-der-${Date.now()}`,
-              semana: 1,
-              totalSemanas: 1,
-              area: planTrimestral.area,
-              contenidos: planTrimestral.contenidos,
-              indicadores: planTrimestral.indicadores,
-              horasSemanales: planTrimestral.horasSemanales,
-              asignaturaId: planTrimestral.asignaturaId,
-              duracionSesionMin: planTrimestral.duracionSesionMin || 45,
-              recursos: '',
-              evaluacion: planTrimestral.evaluacion,
-            }),
-          ],
+      semanas: [planSem.semanaPlan],
       estado: 'Borrador',
       creadoEn: now,
       actualizadoEn: now,
@@ -527,7 +676,9 @@ export default function App() {
 
     setPlanEnEdicion(derivado);
     irAVista('semanal', false);
-    notificar(`Planning semanal (Semana ${numSemana}) derivado del trimestral.`);
+    notificar(
+      `Planning semanal (Semana ${numSemana} de ${totalSemanasTrimestre}: ${planSem.tema}) derivado por temas.`
+    );
   };
 
   const handleExportarProyectoPDF = (proy: ProyectoInterdisciplinario) => {
@@ -861,7 +1012,11 @@ export default function App() {
                     <span className="text-petrol/30">/</span>
                     <span className="text-xs font-semibold text-petrol bg-aqua px-2 py-0.5 rounded truncate">
                       {editandoSemanal
-                        ? `Semana ${planEnEdicion.numeroSemanaTrimestre || 1} · ${planEnEdicion.asignaturaNombre}`
+                        ? `Semana ${planEnEdicion.numeroSemanaTrimestre || 1} de ${
+                            planEnEdicion.totalSemanasTrimestre ||
+                            perfil.semanasTrimestre ||
+                            12
+                          } · ${planEnEdicion.tema || planEnEdicion.asignaturaNombre}`
                         : `${planEnEdicion.asignaturaNombre} · ${planEnEdicion.grado}.º`}
                     </span>
                   </>

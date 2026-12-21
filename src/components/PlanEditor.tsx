@@ -42,15 +42,22 @@ import {
   PlanificacionGuardada,
   RutaIndagacion,
   SemanaPlan,
+  TemaSemanal,
 } from '../types/meduca';
 import {
   alinearSemanasExistentes,
+  calcularFechasSemanaDinamica,
+  desglosarContenidosEnTemas,
+  desglosarContenidosEnTemasConGemini,
   extraerFocoSemanal,
   generarSecuencia3SemanasAlineada,
   generarSecuenciaIndagacion4FasesAlineada,
+  necesitaGeminiParaDesglose,
+  obtenerTemaParaSemana,
   segmentarContenidos,
   sincronizarSemanaConContenidos,
 } from '../utils/weeklyAlignment';
+import { WeeklyThemeView } from './WeeklyThemeView';
 
 interface PlanEditorProps {
   planInicial: PlanificacionGuardada;
@@ -131,31 +138,131 @@ export function PlanEditor({
     planInicial.duracionSesionMin || planInicial.perfilSnapshot.duracionHoraClase || 45;
   const ritmoInicial = getDistribucionMinutosReal(planInicial.asignaturaId, duracionInicial);
 
-  const construirEstadoInicial = (): PlanificacionGuardada => ({
-    ...planInicial,
-    numeroSemanaTrimestre:
-      planInicial.numeroSemanaTrimestre || planInicial.semanas[0]?.semana || 1,
-    duracionSesionMin: duracionInicial,
-    correlacionAsignaturas: planInicial.correlacionAsignaturas ?? '',
-    bibliografia: planInicial.bibliografia ?? BIBLIOGRAFIA_MEDUCA_DEFAULT,
-    metodologia: metodologiaNormalizada,
-    rutaIndagacion:
-      planInicial.rutaIndagacion ||
-      crearRutaIndagacionInicial(planInicial, objetivoRefInicial),
-    semanas: alinearSemanasExistentes(
-      planInicial.semanas.map((s) => ({
-        ...s,
-        sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
-        minutosInicio: s.minutosInicio ?? ritmoInicial.inicio,
-        minutosDesarrollo: s.minutosDesarrollo ?? ritmoInicial.desarrollo,
-        minutosCierre: s.minutosCierre ?? ritmoInicial.cierre,
-        tipoEvidencia: s.tipoEvidencia || 'Desempeño',
-      })),
-      planInicial.area,
-      planInicial.contenidos,
-      planInicial.indicadores
-    ),
-  });
+  const construirEstadoInicial = (): PlanificacionGuardada => {
+    const esSemanalInicial = (planInicial.tipo || 'trimestral') === 'semanal';
+    const totalSemanasInicial = Math.max(
+      1,
+      Math.min(
+        30,
+        planInicial.totalSemanasTrimestre ||
+          planInicial.perfilSnapshot.semanasTrimestre ||
+          12
+      )
+    );
+    const numSemanaInicial = Math.max(
+      1,
+      Math.min(
+        totalSemanasInicial,
+        planInicial.numeroSemanaTrimestre || planInicial.semanas[0]?.semana || 1
+      )
+    );
+
+    if (esSemanalInicial) {
+      const contenidosOrigen = objetivoRefInicial?.contenidos || planInicial.contenidos;
+      const indicadoresOrigen =
+        objetivoRefInicial?.indicadores?.length
+          ? objetivoRefInicial.indicadores
+          : planInicial.indicadores;
+      const temasBase =
+        planInicial.temasDesglosados && planInicial.temasDesglosados.length > 0
+          ? planInicial.temasDesglosados
+          : desglosarContenidosEnTemas(
+              contenidosOrigen,
+              indicadoresOrigen,
+              totalSemanasInicial,
+              { area: planInicial.area }
+            );
+      const temaActivo = obtenerTemaParaSemana(
+        temasBase,
+        numSemanaInicial,
+        totalSemanasInicial
+      );
+      const contenidosTema = {
+        conceptual: temaActivo.contenidoConceptual || planInicial.contenidos.conceptual,
+        procedimental:
+          temaActivo.contenidoProcedimental || planInicial.contenidos.procedimental,
+        actitudinal: temaActivo.contenidoActitudinal || planInicial.contenidos.actitudinal,
+      };
+      const indicadoresTema =
+        temaActivo.indicadores.length > 0
+          ? temaActivo.indicadores
+          : planInicial.indicadores;
+      const semanaBase = planInicial.semanas[0];
+      const semanaAlineada: SemanaPlan = {
+        ...(semanaBase || {
+          semana: numSemanaInicial,
+          fechaRango: `${planInicial.fechaInicio} – ${planInicial.fechaFin}`,
+          enfoque: temaActivo.titulo,
+          inicio: '',
+          desarrollo: '',
+          cierre: '',
+          evidencia: '',
+          criterio: '',
+        }),
+        semana: numSemanaInicial,
+        tema: planInicial.tema || temaActivo.titulo,
+        temaNumero: planInicial.temaNumero || temaActivo.numero,
+        areaAlineada: planInicial.area,
+        contenidoConceptual: contenidosTema.conceptual,
+        contenidoProcedimental: contenidosTema.procedimental,
+        contenidoActitudinal: contenidosTema.actitudinal,
+        indicadorAlineado: indicadoresTema[0] || '',
+        sesionesSemana: semanaBase?.sesionesSemana || planInicial.horasSemanales || 2,
+        minutosInicio: semanaBase?.minutosInicio ?? ritmoInicial.inicio,
+        minutosDesarrollo: semanaBase?.minutosDesarrollo ?? ritmoInicial.desarrollo,
+        minutosCierre: semanaBase?.minutosCierre ?? ritmoInicial.cierre,
+        tipoEvidencia: semanaBase?.tipoEvidencia || 'Desempeño',
+      };
+
+      return {
+        ...planInicial,
+        numeroSemanaTrimestre: numSemanaInicial,
+        totalSemanasTrimestre: totalSemanasInicial,
+        tema: planInicial.tema || temaActivo.titulo,
+        temaNumero: planInicial.temaNumero || temaActivo.numero,
+        temasDesglosados: temasBase,
+        objetivo: temaActivo.objetivoEspecifico || planInicial.objetivo,
+        contenidos: contenidosTema,
+        indicadores: indicadoresTema,
+        duracionSesionMin: duracionInicial,
+        correlacionAsignaturas: planInicial.correlacionAsignaturas ?? '',
+        bibliografia: planInicial.bibliografia ?? BIBLIOGRAFIA_MEDUCA_DEFAULT,
+        metodologia: metodologiaNormalizada,
+        rutaIndagacion:
+          planInicial.rutaIndagacion ||
+          crearRutaIndagacionInicial(
+            { ...planInicial, contenidos: contenidosTema },
+            objetivoRefInicial
+          ),
+        semanas: [semanaAlineada],
+      };
+    }
+
+    return {
+      ...planInicial,
+      numeroSemanaTrimestre: numSemanaInicial,
+      duracionSesionMin: duracionInicial,
+      correlacionAsignaturas: planInicial.correlacionAsignaturas ?? '',
+      bibliografia: planInicial.bibliografia ?? BIBLIOGRAFIA_MEDUCA_DEFAULT,
+      metodologia: metodologiaNormalizada,
+      rutaIndagacion:
+        planInicial.rutaIndagacion ||
+        crearRutaIndagacionInicial(planInicial, objetivoRefInicial),
+      semanas: alinearSemanasExistentes(
+        planInicial.semanas.map((s) => ({
+          ...s,
+          sesionesSemana: s.sesionesSemana || planInicial.horasSemanales || 2,
+          minutosInicio: s.minutosInicio ?? ritmoInicial.inicio,
+          minutosDesarrollo: s.minutosDesarrollo ?? ritmoInicial.desarrollo,
+          minutosCierre: s.minutosCierre ?? ritmoInicial.cierre,
+          tipoEvidencia: s.tipoEvidencia || 'Desempeño',
+        })),
+        planInicial.area,
+        planInicial.contenidos,
+        planInicial.indicadores
+      ),
+    };
+  };
 
   const [plan, setPlan] = useState<PlanificacionGuardada>(construirEstadoInicial);
   const [guardando, setGuardando] = useState(false);
@@ -164,6 +271,8 @@ export function PlanEditor({
   );
   const [confirmarSalir, setConfirmarSalir] = useState(false);
   const [mostrarReferenciaTrimestral, setMostrarReferenciaTrimestral] = useState(false);
+  const [optimizandoTemas, setOptimizandoTemas] = useState(false);
+  const [avisoDesglose, setAvisoDesglose] = useState<string | null>(null);
 
   const esTrimestral = (plan.tipo || 'trimestral') === 'trimestral';
   const esSemanal = !esTrimestral;
@@ -184,13 +293,12 @@ export function PlanEditor({
         { id: 'sec-firmas', label: '7. Firmas' },
       ]
     : [
-        { id: 'sec-generales', label: '1. Semana y Tiempo' },
+        { id: 'sec-generales', label: '1. Semana y Tema' },
         { id: 'sec-secuencia', label: '2. Secuencia de Aula' },
         { id: 'sec-objetivo', label: '3. Objetivo y DFA' },
-        { id: 'sec-saberes', label: '4. Saberes' },
-        { id: 'sec-evaluacion', label: '5. Indicadores y Eval.' },
-        { id: 'sec-nee', label: '6. Ajustes NEE' },
-        { id: 'sec-firmas', label: '7. Firmas' },
+        { id: 'sec-evaluacion', label: '4. Evaluación' },
+        { id: 'sec-nee', label: '5. Ajustes NEE' },
+        { id: 'sec-firmas', label: '6. Firmas' },
       ];
 
   const irASeccion = (id: string) => {
@@ -201,7 +309,42 @@ export function PlanEditor({
   };
 
   const objetivoRef = objetivoRefInicial;
-  const semanasTrimestre = plan.perfilSnapshot.semanasTrimestre || 13;
+  const semanasTrimestre = Math.max(
+    1,
+    Math.min(
+      30,
+      plan.totalSemanasTrimestre || plan.perfilSnapshot.semanasTrimestre || 12
+    )
+  );
+  const anioLectivoPlan = String(
+    plan.perfilSnapshot.anioLectivo || new Date().getFullYear()
+  ).trim();
+  const temasPlan =
+    plan.temasDesglosados && plan.temasDesglosados.length > 0
+      ? plan.temasDesglosados
+      : desglosarContenidosEnTemas(
+          objetivoRef?.contenidos || plan.contenidos,
+          objetivoRef?.indicadores || plan.indicadores,
+          semanasTrimestre,
+          { area: plan.area }
+        );
+  const numSemanaActiva = Math.max(
+    1,
+    Math.min(
+      semanasTrimestre,
+      plan.numeroSemanaTrimestre || plan.semanas[0]?.semana || 1
+    )
+  );
+  const temaActivoActual = obtenerTemaParaSemana(
+    temasPlan,
+    numSemanaActiva,
+    semanasTrimestre
+  );
+  const requiereSugerenciaIA = necesitaGeminiParaDesglose(
+    objetivoRef?.contenidos || plan.contenidos,
+    objetivoRef?.indicadores || plan.indicadores,
+    semanasTrimestre
+  );
   const totalSesionesPlan = plan.semanas.reduce(
     (sum, s) => sum + (Number(s.sesionesSemana) || 0),
     0
@@ -228,6 +371,175 @@ export function PlanEditor({
       ...prev,
       semanas: prev.semanas.map((s, idx) => (idx === index ? { ...s, ...patch } : s)),
     }));
+  };
+
+  const handleCambiarSemanaSemanal = (semNum: number) => {
+    setPlan((p) => {
+      const totalSem = Math.max(
+        1,
+        Math.min(30, p.totalSemanasTrimestre || p.perfilSnapshot.semanasTrimestre || 12)
+      );
+      const clamped = Math.max(1, Math.min(totalSem, Math.round(semNum) || 1));
+      const anioLectivo = String(
+        p.perfilSnapshot.anioLectivo || new Date().getFullYear()
+      ).trim();
+      const usa2026 =
+        anioLectivo.includes('2026') &&
+        (!p.fechaInicio || p.fechaInicio.startsWith('2026-'));
+      const nuevasFechas = usa2026
+        ? getFechasSemana2026(p.trimestre, clamped)
+        : calcularFechasSemanaDinamica(anioLectivo, p.trimestre, clamped, totalSem);
+      const temas =
+        p.temasDesglosados && p.temasDesglosados.length > 0
+          ? p.temasDesglosados
+          : desglosarContenidosEnTemas(
+              objetivoRef?.contenidos || p.contenidos,
+              objetivoRef?.indicadores || p.indicadores,
+              totalSem,
+              { area: p.area }
+            );
+      const temaActivo = obtenerTemaParaSemana(temas, clamped, totalSem);
+      const contenidosTema = {
+        conceptual: temaActivo.contenidoConceptual,
+        procedimental: temaActivo.contenidoProcedimental,
+        actitudinal: temaActivo.contenidoActitudinal,
+      };
+      const indicadoresTema =
+        temaActivo.indicadores.length > 0 ? temaActivo.indicadores : p.indicadores;
+      const fechaRangoNueva = `${nuevasFechas.fechaInicio} – ${nuevasFechas.fechaFin}`;
+
+      return {
+        ...p,
+        numeroSemanaTrimestre: clamped,
+        totalSemanasTrimestre: totalSem,
+        tema: temaActivo.titulo,
+        temaNumero: temaActivo.numero,
+        temasDesglosados: temas,
+        objetivo: temaActivo.objetivoEspecifico || p.objetivo,
+        contenidos: contenidosTema,
+        indicadores: indicadoresTema,
+        fechaInicio: nuevasFechas.fechaInicio,
+        fechaFin: nuevasFechas.fechaFin,
+        semanas: p.semanas.map((s, idx) =>
+          idx === 0
+            ? {
+                ...s,
+                semana: clamped,
+                fechaRango: fechaRangoNueva,
+                tema: temaActivo.titulo,
+                temaNumero: temaActivo.numero,
+                areaAlineada: p.area,
+                contenidoConceptual: contenidosTema.conceptual,
+                contenidoProcedimental: contenidosTema.procedimental,
+                contenidoActitudinal: contenidosTema.actitudinal,
+                indicadorAlineado: indicadoresTema[0] || '',
+                criterio: indicadoresTema[0] || s.criterio,
+              }
+            : s
+        ),
+      };
+    });
+  };
+
+  const handleActualizarTemaSemanal = (temaEditado: TemaSemanal) => {
+    setPlan((p) => {
+      const listaBase =
+        p.temasDesglosados && p.temasDesglosados.length > 0
+          ? p.temasDesglosados
+          : temasPlan;
+      const actualizados = listaBase.map((t) =>
+        t.numero === temaEditado.numero ? temaEditado : t
+      );
+      const contenidosTema = {
+        conceptual: temaEditado.contenidoConceptual,
+        procedimental: temaEditado.contenidoProcedimental,
+        actitudinal: temaEditado.contenidoActitudinal,
+      };
+      const indicadoresTema = temaEditado.indicadores.filter((i) => i.trim());
+      return {
+        ...p,
+        tema: temaEditado.titulo,
+        temaNumero: temaEditado.numero,
+        temasDesglosados: actualizados,
+        objetivo: temaEditado.objetivoEspecifico || p.objetivo,
+        contenidos: contenidosTema,
+        indicadores: indicadoresTema.length > 0 ? indicadoresTema : p.indicadores,
+        semanas: p.semanas.map((s, idx) =>
+          idx === 0
+            ? {
+                ...s,
+                tema: temaEditado.titulo,
+                temaNumero: temaEditado.numero,
+                contenidoConceptual: contenidosTema.conceptual,
+                contenidoProcedimental: contenidosTema.procedimental,
+                contenidoActitudinal: contenidosTema.actitudinal,
+                indicadorAlineado: indicadoresTema[0] || s.indicadorAlineado,
+                criterio: indicadoresTema[0] || s.criterio,
+              }
+            : s
+        ),
+      };
+    });
+  };
+
+  const handleOptimizarDesgloseIA = async () => {
+    setOptimizandoTemas(true);
+    setAvisoDesglose(null);
+    try {
+      const res = await desglosarContenidosEnTemasConGemini(
+        objetivoRef?.contenidos || plan.contenidos,
+        objetivoRef?.indicadores || plan.indicadores,
+        semanasTrimestre,
+        {
+          area: plan.area,
+          asignatura: plan.asignaturaNombre,
+          grado: plan.grado,
+          objetivoGeneral: objetivoRef?.objetivo,
+          forzarGemini: true,
+        }
+      );
+      setPlan((p) => {
+        const temaActivo = obtenerTemaParaSemana(
+          res.temas,
+          numSemanaActiva,
+          semanasTrimestre
+        );
+        const contenidosTema = {
+          conceptual: temaActivo.contenidoConceptual,
+          procedimental: temaActivo.contenidoProcedimental,
+          actitudinal: temaActivo.contenidoActitudinal,
+        };
+        const indicadoresTema =
+          temaActivo.indicadores.length > 0 ? temaActivo.indicadores : p.indicadores;
+        return {
+          ...p,
+          tema: temaActivo.titulo,
+          temaNumero: temaActivo.numero,
+          temasDesglosados: res.temas,
+          objetivo: temaActivo.objetivoEspecifico || p.objetivo,
+          contenidos: contenidosTema,
+          indicadores: indicadoresTema,
+          semanas: p.semanas.map((s, idx) =>
+            idx === 0
+              ? {
+                  ...s,
+                  tema: temaActivo.titulo,
+                  temaNumero: temaActivo.numero,
+                  areaAlineada: p.area,
+                  contenidoConceptual: contenidosTema.conceptual,
+                  contenidoProcedimental: contenidosTema.procedimental,
+                  contenidoActitudinal: contenidosTema.actitudinal,
+                  indicadorAlineado: indicadoresTema[0] || '',
+                  criterio: indicadoresTema[0] || s.criterio,
+                }
+              : s
+          ),
+        };
+      });
+      setAvisoDesglose(res.aviso || null);
+    } finally {
+      setOptimizandoTemas(false);
+    }
   };
 
   const aplicarDistribucionBase = (index: number, duracion: 40 | 45) => {
@@ -1268,28 +1580,11 @@ export function PlanEditor({
                 <input
                   type="number"
                   min={1}
-                  max={16}
-                  value={plan.numeroSemanaTrimestre || 1}
-                  onChange={(e) => {
-                    const semNum = Math.max(1, Math.min(16, Number(e.target.value) || 1));
-                    setPlan((p) => {
-                      const usa2026 =
-                        (p.perfilSnapshot.anioLectivo || '2026').includes('2026') &&
-                        (!p.fechaInicio || p.fechaInicio.startsWith('2026-'));
-                      const nuevasFechas = usa2026
-                        ? getFechasSemana2026(p.trimestre, semNum)
-                        : null;
-                      return {
-                        ...p,
-                        numeroSemanaTrimestre: semNum,
-                        fechaInicio: nuevasFechas ? nuevasFechas.fechaInicio : p.fechaInicio,
-                        fechaFin: nuevasFechas ? nuevasFechas.fechaFin : p.fechaFin,
-                        semanas: p.semanas.map((s, idx) =>
-                          idx === 0 ? { ...s, semana: semNum } : s
-                        ),
-                      };
-                    });
-                  }}
+                  max={semanasTrimestre}
+                  value={numSemanaActiva}
+                  onChange={(e) =>
+                    handleCambiarSemanaSemanal(Number(e.target.value) || 1)
+                  }
                   className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
@@ -1383,33 +1678,77 @@ export function PlanEditor({
           </div>
 
           {(() => {
+            const esAnio2026 = anioLectivoPlan.includes('2026');
             const cal = CALENDARIO_ESCOLAR_2026[plan.trimestre];
-            const aplicarFechasOficiales2026 = () => {
-              const fechas = esSemanal
-                ? getFechasSemana2026(plan.trimestre, plan.numeroSemanaTrimestre || 1)
-                : { fechaInicio: cal.fechaInicio, fechaFin: cal.fechaFin };
+            const aplicarFechasCalendario = () => {
+              const fechas = esAnio2026
+                ? esSemanal
+                  ? getFechasSemana2026(plan.trimestre, numSemanaActiva)
+                  : { fechaInicio: cal.fechaInicio, fechaFin: cal.fechaFin }
+                : esSemanal
+                  ? calcularFechasSemanaDinamica(
+                      anioLectivoPlan,
+                      plan.trimestre,
+                      numSemanaActiva,
+                      semanasTrimestre
+                    )
+                  : {
+                      fechaInicio: calcularFechasSemanaDinamica(
+                        anioLectivoPlan,
+                        plan.trimestre,
+                        1,
+                        semanasTrimestre
+                      ).fechaInicio,
+                      fechaFin: calcularFechasSemanaDinamica(
+                        anioLectivoPlan,
+                        plan.trimestre,
+                        semanasTrimestre,
+                        semanasTrimestre
+                      ).fechaFin,
+                    };
               setPlan((p) => ({
                 ...p,
                 fechaInicio: fechas.fechaInicio,
                 fechaFin: fechas.fechaFin,
+                semanas: esSemanal
+                  ? p.semanas.map((s, idx) =>
+                      idx === 0
+                        ? {
+                            ...s,
+                            fechaRango: `${fechas.fechaInicio} – ${fechas.fechaFin}`,
+                          }
+                        : s
+                    )
+                  : p.semanas,
               }));
             };
             return (
               <div className="bg-aqua/35 border border-petrol/15 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-petrol">
                 <div>
-                  <span className="font-semibold text-petrol">
-                    Calendario Escolar 2026 (Decreto Ejecutivo N.° 49):
-                  </span>{' '}
-                  {cal.nombre} · {cal.etiquetaFechas} ({cal.semanas} sem. · {cal.receso}).
+                  {esAnio2026 ? (
+                    <>
+                      <span className="font-semibold text-petrol">
+                        Calendario Escolar 2026 (Decreto Ejecutivo N.° 49):
+                      </span>{' '}
+                      {cal.nombre} · {cal.etiquetaFechas} ({cal.semanas} sem. · {cal.receso}).
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-semibold text-petrol">
+                        Calendario Lectivo {anioLectivoPlan}:
+                      </span>{' '}
+                      Trimestre {plan.trimestre} ({semanasTrimestre} sem. configuradas).
+                    </>
+                  )}
                 </div>
                 <button
                   type="button"
-                  onClick={aplicarFechasOficiales2026}
+                  onClick={aplicarFechasCalendario}
                   className="no-print font-semibold text-petrol underline decoration-petrol/40 hover:decoration-petrol whitespace-nowrap shrink-0"
                 >
                   {esSemanal
-                    ? `Aplicar Semana ${plan.numeroSemanaTrimestre || 1} (2026)`
-                    : 'Aplicar fechas oficiales 2026'}
+                    ? `Aplicar Semana ${numSemanaActiva} (${anioLectivoPlan})`
+                    : `Aplicar fechas (${anioLectivoPlan})`}
                 </button>
               </div>
             );
@@ -1446,6 +1785,29 @@ export function PlanEditor({
           </div>
         </section>
 
+        {esSemanal && (
+          <WeeklyThemeView
+            area={plan.area}
+            asignaturaNombre={plan.asignaturaNombre}
+            grado={`${plan.grado}° Grado`}
+            trimestre={plan.trimestre}
+            anioLectivo={anioLectivoPlan}
+            numeroSemana={numSemanaActiva}
+            totalSemanas={semanasTrimestre}
+            fechaRango={
+              plan.semanas[0]?.fechaRango || `${plan.fechaInicio} – ${plan.fechaFin}`
+            }
+            temaActual={temaActivoActual}
+            temasDesglosados={temasPlan}
+            requiereSugerenciaIA={requiereSugerenciaIA}
+            optimizandoIA={optimizandoTemas}
+            avisoIA={avisoDesglose}
+            onCambiarSemana={handleCambiarSemanaSemanal}
+            onActualizarTema={handleActualizarTemaSemanal}
+            onOptimizarConIA={handleOptimizarDesgloseIA}
+          />
+        )}
+
         {esSemanal && renderSecuenciaSection()}
 
         {/* Objetivo, DFA, Competencias y Ejes Transversales */}
@@ -1479,12 +1841,27 @@ export function PlanEditor({
 
           <div>
             <label className="block text-xs font-semibold text-petrol mb-1">
-              Objetivo de aprendizaje (Programa Oficial)
+              {esSemanal
+                ? 'Objetivo específico del tema de la semana'
+                : 'Objetivo de aprendizaje (Programa Oficial)'}
             </label>
             <textarea
               rows={2}
               value={plan.objetivo}
-              onChange={(e) => setPlan((p) => ({ ...p, objetivo: e.target.value }))}
+              onChange={(e) => {
+                const nuevoObjetivo = e.target.value;
+                setPlan((p) => ({
+                  ...p,
+                  objetivo: nuevoObjetivo,
+                  temasDesglosados: esSemanal && p.temasDesglosados
+                    ? p.temasDesglosados.map((t) =>
+                        t.numero === (p.temaNumero || temaActivoActual.numero)
+                          ? { ...t, objetivoEspecifico: nuevoObjetivo }
+                          : t
+                      )
+                    : p.temasDesglosados,
+                }));
+              }}
               className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
@@ -1600,130 +1977,132 @@ export function PlanEditor({
           )}
         </section>
 
-        {/* Tres Saberes */}
-        <section id="sec-saberes" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
-          <h2 className="text-base font-bold text-petrol">
-            {esTrimestral
-              ? '3. Contenidos Programáticos (Los Tres Saberes)'
-              : '4. Contenidos Programáticos (Los Tres Saberes)'}
-          </h2>
+        {/* Tres Saberes (solo vista trimestral; el plan semanal muestra únicamente el tema de la semana) */}
+        {esTrimestral && (
+          <section id="sec-saberes" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+            <h2 className="text-base font-bold text-petrol">
+              3. Contenidos Programáticos (Los Tres Saberes)
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-petrol mb-1">
-                Conceptual (Saber)
-              </label>
-              <textarea
-                rows={4}
-                value={plan.contenidos.conceptual}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    contenidos: { ...p.contenidos, conceptual: e.target.value },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
-              />
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-petrol mb-1">
+                  Conceptual (Saber)
+                </label>
+                <textarea
+                  rows={4}
+                  value={plan.contenidos.conceptual}
+                  onChange={(e) =>
+                    setPlan((p) => ({
+                      ...p,
+                      contenidos: { ...p.contenidos, conceptual: e.target.value },
+                    }))
+                  }
+                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                />
+              </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-petrol mb-1">
-                Procedimental (Saber Hacer)
-              </label>
-              <textarea
-                rows={4}
-                value={plan.contenidos.procedimental}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    contenidos: { ...p.contenidos, procedimental: e.target.value },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
-              />
-            </div>
+              <div>
+                <label className="block text-xs font-semibold text-petrol mb-1">
+                  Procedimental (Saber Hacer)
+                </label>
+                <textarea
+                  rows={4}
+                  value={plan.contenidos.procedimental}
+                  onChange={(e) =>
+                    setPlan((p) => ({
+                      ...p,
+                      contenidos: { ...p.contenidos, procedimental: e.target.value },
+                    }))
+                  }
+                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                />
+              </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-petrol mb-1">
-                Actitudinal (Saber Ser / Convivir)
-              </label>
-              <textarea
-                rows={4}
-                value={plan.contenidos.actitudinal}
-                onChange={(e) =>
-                  setPlan((p) => ({
-                    ...p,
-                    contenidos: { ...p.contenidos, actitudinal: e.target.value },
-                  }))
-                }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
-              />
+              <div>
+                <label className="block text-xs font-semibold text-petrol mb-1">
+                  Actitudinal (Saber Ser / Convivir)
+                </label>
+                <textarea
+                  rows={4}
+                  value={plan.contenidos.actitudinal}
+                  onChange={(e) =>
+                    setPlan((p) => ({
+                      ...p,
+                      contenidos: { ...p.contenidos, actitudinal: e.target.value },
+                    }))
+                  }
+                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Indicadores y Evaluación */}
         <section id="sec-evaluacion" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
           <h2 className="text-base font-bold text-petrol">
             {esTrimestral
               ? '4. Indicadores de Logro y Evaluación (Diagnóstica, Formativa y Sumativa)'
-              : '5. Indicadores de Logro y Evaluación Semanal'}
+              : '4. Evaluación Semanal'}
           </h2>
 
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-petrol">
-                Indicadores de Logro Observables
-              </label>
-              <button
-                type="button"
-                onClick={() =>
-                  setPlan((p) => ({ ...p, indicadores: [...p.indicadores, ''] }))
-                }
-                className="no-print text-xs font-semibold text-petrol underline decoration-petrol/40 hover:decoration-petrol inline-flex items-center gap-1"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Añadir indicador
-              </button>
-            </div>
-            <div className="space-y-2">
-              {plan.indicadores.map((ind, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-petrol-subtle w-5">
-                    {idx + 1}.
-                  </span>
-                  <input
-                    type="text"
-                    value={ind}
-                    onChange={(e) =>
-                      setPlan((p) => ({
-                        ...p,
-                        indicadores: p.indicadores.map((item, i) =>
-                          i === idx ? e.target.value : item
-                        ),
-                      }))
-                    }
-                    className="flex-1 px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
-                  />
-                  {plan.indicadores.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() =>
+          {esTrimestral && (
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-semibold text-petrol">
+                  Indicadores de Logro Observables
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPlan((p) => ({ ...p, indicadores: [...p.indicadores, ''] }))
+                  }
+                  className="no-print text-xs font-semibold text-petrol underline decoration-petrol/40 hover:decoration-petrol inline-flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Añadir indicador
+                </button>
+              </div>
+              <div className="space-y-2">
+                {plan.indicadores.map((ind, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <span className="text-xs font-mono text-petrol-subtle w-5">
+                      {idx + 1}.
+                    </span>
+                    <input
+                      type="text"
+                      value={ind}
+                      onChange={(e) =>
                         setPlan((p) => ({
                           ...p,
-                          indicadores: p.indicadores.filter((_, i) => i !== idx),
+                          indicadores: p.indicadores.map((item, i) =>
+                            i === idx ? e.target.value : item
+                          ),
                         }))
                       }
-                      aria-label="Eliminar indicador"
-                      className="no-print p-2 text-petrol-subtle hover:text-red-700"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-              ))}
+                      className="flex-1 px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    />
+                    {plan.indicadores.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPlan((p) => ({
+                            ...p,
+                            indicadores: p.indicadores.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        aria-label="Eliminar indicador"
+                        className="no-print p-2 text-petrol-subtle hover:text-red-700"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div>
@@ -1847,9 +2226,7 @@ export function PlanEditor({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-petrol">
-                {esTrimestral
-                  ? '5. Adecuaciones Curriculares e Inclusión (Decreto Ejecutivo N.º 1 de 2000)'
-                  : '6. Adecuaciones Curriculares e Inclusión (Decreto Ejecutivo N.º 1 de 2000)'}
+                5. Adecuaciones Curriculares e Inclusión (Decreto Ejecutivo N.º 1 de 2000)
               </h2>
               <p className="text-xs text-petrol-subtle">
                 Registro obligatorio cuando el grupo cuenta con estudiantes con Necesidades Educativas Especiales (NEE).
@@ -1954,7 +2331,7 @@ export function PlanEditor({
         {/* 7. Observaciones y firmas */}
         <section id="sec-firmas" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
           <h2 className="text-base font-bold text-petrol">
-            7. Observaciones del Docente y Validación Institucional
+            {esTrimestral ? '7.' : '6.'} Observaciones del Docente y Validación Institucional
           </h2>
           <textarea
             rows={2}

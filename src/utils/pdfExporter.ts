@@ -60,7 +60,7 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
         `Dirección Regional: ${plan.perfilSnapshot.direccionRegional || '—'}`,
         `Centro Educativo: ${plan.perfilSnapshot.centroEducativo || '—'}`,
         `SIACE: ${plan.perfilSnapshot.codigoSiace || '—'} · Jornada ${plan.perfilSnapshot.jornada || 'Matutina'}`,
-        `Año Lectivo: ${plan.perfilSnapshot.anioLectivo || '2026'}`,
+        `Año Lectivo: ${plan.perfilSnapshot.anioLectivo || new Date().getFullYear()}`,
       ],
       [
         `Docente: ${plan.perfilSnapshot.docente || '—'}`,
@@ -69,10 +69,12 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
         `Período: ${trimestreRomano(plan.trimestre)} (${plan.horasSemanales} h/sem · ${plan.duracionSesionMin || 45} min)`,
       ],
       [
-        `Área del Programa: ${plan.area}`,
+        esTrimestral
+          ? `Área del Programa: ${plan.area}`
+          : `Área: ${plan.area}\nTema: ${plan.tema || plan.semanas[0]?.tema || '—'}`,
         esTrimestral
           ? `Código: ${plan.codigo} · Alcance: Trimestral (${plan.semanas.length} sem., ${totalSesiones} ses.)`
-          : `Código: ${plan.codigo} · Semana N.º ${semNum} (${totalSesiones} ses.)`,
+          : `Código: ${plan.codigo} · Semana ${semNum} de ${plan.totalSemanasTrimestre || plan.perfilSnapshot.semanasTrimestre || semNum} (${totalSesiones} ses.)`,
         `Fechas: ${plan.fechaInicio || 'Por definir'} al ${plan.fechaFin || 'Por definir'}`,
         `Correlación: ${plan.correlacionAsignaturas || 'Transversal con Español y Valores'}`,
       ],
@@ -98,13 +100,14 @@ export function exportarPlanificacionPDF(plan: PlanificacionGuardada): void {
             ? `\n[${s.faseIndagacion}]`
             : '';
         const areaTxt = s.areaAlineada || plan.area || '—';
+        const temaTxt = s.tema || (!esTrimestral ? plan.tema : '') || '';
         const concTxt = s.contenidoConceptual || plan.contenidos.conceptual || '—';
         const procTxt = s.contenidoProcedimental || plan.contenidos.procedimental || '—';
         const actTxt = s.contenidoActitudinal || plan.contenidos.actitudinal || '—';
         const indTxt = s.indicadorAlineado || plan.indicadores[0] || '—';
         return [
           `Sem. ${s.semana}\n${s.fechaRango || ''}\n${ses} ses. (${mIni}'/${mDes}'/${mCie}')${faseExtra}`,
-          `Área: ${areaTxt}\nC: ${concTxt}\nP: ${procTxt}\nA: ${actTxt}\nInd.: ${indTxt}`,
+          `Área: ${areaTxt}${temaTxt ? `\nTema: ${temaTxt}` : ''}\nC: ${concTxt}\nP: ${procTxt}\nA: ${actTxt}\nInd.: ${indTxt}`,
           s.inicio || '—',
           s.desarrollo || '—',
           s.cierre || '—',
