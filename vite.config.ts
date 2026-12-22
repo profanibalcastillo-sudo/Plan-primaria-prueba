@@ -15,10 +15,10 @@ export default defineConfig(() => {
         includeAssets: ['apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'Planificador Docente · MEDUCA Panamá',
-          short_name: 'PlanMEDUCA',
+          name: 'Banco Curricular Primaria',
+          short_name: 'Banco Curricular Primaria',
           description:
-            'Planificador curricular de primaria según los programas oficiales del MEDUCA Panamá. Funciona sin conexión.',
+            'Banco curricular y planificador docente de primaria (1.º a 6.º grado) según los programas oficiales del MEDUCA Panamá 2026. Funciona sin conexión.',
           theme_color: '#0F2A30',
           background_color: '#F5F1E8',
           display: 'standalone',

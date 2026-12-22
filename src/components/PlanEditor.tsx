@@ -28,7 +28,7 @@ import {
   INSTRUMENTOS_EVALUACION,
   PLANTILLAS_NEE,
 } from '../data/catalogs';
-import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
+import { CURRICULUM_PRIMARIA_MEDUCA, getObjetivosPorFiltro } from '../data/curriculum';
 import {
   construirSemanasRealesGrado1,
   getDescripcionRitmoSemanal,
@@ -50,6 +50,7 @@ import {
   desglosarContenidosEnTemas,
   desglosarContenidosEnTemasConGemini,
   extraerFocoSemanal,
+  generarPlanSemanalPorTemas,
   generarSecuencia3SemanasAlineada,
   generarSecuenciaIndagacion4FasesAlineada,
   necesitaGeminiParaDesglose,
@@ -158,60 +159,111 @@ export function PlanEditor({
     );
 
     if (esSemanalInicial) {
+      const objetivosCatalogoInicial = getObjetivosPorFiltro(
+        planInicial.grado,
+        planInicial.asignaturaId,
+        planInicial.trimestre
+      );
       const contenidosOrigen = objetivoRefInicial?.contenidos || planInicial.contenidos;
       const indicadoresOrigen =
         objetivoRefInicial?.indicadores?.length
           ? objetivoRefInicial.indicadores
           : planInicial.indicadores;
-      const temasBase =
-        planInicial.temasDesglosados && planInicial.temasDesglosados.length > 0
-          ? planInicial.temasDesglosados
-          : desglosarContenidosEnTemas(
-              contenidosOrigen,
-              indicadoresOrigen,
-              totalSemanasInicial,
-              { area: planInicial.area }
-            );
+      const anioLectivoInicial = String(
+        planInicial.perfilSnapshot.anioLectivo || new Date().getFullYear()
+      ).trim();
+
+      const resSemInicial = generarPlanSemanalPorTemas({
+        idSemana: planInicial.semanas[0]?.id || `sem-${Date.now()}-${numSemanaInicial}`,
+        grado: planInicial.grado,
+        objetivoId: planInicial.objetivoId,
+        objetivosCatalogo: objetivosCatalogoInicial,
+        area: planInicial.area,
+        contenidosTrimestre: contenidosOrigen,
+        indicadoresTrimestre: indicadoresOrigen,
+        semanasTrimestre: totalSemanasInicial,
+        numeroSemana: numSemanaInicial,
+        anioLectivo: anioLectivoInicial,
+        trimestre: planInicial.trimestre,
+        fechaInicioTrimestre:
+          planInicial.fechaInicio ||
+          (anioLectivoInicial.includes('2026')
+            ? CALENDARIO_ESCOLAR_2026[planInicial.trimestre].fechaInicio
+            : undefined),
+        horasSemanales: planInicial.horasSemanales || 2,
+        asignaturaId: planInicial.asignaturaId,
+        duracionSesionMin: duracionInicial,
+        recursos: planInicial.semanas[0]?.recursos || '',
+        evaluacion: planInicial.evaluacion,
+        temasExistentes:
+          planInicial.temasDesglosados && planInicial.temasDesglosados.length > 0
+            ? planInicial.temasDesglosados
+            : undefined,
+      });
+
+      const temasBase = resSemInicial.temasDesglosados;
       const temaActivo = obtenerTemaParaSemana(
         temasBase,
         numSemanaInicial,
         totalSemanasInicial
       );
       const contenidosTema = {
-        conceptual: temaActivo.contenidoConceptual || planInicial.contenidos.conceptual,
+        conceptual: temaActivo.contenidoConceptual || resSemInicial.contenidos.conceptual,
         procedimental:
-          temaActivo.contenidoProcedimental || planInicial.contenidos.procedimental,
-        actitudinal: temaActivo.contenidoActitudinal || planInicial.contenidos.actitudinal,
+          temaActivo.contenidoProcedimental || resSemInicial.contenidos.procedimental,
+        actitudinal: temaActivo.contenidoActitudinal || resSemInicial.contenidos.actitudinal,
       };
       const indicadoresTema =
         temaActivo.indicadores.length > 0
           ? temaActivo.indicadores
-          : planInicial.indicadores;
+          : resSemInicial.indicadores;
       const semanaBase = planInicial.semanas[0];
       const semanaAlineada: SemanaPlan = {
-        ...(semanaBase || {
-          semana: numSemanaInicial,
-          fechaRango: `${planInicial.fechaInicio} – ${planInicial.fechaFin}`,
-          enfoque: temaActivo.titulo,
-          inicio: '',
-          desarrollo: '',
-          cierre: '',
-          evidencia: '',
-          criterio: '',
-        }),
+        ...resSemInicial.semanaPlan,
+        ...(semanaBase || {}),
         semana: numSemanaInicial,
+        fechaRango:
+          semanaBase?.fechaRango ||
+          resSemInicial.semanaPlan.fechaRango ||
+          `${planInicial.fechaInicio} – ${planInicial.fechaFin}`,
         tema: planInicial.tema || temaActivo.titulo,
         temaNumero: planInicial.temaNumero || temaActivo.numero,
+        subtema: planInicial.subtema || semanaBase?.subtema || resSemInicial.subtema,
+        nivelComplejidad:
+          semanaBase?.nivelComplejidad ||
+          planInicial.nivelComplejidad ||
+          resSemInicial.nivelComplejidad,
+        etapaCognitiva:
+          semanaBase?.etapaCognitiva ||
+          planInicial.etapaCognitiva ||
+          resSemInicial.etapaCognitiva,
+        faseProgresion:
+          semanaBase?.faseProgresion || resSemInicial.faseProgresion,
+        conexionAnterior:
+          semanaBase?.conexionAnterior || resSemInicial.conexionAnterior,
+        enfoqueEdad: semanaBase?.enfoqueEdad || resSemInicial.enfoqueEdad,
+        origenCatalogo:
+          semanaBase?.origenCatalogo ?? resSemInicial.origenCatalogo,
         areaAlineada: planInicial.area,
         contenidoConceptual: contenidosTema.conceptual,
         contenidoProcedimental: contenidosTema.procedimental,
         contenidoActitudinal: contenidosTema.actitudinal,
         indicadorAlineado: indicadoresTema[0] || '',
+        inicio: semanaBase?.inicio?.trim() || resSemInicial.semanaPlan.inicio,
+        desarrollo:
+          semanaBase?.desarrollo?.trim() || resSemInicial.semanaPlan.desarrollo,
+        cierre: semanaBase?.cierre?.trim() || resSemInicial.semanaPlan.cierre,
+        evidencia: semanaBase?.evidencia?.trim() || resSemInicial.semanaPlan.evidencia,
+        criterio: semanaBase?.criterio?.trim() || resSemInicial.semanaPlan.criterio,
+        instrumento:
+          semanaBase?.instrumento?.trim() || resSemInicial.semanaPlan.instrumento,
+        recursos: semanaBase?.recursos?.trim() || resSemInicial.semanaPlan.recursos,
         sesionesSemana: semanaBase?.sesionesSemana || planInicial.horasSemanales || 2,
         minutosInicio: semanaBase?.minutosInicio ?? ritmoInicial.inicio,
         minutosDesarrollo: semanaBase?.minutosDesarrollo ?? ritmoInicial.desarrollo,
         minutosCierre: semanaBase?.minutosCierre ?? ritmoInicial.cierre,
-        tipoEvidencia: semanaBase?.tipoEvidencia || 'Desempeño',
+        tipoEvidencia:
+          semanaBase?.tipoEvidencia || resSemInicial.semanaPlan.tipoEvidencia || 'Desempeño',
       };
 
       return {
@@ -220,8 +272,12 @@ export function PlanEditor({
         totalSemanasTrimestre: totalSemanasInicial,
         tema: planInicial.tema || temaActivo.titulo,
         temaNumero: planInicial.temaNumero || temaActivo.numero,
+        subtema: planInicial.subtema || resSemInicial.subtema,
+        nivelComplejidad:
+          planInicial.nivelComplejidad || resSemInicial.nivelComplejidad,
+        etapaCognitiva: planInicial.etapaCognitiva || resSemInicial.etapaCognitiva,
         temasDesglosados: temasBase,
-        objetivo: temaActivo.objetivoEspecifico || planInicial.objetivo,
+        objetivo: temaActivo.objetivoEspecifico || resSemInicial.objetivo || planInicial.objetivo,
         contenidos: contenidosTema,
         indicadores: indicadoresTema,
         duracionSesionMin: duracionInicial,
@@ -319,15 +375,49 @@ export function PlanEditor({
   const anioLectivoPlan = String(
     plan.perfilSnapshot.anioLectivo || new Date().getFullYear()
   ).trim();
-  const temasPlan =
-    plan.temasDesglosados && plan.temasDesglosados.length > 0
-      ? plan.temasDesglosados
-      : desglosarContenidosEnTemas(
-          objetivoRef?.contenidos || plan.contenidos,
-          objetivoRef?.indicadores || plan.indicadores,
-          semanasTrimestre,
-          { area: plan.area }
-        );
+  const objetivosCatalogoPlan = useMemo(
+    () => getObjetivosPorFiltro(plan.grado, plan.asignaturaId, plan.trimestre),
+    [plan.grado, plan.asignaturaId, plan.trimestre]
+  );
+  const temasPlan = useMemo(() => {
+    if (plan.temasDesglosados && plan.temasDesglosados.length > 0) {
+      return plan.temasDesglosados;
+    }
+    return generarPlanSemanalPorTemas({
+      grado: plan.grado,
+      objetivoId: plan.objetivoId,
+      objetivosCatalogo: objetivosCatalogoPlan,
+      area: plan.area,
+      contenidosTrimestre: objetivoRef?.contenidos || plan.contenidos,
+      indicadoresTrimestre: objetivoRef?.indicadores || plan.indicadores,
+      semanasTrimestre,
+      numeroSemana: 1,
+      anioLectivo: anioLectivoPlan,
+      trimestre: plan.trimestre,
+      horasSemanales: plan.horasSemanales || 2,
+      asignaturaId: plan.asignaturaId,
+      duracionSesionMin: plan.duracionSesionMin || 45,
+      recursos: plan.semanas[0]?.recursos || '',
+      evaluacion: plan.evaluacion,
+    }).temasDesglosados;
+  }, [
+    plan.temasDesglosados,
+    plan.grado,
+    plan.objetivoId,
+    plan.area,
+    plan.contenidos,
+    plan.indicadores,
+    plan.trimestre,
+    plan.horasSemanales,
+    plan.asignaturaId,
+    plan.duracionSesionMin,
+    plan.semanas,
+    plan.evaluacion,
+    objetivosCatalogoPlan,
+    objetivoRef,
+    semanasTrimestre,
+    anioLectivoPlan,
+  ]);
   const numSemanaActiva = Math.max(
     1,
     Math.min(
@@ -389,51 +479,56 @@ export function PlanEditor({
       const nuevasFechas = usa2026
         ? getFechasSemana2026(p.trimestre, clamped)
         : calcularFechasSemanaDinamica(anioLectivo, p.trimestre, clamped, totalSem);
-      const temas =
-        p.temasDesglosados && p.temasDesglosados.length > 0
-          ? p.temasDesglosados
-          : desglosarContenidosEnTemas(
-              objetivoRef?.contenidos || p.contenidos,
-              objetivoRef?.indicadores || p.indicadores,
-              totalSem,
-              { area: p.area }
-            );
-      const temaActivo = obtenerTemaParaSemana(temas, clamped, totalSem);
-      const contenidosTema = {
-        conceptual: temaActivo.contenidoConceptual,
-        procedimental: temaActivo.contenidoProcedimental,
-        actitudinal: temaActivo.contenidoActitudinal,
-      };
-      const indicadoresTema =
-        temaActivo.indicadores.length > 0 ? temaActivo.indicadores : p.indicadores;
+      const resSem = generarPlanSemanalPorTemas({
+        idSemana: p.semanas[0]?.id || `sem-${Date.now()}-${clamped}`,
+        grado: p.grado,
+        objetivoId: p.objetivoId,
+        objetivosCatalogo: getObjetivosPorFiltro(p.grado, p.asignaturaId, p.trimestre),
+        area: p.area,
+        contenidosTrimestre: objetivoRef?.contenidos || p.contenidos,
+        indicadoresTrimestre: objetivoRef?.indicadores || p.indicadores,
+        semanasTrimestre: totalSem,
+        numeroSemana: clamped,
+        anioLectivo,
+        trimestre: p.trimestre,
+        fechaInicioTrimestre: usa2026
+          ? CALENDARIO_ESCOLAR_2026[p.trimestre].fechaInicio
+          : undefined,
+        horasSemanales: p.horasSemanales || 2,
+        asignaturaId: p.asignaturaId,
+        duracionSesionMin: p.duracionSesionMin || 45,
+        recursos: p.semanas[0]?.recursos || '',
+        evaluacion: p.evaluacion,
+        temasExistentes:
+          p.temasDesglosados && p.temasDesglosados.length > 0
+            ? p.temasDesglosados
+            : undefined,
+      });
       const fechaRangoNueva = `${nuevasFechas.fechaInicio} – ${nuevasFechas.fechaFin}`;
 
       return {
         ...p,
         numeroSemanaTrimestre: clamped,
         totalSemanasTrimestre: totalSem,
-        tema: temaActivo.titulo,
-        temaNumero: temaActivo.numero,
-        temasDesglosados: temas,
-        objetivo: temaActivo.objetivoEspecifico || p.objetivo,
-        contenidos: contenidosTema,
-        indicadores: indicadoresTema,
+        tema: resSem.tema,
+        temaNumero: resSem.temaNumero,
+        subtema: resSem.subtema,
+        nivelComplejidad: resSem.nivelComplejidad,
+        etapaCognitiva: resSem.etapaCognitiva,
+        temasDesglosados: resSem.temasDesglosados,
+        objetivo: resSem.objetivo || p.objetivo,
+        contenidos: resSem.contenidos,
+        indicadores: resSem.indicadores,
         fechaInicio: nuevasFechas.fechaInicio,
         fechaFin: nuevasFechas.fechaFin,
         semanas: p.semanas.map((s, idx) =>
           idx === 0
             ? {
                 ...s,
+                ...resSem.semanaPlan,
+                id: s.id || resSem.semanaPlan.id,
                 semana: clamped,
                 fechaRango: fechaRangoNueva,
-                tema: temaActivo.titulo,
-                temaNumero: temaActivo.numero,
-                areaAlineada: p.area,
-                contenidoConceptual: contenidosTema.conceptual,
-                contenidoProcedimental: contenidosTema.procedimental,
-                contenidoActitudinal: contenidosTema.actitudinal,
-                indicadorAlineado: indicadoresTema[0] || '',
-                criterio: indicadoresTema[0] || s.criterio,
               }
             : s
         ),
@@ -448,7 +543,12 @@ export function PlanEditor({
           ? p.temasDesglosados
           : temasPlan;
       const actualizados = listaBase.map((t) =>
-        t.numero === temaEditado.numero ? temaEditado : t
+        t.numero === temaEditado.numero &&
+        (!t.semanasAsignadas?.length ||
+          !temaEditado.semanasAsignadas?.length ||
+          t.semanasAsignadas[0] === temaEditado.semanasAsignadas[0])
+          ? temaEditado
+          : t
       );
       const contenidosTema = {
         conceptual: temaEditado.contenidoConceptual,
@@ -460,6 +560,7 @@ export function PlanEditor({
         ...p,
         tema: temaEditado.titulo,
         temaNumero: temaEditado.numero,
+        subtema: temaEditado.subtema ?? p.subtema,
         temasDesglosados: actualizados,
         objetivo: temaEditado.objetivoEspecifico || p.objetivo,
         contenidos: contenidosTema,
@@ -470,11 +571,19 @@ export function PlanEditor({
                 ...s,
                 tema: temaEditado.titulo,
                 temaNumero: temaEditado.numero,
+                subtema: temaEditado.subtema ?? s.subtema,
                 contenidoConceptual: contenidosTema.conceptual,
                 contenidoProcedimental: contenidosTema.procedimental,
                 contenidoActitudinal: contenidosTema.actitudinal,
                 indicadorAlineado: indicadoresTema[0] || s.indicadorAlineado,
-                criterio: indicadoresTema[0] || s.criterio,
+                inicio: temaEditado.inicio ?? s.inicio,
+                desarrollo: temaEditado.desarrollo ?? s.desarrollo,
+                cierre: temaEditado.cierre ?? s.cierre,
+                evidencia: temaEditado.evidencia ?? s.evidencia,
+                tipoEvidencia: temaEditado.tipoEvidencia ?? s.tipoEvidencia,
+                criterio: temaEditado.criterio ?? indicadoresTema[0] ?? s.criterio,
+                instrumento: temaEditado.instrumento ?? s.instrumento,
+                recursos: temaEditado.recursos ?? s.recursos,
               }
             : s
         ),
@@ -1790,6 +1899,7 @@ export function PlanEditor({
             area={plan.area}
             asignaturaNombre={plan.asignaturaNombre}
             grado={`${plan.grado}° Grado`}
+            gradoNumero={plan.grado}
             trimestre={plan.trimestre}
             anioLectivo={anioLectivoPlan}
             numeroSemana={numSemanaActiva}
@@ -1799,6 +1909,7 @@ export function PlanEditor({
             }
             temaActual={temaActivoActual}
             temasDesglosados={temasPlan}
+            semanaActual={plan.semanas[0]}
             requiereSugerenciaIA={requiereSugerenciaIA}
             optimizandoIA={optimizandoTemas}
             avisoIA={avisoDesglose}

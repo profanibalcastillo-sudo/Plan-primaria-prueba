@@ -20,7 +20,7 @@ import {
   getFechasSemana2026,
   getHorasAsignatura,
 } from './data/catalogs';
-import { CURRICULUM_PRIMARIA_MEDUCA } from './data/curriculum';
+import { CURRICULUM_PRIMARIA_MEDUCA, getObjetivosPorFiltro } from './data/curriculum';
 import {
   construirSemanasRealesGrado1,
   getDistribucionMinutosReal,
@@ -113,6 +113,9 @@ function crearPlanDesdeObjetivo(
   if (tipo === 'semanal') {
     const planSem = generarPlanSemanalPorTemas({
       idSemana: `sem-${Date.now()}-1`,
+      grado: obj.grado,
+      objetivoId: obj.id,
+      objetivosCatalogo: getObjetivosPorFiltro(obj.grado, obj.asignaturaId, obj.trimestre),
       area: obj.area,
       contenidosTrimestre: obj.contenidos,
       indicadoresTrimestre: obj.indicadores,
@@ -137,6 +140,9 @@ function crearPlanDesdeObjetivo(
       totalSemanasTrimestre: planSem.totalSemanasTrimestre,
       tema: planSem.tema,
       temaNumero: planSem.temaNumero,
+      subtema: planSem.subtema,
+      nivelComplejidad: planSem.nivelComplejidad,
+      etapaCognitiva: planSem.etapaCognitiva,
       temasDesglosados: planSem.temasDesglosados,
       grado: obj.grado,
       objetivoId: obj.id,
@@ -358,6 +364,7 @@ function crearPlanDesdeProyecto(
   if (tipo === 'semanal') {
     const planSem = generarPlanSemanalPorTemas({
       idSemana: `sem-proy-${Date.now()}-1`,
+      grado: proy.grado,
       area: `Proyecto Interdisciplinario · ${proy.titulo}`,
       contenidosTrimestre: proy.contenidosIntegrados,
       indicadoresTrimestre: proy.criteriosEvaluacion,
@@ -381,6 +388,9 @@ function crearPlanDesdeProyecto(
       totalSemanasTrimestre: planSem.totalSemanasTrimestre,
       tema: planSem.tema,
       temaNumero: planSem.temaNumero,
+      subtema: planSem.subtema,
+      nivelComplejidad: planSem.nivelComplejidad,
+      etapaCognitiva: planSem.etapaCognitiva,
       temasDesglosados: planSem.temasDesglosados,
       esProyectoInterdisciplinario: true,
       grado: proy.grado,
@@ -625,6 +635,13 @@ export default function App() {
 
     const planSem = generarPlanSemanalPorTemas({
       idSemana: `sem-der-${Date.now()}`,
+      grado: planTrimestral.grado,
+      objetivoId: planTrimestral.objetivoId,
+      objetivosCatalogo: getObjetivosPorFiltro(
+        planTrimestral.grado,
+        planTrimestral.asignaturaId,
+        planTrimestral.trimestre
+      ),
       area: planTrimestral.area,
       contenidosTrimestre: planTrimestral.contenidos,
       indicadoresTrimestre: planTrimestral.indicadores,
@@ -654,6 +671,9 @@ export default function App() {
       totalSemanasTrimestre: planSem.totalSemanasTrimestre,
       tema: planSem.tema,
       temaNumero: planSem.temaNumero,
+      subtema: planSem.subtema,
+      nivelComplejidad: planSem.nivelComplejidad,
+      etapaCognitiva: planSem.etapaCognitiva,
       temasDesglosados: planSem.temasDesglosados,
       fechaInicio: planSem.fechaInicio,
       fechaFin: planSem.fechaFin,
@@ -883,10 +903,10 @@ export default function App() {
           className="text-left"
         >
           <span className="block text-base font-bold tracking-tight text-petrol font-display">
-            Planificador MEDUCA
+            Banco Curricular Primaria
           </span>
           <span className="block text-[11px] font-medium text-petrol/80 mt-0.5">
-            Primaria · 1.º a 6.º Grado
+            MEDUCA Panamá · 1.º a 6.º Grado
           </span>
         </button>
         {esMovil && (
@@ -1001,7 +1021,7 @@ export default function App() {
               </button>
               <div className="flex items-center gap-2 text-sm min-w-0">
                 <span className="hidden sm:inline text-petrol-subtle font-medium whitespace-nowrap">
-                  Planificador MEDUCA
+                  Banco Curricular Primaria
                 </span>
                 <span className="hidden sm:inline text-petrol/30">/</span>
                 <span className="font-semibold text-petrol truncate">
@@ -1177,7 +1197,7 @@ export default function App() {
         <footer className="no-print border-t border-petrol/20 bg-aqua/40 mt-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-petrol font-medium">
             <span>
-              Planificador Curricular 1.º a 6.º Grado · Educación Básica General · República de Panamá
+              Banco Curricular Primaria · 1.º a 6.º Grado · Educación Básica General · República de Panamá
             </span>
             <span>
               {perfil.centroEducativo} · Jornada {perfil.jornada || 'Matutina'} · Regional{' '}

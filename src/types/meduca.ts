@@ -59,13 +59,31 @@ export interface EvaluacionSugerida {
 export interface TemaSemanal {
   numero: number;
   titulo: string;
+  subtema?: string;
+  area?: string;
+  objetivoId?: string;
+  codigoObjetivo?: string;
   objetivoEspecifico: string;
   contenidoConceptual: string;
   contenidoProcedimental: string;
   contenidoActitudinal: string;
   indicadores: string[];
   semanasAsignadas: number[];
-  origen?: 'separadores' | 'gemini' | 'cache';
+  nivelComplejidad?: 1 | 2 | 3 | 4;
+  etapaCognitiva?: string;
+  faseProgresion?: string;
+  conexionAnterior?: string;
+  enfoqueEdad?: string;
+  inicio?: string;
+  desarrollo?: string;
+  cierre?: string;
+  evidencia?: string;
+  tipoEvidencia?: 'Conocimiento' | 'Desempeño' | 'Producto';
+  criterio?: string;
+  instrumento?: string;
+  recursos?: string;
+  origenCatalogo?: boolean;
+  origen?: 'catalogo' | 'separadores' | 'gemini' | 'cache';
 }
 
 export interface SemanaPlan {
@@ -88,6 +106,15 @@ export interface SemanaPlan {
   areaAlineada?: string;
   tema?: string;
   temaNumero?: number;
+  subtema?: string;
+  objetivoId?: string;
+  codigoObjetivo?: string;
+  nivelComplejidad?: 1 | 2 | 3 | 4;
+  etapaCognitiva?: string;
+  faseProgresion?: string;
+  conexionAnterior?: string;
+  enfoqueEdad?: string;
+  origenCatalogo?: boolean;
   contenidoConceptual?: string;
   contenidoProcedimental?: string;
   contenidoActitudinal?: string;
@@ -149,6 +176,9 @@ export interface PlanificacionGuardada {
   totalSemanasTrimestre?: number;
   tema?: string;
   temaNumero?: number;
+  subtema?: string;
+  nivelComplejidad?: 1 | 2 | 3 | 4;
+  etapaCognitiva?: string;
   temasDesglosados?: TemaSemanal[];
   esProyectoInterdisciplinario?: boolean;
   grado: GradoId;

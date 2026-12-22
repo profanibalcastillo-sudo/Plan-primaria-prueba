@@ -1,5 +1,17 @@
 import { CALENDARIO_ESCOLAR_2026, FASES_INDAGACION_ECBI } from '../data/catalogs';
-import { getDistribucionMinutosReal } from '../data/grade1WeeklySequences';
+import {
+  construirSemanasRealesGrado1,
+  getDistribucionMinutosReal,
+} from '../data/grade1WeeklySequences';
+import {
+  construirActividadesAdecuadasEdad,
+  evaluarComplejidadCognitiva,
+  extraerUnidadesDelCatalogo,
+  FASES_PROGRESION,
+  NivelComplejidad,
+  ordenarYDistribuirTemasPorProgresion,
+  PERFILES_COGNITIVOS_POR_GRADO,
+} from './cognitiveProgression';
 import {
   GradoId,
   ObjetivoCurricular,
@@ -19,7 +31,7 @@ export interface FocoSemanalAlineado {
   indicadorAlineado: string;
 }
 
-const TEMAS_CACHE_PREFIX = 'meduca_temas_cache_v1:';
+const TEMAS_CACHE_PREFIX = 'meduca_temas_cache_v2:';
 
 const STOPWORDS_ES = new Set([
   'para', 'como', 'entre', 'sobre', 'desde', 'hasta', 'donde', 'cuando',
@@ -565,6 +577,9 @@ export function obtenerTemaParaSemana(
 
 export interface ParamsPlanSemanalPorTemas {
   idSemana?: string;
+  grado?: GradoId;
+  objetivoId?: string;
+  objetivosCatalogo?: ObjetivoCurricular[];
   area: string;
   contenidosTrimestre: Saberes;
   indicadoresTrimestre: string[];
@@ -590,6 +605,13 @@ export interface ParamsPlanSemanalPorTemas {
 export interface ResultadoPlanSemanalPorTemas {
   tema: string;
   temaNumero: number;
+  subtema?: string;
+  nivelComplejidad: NivelComplejidad;
+  etapaCognitiva: string;
+  faseProgresion: string;
+  conexionAnterior?: string;
+  enfoqueEdad: string;
+  origenCatalogo: boolean;
   totalSemanasTrimestre: number;
   objetivo: string;
   contenidos: Saberes;
@@ -600,10 +622,23 @@ export interface ResultadoPlanSemanalPorTemas {
   semanaPlan: SemanaPlan;
 }
 
+function seleccionarFasePorNivelYProgreso(
+  nivel: NivelComplejidad,
+  numeroSemana: number,
+  totalSemanas: number
+) {
+  if (totalSemanas <= 1) return FASES_PROGRESION[1];
+  const ratio = (numeroSemana - 1) / Math.max(1, totalSemanas - 1);
+  if (ratio <= 0.25 && nivel <= 2) return FASES_PROGRESION[0];
+  if (ratio >= 0.85 || nivel === 4) return FASES_PROGRESION[3];
+  if (ratio >= 0.55 || nivel === 3) return FASES_PROGRESION[2];
+  return FASES_PROGRESION[1];
+}
+
 /**
- * Genera el planeamiento SEMANAL estrictamente POR TEMAS.
- * Asigna únicamente el tema, objetivo específico, C/P/A e indicadores de la semana
- * solicitada, sin copiar el contenido general del trimestre.
+ * Genera el planeamiento SEMANAL consumiendo directamente el catálogo MEDUCA
+ * existente para construir una secuencia progresiva y adaptada a la edad real
+ * del grado. Solo recurre al desglose por separadores si no se recibió catálogo.
  */
 export function generarPlanSemanalPorTemas(
   params: ParamsPlanSemanalPorTemas
@@ -616,35 +651,112 @@ export function generarPlanSemanalPorTemas(
     1,
     Math.min(totalSemanas, Math.floor(Number(params.numeroSemana) || 1))
   );
+  const gradoSeguro = Math.max(1, Math.min(6, Math.round(Number(params.grado) || 1))) as GradoId;
+  const perfilEdad = PERFILES_COGNITIVOS_POR_GRADO[gradoSeguro];
   const area = (params.area || '').trim();
 
-  const temasDesglosados =
-    params.temasExistentes && params.temasExistentes.length > 0
-      ? params.temasExistentes
-      : desglosarContenidosEnTemas(
-          params.contenidosTrimestre,
-          params.indicadoresTrimestre,
-          totalSemanas,
-          { area }
-        );
+  const ritmo = getDistribucionMinutosReal(
+    params.asignaturaId,
+    params.duracionSesionMin
+  );
 
+  // 1) Construir o reutilizar la secuencia progresiva semanal
+  let temasDesglosados: TemaSemanal[] = [];
+  if (params.temasExistentes && params.temasExistentes.length > 0) {
+    temasDesglosados = params.temasExistentes;
+  } else if (params.objetivosCatalogo && params.objetivosCatalogo.length > 0) {
+    const unidadesCatalogo = extraerUnidadesDelCatalogo(
+      params.objetivosCatalogo,
+      params.objetivoId,
+      area
+    );
+    if (unidadesCatalogo.length > 0) {
+      temasDesglosados = ordenarYDistribuirTemasPorProgresion(
+        unidadesCatalogo,
+        totalSemanas,
+        gradoSeguro,
+        {
+          asignaturaId: params.asignaturaId,
+          duracionSesionMin: params.duracionSesionMin,
+          horasSemanales: params.horasSemanales,
+          areaFallback: area,
+        }
+      );
+    }
+  }
+
+  // Fallback seguro (ej. proyectos interdisciplinarios o planes heredados sin catálogo)
+  if (temasDesglosados.length === 0) {
+    const desgloseBase = desglosarContenidosEnTemas(
+      params.contenidosTrimestre,
+      params.indicadoresTrimestre,
+      totalSemanas,
+      { area }
+    );
+    temasDesglosados = desgloseBase.map((item, idx) => {
+      const semPrincipal = item.semanasAsignadas[0] || idx + 1;
+      const evalCog = evaluarComplejidadCognitiva(
+        `${item.titulo} ${item.contenidoConceptual} ${item.contenidoProcedimental}`,
+        item.indicadores[0] || ''
+      );
+      const fase = seleccionarFasePorNivelYProgreso(evalCog.nivel, semPrincipal, totalSemanas);
+      const subtema = item.subtema || fase.etiquetaSubtema;
+      const prevTema = idx > 0 ? desgloseBase[idx - 1].titulo : undefined;
+      const conexionFallback =
+        item.conexionAnterior ||
+        (prevTema
+          ? `Retoma lo aprendido en "${prevTema}" para avanzar hacia "${item.titulo}".`
+          : undefined);
+      const act = construirActividadesAdecuadasEdad({
+        grado: gradoSeguro,
+        area,
+        tema: item.titulo,
+        subtema,
+        conceptual: item.contenidoConceptual || item.titulo,
+        procedimental: item.contenidoProcedimental || '',
+        actitudinal: item.contenidoActitudinal || '',
+        indicador: item.indicadores[0] || '',
+        fase,
+        asignaturaId: params.asignaturaId,
+        duracionSesionMin: params.duracionSesionMin,
+        conexionAnterior: conexionFallback,
+        recursosBase: params.recursos ? [params.recursos] : undefined,
+      });
+      return {
+        ...item,
+        subtema,
+        nivelComplejidad: item.nivelComplejidad || evalCog.nivel,
+        etapaCognitiva: item.etapaCognitiva || evalCog.etapa,
+        faseProgresion: item.faseProgresion || fase.nombre,
+        conexionAnterior: conexionFallback,
+        enfoqueEdad: item.enfoqueEdad || act.enfoqueEdad,
+        inicio: item.inicio || act.inicio,
+        desarrollo: item.desarrollo || act.desarrollo,
+        cierre: item.cierre || act.cierre,
+        evidencia: item.evidencia || act.evidencia,
+        tipoEvidencia: item.tipoEvidencia || act.tipoEvidencia,
+        criterio: item.criterio || act.criterio,
+        instrumento: item.instrumento || act.instrumento,
+        recursos: item.recursos || act.recursos,
+        origenCatalogo: Boolean(item.origenCatalogo),
+      };
+    });
+  }
+
+  // 2) Seleccionar el tema exacto de esta semana
   const temaAsignado = obtenerTemaParaSemana(
     temasDesglosados,
     numeroSemana,
     totalSemanas
   );
 
+  // 3) Calcular fechas dinámicas para cualquier año lectivo y duración del trimestre
   const { fechaInicio, fechaFin, etiquetaRango } = calcularFechasSemanaDinamica(
     params.anioLectivo,
     params.trimestre,
     numeroSemana,
     totalSemanas,
     params.fechaInicioTrimestre
-  );
-
-  const ritmo = getDistribucionMinutosReal(
-    params.asignaturaId,
-    params.duracionSesionMin
   );
 
   const contenidosTema: Saberes = {
@@ -658,10 +770,118 @@ export function generarPlanSemanalPorTemas(
       ? temaAsignado.indicadores
       : [`Evidencia desempeño esperado en "${temaAsignado.titulo}".`];
 
-  const concCorto = resumirTexto(contenidosTema.conceptual, 100);
-  const procCorto = resumirTexto(contenidosTema.procedimental, 110);
-  const actCorto = resumirTexto(contenidosTema.actitudinal, 95);
   const indPrincipal = indicadoresTema[0];
+  const evalActual = evaluarComplejidadCognitiva(
+    `${temaAsignado.titulo} ${contenidosTema.conceptual} ${contenidosTema.procedimental}`,
+    indPrincipal
+  );
+  const nivelComplejidad: NivelComplejidad =
+    temaAsignado.nivelComplejidad || evalActual.nivel;
+  const fase = seleccionarFasePorNivelYProgreso(
+    nivelComplejidad,
+    numeroSemana,
+    totalSemanas
+  );
+  const etapaCognitiva = temaAsignado.etapaCognitiva || evalActual.etapa;
+  const faseProgresion = temaAsignado.faseProgresion || fase.nombre;
+  const subtemaFinal = temaAsignado.subtema || fase.etiquetaSubtema;
+  const origenCatalogo = Boolean(
+    temaAsignado.origenCatalogo || temaAsignado.origen === 'catalogo'
+  );
+
+  // 4) Garantizar actividades de aula adaptadas a la edad (sin pisar ritmo oficial)
+  let inicioFinal = temaAsignado.inicio || '';
+  let desarrolloFinal = temaAsignado.desarrollo || '';
+  let cierreFinal = temaAsignado.cierre || '';
+  let evidenciaFinal = temaAsignado.evidencia || '';
+  let tipoEvidenciaFinal: 'Conocimiento' | 'Desempeño' | 'Producto' =
+    temaAsignado.tipoEvidencia || fase.tipoEvidencia;
+  let criterioFinal = temaAsignado.criterio || indPrincipal;
+  let instrumentoFinal =
+    temaAsignado.instrumento ||
+    params.evaluacion?.instrumentoSumativo?.trim() ||
+    fase.instrumento;
+  let recursosFinal = temaAsignado.recursos || params.recursos || '';
+  let enfoqueEdadFinal =
+    temaAsignado.enfoqueEdad ||
+    `${gradoSeguro}.º grado (${perfilEdad.edadAproximada}): ${perfilEdad.enfoqueAprendizaje} Atención sostenida sugerida: ${perfilEdad.atencionSostenidaMin} min.`;
+
+  // Overlay de secuencia curada de 1.º grado cuando falten momentos
+  if (
+    gradoSeguro === 1 &&
+    params.objetivoId &&
+    (!inicioFinal || !desarrolloFinal || !cierreFinal)
+  ) {
+    const seqG1 = construirSemanasRealesGrado1(
+      params.objetivoId,
+      params.horasSemanales,
+      params.asignaturaId,
+      params.duracionSesionMin
+    );
+    const matchG1 =
+      seqG1?.find((s) => s.semana === numeroSemana) ||
+      (seqG1 && seqG1.length > 0
+        ? seqG1[Math.min(seqG1.length - 1, numeroSemana - 1)]
+        : undefined);
+    if (matchG1) {
+      inicioFinal = inicioFinal || matchG1.inicio;
+      desarrolloFinal = desarrolloFinal || matchG1.desarrollo;
+      cierreFinal = cierreFinal || matchG1.cierre;
+      evidenciaFinal = evidenciaFinal || matchG1.evidencia;
+      tipoEvidenciaFinal = temaAsignado.tipoEvidencia || matchG1.tipoEvidencia || tipoEvidenciaFinal;
+      criterioFinal = criterioFinal || matchG1.criterio;
+      instrumentoFinal = instrumentoFinal || matchG1.instrumento;
+      recursosFinal = recursosFinal || matchG1.recursos;
+    }
+  }
+
+  // Generar actividades adecuadas a la edad si aún falta algún momento o evidencia
+  if (!inicioFinal || !desarrolloFinal || !cierreFinal || !evidenciaFinal) {
+    const actEdad = construirActividadesAdecuadasEdad({
+      grado: gradoSeguro,
+      area,
+      tema: temaAsignado.titulo,
+      subtema: subtemaFinal,
+      conceptual: contenidosTema.conceptual,
+      procedimental: contenidosTema.procedimental,
+      actitudinal: contenidosTema.actitudinal,
+      indicador: indPrincipal,
+      fase,
+      asignaturaId: params.asignaturaId,
+      duracionSesionMin: params.duracionSesionMin,
+      conexionAnterior: temaAsignado.conexionAnterior,
+      recursosBase: recursosFinal ? [recursosFinal] : undefined,
+      evidenciaBase: params.evaluacion?.formativa?.trim() || undefined,
+      instrumentoBase: params.evaluacion?.instrumentoSumativo?.trim() || undefined,
+    });
+    inicioFinal = inicioFinal || actEdad.inicio;
+    desarrolloFinal = desarrolloFinal || actEdad.desarrollo;
+    cierreFinal = cierreFinal || actEdad.cierre;
+    evidenciaFinal =
+      evidenciaFinal || params.evaluacion?.formativa?.trim() || actEdad.evidencia;
+    tipoEvidenciaFinal = temaAsignado.tipoEvidencia || actEdad.tipoEvidencia;
+    criterioFinal = criterioFinal || actEdad.criterio;
+    instrumentoFinal =
+      instrumentoFinal || params.evaluacion?.instrumentoSumativo?.trim() || actEdad.instrumento;
+    recursosFinal = recursosFinal || actEdad.recursos;
+    enfoqueEdadFinal = temaAsignado.enfoqueEdad || actEdad.enfoqueEdad;
+  }
+
+  // 5) Garantizar conexión con la semana anterior desde la semana 2 en adelante
+  let conexionAnterior = temaAsignado.conexionAnterior;
+  if (!conexionAnterior && numeroSemana >= 2) {
+    const temaPrevio = obtenerTemaParaSemana(
+      temasDesglosados,
+      numeroSemana - 1,
+      totalSemanas
+    );
+    if (temaPrevio) {
+      conexionAnterior =
+        temaPrevio.titulo === temaAsignado.titulo
+          ? `Retoma la fase anterior de "${temaPrevio.titulo}" (${temaPrevio.subtema || 'práctica previa'}) para profundizar en "${subtemaFinal}".`
+          : `Retoma lo aprendido en Semana ${numeroSemana - 1} ("${temaPrevio.titulo}") como base para abordar "${temaAsignado.titulo}".`;
+    }
+  }
 
   const semanaPlan: SemanaPlan = {
     id: params.idSemana || `sem-${Date.now()}-${numeroSemana}`,
@@ -671,21 +891,26 @@ export function generarPlanSemanalPorTemas(
     minutosInicio: ritmo.inicio,
     minutosDesarrollo: ritmo.desarrollo,
     minutosCierre: ritmo.cierre,
-    inicio: `Activación de saberes previos en ${area || 'el área'} sobre "${temaAsignado.titulo}" mediante preguntas guiadas y ejemplos cotidianos.`,
-    desarrollo: `Estudio guiado de "${concCorto}" aplicando: ${procCorto || 'práctica guiada del tema'}${
-      actCorto ? `. Se fortalece la actitud: ${actCorto}.` : '.'
-    }`,
-    cierre: `Síntesis grupal de "${temaAsignado.titulo}" y verificación del indicador: ${resumirTexto(indPrincipal, 130)}.`,
-    recursos: params.recursos || 'Material concreto del aula, cuaderno y láminas.',
-    evidencia:
-      params.evaluacion?.formativa?.trim() ||
-      `Actividad práctica alineada con "${temaAsignado.titulo}".`,
-    tipoEvidencia: 'Desempeño',
-    criterio: indPrincipal,
-    instrumento: params.evaluacion?.instrumentoSumativo?.trim() || 'Lista de cotejo',
+    inicio: inicioFinal,
+    desarrollo: desarrolloFinal,
+    cierre: cierreFinal,
+    recursos: recursosFinal || 'Material concreto del aula, cuaderno y láminas.',
+    evidencia: evidenciaFinal,
+    tipoEvidencia: tipoEvidenciaFinal,
+    criterio: criterioFinal,
+    instrumento: instrumentoFinal,
     areaAlineada: area,
     tema: temaAsignado.titulo,
     temaNumero: temaAsignado.numero,
+    subtema: subtemaFinal,
+    objetivoId: params.objetivoId || temaAsignado.objetivoId,
+    codigoObjetivo: temaAsignado.codigoObjetivo,
+    nivelComplejidad,
+    etapaCognitiva,
+    faseProgresion,
+    conexionAnterior,
+    enfoqueEdad: enfoqueEdadFinal,
+    origenCatalogo,
     contenidoConceptual: contenidosTema.conceptual,
     contenidoProcedimental: contenidosTema.procedimental,
     contenidoActitudinal: contenidosTema.actitudinal,
@@ -695,6 +920,13 @@ export function generarPlanSemanalPorTemas(
   return {
     tema: temaAsignado.titulo,
     temaNumero: temaAsignado.numero,
+    subtema: subtemaFinal,
+    nivelComplejidad,
+    etapaCognitiva,
+    faseProgresion,
+    conexionAnterior,
+    enfoqueEdad: enfoqueEdadFinal,
+    origenCatalogo,
     totalSemanasTrimestre: totalSemanas,
     objetivo: temaAsignado.objetivoEspecifico,
     contenidos: contenidosTema,
