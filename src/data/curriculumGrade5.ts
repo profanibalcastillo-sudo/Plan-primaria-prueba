@@ -1536,81 +1536,45 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     trimestre: 1,
     area: 'Ciudadanía y Cultura Digital',
     objetivo:
-      'Utiliza dispositivos y servicios digitales de forma segura y ética, comprendiendo hardware/software, almacenamiento físico y en la nube, ciberseguridad, contraseñas y netiqueta en el correo formal.',
+      'Utiliza dispositivos y servicios digitales de forma segura y ética, diferenciando herramientas y opciones de almacenamiento físico o en la nube, aplicando medidas de ciberseguridad y redactando correos electrónicos formales con netiqueta.',
     competencias: ['Tratamiento de la Información y Competencia Digital', 'Social y Ciudadana'],
     dfa: [
-      'Distingue hardware, software y opciones de almacenamiento físico/nube; aplica contraseñas seguras, detecta phishing y usa el correo formal con netiqueta.',
+      'Distingue dispositivos educativos, herramientas digitales y tipos de almacenamiento físico/nube organizando carpetas y archivos.',
+      'Aplica contraseñas seguras, identifica amenazas como virus, malware y phishing y utiliza el correo institucional con lenguaje formal y netiqueta.',
     ],
     contenidos: {
       conceptual:
-        'Dispositivos digitales, ética, hardware y software; Almacenamiento físico y en la nube; Ciberseguridad: contraseñas seguras y detección de phishing; Correo electrónico formal y normas de netiqueta',
+        'Dispositivos tecnológicos educativos: características, funciones y utilidad en el aprendizaje; Uso responsable de la tecnología: normas básicas de cuidado y seguridad, principios de ética digital; Impacto de la tecnología en el aprendizaje y la vida diaria: beneficios y riesgos del mal uso tecnológico; Tipos y características de herramientas digitales: procesadores de texto, hojas de cálculo, software de presentaciones; Almacenamiento digital: concepto, tipos de almacenamiento (físico y nube), organización de archivos digitales; Seguridad digital: contraseñas seguras, protección de la información personal, ajustes de privacidad; Ciberseguridad: concepto básico, amenazas comunes (virus, malware y phishing), medidas preventivas; Comunicación formal y correo electrónico: correo institucional, normas de cortesía y netiqueta, lenguaje formal, archivos adjuntos',
       procedimental:
-        'Clasificación de componentes hardware/software y organización de archivos en almacenamiento local y nube; Creación de contraseñas robustas y simulación para identificar mensajes phishing; Redacción de un correo escolar formal aplicando normas de netiqueta',
+        'Identificación de funciones educativas de dispositivos y aplicación de normas de cuidado, seguridad y ética digital; Análisis de beneficios y riesgos del uso de la tecnología en la vida escolar y diaria; Diferenciación práctica de procesadores de texto, hojas de cálculo y presentaciones en tareas escolares; Organización de archivos y carpetas en almacenamiento físico y en la nube (carpeta NOMBRE_APELLIDO_5TO con Textos, Presentaciones y Cálculos); Creación de contraseñas seguras, configuración de privacidad y detección preventiva de virus, malware y phishing; Redacción y envío de correo institucional formal con cortesía, netiqueta y archivos adjuntos',
       actitudinal:
-        'Responsabilidad y ética en la protección de datos personales; Respeto y cortesía al comunicarse en entornos digitales',
+        'Responsabilidad, cuidado y ética en el manejo de dispositivos e información personal; Actitud crítica y preventiva frente a riesgos digitales y amenazas de ciberseguridad; Respeto y cortesía al comunicarse en entornos digitales',
     },
     indicadores: [
-      'Diferencia hardware, software y gestiona archivos en almacenamiento físico y en la nube.',
-      'Crea contraseñas seguras y reconoce intentos básicos de phishing en escenarios simulados.',
-      'Redacta mensajes de correo formal aplicando normas de netiqueta.',
+      'Reconoce las características y funciones de los dispositivos tecnológicos educativos y aplica normas básicas de cuidado y ética digital.',
+      'Analiza beneficios y riesgos del uso de la tecnología y selecciona la herramienta digital adecuada (procesador de texto, hoja de cálculo o presentaciones).',
+      'Organiza archivos y carpetas en almacenamiento físico y en la nube manteniendo una estructura clara.',
+      'Crea contraseñas seguras, protege sus datos personales e identifica amenazas básicas como virus, malware y phishing.',
+      'Redacta y envía correos electrónicos formales con archivos adjuntos aplicando normas de netiqueta.',
     ],
     evaluacion: {
-      diagnostica: ['Conversatorio sobre dispositivos que usan y qué hace segura a una contraseña.'],
-      formativa: ['Juego de roles identificando correos confiables vs. phishing y estructura de correo formal.'],
-      sumativa: ['Guía práctica de ciudadanía digital: mapa hardware/software, reglas de seguridad y correo modelo.'],
+      diagnostica: ['Cuestionario de emparejamiento sobre dispositivos educativos y diálogo sobre qué hace segura a una contraseña.'],
+      formativa: [
+        'Organizador Espina de Pescado sobre beneficios y riesgos del uso tecnológico.',
+        'Actividad "Mi Empresa Escolar" (procesador de texto, hoja de cálculo y presentaciones) y organización de carpeta NOMBRE_APELLIDO_5TO.',
+        'Juego "Ruta de la Ciberseguridad", dinámica "El Semáforo del Riesgo", "Detective de Phishing" y Laboratorio de Contraseñas.',
+      ],
+      sumativa: ['Simulacro "El Correo al Experto" con archivo adjunto y taller de netiqueta en muro colaborativo o Padlet.'],
     },
     ejesTransversalesSugeridos: ['Inteligencia Artificial y Ciudadanía Digital', 'Educación en Valores y Derechos Humanos'],
-    recursosSugeridos: ['Equipos de aula o fichas offline', 'Ejemplos impresos de correos seguros y sospechosos'],
+    recursosSugeridos: ['Equipos de aula o fichas offline', 'Ejemplos impresos de correos seguros y phishing', 'Guía de netiqueta'],
     semanaSugerida: {
-      inicio: 'Análisis de un correo ficticio para detectar señales de alerta (phishing).',
-      desarrollo: 'Organización de carpetas, criterios de contraseñas seguras y redacción de correo formal.',
-      cierre: 'Puesta en común del compromiso de ciudadanía digital del grupo.',
-      evidencia: 'Clasificador hardware/software, simulacro de phishing y correo formal.',
-      criterio: 'Aplica normas de seguridad, privacidad y netiqueta.',
+      inicio: 'Diagnóstico con cuestionario de dispositivos y análisis de un correo ficticio para detectar señales de alerta.',
+      desarrollo: 'Práctica de herramientas digitales, organización en carpetas/nube, contraseñas seguras, prevención de amenazas y redacción formal.',
+      cierre: 'Socialización del muro de netiqueta y simulacro de envío de correo con adjunto.',
+      evidencia: 'Carpeta organizada, laboratorio de contraseñas, análisis de phishing y correo formal.',
+      criterio: 'Organiza archivos y aplica normas de seguridad, privacidad y netiqueta.',
       instrumento: 'Lista de cotejo',
-    },
-  },
-  {
-    id: 'g5-tec-t1-02',
-    codigo: 'TEC-5-T1-02',
-    grado: 5,
-    asignaturaId: 'tecnologia',
-    trimestre: 1,
-    area: 'Familia y Desarrollo Comunitario',
-    objetivo:
-      'Aplica criterios de consumo responsable, alimentación nutritiva, convivencia en valores, cuidado de la vivienda y mantenimiento básico del vestuario para el bienestar familiar.',
-    competencias: ['Autonomía e Iniciativa Personal', 'Emprendimiento', 'Conocimiento e Interacción con el Mundo Físico'],
-    dfa: [
-      'Integra saberes de administración del hogar, macronutrientes, desarrollo humano, saneamiento ambiental y vestuario (etiquetas y puntadas básicas).',
-    ],
-    contenidos: {
-      conceptual:
-        'Administración del hogar: toma de decisiones, consumidor, bienes, servicios y etiquetado; Alimentación y nutrición: macronutrientes, interpretación de recetas y utensilios; Desarrollo humano: valores y factores protectores; Vivienda y ambiente: áreas verdes y control de vectores; Vestuario y textiles: etiquetas, simbología y puntadas básicas',
-      procedimental:
-        'Análisis comparativo de etiquetas comerciales para tomar decisiones de compra informadas; Clasificación de macronutrientes e interpretación paso a paso de una receta saludable y sus utensilios; Identificación de valores protectores y acciones preventivas contra vectores en la vivienda y áreas verdes; Interpretación de símbolos en etiquetas de ropa y práctica de puntadas básicas de reparación',
-      actitudinal:
-        'Consumo responsable y espíritu crítico ante la publicidad; Colaboración familiar, hábitos saludables y cuidado del entorno doméstico',
-    },
-    indicadores: [
-      'Analiza etiquetas, bienes y servicios para tomar decisiones responsables como consumidor.',
-      'Clasifica los macronutrientes y selecciona utensilios adecuados al interpretar una receta sencilla.',
-      'Reconoce valores y factores protectores y propone acciones para cuidar áreas verdes y prevenir vectores.',
-      'Interpreta la simbología de etiquetas textiles y realiza puntadas básicas de costura con seguridad.',
-    ],
-    evaluacion: {
-      diagnostica: ['Revisión de etiquetas de alimentos y prendas traídas de casa.'],
-      formativa: ['Tabla de macronutrientes, plan de prevención de vectores y práctica guiada de puntadas.'],
-      sumativa: ['Portafolio "Hogar Saludable y Sostenible" integrando las cinco áreas de Familia y Desarrollo.'],
-    },
-    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación Ambiental y Desarrollo Sostenible'],
-    recursosSugeridos: ['Etiquetas de productos y ropa', 'Receta saludable impresa', 'Retazo de tela, aguja roma e hilo'],
-    semanaSugerida: {
-      inicio: 'Observación de etiquetas de alimentos y ropa identificando información clave.',
-      desarrollo: 'Estaciones prácticas de consumo responsable, receta/nutrición, prevención de vectores y puntadas.',
-      cierre: 'Exhibición del portafolio de bienestar familiar.',
-      evidencia: 'Ficha de consumidor, receta clasificada, plan antivectores y muestrario de puntadas.',
-      criterio: 'Aplica con orden y seguridad los aprendizajes en la vida cotidiana.',
-      instrumento: 'Rúbrica analítica',
     },
   },
   {
@@ -1621,123 +1585,44 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     trimestre: 2,
     area: 'Herramientas Digitales Creativas',
     objetivo:
-      'Crea producciones digitales organizadas integrando narrativa digital, tablas/SmartArt, hojas de cálculo, búsqueda fiable con citas y nociones de impresión 2D y 3D.',
+      'Crea producciones digitales organizadas integrando narrativa digital, tablas, gráficos SmartArt, hojas de cálculo básicas, búsqueda fiable con citas y nociones de impresión 2D y 3D.',
     competencias: ['Tratamiento de la Información y Competencia Digital', 'Aprender a Aprender'],
     dfa: [
-      'Elabora contenidos con narrativa digital, tablas, gráficos/SmartArt y hojas de cálculo básicas; evalúa la fiabilidad de fuentes, cita y comprende impresión 2D/3D.',
+      'Elabora contenidos con narrativa digital (infografías, podcast, animaciones o video), tablas, SmartArt y hojas de cálculo con fórmulas y gráficos sencillos.',
+      'Evalúa la fiabilidad de fuentes digitales, cita referencias básicas, detecta sesgos y prepara documentos para impresión 2D e introducción a impresión 3D.',
     ],
     contenidos: {
       conceptual:
-        'Narrativa digital, tablas y organizadores SmartArt; Hojas de cálculo básicas para organizar datos; Búsqueda digital, fiabilidad de fuentes y citas básicas; Fundamentos de impresión 2D y 3D',
+        'Narrativa digital: infografías escolares, podcast escolar, animaciones, video; Procesador de texto: creación de tablas, uso de gráficos SmartArt; Introducción al manejo de datos: hojas de cálculo, estructura de celdas, ingreso de datos, fórmulas básicas, gráficos sencillos; Competencia en búsqueda y manejo de información: navegadores y buscadores confiables, evaluación de fiabilidad, concepto y tipos de información digital; Formatos digitales y uso responsable en proyectos: citas y referencias básicas, identificación de sesgos y veracidad; Impresión de documentos e introducción a la impresión 3D: formatos (texto y PDF), márgenes y calidad de imagen, componentes básicos y materiales 3D, prototipos',
       procedimental:
-        'Elaboración de un documento o presentación integrando narrativa digital, tablas y diagramas; Ingreso de datos y operaciones sencillas en una hoja de cálculo; Verificación de confiabilidad de fuentes digitales y registro de citas básicas; Preparación de un diseño para impresión 2D y análisis de aplicaciones de impresión 3D',
+        'Producción de infografías, guiones de podcast, animaciones o videos escolares con propósito comunicativo; Creación de documentos integrando tablas estructuradas y gráficos SmartArt; Ingreso de datos en celdas, aplicación de fórmulas básicas y creación de gráficos sencillos en hojas de cálculo; Búsqueda en navegadores confiables, evaluación de fiabilidad, veracidad y sesgos, y registro de citas básicas; Preparación de documentos en formato texto y PDF ajustando márgenes y calidad de imagen, y exploración de componentes y materiales básicos de impresión 3D',
       actitudinal:
-        'Honestidad intelectual al citar fuentes de información; Creatividad, orden y uso responsable de los recursos de impresión',
+        'Honestidad intelectual al citar fuentes de información y evitar sesgos; Creatividad, orden y uso responsable de los recursos de impresión',
     },
     indicadores: [
-      'Produce una narrativa digital clara apoyada en tablas o diagramas tipo SmartArt.',
-      'Organiza datos numéricos y aplica cálculos básicos en una hoja de cálculo.',
-      'Evalúa la fiabilidad de fuentes digitales, incluye citas básicas y diferencia aplicaciones de impresión 2D y 3D.',
+      'Produce narrativas digitales claras (infografía, podcast, animación o video) integrando tablas y gráficos SmartArt.',
+      'Maneja la estructura de celdas, ingresa datos y aplica fórmulas básicas y gráficos sencillos en hojas de cálculo.',
+      'Evalúa la fiabilidad y veracidad de fuentes digitales, detecta sesgos e incluye citas y referencias básicas.',
+      'Configura documentos (texto/PDF, márgenes y calidad de imagen) para impresión y reconoce componentes y materiales básicos de impresión 3D.',
     ],
     evaluacion: {
-      diagnostica: ['Comparación de dos textos digitales para identificar cuál ofrece fuente confiable.'],
-      formativa: ['Borrador de tabla en hoja de cálculo y ficha de verificación de fuentes.'],
-      sumativa: ['Proyecto digital creativo integrando narrativa, tabla/gráfico y citas básicas.'],
+      diagnostica: ['Comparación de dos textos digitales para identificar cuál ofrece una fuente confiable y verificable.'],
+      formativa: [
+        'Mapa conceptual de formatos digitales (Cmaptools, Canva o esquema en cuaderno).',
+        'Encuesta escolar y reporte gráfico en hoja de cálculo (p. ej. datos de crecimiento del huerto).',
+        'Simulación de reorganización de disco duro y revisión de borradores de citas.',
+      ],
+      sumativa: ['Video tutorial o narrativa digital escolar y Kit de Información Escolar Imprimible en PDF con fuentes citadas.'],
     },
     ejesTransversalesSugeridos: ['Inteligencia Artificial y Ciudadanía Digital'],
-    recursosSugeridos: ['Procesador de texto y hoja de cálculo (o plantillas impresas offline)', 'Rúbrica de fiabilidad'],
+    recursosSugeridos: ['Procesador de texto y hoja de cálculo (o plantillas offline)', 'Rúbrica de fiabilidad de fuentes'],
     semanaSugerida: {
-      inicio: 'Exploración de ejemplos de infografías, tablas y objetos impresos en 3D.',
-      desarrollo: 'Construcción de narrativa digital, hoja de datos y verificación/citación de fuentes.',
-      cierre: 'Presentación del producto creativo y reflexión sobre ahorro al imprimir.',
-      evidencia: 'Narrativa digital, hoja de cálculo y lista de citas.',
-      criterio: 'Integra herramientas digitales con claridad visual y fuentes confiables.',
+      inicio: 'Exploración de infografías, tablas, SmartArt y ejemplos de prototipos impresos en 3D.',
+      desarrollo: 'Elaboración de narrativa digital, registro de datos en hoja de cálculo con gráficos y verificación/citación de fuentes.',
+      cierre: 'Presentación del kit escolar imprimible y reflexión sobre márgenes, calidad y ahorro de papel.',
+      evidencia: 'Narrativa digital, reporte gráfico en hoja de cálculo y kit imprimible con citas.',
+      criterio: 'Integra herramientas digitales con claridad visual, datos organizados y fuentes confiables.',
       instrumento: 'Rúbrica analítica',
-    },
-  },
-  {
-    id: 'g5-tec-t2-02',
-    codigo: 'TEC-5-T2-02',
-    grado: 5,
-    asignaturaId: 'tecnologia',
-    trimestre: 2,
-    area: 'Agropecuaria',
-    objetivo:
-      'Planifica y cuida jardines y huertos escolares reconociendo tipos de plantas según la luz, herramientas manuales, agricultura moderna, tipos de suelo y elaboración de abonos orgánicos.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Emprendimiento'],
-    dfa: [
-      'Diferencia jardines (botánico, medicinal y alimenticio), plantas de sombra/semisombra/luz directa y usa herramientas manuales con seguridad.',
-      'Reconoce tecnologías agrícolas modernas (GPS y drones), tipos de suelo y abonos orgánicos (bocashi, compostaje y bioles).',
-    ],
-    contenidos: {
-      conceptual:
-        'El jardín: botánico, medicinal y alimenticio; plantas de sombra, semisombra y luz directa y cuidados básicos; Herramientas manuales agrícolas y seguridad; Métodos modernos (GPS y drones) y usos del huerto escolar; Tipos de suelo (arcilloso, limoso y arenoso) y abonos orgánicos (bocashi, compostaje y bioles)',
-      procedimental:
-        'Clasificación de plantas del entorno según uso y requerimiento lumínico y diseño de un jardín escolar; Identificación y uso seguro de herramientas manuales en labores de siembra y mantenimiento; Análisis de aplicaciones de GPS y drones en la agricultura moderna; Reconocimiento práctico de suelos arcillosos, limosos y arenosos y preparación guiada de compostaje, bocashi o bioles',
-      actitudinal:
-        'Respeto por las normas de seguridad en el campo y el trabajo cooperativo; Compromiso con la agricultura sostenible y la seguridad alimentaria',
-    },
-    indicadores: [
-      'Clasifica jardines (botánico, medicinal, alimenticio) y selecciona especies según luz (sombra, semisombra y luz directa).',
-      'Identifica y usa con seguridad herramientas manuales agrícolas en actividades del huerto.',
-      'Explica usos modernos como GPS y drones en la agricultura y los beneficios del huerto escolar.',
-      'Diferencia suelos arcillosos, limosos y arenosos y describe el proceso de elaboración de bocashi, compostaje y bioles.',
-    ],
-    evaluacion: {
-      diagnostica: ['Caminata por el entorno escolar identificando plantas según exposición al sol.'],
-      formativa: ['Prueba táctil sencilla de textura del suelo y ficha de seguridad de herramientas.'],
-      sumativa: ['Diseño de jardín/huerto escolar sostenible y propuesta de abono orgánico.'],
-    },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación para la Salud y Nutrición'],
-    recursosSugeridos: ['Muestras de suelo', 'Herramientas manuales escolares', 'Residuos orgánicos para compostaje'],
-    semanaSugerida: {
-      inicio: 'Observación de plantas en sombra y sol directo y conversación sobre huertos.',
-      desarrollo: 'Uso seguro de herramientas, análisis de GPS/drones, suelos y abonos orgánicos.',
-      cierre: 'Socialización del plan de jardín escolar y compostera.',
-      evidencia: 'Plano de jardín, cuadro de suelos y ficha de abono orgánico.',
-      criterio: 'Aplica criterios de luz, seguridad, suelo y sostenibilidad agrícola.',
-      instrumento: 'Rúbrica analítica',
-    },
-  },
-  {
-    id: 'g5-tec-t2-03',
-    codigo: 'TEC-5-T2-03',
-    grado: 5,
-    asignaturaId: 'tecnologia',
-    trimestre: 2,
-    area: 'Agropecuaria',
-    objetivo:
-      'Da seguimiento al cuidado del huerto o jardín escolar integrando riego eficiente, registro de crecimiento y valoración del abono orgánico en la producción sana de alimentos.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Aprender a Aprender'],
-    dfa: [
-      'Registra observaciones de crecimiento vegetal y aplica cuidados sostenibles con abono orgánico.',
-    ],
-    contenidos: {
-      conceptual:
-        'Cuidados periódicos del huerto: riego, deshierbe y aporque; Registro de desarrollo vegetal; Beneficios del compostaje, bocashi y bioles',
-      procedimental:
-        'Elaboración de una bitácora semanal del huerto registrando riego, altura de plantas y aplicación de abono orgánico',
-      actitudinal:
-        'Constancia, responsabilidad y trabajo en equipo en el cuidado de seres vivos',
-    },
-    indicadores: [
-      'Aplica rutinas de riego y mantenimiento en el huerto o macetero escolar.',
-      'Registra cambios en el crecimiento de las plantas y valora el uso de abonos orgánicos.',
-    ],
-    evaluacion: {
-      diagnostica: ['Revisión del estado inicial de las plantas o almácigos.'],
-      formativa: ['Control semanal de riego y deshierbe por equipos.'],
-      sumativa: ['Bitácora de seguimiento agrícola con conclusiones breves.'],
-    },
-    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
-    recursosSugeridos: ['Regadera o botellas reutilizadas', 'Regla para medir crecimiento', 'Cuaderno de bitácora'],
-    semanaSugerida: {
-      inicio: 'Inspección del huerto y distribución de roles de cuidado.',
-      desarrollo: 'Labores de riego, limpieza y registro de medidas.',
-      cierre: 'Reflexión sobre los resultados obtenidos con abono orgánico.',
-      evidencia: 'Bitácora agrícola actualizada.',
-      criterio: 'Constancia en el registro y práctica segura de mantenimiento.',
-      instrumento: 'Lista de cotejo',
     },
   },
   {
@@ -1748,38 +1633,441 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     trimestre: 3,
     area: 'Pensamiento Computacional',
     objetivo:
-      'Diseña y depura algoritmos sencillos utilizando condicionales (si-entonces), eventos, bucles y diagramas de flujo para resolver problemas lógicos de manera ordenada.',
+      'Diseña, representa y depura algoritmos sencillos utilizando patrones lógicos, condicionales si-entonces, eventos, bucles y diagramas de flujo claros para resolver problemas cotidianos.',
     competencias: ['Pensamiento Lógico-Matemático', 'Tratamiento de la Información y Competencia Digital'],
     dfa: [
-      'Construye diagramas de flujo y secuencias algorítmicas incorporando condicionales si-entonces, eventos y bucles.',
+      'Construye secuencias algorítmicas y diagramas de flujo sin cruces incorporando patrones lógicos, condicionales si-entonces, eventos y bucles.',
     ],
     contenidos: {
       conceptual:
-        'Algoritmos y secuencias ordenadas; Condicionales si-entonces; Eventos y bucles; Diagramas de flujo básicos',
+        'Algoritmos y secuencias: pasos ordenados y condiciones, verificación y depuración de secuencias; Patrones lógicos: identificación de patrones, estructuras condicionales si-entonces; Programación con control de flujo: eventos, bucles para repetir acciones; Decisiones lógicas: aplicación de condiciones lógicas en juegos y simulaciones digitales; Representación gráfica de procesos: creación de diagramas de flujo claros sin cruces',
       procedimental:
-        'Descomposición de un problema cotidiano en pasos lógicos; Creación y prueba de diagramas de flujo utilizando decisiones si-entonces, eventos y bucles (en papel o entorno por bloques); Depuración de errores lógicos mediante pruebas paso a paso',
+        'Elaboración de pasos ordenados con condiciones, verificación y depuración (debugging) de secuencias; Identificación de patrones lógicos y aplicación de estructuras condicionales si-entonces; Programación o modelado desconectado con eventos y bucles de repetición; Aplicación de decisiones lógicas en juegos o simulaciones; Construcción de diagramas de flujo claros sin cruces para procesos cotidianos o escolares',
       actitudinal:
-        'Pensamiento ordenado y perseverancia al depurar errores; Trabajo colaborativo en retos lógicos',
+        'Pensamiento ordenado y perseverancia al depurar errores; Trabajo colaborativo y respeto durante la evaluación entre pares',
     },
     indicadores: [
-      'Elabora algoritmos claros y secuenciados para resolver problemas sencillos.',
-      'Integra condicionales si-entonces, eventos y bucles en programas o actividades desconectadas.',
-      'Representa y depura soluciones mediante diagramas de flujo básicos.',
+      'Elabora, verifica y depura secuencias algorítmicas con pasos ordenados y condiciones.',
+      'Identifica patrones lógicos y aplica estructuras condicionales si-entonces en retos guiados.',
+      'Utiliza eventos y bucles de repetición para optimizar algoritmos en juegos o simulaciones.',
+      'Representa procesos mediante diagramas de flujo claros sin cruces.',
     ],
     evaluacion: {
-      diagnostica: ['Juego desconectado "Instrucciones precisas" para guiar a un compañero paso a paso.'],
-      formativa: ['Retos de tarjetas con condicionales si-entonces y bucles para evitar repeticiones.'],
-      sumativa: ['Diseño y prueba de un diagrama de flujo o animación por bloques con evento, bucle y condicional.'],
+      diagnostica: ['Desafío desconectado de instrucciones precisas y modelado físico de un proceso cotidiano.'],
+      formativa: [
+        'Desafío de depuración (Debugging) sobre secuencias con errores intencionales.',
+        'Evaluación por pares de un algoritmo con bucles de repetición.',
+      ],
+      sumativa: ['Diagrama de flujo claro sin cruces con estructura si-entonces aplicado a una tarea escolar (como el riego del huerto).'],
     },
     ejesTransversalesSugeridos: ['Inteligencia Artificial y Ciudadanía Digital'],
     recursosSugeridos: ['Plantillas de símbolos de diagrama de flujo', 'Tarjetas lógicas', 'Entorno de bloques opcional'],
     semanaSugerida: {
-      inicio: 'Reto desconectado sobre cómo tomar decisiones (si llueve → entonces usar paraguas).',
-      desarrollo: 'Construcción de diagramas de flujo con bucles y eventos y prueba entre pares.',
-      cierre: 'Depuración final y presentación del reto lógico.',
-      evidencia: 'Diagrama de flujo y algoritmo probado.',
-      criterio: 'Secuencia lógica correcta, uso efectivo de condicionales/bucles y depuración.',
+      inicio: 'Modelado físico de un proceso cotidiano para descubrir pasos, condiciones y errores.',
+      desarrollo: 'Resolución de retos de depuración, uso de eventos/bucles y trazado de diagramas de flujo sin cruces.',
+      cierre: 'Coevaluación entre pares y socialización del diagrama aplicado al huerto o aula.',
+      evidencia: 'Algoritmo depurado y diagrama de flujo sin cruces.',
+      criterio: 'Secuencia lógica correcta, uso efectivo de condicionales/bucles y claridad gráfica.',
       instrumento: 'Lista de cotejo',
+    },
+  },
+  // --- FAMILIA Y DESARROLLO COMUNITARIO (5 áreas oficiales MEDUCA 2026) ---
+  {
+    id: 'g5-fdc-01',
+    codigo: 'TEC-5-FDC-01',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 1,
+    area: 'Familia y Desarrollo Comunitario — Administración del Hogar',
+    objetivo:
+      'Debate sobre el proceso de toma de decisiones y sus resultados, estima los deberes y derechos del consumidor para compras inteligentes y justifica necesidades de bienes y servicios usando la información del mercado.',
+    competencias: ['Autonomía e Iniciativa Personal', 'Social y Ciudadana', 'Emprendimiento'],
+    dfa: [
+      'Aplica los pasos de la toma de decisiones considerando metas y valores, y analiza deberes, derechos del consumidor, bienes, servicios y etiquetado para compras responsables.',
+    ],
+    contenidos: {
+      conceptual:
+        'Toma de decisiones: concepto, proceso, asertividad; Educación al consumidor: concepto, deberes y derechos del consumidor panameño; Productos: bienes, servicios, el etiquetado',
+      procedimental:
+        'Identificación de características y aplicación de los pasos del proceso de toma de decisiones con asertividad; Confección de cuadro comparativo sobre los deberes y derechos del consumidor panameño; Clasificación de bienes y servicios considerando la información del etiquetado de los productos',
+      actitudinal:
+        'Reflexión, autorreflexión e iniciativa en la toma de decisiones; Valoración de ser un consumidor responsable y sensible respecto a deberes, derechos y etiquetado',
+    },
+    indicadores: [
+      'Ordena los pasos del proceso de toma de decisiones considerando metas y valores personales.',
+      'Clasifica y compara los deberes y derechos del consumidor panameño.',
+      'Esquematiza bienes, servicios y las partes principales del etiquetado de los productos.',
+    ],
+    evaluacion: {
+      diagnostica: ['Lluvia de ideas sobre cómo eligen un producto antes de comprarlo.'],
+      formativa: [
+        'Infografía de los pasos de toma de decisiones y debate sobre metas y valores.',
+        'Tríptico y cuadro comparativo (lámina o Canva) de deberes y derechos del consumidor panameño.',
+      ],
+      sumativa: ['Análisis de recibos de servicios del hogar y clasificación práctica de partes de etiquetas alimenticias.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Económica y Financiera', 'Educación en Valores y Derechos Humanos'],
+    recursosSugeridos: ['Etiquetas de productos alimenticios', 'Copias de recibos de servicios básicos del hogar', 'Láminas o Canva'],
+    semanaSugerida: {
+      inicio: 'Conversatorio sobre decisiones cotidianas de compra y lectura rápida de etiquetas.',
+      desarrollo: 'Elaboración de infografía de decisiones, cuadro de deberes/derechos y análisis de bienes, servicios y recibos.',
+      cierre: 'Puesta en común de recomendaciones para ser consumidores responsables en el hogar.',
+      evidencia: 'Infografía de decisiones, cuadro comparativo y análisis de recibos/etiquetas.',
+      criterio: 'Identifica pasos de decisión, deberes/derechos y partes del etiquetado con precisión.',
+      instrumento: 'Rúbrica analítica',
+    },
+  },
+  {
+    id: 'g5-fdc-02',
+    codigo: 'TEC-5-FDC-02',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 1,
+    area: 'Familia y Desarrollo Comunitario — Alimentación y Nutrición',
+    objetivo:
+      'Selecciona macronutrientes que proveen energía mediante el manejo adecuado de las porciones de los alimentos y experimenta la medición de ingredientes en el desarrollo de recetas sencillas para los menús del día.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Organiza carbohidratos, proteínas y lípidos según su función y porciones en el Plato del Buen Comer.',
+      'Interpreta recetas sencillas midiendo ingredientes líquidos y sólidos y utilizando utensilios y equipos básicos con seguridad.',
+    ],
+    contenidos: {
+      conceptual:
+        'Macronutrientes: carbohidratos, proteínas, lípidos; La receta: ingredientes y procedimientos, utensilios y equipos',
+      procedimental:
+        'Representación de macronutrientes que proveen energía y valor nutritivo, clasificándolos por funciones y manejo de porciones en la dieta diaria; Práctica de mediciones exactas en ingredientes líquidos y sólidos; Confección de un recetario de recetas nacionales sencillas y reconocimiento de utensilios y equipos básicos de cocina',
+      actitudinal:
+        'Interés por relacionar los macronutrientes con fuentes de energía, aportes nutricionales y porciones adecuadas; Disposición en la medición, colaboración en el recetario y sensibilización por la seguridad con equipos y utensilios',
+    },
+    indicadores: [
+      'Organiza los macronutrientes (carbohidratos, proteínas y lípidos) con sus fuentes de mayor energía.',
+      'Maneja porciones equilibradas tomando como referencia el Plato del Buen Comer.',
+      'Identifica las partes de una receta y mide ingredientes sólidos y líquidos con exactitud.',
+      'Demuestra manejo seguro de utensilios y equipos básicos al preparar recetas sencillas.',
+    ],
+    evaluacion: {
+      diagnostica: ['Revisión de alimentos de la lonchera escolar para identificar posibles fuentes de energía.'],
+      formativa: [
+        'Cartel publicitario de fuentes de macronutrientes, esquema de menús (edad, sexo y salud) y debate sobre lípidos.',
+        'Práctica guiada de medición de ingredientes líquidos y sólidos con utensilios básicos.',
+      ],
+      sumativa: ['Recetario digital o físico (líquidos, sopas, postres, carnes, ensaladas) y preparación de una receta nutritiva con normas de seguridad.'],
+    },
+    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Tazas y cucharas medidoras', 'Recetas nacionales sencillas', 'Lámina del Plato del Buen Comer'],
+    semanaSugerida: {
+      inicio: 'Exploración del Plato del Buen Comer y clasificación de alimentos por macronutrientes.',
+      desarrollo: 'Diseño de menús equilibrados, lectura de recetas y práctica segura de medición de ingredientes.',
+      cierre: 'Exhibición del recetario nacional y evaluación de las normas de higiene y seguridad.',
+      evidencia: 'Cartel de macronutrientes, esquema de menús y recetario con práctica de medición.',
+      criterio: 'Clasifica macronutrientes y demuestra exactitud y seguridad al medir ingredientes.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  {
+    id: 'g5-fdc-03',
+    codigo: 'TEC-5-FDC-03',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Familia y Desarrollo Comunitario — Desarrollo Humano',
+    objetivo:
+      'Demuestra valores morales básicos para la formación integral y valora los factores protectores que previenen situaciones de riesgo reconociendo sus habilidades y destrezas.',
+    competencias: ['Social y Ciudadana', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Analiza valores morales, actitudes asertivas y factores protectores que fortalecen la autoestima y el desarrollo integral.',
+    ],
+    contenidos: {
+      conceptual:
+        'Desarrollo humano: valores, actitudes, esparcimiento; Factores protectores: conceptos, autorreconocimiento',
+      procedimental:
+        'Clasificación de valores morales y comparación de resultados según actitudes en la adolescencia; Formulación de conceptos sobre factores protectores frente a amenazas cotidianas y reconocimiento de habilidades y destrezas',
+      actitudinal:
+        'Autovaloración integral basada en valores y disfrute de actitudes asertivas; Interés por reconocer los factores que contribuyen al desarrollo integral y a la autoestima',
+    },
+    indicadores: [
+      'Describe valores morales fundamentales para el desarrollo integral.',
+      'Analiza habilidades, destrezas y actitudes positivas en situaciones cotidianas.',
+      'Expone factores protectores que fortalecen la autoestima y previenen situaciones de riesgo.',
+    ],
+    evaluacion: {
+      diagnostica: ['Conversatorio guiado sobre valores y actividades sanas de esparcimiento.'],
+      formativa: [
+        'Esquema escrito o digital de valores morales y actitudes asertivas.',
+        'Infografía sobre factores protectores en la familia y escuela.',
+      ],
+      sumativa: ['Juego de roles demostrando habilidades, destrezas personales y respuestas asertivas ante riesgos.'],
+    },
+    ejesTransversalesSugeridos: ['Educación en Valores y Derechos Humanos', 'Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Tarjetas de casos cotidianos', 'Materiales para esquema e infografía'],
+    semanaSugerida: {
+      inicio: 'Dinámica de autorreconocimiento destacando talentos, valores y gustos sanos.',
+      desarrollo: 'Clasificación de valores, comparación de actitudes y elaboración de infografía de factores protectores.',
+      cierre: 'Presentación del juego de roles y compromiso personal de autocuidado.',
+      evidencia: 'Esquema de valores, infografía y participación en juego de roles.',
+      criterio: 'Reconoce valores, actitudes asertivas y factores protectores claros.',
+      instrumento: 'Rúbrica analítica',
+    },
+  },
+  {
+    id: 'g5-fdc-04',
+    codigo: 'TEC-5-FDC-04',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Familia y Desarrollo Comunitario — Vivienda y Ambiente',
+    objetivo:
+      'Visualiza la importancia del mantenimiento de áreas verdes para evitar la propagación de insectos y roedores y diseña estrategias sencillas de prevención y control de vectores nocivos para la salud.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    dfa: [
+      'Propone un plan de mantenimiento de áreas verdes y estrategias preventivas contra vectores para mantener la vivienda sana y segura.',
+    ],
+    contenidos: {
+      conceptual:
+        'Conservación de los espacios: áreas verdes, control de vectores, mantenimiento preventivo',
+      procedimental:
+        'Diseño de un plan sencillo de conservación y mantenimiento de áreas verdes de la vivienda; Descripción de características de vectores comunes y medidas de prevención en interiores y exteriores del hogar',
+      actitudinal:
+        'Valoración del cuidado de los espacios interiores y alrededores de la casa; Reflexión sobre hábitos de aseo y mantenimiento para prevenir enfermedades',
+    },
+    indicadores: [
+      'Identifica áreas verdes en condiciones de orden, limpieza, estética y buen gusto.',
+      'Propone estrategias progresivas para prevenir la cría y propagación de insectos y roedores.',
+    ],
+    evaluacion: {
+      diagnostica: ['Observación de imágenes de patios y viviendas para detectar posibles criaderos de vectores.'],
+      formativa: ['Cuadro de doble entrada relacionando enfermedades transmitidas por insectos/roedores con estrategias de prevención.'],
+      sumativa: ['Mini maqueta de vivienda destacando áreas verdes ordenadas, limpias y libres de vectores (proyecto interdisciplinario).'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Materiales reciclables para mini maqueta', 'Imágenes comparativas de áreas verdes y criaderos'],
+    semanaSugerida: {
+      inicio: 'Recorrido o análisis de imágenes para identificar cómo el orden previene insectos y roedores.',
+      desarrollo: 'Elaboración del cuadro de doble entrada sobre vectores y construcción guiada de mini maqueta de vivienda.',
+      cierre: 'Exhibición de maquetas explicando acciones preventivas realizables en casa.',
+      evidencia: 'Cuadro de doble entrada y mini maqueta de vivienda saludable.',
+      criterio: 'Propone medidas viables de conservación y control de vectores.',
+      instrumento: 'Rúbrica analítica',
+    },
+  },
+  {
+    id: 'g5-fdc-05',
+    codigo: 'TEC-5-FDC-05',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 3,
+    area: 'Familia y Desarrollo Comunitario — Vestuario y Textiles',
+    objetivo:
+      'Distingue los símbolos de la etiqueta de la ropa para su mantenimiento adecuado y desarrolla un muestrario de puntadas básicas de costura para reparaciones y confección.',
+    competencias: ['Autonomía e Iniciativa Personal', 'Emprendimiento'],
+    dfa: [
+      'Interpreta la simbología de etiquetas de cuidado textil y elabora un muestrario de puntadas básicas (hilván, punto atrás y punto de lado) con seguridad.',
+    ],
+    contenidos: {
+      conceptual:
+        'Manejo de las prendas de vestir: la etiqueta de la ropa, simbología, muestrario, puntadas básicas',
+      procedimental:
+        'Descripción de la simbología presente en las etiquetas de cuidado de las prendas de vestir; Elaboración de un muestrario de puntadas básicas de costura (hilván, punto atrás o pespunte y punto de lado) en diferentes materiales',
+      actitudinal:
+        'Interés por el correcto manejo de etiquetas para alargar la vida útil del vestuario; Disposición y orden para participar en proyectos de confección y costura',
+    },
+    indicadores: [
+      'Diferencia los símbolos básicos de la etiqueta de la ropa y su significado de cuidado.',
+      'Crea un muestrario de puntadas básicas (hilván, punto atrás o pespunte y punto de lado) para reparaciones y confección.',
+    ],
+    evaluacion: {
+      diagnostica: ['Revisión de etiquetas de prendas escolares o traídas de casa para identificar símbolos conocidos.'],
+      formativa: ['Muestrario ilustrado de simbología de etiquetas con su significado de lavado, secado y planchado.'],
+      sumativa: ['Proyecto práctico de muestrario de puntadas básicas sobre canva/cañamazo, henequén o tela.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Económica y Financiera', 'Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Etiquetas de ropa', 'Retazos de canva/cañamazo, henequén o tela', 'Aguja roma e hilo'],
+    semanaSugerida: {
+      inicio: 'Lectura comparativa de etiquetas de cuidado textil y normas de seguridad al coser.',
+      desarrollo: 'Organización del muestrario de símbolos y práctica guiada de hilván, punto atrás y punto de lado.',
+      cierre: 'Presentación del muestrario terminado explicando su utilidad para reparar prendas.',
+      evidencia: 'Muestrario de simbología y muestrario de puntadas básicas.',
+      criterio: 'Interpreta símbolos correctamente y ejecuta puntadas básicas con prolijidad y seguridad.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  // --- AGRICULTURA (4 áreas oficiales MEDUCA 2026) ---
+  {
+    id: 'g5-agr-01',
+    codigo: 'TEC-5-AGR-01',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 1,
+    area: 'Agricultura — Jardín y Especies Vegetales',
+    objetivo:
+      'Distingue tipos de jardín escolar, clasifica plantas según su necesidad de luz y aplica cuidados básicos de riego, poda, control de maleza, plagas y enfermedades de forma cooperativa.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    dfa: [
+      'Diferencia jardines botánico, medicinal y alimenticio y selecciona especies según luz (sombra, semisombra y luz directa).',
+      'Ejecuta labores de riego, poda, desmalezado y detección temprana de plagas y enfermedades.',
+    ],
+    contenidos: {
+      conceptual:
+        'Tipos de jardín: concepto, jardín botánico, jardín medicinal, jardín alimenticio; Clasificación de las plantas según la necesidad de luz: de sombra, semisombra, luz directa; Cuidados de las plantas: riego, control de plagas, control de enfermedades, poda, control de maleza',
+      procedimental:
+        'Confección de parcelas, clasificación y preparación de jardines escolares (botánico, medicinal y alimenticio); Clasificación de plantas y regulación de su exposición a la luz mediante ubicación o mallas de sombra; Prevención y control de plagas y enfermedades, limpieza, abrillantamiento, riego, poda y eliminación de malezas',
+      actitudinal:
+        'Responsabilidad, constancia y trabajo cooperativo en el cuidado del jardín escolar; Valoración de las especies vegetales por su aporte estético, medicinal y alimenticio',
+    },
+    indicadores: [
+      'Interpreta el concepto de jardín y distingue los tipos botánico, medicinal y alimenticio en un cuadro comparativo.',
+      'Diseña parcelas escolares y clasifica plantas según sus necesidades de luz (sombra, semisombra y luz directa), regulando su exposición.',
+      'Realiza riego, limpieza, poda y control de maleza, y detecta señales tempranas de plagas y enfermedades en equipo.',
+    ],
+    evaluacion: {
+      diagnostica: ['Muro de ideas y excursión escolar observando tipos de jardines y exposición solar del plantel.'],
+      formativa: [
+        'Cuadro comparativo ilustrado de jardines botánico, medicinal y alimenticio.',
+        'Laboratorio y tabla de seguimiento de luz regulando ubicación o mallas de sombra.',
+      ],
+      sumativa: ['Cronograma de riego, limpieza y poda junto con afiches de seguimiento y prevención de plagas.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Plantas o semillas escolares', 'Malla de sombra o cartulinas', 'Regaderas y guantes'],
+    semanaSugerida: {
+      inicio: 'Excursión breve por el plantel para observar jardines y zonas de sol y sombra.',
+      desarrollo: 'Diseño de parcelas, clasificación lumínica y práctica de riego, poda, desmalezado y observación de plagas.',
+      cierre: 'Socialización del cronograma de cuidado y afiches preventivos.',
+      evidencia: 'Cuadro de jardines, tabla de luz, cronograma y afiche de plagas.',
+      criterio: 'Clasifica correctamente jardines y plantas por luz y cumple rutinas de cuidado.',
+      instrumento: 'Rúbrica analítica',
+    },
+  },
+  {
+    id: 'g5-agr-02',
+    codigo: 'TEC-5-AGR-02',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Agricultura — Tecnología Práctica y Funcional',
+    objetivo:
+      'Categoriza las herramientas agrícolas manuales según las labores de campo y aplica medidas básicas de uso seguro, limpieza, afilado y almacenamiento.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Identifica, clasifica y mantiene en buen estado las herramientas agrícolas manuales (machete, hacha, azadón, piqueta, rastrillo, azada, pala y coa).',
+    ],
+    contenidos: {
+      conceptual:
+        'Las herramientas agrícolas manuales: uso, cuidados y mantenimiento, machete, hacha, azadón, piqueta, rastrillo, azada, pala, coa',
+      procedimental:
+        'Categorización de herramientas agrícolas manuales según las labores de preparación, siembra y mantenimiento; Aplicación de normas de mantenimiento correcto: limpieza, afilado supervisado y almacenamiento seguro',
+      actitudinal:
+        'Respeto estricto por las normas de seguridad al manipular herramientas; Cuidado, orden y responsabilidad con los recursos del depósito escolar',
+    },
+    indicadores: [
+      'Agrupa herramientas agrícolas manuales en un cuadro comparativo según la labor que realizan.',
+      'Selecciona la herramienta adecuada para cada actividad agrícola del huerto.',
+      'Demuestra procedimientos básicos de limpieza, afilado y almacenamiento seguro con apoyo docente.',
+    ],
+    evaluacion: {
+      diagnostica: ['Definición de herramienta agrícola y recorrido observando el depósito escolar.'],
+      formativa: ['Dibujos con rotulación de herramientas y cuadro comparativo herramienta–labor.'],
+      sumativa: ['Ficha de medidas de mantenimiento y práctica guiada de campo aplicando normas de seguridad y guardado.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Vial y Prevención de Riesgos'],
+    recursosSugeridos: ['Herramientas manuales escolares', 'Paños de limpieza', 'Láminas ilustrativas de herramientas'],
+    semanaSugerida: {
+      inicio: 'Visita guiada al depósito escolar para reconocer y rotular cada herramienta.',
+      desarrollo: 'Elaboración del cuadro herramienta–labor y demostración segura de uso, limpieza y almacenamiento.',
+      cierre: 'Puesta en común de reglas de seguridad y verificación de orden del depósito.',
+      evidencia: 'Dibujos rotulados, cuadro comparativo y lista de mantenimiento.',
+      criterio: 'Asocia cada herramienta con su labor y aplica normas de seguridad y mantenimiento.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  {
+    id: 'g5-agr-03',
+    codigo: 'TEC-5-AGR-03',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Agricultura — Producción de Alimentos para Consumo Humano',
+    objetivo:
+      'Aplica métodos modernos de selección de semillas y germinación, explica el papel de nuevas tecnologías como GPS y drones en la agricultura y clasifica los usos escolares, familiares y comunitarios de la producción del huerto.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Emprendimiento', 'Tratamiento de la Información y Competencia Digital'],
+    dfa: [
+      'Prepara el terreno y semilleros con registro de germinación, explica aplicaciones de GPS y drones y propone usos de emprendimiento para la producción del huerto.',
+    ],
+    contenidos: {
+      conceptual:
+        'Métodos de producción: método moderno, selección de semilla, germinación; Nuevas tecnologías: GPS, drones, otras tecnologías agrícolas; Usos de la producción del huerto: uso escolar, uso familiar, venta a la comunidad',
+      procedimental:
+        'Selección y preparación del terreno (limpieza, aireación, nivelación e incorporación de materia orgánica), selección de cultivos y épocas de siembra/cosecha; Investigación y exposición oral sobre el uso de GPS, drones y otras tecnologías agrícolas; Clasificación y aprovechamiento de los productos del huerto escolar con enfoque de emprendimiento',
+      actitudinal:
+        'Interés por innovar mediante métodos modernos y nuevas tecnologías agrícolas; Disposición para emprender, cooperar y valorar la seguridad alimentaria familiar y comunitaria',
+    },
+    indicadores: [
+      'Selecciona semillas y prepara semilleros registrando la germinación en una bitácora.',
+      'Muestra interés y explica cómo el GPS, los drones y otras tecnologías apoyan el monitoreo y la planificación agrícola.',
+      'Clasifica los usos de la producción del huerto en un cuadro sinóptico y propone ideas de emprendimiento escolar o comunitario.',
+    ],
+    evaluacion: {
+      diagnostica: ['Conversatorio sobre cómo nacen las semillas y qué tecnologías han visto en fincas o noticias.'],
+      formativa: [
+        'Preparación de semilleros y bitácora de germinación en terreno nivelado y aireado.',
+        'Investigación y exposición oral sobre aplicaciones de GPS y drones en la agricultura.',
+      ],
+      sumativa: ['Mapa mental de usos del huerto, afiches/cápsulas informativas y feria escolar simbólica con roles de productores, vendedores y consumidores.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación Económica y Financiera', 'Inteligencia Artificial y Ciudadanía Digital'],
+    recursosSugeridos: ['Semillas y bandejas de germinación', 'Bitácora de campo', 'Imágenes o fichas sobre GPS y drones'],
+    semanaSugerida: {
+      inicio: 'Selección de semillas y revisión de pasos para limpiar, airear y nivelar el terreno.',
+      desarrollo: 'Siembra en semilleros, investigación sobre GPS y drones y clasificación de usos del huerto.',
+      cierre: 'Feria escolar simbólica mostrando la ruta del producto del huerto a la mesa y comunidad.',
+      evidencia: 'Semillero con bitácora, exposición de GPS/drones y mapa mental de usos.',
+      criterio: 'Registra germinación, explica tecnologías agrícolas y clasifica usos con enfoque emprendedor.',
+      instrumento: 'Rúbrica analítica',
+    },
+  },
+  {
+    id: 'g5-agr-04',
+    codigo: 'TEC-5-AGR-04',
+    grado: 5,
+    asignaturaId: 'tecnologia',
+    trimestre: 3,
+    area: 'Agricultura — Agricultura Agrosostenible',
+    objetivo:
+      'Clasifica los suelos según su origen y características físicas y elabora abonos orgánicos como bocashi, compostaje y bioles para promover prácticas agrosostenibles en el huerto escolar.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Aprender a Aprender'],
+    dfa: [
+      'Distingue suelos arcillosos, limosos y arenosos mediante observación práctica y prepara abonos orgánicos (bocashi, compostaje y bioles) valorando su impacto ambiental.',
+    ],
+    contenidos: {
+      conceptual:
+        'Clasificación de los suelos según su origen y características: arcilloso, limoso, arenoso; Cuidados del ambiente y abono orgánico: bocashi, compostaje, bioles',
+      procedimental:
+        'Comparación y muestreo práctico de suelos arcillosos, limosos y arenosos según color, textura y humedad; Clasificación de técnicas de agricultura orgánica y preparación guiada de abonos orgánicos (bocashi, compostaje y bioles)',
+      actitudinal:
+        'Conciencia ecológica y compromiso con la conservación del suelo; Constancia y responsabilidad en la preparación y aplicación de abonos orgánicos',
+    },
+    indicadores: [
+      'Identifica los componentes del suelo y clasifica muestras (arcilloso, limoso y arenoso) usando lupa y fichas.',
+      'Realiza muestreos o maquetas representando los tipos de suelo y sus características.',
+      'Clasifica bocashi, compostaje y bioles, participa en su preparación guiada y valora su impacto positivo en el ambiente.',
+    ],
+    evaluacion: {
+      diagnostica: ['Exploración táctil de muestras de tierra del entorno escolar comentando diferencias de color y textura.'],
+      formativa: [
+        'Experimentos de color, textura y retención de humedad con cuadro sinóptico en Canva o cuaderno.',
+        'Infografía sobre agricultura orgánica y tipos de abono (bocashi, compostaje y bioles).',
+      ],
+      sumativa: ['Maqueta de tipos de suelo y laboratorio de compostaje, bocashi o bioles con bitácora de aplicación en parcelas.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Muestras de suelo arcilloso, limoso y arenoso', 'Lupas escolares', 'Residuos orgánicos para compostaje/bocashi'],
+    semanaSugerida: {
+      inicio: 'Observación con lupa y pruebas de humedad en distintas muestras de suelo.',
+      desarrollo: 'Construcción de maqueta/cuadro de suelos y elaboración guiada de compostaje, bocashi o bioles.',
+      cierre: 'Revisión de la bitácora de aplicación en parcelas y conclusiones ambientales.',
+      evidencia: 'Cuadro sinóptico, maqueta de suelos y bitácora de abono orgánico.',
+      criterio: 'Diferencia tipos de suelo y aplica técnicas responsables de abonado orgánico.',
+      instrumento: 'Rúbrica analítica',
     },
   },
   {

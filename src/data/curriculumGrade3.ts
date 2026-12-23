@@ -1285,34 +1285,37 @@ export const CURRICULUM_GRADE_3: ObjetivoCurricular[] = [
     trimestre: 1,
     area: 'Ciudadanía y Cultura Digital',
     objetivo:
-      'Aplica normas de uso, ergonomía y pausas activas, clasifica dispositivos de entrada, salida, almacenamiento y comunicación, y reconoce el uso seguro de la ciudadanía digital y el correo institucional Outlook.',
+      'Define las normas de comportamiento y procedimientos del aula de informática, aplica ergonomía y pausas activas, clasifica dispositivos tecnológicos según su función, practica ciudadanía y seguridad digital, y utiliza el correo institucional de forma formal y segura.',
     competencias: ['Tratamiento de la Información y Competencia Digital', 'Social y Ciudadana'],
     dfa: [
-      'Distingue dispositivos de entrada, salida, almacenamiento y comunicación.',
-      'Aplica normas de ergonomía, seguridad digital y cortesía en el correo institucional.',
+      'Aplica normas del aula de informática, ergonomía, pausas activas y límites saludables frente a pantallas.',
+      'Clasifica dispositivos en entrada, salida, almacenamiento y comunicación, y usa el correo institucional con respeto y seguridad.',
     ],
     contenidos: {
       conceptual:
-        'Normas del aula de informática, ergonomía y pausas activas. Dispositivos de entrada, salida, almacenamiento y comunicación. Ciudadanía y seguridad digital. Correo institucional (Outlook).',
+        'Normas del aula de informática y uso correcto de equipos: normas básicas de comportamiento, uso correcto de dispositivos y mobiliario, respeto de turnos y colaboración, proceso de encendido y apagado; Ergonomía y autocuidado digital: posturas correctas, altura y distancia adecuada, pausas activas visuales y corporales, límite diario de pantalla, síntomas de uso excesivo, ventajas y riesgos; Dispositivos tecnológicos y su clasificación: definición, clasificación por función (entrada, salida, almacenamiento y comunicación), partes y funciones, uso cotidiano; Ciudadanía digital y comportamiento en línea: seguridad digital, protección de datos personales, normas básicas de comportamiento respetuoso; Comunicación digital y correo institucional (Outlook): concepto de correo, diferencia entre correo escolar y personal, elementos básicos de la interfaz, uso formal y académico',
       procedimental:
-        'Práctica de postura correcta y pausas activas; clasificación de periféricos; redacción guiada de un mensaje breve y respetuoso en correo institucional simulado o real.',
-      actitudinal: 'Responsabilidad con el cuidado del equipo tecnológico y respeto en entornos digitales.',
+        'Definición y práctica de normas del aula y pasos correctos de encendido y apagado; Aplicación de posturas correctas, distancia adecuada, pausas activas y registro diario de tiempo de pantalla; Nombramiento, comparación y clasificación de dispositivos de entrada, salida, almacenamiento y comunicación en el entorno escolar y familiar; Uso de normas básicas de seguridad digital y lenguaje respetuoso en actividades en línea; Exploración de la interfaz de Outlook y redacción guiada de correo formal con remitente, asunto y cuerpo',
+      actitudinal:
+        'Interés por el orden, la disciplina y el cuidado del equipo y mobiliario; Compromiso con la ergonomía, las pausas activas y el autocuidado digital; Curiosidad por explorar y aprender sobre la utilidad de los dispositivos tecnológicos; Participación responsable, respeto y conciencia de la privacidad y seguridad digital',
     },
     indicadores: [
-      'Adopta postura ergonómica y realiza pausas activas durante el trabajo con dispositivos.',
-      'Clasifica periféricos en entrada, salida, almacenamiento y comunicación.',
-      'Identifica reglas básicas de seguridad digital y partes de un correo institucional en Outlook.',
+      'Define las normas básicas de comportamiento del aula de informática y enciende/apaga los equipos siguiendo los pasos correctos.',
+      'Aplica posturas correctas, distancia adecuada, pausas activas visuales y corporales y analiza su tiempo diario frente a pantallas.',
+      'Clasifica dispositivos tecnológicos según su función (entrada, salida, almacenamiento o comunicación) y registra los presentes en casa y escuela.',
+      'Explica normas básicas de seguridad digital y aplica lenguaje respetuoso en situaciones de ciudadanía digital.',
+      'Envía mensajes académicos en el correo institucional aplicando normas de comunicación formal, respetuosa y segura.',
     ],
     evaluacion: {
       diagnostica: ['Diálogo: ¿Qué equipos tecnológicos usamos en la escuela y cómo los cuidamos?'],
-      formativa: ['Juego de tarjetas clasificando periféricos por función.'],
-      sumativa: ['Ficha ilustrada de dispositivos y borrador de correo escolar seguro.'],
+      formativa: ['Juego interactivo "Correcto o Incorrecto", pausa activa guiada, clasificación interactiva de dispositivos y juego de roles "Soy un ciudadano digital".'],
+      sumativa: ['Cartel de normas, horario personal de pausas activas, mural de dispositivos y correo institucional formal (en Outlook o plantilla escrita).'],
     },
     ejesTransversalesSugeridos: [
       'Inteligencia Artificial y Ciudadanía Digital',
       'Educación para la Salud y Nutrición',
     ],
-    recursosSugeridos: ['Equipos del aula', 'Tarjetas de dispositivos', 'Plantilla de correo institucional'],
+    recursosSugeridos: ['Equipos del aula', 'Tarjetas de dispositivos', 'Video de ergonomía', 'Plantilla o acceso a correo institucional Outlook'],
     semanaSugerida: {
       inicio: 'Demostración de postura correcta frente al monitor y pausa activa de 2 minutos.',
       desarrollo: 'Clasificación de hardware y práctica de saludo, cuerpo y despedida en correo Outlook.',
@@ -1330,37 +1333,39 @@ export const CURRICULUM_GRADE_3: ObjetivoCurricular[] = [
     trimestre: 2,
     area: 'Herramientas Digitales Creativas',
     objetivo:
-      'Maneja el entorno digital del escritorio y la organización en carpetas, realiza búsquedas seguras y elabora narrativas digitales y cuentos multimedia sencillos.',
+      'Explora el entorno digital y organiza archivos en carpetas y subcarpetas, crea narrativas digitales multimedia con medios básicos y busca información segura y confiable en sitios escolares.',
     competencias: ['Tratamiento de la Información y Competencia Digital', 'Cultural y Artística'],
     dfa: [
-      'Organiza archivos escolares en carpetas con nombres claros en el escritorio.',
-      'Crea cuentos multimedia breves integrando texto e imágenes de fuentes seguras.',
+      'Organiza archivos escolares en carpetas y subcarpetas con nombres claros en el escritorio.',
+      'Crea narrativas digitales (introducción, desarrollo y final) integrando imágenes, sonido o animaciones y selecciona fuentes seguras y confiables.',
     ],
     contenidos: {
       conceptual:
-        'Entorno digital y escritorio. Creación y organización de carpetas. Búsqueda segura de información. Narrativa digital y cuentos multimedia.',
+        'Reconocimiento del entorno digital: elementos visibles del escritorio, barra de tareas, menús básicos, función de íconos y accesos directos; Organización básica de recursos digitales: rutas de almacenamiento, creación de carpetas, apertura de carpetas y subcarpetas, búsqueda de archivos; Narrativa digital: concepto, elementos básicos (introducción, desarrollo, final), medios digitales (Paint, Word, PowerPoint, Google Slides), recursos digitales (imágenes, música o sonidos, animaciones sencillas) y compartir historias digitales; Gestión de la información digital: tipos de información digital (imágenes, textos, audios, videos), búsqueda guiada en sitios escolares o bibliotecas digitales, reconocimiento de fuentes seguras y confiables',
       procedimental:
-        'Organización de archivos en carpetas por asignatura; búsqueda guiada de imágenes seguras; creación de una presentación o cuento digital de 3 a 4 diapositivas.',
-      actitudinal: 'Orden, creatividad y respeto por la autoría de las imágenes consultadas.',
+        'Localización de íconos, carpetas, accesos directos y barra de tareas en el escritorio; Localización de rutas, creación de carpetas y subcarpetas y organización de archivos en el explorador de Windows; Diseño y creación de narrativas digitales con inicio, desarrollo y final integrando texto, imágenes, sonidos o animaciones y compartiéndolas con sus compañeros; Búsqueda guiada, comparación y selección de información segura y confiable verificando autoría y fechas en sitios escolares',
+      actitudinal:
+        'Disposición para explorar el entorno digital con orden e interés; Creatividad, originalidad y respeto al crear y compartir producciones digitales; Responsabilidad al verificar fuentes y evitar sitios no seguros',
     },
     indicadores: [
-      'Crea carpetas y guarda archivos en la ubicación correspondiente.',
-      'Distingue una búsqueda segura guiada de contenidos no apropiados.',
-      'Produce un cuento multimedia breve integrando texto e ilustraciones.',
+      'Ubica íconos, carpetas, accesos directos, barra de tareas y menús del escritorio de manera ordenada.',
+      'Crea carpetas y subcarpetas y organiza archivos digitales manteniendo un orden lógico y fácil de usar.',
+      'Redacta historias digitales con inicio, desarrollo y final integrando imágenes, sonidos o animaciones.',
+      'Clasifica y selecciona información segura y confiable en sitios escolares o bibliotecas digitales con apoyo del docente.',
     ],
     evaluacion: {
-      diagnostica: ['Exploración guiada de íconos del escritorio escolar.'],
-      formativa: ['Práctica de creación de tres carpetas ("Español", "Matemática", "Naturales").'],
-      sumativa: ['Cuento digital corto guardado en su carpeta correspondiente.'],
+      diagnostica: ['Exploración guiada de íconos del escritorio escolar ("Escritorio humano").'],
+      formativa: ['Práctica "Mis aventuras" creando carpetas/subcarpetas y "Búsqueda del tesoro en carpetas".'],
+      sumativa: ['Cuento multimedia en PowerPoint, Paint, Canva o Google Slides y ficha de "Caza de información segura".'],
     },
     ejesTransversalesSugeridos: ['Inteligencia Artificial y Ciudadanía Digital'],
-    recursosSugeridos: ['Computadoras o tabletas', 'Presentador de diapositivas / editor de dibujo'],
+    recursosSugeridos: ['Computadoras o tabletas', 'Paint / Word / PowerPoint / Google Slides', 'Bibliotecas digitales escolares'],
     semanaSugerida: {
       inicio: 'Analogía entre ordenar cuadernos en la mochila y ordenar archivos en carpetas.',
-      desarrollo: 'Creación de carpetas y diseño de un cuento multimedia de tres escenas.',
-      cierre: 'Exposición breve de dos cuentos digitales en pantalla.',
-      evidencia: 'Carpeta organizada y cuento multimedia terminado.',
-      criterio: 'Orden digital, creatividad y coherencia narrativa.',
+      desarrollo: 'Creación de carpetas y subcarpetas y diseño de un cuento multimedia de tres escenas.',
+      cierre: 'Exposición breve de cuentos digitales y verificación de fuentes usadas.',
+      evidencia: 'Carpeta organizada con subcarpetas y cuento multimedia terminado.',
+      criterio: 'Orden digital, creatividad, coherencia narrativa y uso de fuentes seguras.',
       instrumento: 'Rúbrica',
     },
   },
@@ -1372,31 +1377,33 @@ export const CURRICULUM_GRADE_3: ObjetivoCurricular[] = [
     trimestre: 3,
     area: 'Pensamiento Computacional',
     objetivo:
-      'Construye algoritmos cotidianos, identifica patrones, depura errores en secuencias de bloques (Scratch, mBlock, Code.org o Pilas Bloques) y diseña diagramas de flujo simples.',
+      'Ordena secuencias y algoritmos cotidianos, detecta y depura errores (bugs) comprendiendo causa y efecto, reconoce y crea patrones lógicos y representa decisiones mediante diagramas de flujo simples.',
     competencias: ['Tratamiento de la Información y Competencia Digital', 'Pensamiento Lógico-Matemático'],
     dfa: [
-      'Ordena pasos lógicos y detecta errores (bugs) en secuencias sencillas.',
-      'Representa soluciones cotidianas mediante diagramas de flujo simples.',
+      'Construye algoritmos cotidianos, detecta errores (bugs) y depura secuencias desordenadas.',
+      'Reconoce patrones lógicos y elabora diagramas de flujo simples (inicio, proceso, fin) para tomar decisiones.',
     ],
     contenidos: {
       conceptual:
-        'Algoritmos cotidianos. Errores y depuración en bloques (Scratch, mBlock, Code.org). Patrones (Pilas Bloques). Diagramas de flujo simples.',
+        'Pensamiento secuencial y algoritmos cotidianos: secuencias, orden lógico, rutinas diarias, algoritmos cotidianos; Errores, causa y efecto y depuración: orden de los pasos, bugs (errores en secuencias), causa y efecto de un paso fuera de lugar, depuración de secuencias incorrectas; Patrones lógicos y creación de secuencias: patrones de repetición en el entorno, creación de nuevas secuencias respetando patrones; Decisiones y soluciones con lógica: decisiones lógicas, secuencias y reglas básicas, diagramas de flujo simples (inicio, proceso, fin)',
       procedimental:
-        'Elaboración de recetas o pasos ordenados; depuración de secuencias erróneas; dibujo de un diagrama de flujo básico de inicio, pasos y fin.',
-      actitudinal: 'Perseverancia al corregir errores y disposición al trabajo lógico colaborativo.',
+        'Construcción y organización de pasos en orden lógico para representar rutinas diarias o tareas mediante diagramas y bloques; Detección, evaluación de causa-efecto y corrección (depuración) de errores en secuencias, recetas o bloques digitales; Observación de patrones del entorno y creación de secuencias repetitivas funcionales; Análisis de decisiones lógicas cotidianas y elaboración de diagramas de flujo simples (inicio, proceso, fin)',
+      actitudinal:
+        'Compromiso con la ejecución ordenada y atención al detalle al completar tareas; Perseverancia y cuidado al revisar y corregir errores; Creatividad y pensamiento reflexivo al diseñar patrones y diagramas de flujo',
     },
     indicadores: [
-      'Escribe un algoritmo de al menos cinco pasos claros para una tarea cotidiana.',
-      'Identifica y corrige un error en una secuencia de bloques.',
-      'Representa un proceso sencillo con un diagrama de flujo básico.',
+      'Construye secuencias y algoritmos cotidianos utilizando diagramas o esquemas de pasos en orden lógico.',
+      'Emplea instrucciones, detecta errores (bugs) y depura secuencias o rutinas desordenadas para que funcionen correctamente.',
+      'Muestra secuencias respetando patrones lógicos observados en el entorno.',
+      'Analiza y representa decisiones y secuencias mediante diagramas de flujo simples (inicio, proceso, fin).',
     ],
     evaluacion: {
-      diagnostica: ['Juego desconectado: dar instrucciones exactas para moverse en cuadrícula.'],
-      formativa: ['Reto en parejas para encontrar y corregir el paso equivocado en un algoritmo.'],
-      sumativa: ['Diagrama de flujo simple y secuencia de bloques funcional (digital o en tarjetas).'],
+      diagnostica: ['Juego "Secuencia hablada" describiendo una rutina diaria en orden lógico.'],
+      formativa: ['Reto "Encuentra el bug" en Scratch/mBlock/Code.org, receta desordenada y "Patrón en bloques" con Pilas Bloques.'],
+      sumativa: ['Proyecto "Mi Robot Ayudante" y diagrama de flujo simple en papel o en el piso con cintas.'],
     },
     ejesTransversalesSugeridos: ['Inteligencia Artificial y Ciudadanía Digital'],
-    recursosSugeridos: ['Scratch / mBlock / Code.org / Pilas Bloques', 'Tarjetas de flechas', 'Hojas para diagramas'],
+    recursosSugeridos: ['Scratch / mBlock / Code.org / Pilas Bloques', 'Tarjetas de flechas y rutinas', 'Cinta para diagrama en piso'],
     semanaSugerida: {
       inicio: 'Dinámica "El robot del aula" siguiendo instrucciones literales.',
       desarrollo: 'Depuración de secuencias con bloques o tarjetas y trazado del diagrama de flujo.',
@@ -1406,76 +1413,386 @@ export const CURRICULUM_GRADE_3: ObjetivoCurricular[] = [
       instrumento: 'Lista de cotejo',
     },
   },
+  // --- FAMILIA Y DESARROLLO COMUNITARIO (5 áreas oficiales MEDUCA 2026) ---
   {
-    id: 'g3-tec-t1-02',
-    codigo: 'TEC-3-T1-02',
+    id: 'g3-fdc-01',
+    codigo: 'TEC-3-FDC-01',
     grado: 3,
     asignaturaId: 'tecnologia',
     trimestre: 1,
-    area: 'Familia y Desarrollo Comunitario',
+    area: 'Familia y Desarrollo Comunitario — Administración del Hogar',
     objetivo:
-      'Aplica hábitos básicos de orden, higiene, alimentación balanceada y convivencia responsable en el hogar y la escuela para el bienestar familiar.',
-    competencias: ['Social y Ciudadana', 'Autonomía e Iniciativa Personal'],
-    dfa: ['Reconoce tareas sencillas que contribuyen al orden, higiene y bienestar en casa.'],
+      'Identifica los principios básicos de administración del hogar (tareas, espacios y recursos), demuestra el valor del consumidor informado y responsable, y practica el ahorro para alcanzar metas familiares.',
+    competencias: ['Social y Ciudadana', 'Autonomía e Iniciativa Personal', 'Emprendimiento'],
+    dfa: [
+      'Organiza y distribuye equitativamente tareas domésticas según su edad.',
+      'Distingue tipos de consumidores, recursos humanos/no humanos y reconoce la importancia del ahorro.',
+    ],
     contenidos: {
-      conceptual: 'Hogar saludable, organización de tareas familiares, higiene personal y elección de meriendas nutritivas.',
-      procedimental: 'Elaboración de un plan semanal de colaboración doméstica e identificación de alimentos nutritivos.',
-      actitudinal: 'Responsabilidad, respeto y cooperación con los miembros de la familia.',
+      conceptual:
+        'Organización del hogar: concepto, coordinación y distribución equitativa de tareas en el hogar; El consumidor: concepto, importancia, tipos de consumidores, derechos y deberes; Los recursos: concepto, recursos humanos y no humanos, el ahorro como estrategia para alcanzar metas personales y familiares',
+      procedimental:
+        'Aplicación del concepto de administración del hogar para organizar y distribuir tareas domésticas de forma equitativa; Descripción de comportamientos de distintos tipos de consumidores y representación gráfica de sus derechos y deberes; Clasificación de recursos humanos y no humanos y práctica del hábito del ahorro mediante metas sencillas',
+      actitudinal:
+        'Toma de conciencia e interés por cooperar en la organización del hogar; Actitud reflexiva y responsable frente al consumo consciente de bienes y servicios; Interés por cuidar los recursos del hogar y adquirir hábitos de ahorro',
     },
     indicadores: [
-      'Propone hábitos de orden e higiene aplicables en el hogar y la escuela.',
-      'Distingue meriendas nutritivas frente a opciones poco saludables.',
+      'Clasifica actividades domésticas según su relación con la administración del hogar y organiza tareas cotidianas.',
+      'Interpreta situaciones de compra y venta y organiza esquemas sobre los tipos de consumidores.',
+      'Clasifica los recursos del hogar en humanos y no humanos según su utilidad.',
+      'Demuestra con actividades sencillas los beneficios del ahorro para alcanzar metas personales y familiares.',
     ],
     evaluacion: {
-      diagnostica: ['Conversación sobre cómo ayudan en casa después de clases.'],
-      formativa: ['Clasificación de imágenes de meriendas saludables y no saludables.'],
-      sumativa: ['Cartel de hábitos familiares y colaboración en el hogar.'],
+      diagnostica: ['Conversación guiada: ¿Qué tareas ayudan a mantener el orden en nuestro hogar?'],
+      formativa: ['Juego de roles de tareas del hogar, cuadro comparativo de consumidores y collage de recursos humanos y no humanos.'],
+      sumativa: ['Mural o álbum "Mi hogar ordenado y feliz", monedero creativo de compra-venta y alcancía ecológica con material reciclable.'],
     },
-    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
-    recursosSugeridos: ['Imágenes de alimentos', 'Cartulina y colores'],
+    ejesTransversalesSugeridos: ['Educación Económica y Financiera', 'Educación en Valores y Derechos Humanos'],
+    recursosSugeridos: ['Cartulina y recortes', 'Material reciclable para alcancía y monedero', 'Fichas de recursos del hogar'],
     semanaSugerida: {
-      inicio: 'Lluvia de ideas sobre tareas que podemos realizar según nuestra edad.',
-      desarrollo: 'Armado del cuadro de responsabilidades semanales y selección de meriendas sanas.',
-      cierre: 'Socialización de compromisos familiares.',
-      evidencia: 'Plan semanal ilustrado de hábitos y colaboración.',
-      criterio: 'Pertinencia de los hábitos y compromiso práctico.',
+      inicio: 'Lluvia de ideas sobre tareas domésticas y cómo cada miembro de la familia coopera.',
+      desarrollo: 'Armado del cuadro de responsabilidades, dramatización de compra responsable y clasificación de recursos.',
+      cierre: 'Elaboración de una meta de ahorro sencilla con su alcancía ecológica.',
+      evidencia: 'Álbum de organización del hogar, cuadro de consumidores y alcancía ecológica.',
+      criterio: 'Distribución equitativa, consumo responsable y distinción de recursos.',
       instrumento: 'Lista de cotejo',
     },
   },
   {
-    id: 'g3-tec-t2-02',
-    codigo: 'TEC-3-T2-02',
+    id: 'g3-fdc-02',
+    codigo: 'TEC-3-FDC-02',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 1,
+    area: 'Familia y Desarrollo Comunitario — Alimentación y Nutrición',
+    objetivo:
+      'Distingue los conceptos de alimento, alimentación y comida, clasifica los alimentos según su funcionalidad y organiza las comidas del día y meriendas saludables para conservar la salud.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Diferencia alimento, alimentación y comida, y clasifica alimentos según su función.',
+      'Organiza las comidas del día (desayuno, almuerzo, cena y meriendas) promoviendo una dieta balanceada.',
+    ],
+    contenidos: {
+      conceptual:
+        'Alimentación: conceptos de alimento, alimentación y comida, clasificación de alimentos según su funcionalidad y grupos; Comidas del día: importancia, distribución (desayuno, almuerzo y cena) y elección de meriendas saludables',
+      procedimental:
+        'Identificación, selección y clasificación de alimentos según sus características y función en la buena alimentación; Organización adecuada de las comidas del día (desayuno, almuerzo, cena y meriendas) considerando una dieta equilibrada y saludable',
+      actitudinal:
+        'Interés por aprender y elegir alimentos que contribuyen a una buena nutrición; Toma de conciencia sobre el consumo variado de grupos alimenticios y responsabilidad al seleccionar meriendas saludables',
+    },
+    indicadores: [
+      'Expone las propiedades de los alimentos según su funcionalidad con ejemplos cotidianos.',
+      'Clasifica los alimentos en sus respectivos grupos y explica la función de cada grupo en la alimentación diaria.',
+      'Identifica los alimentos de cada grupo en las comidas del día y su importancia para tener una dieta balanceada.',
+    ],
+    evaluacion: {
+      diagnostica: ['Debate breve sobre fuentes de alimentos saludables y poco saludables.'],
+      formativa: ['Actividad "El semáforo de los alimentos" (verde = saludables, amarillo = moderados, rojo = poco saludables) y ruleta de comidas del día.'],
+      sumativa: ['Proyecto colaborativo "Feria de Alimentos Saludables" y álbum ilustrado de comidas del día.'],
+    },
+    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Láminas y recortes de alimentos', 'Cartulina verde, amarilla y roja', 'Ruleta didáctica'],
+    semanaSugerida: {
+      inicio: 'Diálogo sobre lo que desayunaron hoy y qué alimentos dan energía y salud.',
+      desarrollo: 'Dinámica del semáforo de los alimentos y distribución de comidas en la ruleta del día.',
+      cierre: 'Presentación de una propuesta de lonchera o merienda saludable para la semana.',
+      evidencia: 'Semáforo de alimentos y menú diario ilustrado.',
+      criterio: 'Clasificación nutricional correcta y elección equilibrada de comidas.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  {
+    id: 'g3-fdc-03',
+    codigo: 'TEC-3-FDC-03',
     grado: 3,
     asignaturaId: 'tecnologia',
     trimestre: 2,
-    area: 'Agropecuaria',
+    area: 'Familia y Desarrollo Comunitario — Desarrollo Humano',
     objetivo:
-      'Reconoce la importancia de la jardinería y del ornato escolar, e identifica herramientas manuales básicas agrícolas, su uso seguro y mantenimiento.',
-    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Emprendimiento'],
-    dfa: ['Identifica herramientas manuales básicas de jardinería y normas de seguridad para usarlas.'],
+      'Prioriza la importancia de la autoestima como base para sentirse bien consigo mismo, practicar hábitos de autocuidado y fortalecer la convivencia armónica con los demás.',
+    competencias: ['Social y Ciudadana', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Reconoce sus fortalezas personales y practica hábitos de autocuidado que fortalecen su autoestima.',
+    ],
     contenidos: {
-      conceptual: 'Jardinería básica y ornato escolar. Herramientas manuales agrícolas: uso y mantenimiento.',
-      procedimental: 'Observación de plantas ornamentales; identificación y cuidado básico de herramientas manuales de jardín.',
-      actitudinal: 'Laboriosidad, cuidado de las plantas y respeto por las normas de seguridad.',
+      conceptual:
+        'Autoestima: concepto e importancia en el desarrollo personal; Autocuidados: hábitos de higiene, respeto propio y cuidado emocional; Hábitos deseables: conductas positivas para la convivencia escolar y familiar',
+      procedimental:
+        'Identificación y expresión de fortalezas personales y de la importancia de la autoestima; Práctica diaria de hábitos de autocuidado y conductas positivas en el aula y en casa',
+      actitudinal:
+        'Interés por su autovaloración y confianza en sí mismo; Cooperación y compromiso con el cuidado propio y el trato respetuoso hacia los demás',
     },
     indicadores: [
-      'Explica la importancia del jardín escolar para embellecer y cuidar el ambiente.',
-      'Nombra herramientas manuales básicas y describe su uso seguro.',
+      'Expone sus fortalezas personales y representa gráficamente situaciones en las que se siente seguro y capaz.',
+      'Demuestra hábitos deseables y de autocuidado que refuerzan la autoestima en actividades escolares y del hogar.',
     ],
     evaluacion: {
-      diagnostica: ['Observación del jardín escolar o plantas del entorno.'],
-      formativa: ['Emparejamiento de tarjetas con herramientas agrícolas y su función.'],
-      sumativa: ['Ficha ilustrada de herramientas manuales y cuidado de una planta ornamental.'],
+      diagnostica: ['Conversación en círculo: ¿Qué cualidad bonita reconozco en mí y en un compañero?'],
+      formativa: ['Participación en el "buzón de elogios" y elaboración de una medalla por un logro personal.'],
+      sumativa: ['"Caja de fortalezas" ilustrada y dramatización con la "espada de la autoestima" (valores que me hacen fuerte).'],
+    },
+    ejesTransversalesSugeridos: ['Salud Mental y Bienestar Socioemocional', 'Educación en Valores y Derechos Humanos'],
+    recursosSugeridos: ['Cajas pequeñas o cartulina', 'Hojas de colores', 'Plantilla de medalla y buzón de elogios'],
+    semanaSugerida: {
+      inicio: 'Dinámica de saludo positivo destacando una virtud personal.',
+      desarrollo: 'Armado de la caja de fortalezas y mensajes de ánimo para el buzón de elogios.',
+      cierre: 'Puesta en común sobre cómo el respeto y el autocuidado fortalecen nuestra autoestima.',
+      evidencia: 'Caja de fortalezas y medalla de logro personal.',
+      criterio: 'Expresa fortalezas propias y demuestra respeto hacia sus compañeros.',
+      instrumento: 'Escala estimativa',
+    },
+  },
+  {
+    id: 'g3-fdc-04',
+    codigo: 'TEC-3-FDC-04',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Familia y Desarrollo Comunitario — Vivienda y Ambiente',
+    objetivo:
+      'Distingue el concepto de hogar y vivienda, reconoce sus cuidados básicos e identifica los utensilios y productos de limpieza adecuados para mantener un ambiente limpio, seguro y saludable.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    dfa: [
+      'Diferencia hogar y vivienda y selecciona utensilios y productos de limpieza adecuados con seguridad.',
+    ],
+    contenidos: {
+      conceptual:
+        'Hogar y vivienda: conceptos, diferencias y función en la vida familiar; Cuidados de la vivienda: orden, ventilación, limpieza y mantenimiento básico; Utensilios y productos de limpieza: tipos, función y uso seguro en el hogar',
+      procedimental:
+        'Exploración y descripción del hogar y la vivienda reconociendo la función de cada uno en la vida familiar; Identificación de los distintos utensilios y productos de limpieza explicando su uso adecuado y seguro',
+      actitudinal:
+        'Preocupación por distinguir el valor del hogar y la vivienda en la convivencia; Interés y compromiso por el cuidado, limpieza y orden de su vivienda',
+    },
+    indicadores: [
+      'Distingue el concepto de hogar y vivienda relacionándolos con el espacio físico y la convivencia familiar.',
+      'Identifica y utiliza adecuadamente los utensilios y productos de limpieza necesarios para los cuidados básicos de la vivienda.',
+    ],
+    evaluacion: {
+      diagnostica: ['Lluvia de ideas: ¿Es lo mismo "casa/vivienda" que "hogar"? ¿Por qué?'],
+      formativa: ['Tríptico ilustrado sobre cuidados básicos y emparejamiento de utensilios de limpieza según cada tarea.'],
+      sumativa: ['Mini maqueta de una vivienda y confección de jarrones con materiales reciclados para decoración sostenible.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible', 'Educación para la Salud y Nutrición'],
+    recursosSugeridos: ['Cajas y materiales reciclados', 'Láminas de utensilios de limpieza', 'Cartulina para tríptico'],
+    semanaSugerida: {
+      inicio: 'Diálogo sobre qué hace acogedor, limpio y seguro un hogar.',
+      desarrollo: 'Construcción de mini maqueta de vivienda y tríptico de utensilios y productos de limpieza.',
+      cierre: 'Exhibición de maquetas y compromiso de una tarea de orden en casa.',
+      evidencia: 'Mini maqueta de vivienda y tríptico ilustrado de cuidados.',
+      criterio: 'Diferencia hogar/vivienda e identifica utensilios y normas de seguridad.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  {
+    id: 'g3-fdc-05',
+    codigo: 'TEC-3-FDC-05',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 3,
+    area: 'Familia y Desarrollo Comunitario — Vestuario y Textiles',
+    objetivo:
+      'Reconoce la evolución e importancia del vestido, practica cuidados básicos de las prendas (lavado, secado y guardado) y selecciona ropa adecuada según la ocasión y el clima.',
+    competencias: ['Autonomía e Iniciativa Personal', 'Cultural y Artística'],
+    dfa: [
+      'Selecciona ropa apropiada según ocasión y clima y describe cuidados básicos de conservación (lavado, secado, doblado y guardado).',
+    ],
+    contenidos: {
+      conceptual:
+        'El vestido: evolución histórica e importancia en la vida diaria; Cuidados básicos del vestido: lavado, secado, doblado y guardado adecuado de prendas; Ropa adecuada a la ocasión: selección según escuela, fiestas, hogar y clima',
+      procedimental:
+        'Exposición oral sobre el concepto, evolución e importancia del vestido; Práctica de selección de prendas según la ocasión y simulaciones de cuidados básicos (lavado, secado, doblado y guardado)',
+      actitudinal:
+        'Actitud reflexiva y respetuosa sobre su forma de vestir y la diversidad de los demás; Responsabilidad y cuidado al elegir, usar y conservar sus prendas de vestir',
+    },
+    indicadores: [
+      'Selecciona el vestido adecuado para diferentes situaciones (escuela, fiestas, hogar) y según el clima.',
+      'Distingue y practica los cuidados básicos de la ropa (lavado, secado, doblado y guardado) en actividades del aula.',
+    ],
+    evaluacion: {
+      diagnostica: ['Juego rápido: ¿Qué ropa usamos cuando llueve, hace sol o vamos a un acto cívico?'],
+      formativa: ['Tríptico de cuidados básicos del vestido y práctica de doblado con moldes de cartón.'],
+      sumativa: ['Álbum ilustrado de vestuarios según ocasión y clima, y modelos de ropa en papel.'],
+    },
+    ejesTransversalesSugeridos: ['Autonomía e Iniciativa Personal', 'Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Recortes de vestuario', 'Cartón para moldes de doblado', 'Papel de colores'],
+    semanaSugerida: {
+      inicio: 'Conversación sobre cómo ha cambiado el vestido y por qué cuidarlo ahorra recursos.',
+      desarrollo: 'Armado del álbum de ocasiones/climas y práctica guiada con molde de cartón para doblar ropa.',
+      cierre: 'Socialización de cuidados básicos para prolongar la vida útil de las prendas.',
+      evidencia: 'Álbum de vestuario, tríptico de cuidados y molde de doblado.',
+      criterio: 'Adecuación del vestuario a ocasión/clima y manejo correcto del cuidado básico.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  // --- AGRICULTURA (4 áreas oficiales MEDUCA 2026) ---
+  {
+    id: 'g3-agr-01',
+    codigo: 'TEC-3-AGR-01',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 1,
+    area: 'Agricultura — Jardín y Especies Vegetales',
+    objetivo:
+      'Interpreta el concepto de jardinería y su importancia económica, estética, educativa y cultural, y aplica nociones básicas de botánica, edafología y climatología al observar el entorno escolar.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    dfa: [
+      'Explica la importancia de la jardinería y relaciona botánica, edafología y climatología con el cuidado de jardines.',
+    ],
+    contenidos: {
+      conceptual:
+        'La jardinería: concepto, tipos e importancia (económica, estética, educacional y cultural); Ciencias auxiliares de la jardinería: botánica (plantas), edafología (suelo) y climatología (clima)',
+      procedimental:
+        'Definición del concepto de jardinería y clasificación de los jardines según su importancia; Clasificación y relación de las ciencias auxiliares (botánica, edafología y climatología) con el cuidado y observación de un jardín escolar',
+      actitudinal:
+        'Curiosidad por la jardinería y valoración de los elementos del entorno natural; Aprecio por el conocimiento científico como apoyo para diseñar y cuidar jardines',
+    },
+    indicadores: [
+      'Describe el concepto de jardinería a partir de una lluvia de ideas guiada.',
+      'Relaciona la jardinería con su importancia económica, estética, educacional y cultural en un mural explicativo.',
+      'Relaciona los conceptos básicos de botánica, edafología y climatología con el cuidado de las plantas del jardín.',
+    ],
+    evaluacion: {
+      diagnostica: ['Lluvia de ideas y recorrido breve por las áreas verdes del plantel.'],
+      formativa: ['Cuadro sinóptico sobre tipos de importancia de los jardines y registro de observación del clima y suelo en el huerto.'],
+      sumativa: ['Mural ilustrado sobre la importancia de la jardinería y exposición grupal de ciencias auxiliares.'],
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
-    recursosSugeridos: ['Láminas de herramientas agrícolas', 'Macetas o jardín escolar'],
+    recursosSugeridos: ['Cuaderno de campo', 'Cartulina y recortes', 'Área verde o jardín escolar'],
     semanaSugerida: {
-      inicio: 'Visita breve a un área verde del plantel.',
-      desarrollo: 'Identificación de plantas ornamentales y repaso de uso seguro de herramientas.',
-      cierre: 'Siembra simbólica o riego responsable en equipo.',
-      evidencia: 'Ficha ilustrada y registro de cuidado de planta.',
-      criterio: 'Reconocimiento correcto de herramientas y hábitos de seguridad.',
+      inicio: 'Observación directa de un jardín escolar describiendo plantas, suelo y clima del día.',
+      desarrollo: 'Construcción del mural sobre importancia de la jardinería y cuadro de ciencias auxiliares.',
+      cierre: 'Puesta en común sobre cómo el sol, el agua y el suelo ayudan a cuidar las plantas.',
+      evidencia: 'Mural ilustrado y registro de observación botánica, edafológica y climática.',
+      criterio: 'Relación clara entre jardinería, su importancia y las tres ciencias auxiliares.',
       instrumento: 'Escala estimativa',
+    },
+  },
+  {
+    id: 'g3-agr-02',
+    codigo: 'TEC-3-AGR-02',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Agricultura — Tecnología Práctica y Funcional',
+    objetivo:
+      'Identifica las herramientas básicas de jardinería y sus usos específicos para reconocer su importancia y aplicarlas con seguridad en actividades guiadas del entorno escolar.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Autonomía e Iniciativa Personal'],
+    dfa: [
+      'Nombra herramientas básicas de jardinería (tijera de podar, escobilla, palín, regadera, aspersor, bomba manual, trasplantador, manguera y navaja de jardinería) y las relaciona con su uso seguro.',
+    ],
+    contenidos: {
+      conceptual:
+        'Herramientas de jardinería: concepto e importancia en el cuidado de cultivos escolares; Uso y función específica de herramientas: tijera de podar, escobilla, palín, regadera, aspersor, bomba manual, trasplantador, manguera y navaja de jardinería',
+      procedimental:
+        'Clasificación de las herramientas de jardinería según su función (corte, riego, limpieza, siembra o trasplante); Demostración supervisada del uso correcto y asociación de cada herramienta con una acción específica',
+      actitudinal:
+        'Valoración del uso adecuado y cuidado de las herramientas; Responsabilidad por las normas de seguridad y colaboración activa en equipo',
+    },
+    indicadores: [
+      'Distingue el concepto y la importancia de las herramientas de jardinería en el cuidado de cultivos escolares.',
+      'Nombra las herramientas de jardinería observadas y las relaciona con su uso específico.',
+      'Utiliza herramientas básicas de jardinería de forma segura durante actividades guiadas.',
+    ],
+    evaluacion: {
+      diagnostica: ['Conversación guiada mostrando láminas o herramientas reales de jardinería.'],
+      formativa: ['Dinámica grupal de emparejamiento entre herramienta y función (corte, riego, limpieza, trasplante).'],
+      sumativa: ['Afiche ilustrado de herramientas de jardinería y demostración práctica supervisada en el huerto.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Láminas o herramientas reales seguras', 'Cartulina y colores', 'Huerto o macetas escolares'],
+    semanaSugerida: {
+      inicio: 'Pregunta guía: ¿Qué herramienta necesito para regar, limpiar hojas o trasplantar una plantita?',
+      desarrollo: 'Clasificación por función y práctica supervisada de riego o limpieza con herramientas seguras.',
+      cierre: 'Repaso de normas de orden, limpieza y guardado seguro de cada herramienta.',
+      evidencia: 'Afiche rotulado de herramientas y lista de cotejo de práctica guiada.',
+      criterio: 'Identificación exacta, asociación función-herramienta y respeto a la seguridad.',
+      instrumento: 'Lista de cotejo',
+    },
+  },
+  {
+    id: 'g3-agr-03',
+    codigo: 'TEC-3-AGR-03',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 2,
+    area: 'Agricultura — Producción de Alimentos para Consumo Humano',
+    objetivo:
+      'Distingue el huerto escolar como fuente de alimentos saludables de alto valor nutricional y compara los métodos tradicionales y modernos de producción agrícola.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Emprendimiento'],
+    dfa: [
+      'Explica la importancia del huerto escolar para la salud y la nutrición.',
+      'Diferencia métodos tradicionales y modernos de producción agrícola valorando el patrimonio cultural.',
+    ],
+    contenidos: {
+      conceptual:
+        'Huerto escolar: concepto, importancia para la salud, nutrición y valor nutricional de los alimentos cultivados; Métodos de producción: concepto, importancia y tipos (métodos modernos y métodos tradicionales)',
+      procedimental:
+        'Observación de cultivos del huerto escolar y sus etapas de crecimiento e identificación de beneficios para producir alimentos saludables; Lectura guiada y elaboración de cuadro comparativo entre métodos modernos y tradicionales de producción agrícola',
+      actitudinal:
+        'Valoración del trabajo agrícola escolar para la seguridad alimentaria y la salud; Respeto por los métodos tradicionales como parte del patrimonio cultural agrícola',
+    },
+    indicadores: [
+      'Identifica el concepto e importancia del huerto escolar para promover la salud, nutrición y cuidado ambiental.',
+      'Enumera los beneficios del huerto escolar y relaciona sus objetivos con el valor nutricional de los alimentos cultivados.',
+      'Clasifica los métodos de producción agrícola en modernos y tradicionales mediante un cuadro comparativo.',
+    ],
+    evaluacion: {
+      diagnostica: ['Observación de imágenes de huertos escolares y diálogo sobre alimentos que se pueden cultivar.'],
+      formativa: ['Síntesis escrita sobre métodos de producción y cuadro comparativo entre métodos modernos y tradicionales.'],
+      sumativa: ['Cartel del valor nutricional del huerto escolar y mural o collage de métodos tradicionales como patrimonio cultural.'],
+    },
+    ejesTransversalesSugeridos: ['Educación para la Salud y Nutrición', 'Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Imágenes de huertos y cultivos', 'Lectura guiada', 'Cartulina y recortes'],
+    semanaSugerida: {
+      inicio: 'Diálogo sobre qué hortalizas o plantas aromáticas conocemos y por qué nos nutren.',
+      desarrollo: 'Registro de etapas de crecimiento y armado del cuadro comparativo (métodos modernos vs. tradicionales).',
+      cierre: 'Exposición breve valorando los alimentos del huerto y las prácticas agrícolas de nuestra comunidad.',
+      evidencia: 'Cartel del huerto escolar y cuadro comparativo de métodos de producción.',
+      criterio: 'Relación con salud/nutrición y comparación clara entre métodos agrícolas.',
+      instrumento: 'Escala estimativa',
+    },
+  },
+  {
+    id: 'g3-agr-04',
+    codigo: 'TEC-3-AGR-04',
+    grado: 3,
+    asignaturaId: 'tecnologia',
+    trimestre: 3,
+    area: 'Agricultura — Ambiente y Agricultura Sostenible',
+    objetivo:
+      'Aplica prácticas agrícolas sostenibles que protejan la flora y fauna local e identifica los componentes del suelo (agua, aire y seres vivos) para valorar su conservación.',
+    competencias: ['Conocimiento e Interacción con el Mundo Físico', 'Social y Ciudadana'],
+    dfa: [
+      'Propone prácticas sostenibles que protegen la flora y la fauna del entorno escolar.',
+      'Identifica en muestras reales los componentes del suelo: agua, aire y seres vivos.',
+    ],
+    contenidos: {
+      conceptual:
+        'Agricultura agro sostenible: concepto y cuidados del medio ambiente (protección de la flora y la fauna local); El suelo y sus componentes: agua, aire y seres vivos presentes en el suelo',
+      procedimental:
+        'Aplicación de prácticas agrícolas sostenibles en el huerto escolar y registros de observación sobre plantas y fauna local; Observación directa, análisis y clasificación de muestras de suelo según sus componentes (agua, aire y seres vivos)',
+      actitudinal:
+        'Reconocimiento del trabajo colaborativo y responsabilidad con el uso de recursos naturales protegiendo flora y fauna; Valoración del suelo como recurso natural esencial evitando prácticas contaminantes',
+    },
+    indicadores: [
+      'Describe los beneficios de la agricultura agro sostenible en la protección de la flora y fauna local.',
+      'Aplica prácticas agrícolas sostenibles y responsables en el huerto escolar respetando la naturaleza.',
+      'Identifica y clasifica los componentes del suelo (agua, aire y seres vivos) mediante observación directa de muestras.',
+    ],
+    evaluacion: {
+      diagnostica: ['Conversación: ¿Qué animales pequeños y plantas viven alrededor del jardín o huerto escolar?'],
+      formativa: ['Jornada de limpieza y cuidado del huerto y clasificación de tarjetas ilustradas de componentes del suelo.'],
+      sumativa: ['Afiche para cuidar flora y fauna con agricultura sostenible y ficha de observación directa de muestra de suelo.'],
+    },
+    ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
+    recursosSugeridos: ['Muestras de suelo y lupa', 'Tarjetas ilustradas', 'Área verde o huerto escolar'],
+    semanaSugerida: {
+      inicio: 'Observación con lupa de una muestra de suelo escolar para buscar humedad, aire y pequeños seres vivos.',
+      desarrollo: 'Clasificación de componentes del suelo y jornada breve de cuidado sostenible en el huerto.',
+      cierre: 'Elaboración de mensajes para cuidar la flora, la fauna y evitar contaminar el suelo.',
+      evidencia: 'Ficha de componentes del suelo y cartel de agricultura sostenible.',
+      criterio: 'Reconoce agua, aire y seres vivos en el suelo y propone cuidados ambientales concretos.',
+      instrumento: 'Lista de cotejo',
     },
   },
   {
