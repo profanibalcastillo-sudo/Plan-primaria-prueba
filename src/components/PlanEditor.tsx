@@ -1182,7 +1182,7 @@ export function PlanEditor({
                           minutosCierre: Number(e.target.value) || 0,
                         })
                       }
-                      className="w-14 px-2 py-1 border border-petrol/20 rounded font-mono tabular-nums bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="w-14 min-h-[36px] px-2 py-1 border border-petrol/15 rounded-lg font-mono tabular-nums bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                     <span>min</span>
                   </label>
@@ -1192,7 +1192,7 @@ export function PlanEditor({
                   <span
                     className={`font-mono tabular-nums font-semibold px-2 py-0.5 rounded ${
                       tiempoCuadra
-                        ? 'bg-aqua/40 text-petrol'
+                        ? 'bg-aqua-soft/60 text-petrol'
                         : 'bg-amber-100 text-amber-900'
                     }`}
                   >
@@ -1210,13 +1210,13 @@ export function PlanEditor({
                 </div>
               </div>
 
-              <div className="bg-paper border border-petrol/15 rounded-lg p-3 space-y-2.5">
+              <div className="bg-paper border border-petrol/12 rounded-xl p-3.5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <span className="text-[11px] font-semibold uppercase tracking-wide text-petrol-subtle">
                       Alineación con el Área y Contenidos (MEDUCA)
                     </span>
-                    <span className="text-xs font-semibold text-petrol bg-aqua/30 px-2 py-0.5 rounded truncate max-w-xs sm:max-w-md">
+                    <span className="text-xs font-semibold text-petrol bg-aqua-soft/60 px-2 py-0.5 rounded truncate max-w-xs sm:max-w-md">
                       Área: {sem.areaAlineada || plan.area}
                     </span>
                   </div>
@@ -1235,7 +1235,7 @@ export function PlanEditor({
                         )
                       )
                     }
-                    className="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-petrol bg-aqua/40 hover:bg-aqua-hover rounded-md transition-colors shrink-0"
+                    className="no-print inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 text-xs font-semibold text-petrol bg-aqua-soft/75 hover:bg-aqua-hover rounded-lg active:scale-[0.98] transition-all shrink-0"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Sincronizar con área</span>
@@ -1254,7 +1254,7 @@ export function PlanEditor({
                         actualizarSemana(idx, { contenidoConceptual: e.target.value })
                       }
                       placeholder="Saber conceptual del área abordado esta semana..."
-                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                   </div>
                   <div>
@@ -1268,7 +1268,7 @@ export function PlanEditor({
                         actualizarSemana(idx, { contenidoProcedimental: e.target.value })
                       }
                       placeholder="Saber hacer o práctica guiada del área..."
-                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                   </div>
                   <div>
@@ -1282,7 +1282,7 @@ export function PlanEditor({
                         actualizarSemana(idx, { contenidoActitudinal: e.target.value })
                       }
                       placeholder="Valor o actitud del área..."
-                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="w-full min-h-[38px] px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                   </div>
                   <div>
@@ -1296,7 +1296,7 @@ export function PlanEditor({
                         actualizarSemana(idx, { indicadorAlineado: e.target.value })
                       }
                       placeholder="Indicador verificable del área..."
-                      className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="w-full min-h-[38px] px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                   </div>
                 </div>
@@ -1314,7 +1314,7 @@ export function PlanEditor({
                       actualizarSemana(idx, { inicio: e.target.value })
                     }
                     placeholder="Dinámica, preguntas exploratorias o canción..."
-                    className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
                 <div>
@@ -1328,7 +1328,7 @@ export function PlanEditor({
                       actualizarSemana(idx, { desarrollo: e.target.value })
                     }
                     placeholder="Explicación guiada, manipulación concreta, práctica..."
-                    className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
                 <div>
@@ -1342,7 +1342,7 @@ export function PlanEditor({
                       actualizarSemana(idx, { cierre: e.target.value })
                     }
                     placeholder="Puesta en común, metacognición o verificación..."
-                    className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
               </div>
@@ -1358,7 +1358,7 @@ export function PlanEditor({
                     onChange={(e) =>
                       actualizarSemana(idx, { recursos: e.target.value })
                     }
-                    className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
                 <div>
@@ -1375,7 +1375,7 @@ export function PlanEditor({
                           | 'Producto',
                       })
                     }
-                    className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   >
                     <option value="Conocimiento">De conocimiento</option>
                     <option value="Desempeño">De desempeño</option>
@@ -1393,7 +1393,7 @@ export function PlanEditor({
                       actualizarSemana(idx, { evidencia: e.target.value })
                     }
                     placeholder="Producto o actuación"
-                    className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
                 <div>
@@ -1407,7 +1407,7 @@ export function PlanEditor({
                       actualizarSemana(idx, { criterio: e.target.value })
                     }
                     placeholder="Criterio observable"
-                    className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   />
                 </div>
                 <div>
@@ -1419,7 +1419,7 @@ export function PlanEditor({
                     onChange={(e) =>
                       actualizarSemana(idx, { instrumento: e.target.value })
                     }
-                    className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   >
                     {INSTRUMENTOS_EVALUACION.map((inst) => (
                       <option key={inst} value={inst}>
@@ -1439,7 +1439,7 @@ export function PlanEditor({
   return (
     <div className="space-y-6">
       {/* Barra superior del editor */}
-      <div className="no-print space-y-3 border-b border-petrol/15 pb-4">
+      <div className="no-print space-y-3 border-b border-petrol/12 pb-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <button
@@ -1497,7 +1497,7 @@ export function PlanEditor({
                   estado: p.estado === 'Borrador' ? 'Lista para entrega' : 'Borrador',
                 }))
               }
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold rounded-xl border whitespace-nowrap shrink-0 active:scale-[0.98] transition-all ${
                 plan.estado === 'Lista para entrega'
                   ? 'border-petrol/20 bg-aqua text-petrol hover:bg-aqua-hover'
                   : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
@@ -1510,7 +1510,7 @@ export function PlanEditor({
               <button
                 type="button"
                 onClick={() => onDerivarSemanal(plan, 0)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
               >
                 <CalendarDays className="w-3.5 h-3.5" />
                 <span>Derivar a Semanal</span>
@@ -1519,7 +1519,7 @@ export function PlanEditor({
             <button
               type="button"
               onClick={() => onCrearInstrumento(plan)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-lg hover:bg-aqua-soft whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua-soft whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
             >
               <ClipboardList className="w-3.5 h-3.5" />
               <span>Crear rúbrica</span>
@@ -1527,7 +1527,7 @@ export function PlanEditor({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-lg hover:bg-aqua-soft whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua-soft whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Imprimir</span>
@@ -1535,7 +1535,7 @@ export function PlanEditor({
             <button
               type="button"
               onClick={() => onExportarPDF(plan)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-lg hover:bg-aqua-soft whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua-soft whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
             >
               <FileDown className="w-3.5 h-3.5" />
               <span>Exportar PDF</span>
@@ -1544,7 +1544,7 @@ export function PlanEditor({
               type="button"
               disabled={guardando}
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover disabled:opacity-60 whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover disabled:opacity-60 whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
             >
               <Save className="w-3.5 h-3.5 text-aqua" />
               <span>{guardando ? 'Guardando...' : 'Guardar planificación'}</span>
@@ -1553,7 +1553,7 @@ export function PlanEditor({
         </div>
 
         {confirmarSalir && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-medium text-amber-900">
               Tienes cambios sin guardar en esta planificación. ¿Qué deseas hacer?
             </span>
@@ -1564,14 +1564,14 @@ export function PlanEditor({
                   await handleSave();
                   onVolver();
                 }}
-                className="px-3 py-1.5 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors"
+                className="min-h-[38px] px-3 py-1.5 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all"
               >
                 Guardar y salir
               </button>
               <button
                 type="button"
                 onClick={onVolver}
-                className="px-3 py-1.5 text-xs font-medium text-amber-900 border border-amber-300 bg-paper rounded-lg hover:bg-amber-100 transition-colors"
+                className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-amber-900 border border-amber-300 bg-paper rounded-xl hover:bg-amber-100 active:scale-[0.98] transition-all"
               >
                 Salir sin guardar
               </button>
@@ -1589,14 +1589,14 @@ export function PlanEditor({
         {/* Índice de navegación rápida entre las 7 secciones */}
         <nav
           aria-label="Secciones de la planificación"
-          className="flex flex-wrap items-center gap-1.5 pt-1"
+          className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1.5 pt-1 pb-1"
         >
           {seccionesNav.map((sec) => (
             <button
               key={sec.id}
               type="button"
               onClick={() => irASeccion(sec.id)}
-              className="px-2.5 py-1 text-xs font-semibold text-petrol bg-paper border border-petrol/15 rounded-md hover:bg-aqua transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[34px] px-3 py-1 text-xs font-semibold text-petrol bg-paper border border-petrol/12 rounded-lg hover:bg-aqua active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
             >
               {sec.label}
             </button>
@@ -1605,7 +1605,7 @@ export function PlanEditor({
       </div>
 
       {/* Resumen de Manejo del Tiempo MEDUCA */}
-      <div className="bg-paper border border-petrol/15 rounded-xl grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-petrol/15 overflow-hidden">
+      <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-petrol/12 overflow-hidden">
         <div className="p-4">
           <div className="text-xs font-medium text-petrol-subtle">
             {esTrimestral ? 'Duración dosificada' : 'Ubicación en el trimestre'}
@@ -1621,7 +1621,7 @@ export function PlanEditor({
               : `${plan.semanas.length} bloque(s) semanal(es) detallado(s)`}
           </div>
         </div>
-        <div className="p-4 bg-aqua/20">
+        <div className="p-4 bg-aqua-soft/50">
           <div className="text-xs font-medium text-petrol-muted">
             {esTrimestral ? 'Total de horas clase' : 'Sesiones de la semana'}
           </div>
@@ -1643,7 +1643,7 @@ export function PlanEditor({
             {plan.horasSemanales * plan.duracionSesionMin} min semanales
           </div>
         </div>
-        <div className="p-4 bg-aqua/20">
+        <div className="p-4 bg-aqua-soft/50">
           <div className="text-xs font-medium text-petrol-muted">
             Regla de sesión ({plan.duracionSesionMin} min)
           </div>
@@ -1657,10 +1657,10 @@ export function PlanEditor({
       </div>
 
       {/* Hoja de planificación oficial */}
-      <div className="bg-paper border border-petrol/15 rounded-xl p-6 space-y-8">
+      <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs p-5 sm:p-6 space-y-8">
         {/* 1. Encabezado Institucional */}
         <section id="sec-generales" className="scroll-mt-24 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-petrol/15 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-petrol/12 pb-3">
             <div>
               <h2 className="text-base font-bold text-petrol">
                 {esTrimestral
@@ -1694,7 +1694,7 @@ export function PlanEditor({
                   onChange={(e) =>
                     handleCambiarSemanaSemanal(Number(e.target.value) || 1)
                   }
-                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
             ) : (
@@ -1702,7 +1702,7 @@ export function PlanEditor({
                 <label className="block text-xs font-semibold text-petrol mb-1">
                   Documento oficial
                 </label>
-                <div className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-lg bg-aqua/35 text-petrol font-semibold">
+                <div className="w-full min-h-[40px] flex items-center px-3 py-2 text-sm border border-petrol/12 rounded-xl bg-aqua-soft/60 text-petrol font-semibold">
                   Planning Trimestral
                 </div>
               </div>
@@ -1735,7 +1735,7 @@ export function PlanEditor({
                     ),
                   }));
                 }}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value={45}>45 minutos</option>
                 <option value={40}>40 minutos</option>
@@ -1750,7 +1750,7 @@ export function PlanEditor({
                 type="date"
                 value={plan.fechaInicio}
                 onChange={(e) => setPlan((p) => ({ ...p, fechaInicio: e.target.value }))}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
 
@@ -1762,7 +1762,7 @@ export function PlanEditor({
                 type="date"
                 value={plan.fechaFin}
                 onChange={(e) => setPlan((p) => ({ ...p, fechaFin: e.target.value }))}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
 
@@ -1778,7 +1778,7 @@ export function PlanEditor({
                     estado: e.target.value as 'Borrador' | 'Lista para entrega',
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value="Borrador">Borrador</option>
                 <option value="Lista para entrega">Lista para entrega</option>
@@ -1832,7 +1832,7 @@ export function PlanEditor({
               }));
             };
             return (
-              <div className="bg-aqua/35 border border-petrol/15 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-petrol">
+              <div className="bg-aqua-soft/60 border border-petrol/12 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-petrol">
                 <div>
                   {esAnio2026 ? (
                     <>
@@ -1875,7 +1875,7 @@ export function PlanEditor({
                   setPlan((p) => ({ ...p, correlacionAsignaturas: e.target.value }))
                 }
                 placeholder="Ej. Español (vocabulario oral), Expresiones Artísticas (dibujo), Religión (valores)..."
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
             <div>
@@ -1888,7 +1888,7 @@ export function PlanEditor({
                 onChange={(e) =>
                   setPlan((p) => ({ ...p, bibliografia: e.target.value }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
           </div>
@@ -1922,7 +1922,7 @@ export function PlanEditor({
         {esSemanal && renderSecuenciaSection()}
 
         {/* Objetivo, DFA, Competencias y Ejes Transversales */}
-        <section id="sec-objetivo" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+        <section id="sec-objetivo" className="scroll-mt-24 space-y-4 border-t border-petrol/12 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-petrol">
               {esTrimestral
@@ -1973,7 +1973,7 @@ export function PlanEditor({
                     : p.temasDesglosados,
                 }));
               }}
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
@@ -2007,7 +2007,7 @@ export function PlanEditor({
                             dfa: p.dfa.map((d, i) => (i === idx ? e.target.value : d)),
                           }))
                         }
-                        className="flex-1 px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                        className="flex-1 min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                       />
                       {plan.dfa.length > 1 && (
                         <button
@@ -2019,7 +2019,7 @@ export function PlanEditor({
                             }))
                           }
                           aria-label="Eliminar DFA"
-                          className="no-print p-2 text-petrol-subtle hover:text-red-700"
+                          className="no-print h-10 w-10 flex items-center justify-center rounded-xl text-petrol-subtle hover:text-red-700 hover:bg-red-50 transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -2090,7 +2090,7 @@ export function PlanEditor({
 
         {/* Tres Saberes (solo vista trimestral; el plan semanal muestra únicamente el tema de la semana) */}
         {esTrimestral && (
-          <section id="sec-saberes" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+          <section id="sec-saberes" className="scroll-mt-24 space-y-4 border-t border-petrol/12 pt-6">
             <h2 className="text-base font-bold text-petrol">
               3. Contenidos Programáticos (Los Tres Saberes)
             </h2>
@@ -2109,7 +2109,7 @@ export function PlanEditor({
                       contenidos: { ...p.contenidos, conceptual: e.target.value },
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
 
@@ -2126,7 +2126,7 @@ export function PlanEditor({
                       contenidos: { ...p.contenidos, procedimental: e.target.value },
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
 
@@ -2143,7 +2143,7 @@ export function PlanEditor({
                       contenidos: { ...p.contenidos, actitudinal: e.target.value },
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
             </div>
@@ -2151,7 +2151,7 @@ export function PlanEditor({
         )}
 
         {/* Indicadores y Evaluación */}
-        <section id="sec-evaluacion" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+        <section id="sec-evaluacion" className="scroll-mt-24 space-y-4 border-t border-petrol/12 pt-6">
           <h2 className="text-base font-bold text-petrol">
             {esTrimestral
               ? '4. Indicadores de Logro y Evaluación (Diagnóstica, Formativa y Sumativa)'
@@ -2192,7 +2192,7 @@ export function PlanEditor({
                           ),
                         }))
                       }
-                      className="flex-1 px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                      className="flex-1 min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                     />
                     {plan.indicadores.length > 1 && (
                       <button
@@ -2204,7 +2204,7 @@ export function PlanEditor({
                           }))
                         }
                         aria-label="Eliminar indicador"
-                        className="no-print p-2 text-petrol-subtle hover:text-red-700"
+                        className="no-print h-10 w-10 flex items-center justify-center rounded-xl text-petrol-subtle hover:text-red-700 hover:bg-red-50 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -2229,7 +2229,7 @@ export function PlanEditor({
                     evaluacion: { ...p.evaluacion, diagnostica: e.target.value },
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
               {objetivoRef && objetivoRef.evaluacion.diagnostica.length > 1 && (
                 <div className="mt-1 flex flex-wrap gap-2">
@@ -2265,7 +2265,7 @@ export function PlanEditor({
                     evaluacion: { ...p.evaluacion, formativa: e.target.value },
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
               {objetivoRef && objetivoRef.evaluacion.formativa.length > 1 && (
                 <div className="mt-1 flex flex-wrap gap-2">
@@ -2301,7 +2301,7 @@ export function PlanEditor({
                     evaluacion: { ...p.evaluacion, sumativa: e.target.value },
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
 
@@ -2320,7 +2320,7 @@ export function PlanEditor({
                     },
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 {INSTRUMENTOS_EVALUACION.map((inst) => (
                   <option key={inst} value={inst}>
@@ -2333,7 +2333,7 @@ export function PlanEditor({
         </section>
 
         {/* Adecuaciones Curriculares NEE (Decreto N.º 1) */}
-        <section id="sec-nee" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+        <section id="sec-nee" className="scroll-mt-24 space-y-4 border-t border-petrol/12 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-petrol">
@@ -2360,7 +2360,7 @@ export function PlanEditor({
           </div>
 
           {plan.adecuacionNEE.aplica && (
-            <div className="space-y-3 bg-aqua/25 border border-petrol/15 rounded-lg p-4">
+            <div className="space-y-3 bg-aqua-soft/55 border border-petrol/12 rounded-xl p-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-petrol mb-1">
@@ -2377,7 +2377,7 @@ export function PlanEditor({
                         },
                       }))
                     }
-                    className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                    className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                   >
                     <option value="Acceso">De Acceso</option>
                     <option value="No significativa">No significativa</option>
@@ -2404,7 +2404,7 @@ export function PlanEditor({
                             },
                           }))
                         }
-                        className="px-2.5 py-1.5 text-xs font-semibold text-petrol bg-paper border border-petrol/20 rounded-md hover:bg-aqua transition-colors"
+                        className="min-h-[34px] px-2.5 py-1.5 text-xs font-semibold text-petrol bg-paper border border-petrol/15 rounded-lg hover:bg-aqua active:scale-[0.98] transition-all"
                       >
                         {tpl.label}
                       </button>
@@ -2430,7 +2430,7 @@ export function PlanEditor({
                     }))
                   }
                   placeholder="Describe los ajustes metodológicos, materiales concretos o de tiempo..."
-                  className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 />
               </div>
             </div>
@@ -2440,7 +2440,7 @@ export function PlanEditor({
         {esTrimestral && renderSecuenciaSection()}
 
         {/* 7. Observaciones y firmas */}
-        <section id="sec-firmas" className="scroll-mt-24 space-y-4 border-t border-petrol/15 pt-6">
+        <section id="sec-firmas" className="scroll-mt-24 space-y-4 border-t border-petrol/12 pt-6">
           <h2 className="text-base font-bold text-petrol">
             {esTrimestral ? '7.' : '6.'} Observaciones del Docente y Validación Institucional
           </h2>
@@ -2451,7 +2451,7 @@ export function PlanEditor({
               setPlan((p) => ({ ...p, observacionesDocente: e.target.value }))
             }
             placeholder="Anotaciones de seguimiento, actividades extracurriculares, feriados o ajustes posteriores..."
-            className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+            className="w-full px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 text-center text-xs text-petrol-muted">

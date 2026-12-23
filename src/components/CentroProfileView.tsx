@@ -33,7 +33,7 @@ export function CentroProfileView({
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div className="border-b border-petrol/15 pb-5">
+      <div className="border-b border-petrol/12 pb-5">
         <h1 className="text-2xl font-bold tracking-tight text-petrol">
           Datos Oficiales del Centro Educativo, Docente y Tiempo Escolar
         </h1>
@@ -44,7 +44,7 @@ export function CentroProfileView({
 
       <form
         onSubmit={handleSubmit}
-        className="bg-paper border border-petrol/15 rounded-xl p-6 space-y-5"
+        className="bg-paper border border-petrol/12 rounded-2xl shadow-xs p-5 sm:p-6 space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -56,7 +56,7 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, direccionRegional: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             >
               {DIRECCIONES_REGIONALES.map((reg) => (
                 <option key={reg} value={reg}>
@@ -76,7 +76,7 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, codigoSiace: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol font-mono focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
@@ -91,7 +91,7 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, centroEducativo: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
@@ -106,11 +106,11 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, docente: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div>
               <label className="block text-xs font-semibold text-petrol mb-1">
                 Grado principal
@@ -127,7 +127,7 @@ export function CentroProfileView({
                     seccion: p.seccion.match(/^\d\.º\s/) ? `${id}.º ${p.seccion.split(' ')[1] || 'A'}` : p.seccion,
                   }));
                 }}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 {GRADOS_PRIMARIA.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -146,7 +146,7 @@ export function CentroProfileView({
                 onChange={(e) =>
                   setForm((p) => ({ ...p, seccion: e.target.value }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
             <div>
@@ -159,7 +159,7 @@ export function CentroProfileView({
                 onChange={(e) =>
                   setForm((p) => ({ ...p, anioLectivo: e.target.value }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
           </div>
@@ -177,7 +177,7 @@ export function CentroProfileView({
                   jornada: e.target.value as TurnoEscolar,
                 }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             >
               <option value="Matutina">Jornada Matutina</option>
               <option value="Vespertina">Jornada Vespertina</option>
@@ -197,7 +197,7 @@ export function CentroProfileView({
                     duracionHoraClase: Number(e.target.value) as 40 | 45,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value={45}>45 min (Estándar)</option>
                 <option value={40}>40 min</option>
@@ -218,7 +218,7 @@ export function CentroProfileView({
                     semanasTrimestre: Math.max(8, Math.min(16, Number(e.target.value) || 13)),
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
           </div>
@@ -233,7 +233,7 @@ export function CentroProfileView({
               onChange={(e) =>
                 setForm((p) => ({ ...p, director: e.target.value }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
 
@@ -250,12 +250,12 @@ export function CentroProfileView({
                   coordinadorSupervisor: e.target.value,
                 }))
               }
-              className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+              className="w-full min-h-[42px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
             />
           </div>
         </div>
 
-        <div className="bg-aqua/35 border border-petrol/15 rounded-lg p-4 space-y-2">
+        <div className="bg-aqua-soft/60 border border-petrol/12 rounded-xl p-4 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-petrol">
               Referencia Oficial MEDUCA · Calendario Escolar 2026 (Decreto Ejecutivo N.° 49)
@@ -268,7 +268,7 @@ export function CentroProfileView({
             {([1, 2, 3] as const).map((t) => {
               const cal = CALENDARIO_ESCOLAR_2026[t];
               return (
-                <div key={t} className="bg-paper border border-petrol/15 rounded-md p-2.5">
+                <div key={t} className="bg-paper border border-petrol/12 rounded-xl p-3">
                   <div className="font-semibold text-petrol">
                     {cal.nombre} ({cal.semanas} sem.)
                   </div>
@@ -282,14 +282,14 @@ export function CentroProfileView({
 
         <div className="pt-2 flex flex-wrap items-center justify-end gap-4">
           {guardado && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol bg-aqua px-3 py-1.5 rounded-lg">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol bg-aqua px-3 py-1.5 rounded-xl">
               <CheckCircle2 className="w-4 h-4" />
               <span>Cambios guardados y aplicados a tus plantillas</span>
             </span>
           )}
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all"
           >
             <Save className="w-4 h-4" />
             <span>Guardar datos del centro</span>

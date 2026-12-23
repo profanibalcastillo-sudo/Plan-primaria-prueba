@@ -144,7 +144,7 @@ export function RubricBuilder({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-petrol/15 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-petrol/12 pb-5">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-petrol">
             Generador de Instrumentos de Evaluación · MEDUCA
@@ -158,7 +158,7 @@ export function RubricBuilder({
           <button
             type="button"
             onClick={() => exportarInstrumentoPDF(inst, perfil)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
           >
             <FileDown className="w-3.5 h-3.5" />
             <span>Exportar PDF</span>
@@ -167,7 +167,7 @@ export function RubricBuilder({
             type="button"
             disabled={guardando}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{guardando ? 'Guardando...' : 'Guardar instrumento'}</span>
@@ -177,7 +177,7 @@ export function RubricBuilder({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Editor de instrumento */}
-        <section className="lg:col-span-8 bg-paper border border-petrol/15 rounded-xl p-6 space-y-5">
+        <section className="lg:col-span-8 bg-paper border border-petrol/12 rounded-2xl shadow-xs p-5 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-petrol mb-1">
@@ -187,7 +187,7 @@ export function RubricBuilder({
                 type="text"
                 value={inst.titulo}
                 onChange={(e) => setInst((p) => ({ ...p, titulo: e.target.value }))}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               />
             </div>
 
@@ -203,7 +203,7 @@ export function RubricBuilder({
                     tipo: e.target.value as TipoInstrumento,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value="Lista de cotejo">Lista de cotejo (Sí / En proceso / No)</option>
                 <option value="Escala estimativa">Escala estimativa (Siempre / A veces / Apoyo)</option>
@@ -215,7 +215,7 @@ export function RubricBuilder({
               <label className="block text-xs font-semibold text-petrol mb-1">
                 Grado, Asignatura y Trimestre
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap sm:flex-nowrap gap-2">
                 <select
                   aria-label="Grado del instrumento"
                   value={inst.grado || 1}
@@ -233,7 +233,7 @@ export function RubricBuilder({
                       };
                     });
                   }}
-                  className="w-28 px-2 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-28 min-h-[40px] px-2 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 >
                   {GRADOS_PRIMARIA.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -253,7 +253,7 @@ export function RubricBuilder({
                       asignaturaNombre: nombre,
                     }));
                   }}
-                  className="flex-1 px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="flex-1 min-w-[140px] min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 >
                   {ASIGNATURAS_MEDUCA.filter(
                     (a) =>
@@ -273,7 +273,7 @@ export function RubricBuilder({
                       trimestre: Number(e.target.value) as Trimestre,
                     }))
                   }
-                  className="w-24 px-2 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                  className="w-24 min-h-[40px] px-2 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                 >
                   <option value={1}>I Trim.</option>
                   <option value={2}>II Trim.</option>
@@ -289,7 +289,7 @@ export function RubricBuilder({
               <select
                 value=""
                 onChange={(e) => cargarDesdeFuente(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-aqua/25 text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/15 rounded-xl bg-aqua-soft/45 text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
               >
                 <option value="">Selecciona un objetivo o proyecto para cargar sus criterios...</option>
                 <optgroup label={`Objetivos de ${inst.asignaturaNombre} (${gradoActual}.º grado)`}>
@@ -310,18 +310,18 @@ export function RubricBuilder({
             </div>
           </div>
 
-          <div className="border-t border-petrol/15 pt-4 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="border-t border-petrol/12 pt-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-sm font-bold text-petrol">
                 Criterios observables ·{' '}
-                <span className="font-mono tabular-nums text-petrol bg-aqua px-2 py-0.5 rounded">
+                <span className="font-mono tabular-nums text-petrol bg-aqua-soft px-2 py-0.5 rounded-md">
                   Total: {totalPuntos} pts
                 </span>
               </div>
               <button
                 type="button"
                 onClick={agregarCriterio}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover"
+                className="inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover active:scale-[0.98] transition-all"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Añadir criterio</span>
@@ -332,7 +332,7 @@ export function RubricBuilder({
               {inst.criterios.map((crit, idx) => (
                 <div
                   key={crit.id}
-                  className="border border-petrol/15 rounded-lg p-4 space-y-3 bg-aqua/20"
+                  className="border border-petrol/12 rounded-xl p-4 space-y-3 bg-cream/65"
                 >
                   <div className="flex items-start gap-3">
                     <span className="text-xs font-mono font-semibold text-petrol pt-2">
@@ -349,7 +349,7 @@ export function RubricBuilder({
                           actualizarCriterio(idx, { criterio: e.target.value })
                         }
                         placeholder="Ej. Lee y escribe números del 1 al 50..."
-                        className="w-full px-3 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                        className="w-full min-h-[40px] px-3 py-1.5 text-sm border border-petrol/20 rounded-xl bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                       />
                     </div>
                     <div className="w-20">
@@ -366,7 +366,7 @@ export function RubricBuilder({
                             ponderacion: Number(e.target.value) || 0,
                           })
                         }
-                        className="w-full px-2.5 py-1.5 text-sm border border-petrol/20 rounded-lg bg-paper text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
+                        className="w-full min-h-[40px] px-2.5 py-1.5 text-sm border border-petrol/20 rounded-xl bg-paper text-petrol font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-petrol"
                       />
                     </div>
                     {inst.criterios.length > 1 && (
@@ -379,7 +379,7 @@ export function RubricBuilder({
                           }))
                         }
                         aria-label="Eliminar criterio"
-                        className="mt-6 p-1.5 text-petrol-subtle hover:text-red-700"
+                        className="mt-5 h-10 w-10 flex items-center justify-center rounded-xl text-petrol-subtle hover:text-red-700 hover:bg-red-50 transition-colors shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -398,7 +398,7 @@ export function RubricBuilder({
                           onChange={(e) =>
                             actualizarCriterio(idx, { nivelLogrado: e.target.value })
                           }
-                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                         />
                       </div>
                       <div>
@@ -411,7 +411,7 @@ export function RubricBuilder({
                           onChange={(e) =>
                             actualizarCriterio(idx, { nivelEnProceso: e.target.value })
                           }
-                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                         />
                       </div>
                       <div>
@@ -424,7 +424,7 @@ export function RubricBuilder({
                           onChange={(e) =>
                             actualizarCriterio(idx, { nivelInicial: e.target.value })
                           }
-                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/20 rounded-md bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+                          className="w-full px-2.5 py-1.5 text-xs border border-petrol/15 rounded-lg bg-paper text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
                         />
                       </div>
                     </div>
@@ -436,8 +436,8 @@ export function RubricBuilder({
         </section>
 
         {/* Lista de instrumentos guardados */}
-        <aside className="lg:col-span-4 bg-paper border border-petrol/15 rounded-xl p-5 space-y-4">
-          <div className="border-b border-petrol/15 pb-3">
+        <aside className="lg:col-span-4 bg-paper border border-petrol/12 rounded-2xl shadow-xs p-5 space-y-4">
+          <div className="border-b border-petrol/12 pb-3">
             <h2 className="text-sm font-bold text-petrol">
               Instrumentos guardados ({instrumentosGuardados.length})
             </h2>
@@ -461,7 +461,7 @@ export function RubricBuilder({
                     <button
                       type="button"
                       onClick={() => setInst(item)}
-                      className="text-xs font-bold text-petrol bg-aqua px-2 py-0.5 rounded hover:bg-aqua-hover"
+                      className="text-xs font-bold text-petrol bg-aqua px-2.5 py-1 rounded-lg hover:bg-aqua-hover transition-colors"
                     >
                       Cargar
                     </button>

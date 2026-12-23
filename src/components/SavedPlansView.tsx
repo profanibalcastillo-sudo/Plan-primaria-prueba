@@ -92,20 +92,8 @@ export function SavedPlansView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-petrol/15 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-petrol/12 pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-petrol bg-aqua px-2.5 py-1 rounded mb-2">
-            {esTrimestral ? (
-              <CalendarRange className="w-4 h-4" />
-            ) : (
-              <CalendarDays className="w-4 h-4" />
-            )}
-            <span>
-              {esTrimestral
-                ? 'Macro-planificación · Alcance del Trimestre'
-                : 'Micro-planificación · Secuencia de Aula'}
-            </span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-petrol">
             {esTrimestral ? 'Planning Trimestral' : 'Planning Semanal'}
           </h1>
@@ -133,7 +121,7 @@ export function SavedPlansView({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-lg hover:bg-aqua/35 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Importar JSON</span>
@@ -141,7 +129,7 @@ export function SavedPlansView({
           <button
             type="button"
             onClick={() => exportarRespaldoJSON(planes, instrumentos, perfil)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-lg hover:bg-aqua/35 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Respaldo JSON</span>
@@ -152,7 +140,7 @@ export function SavedPlansView({
               <button
                 type="button"
                 onClick={() => setMostrarSelectorDerivacion((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
               >
                 <CalendarRange className="w-3.5 h-3.5" />
                 <span>Derivar de un Trimestral</span>
@@ -161,7 +149,7 @@ export function SavedPlansView({
           <button
             type="button"
             onClick={onIrACatalogo}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>
@@ -172,7 +160,7 @@ export function SavedPlansView({
       </div>
 
       {/* Resumen numérico sobrio */}
-      <div className="bg-paper border border-petrol/15 rounded-xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-petrol/15">
+      <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs overflow-hidden grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-petrol/12">
         <div className="p-4">
           <div className="text-xs font-medium text-petrol-subtle">
             {esTrimestral ? 'Planes trimestrales guardados' : 'Planes semanales guardados'}
@@ -181,7 +169,7 @@ export function SavedPlansView({
             {planesPorTipo.length}
           </div>
         </div>
-        <div className="p-4 bg-aqua/25">
+        <div className="p-4 bg-aqua-soft/50">
           <div className="text-xs font-medium text-petrol/85">Listos para entrega</div>
           <div className="mt-1 text-xl font-bold text-petrol font-mono tabular-nums">
             {totalListos}
@@ -200,7 +188,7 @@ export function SavedPlansView({
         mostrarSelectorDerivacion &&
         onDerivarSemanal &&
         planesTrimestralesDisponibles.length > 0 && (
-          <div className="bg-aqua/35 border border-petrol/20 rounded-xl p-4 space-y-3">
+          <div className="bg-aqua-soft/60 border border-petrol/12 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-bold text-petrol">
@@ -227,7 +215,7 @@ export function SavedPlansView({
                     setMostrarSelectorDerivacion(false);
                     onDerivarSemanal(pt, 0);
                   }}
-                  className="text-left bg-paper border border-petrol/20 rounded-lg p-3 hover:border-petrol hover:bg-cream transition-colors flex items-center justify-between gap-3"
+                  className="text-left bg-paper border border-petrol/12 rounded-xl p-3 hover:border-petrol hover:bg-cream transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-mono text-petrol-subtle">
@@ -245,7 +233,7 @@ export function SavedPlansView({
         )}
 
       {/* Filtros */}
-      <div className="bg-paper border border-petrol/15 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+      <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
         <div className="md:col-span-4 relative">
           <Search className="w-4 h-4 text-petrol-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -257,7 +245,7 @@ export function SavedPlansView({
                 ? 'Buscar en planning trimestral...'
                 : 'Buscar en planning semanal...'
             }
-            className="w-full pl-9 pr-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-petrol"
+            className="w-full min-h-[40px] pl-9 pr-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-petrol"
           />
         </div>
         <div className="md:col-span-2">
@@ -268,7 +256,7 @@ export function SavedPlansView({
                 e.target.value === 'todos' ? 'todos' : (Number(e.target.value) as GradoId)
               )
             }
-            className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+            className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
           >
             <option value="todos">Todos los grados</option>
             {GRADOS_PRIMARIA.map((g) => (
@@ -282,7 +270,7 @@ export function SavedPlansView({
           <select
             value={filtroAsig}
             onChange={(e) => setFiltroAsig(e.target.value as 'todas' | SubjectId)}
-            className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+            className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
           >
             <option value="todas">Todas las asignaturas</option>
             {ASIGNATURAS_MEDUCA.map((a) => (
@@ -298,7 +286,7 @@ export function SavedPlansView({
             onChange={(e) =>
               setFiltroTrim(e.target.value as 'todos' | '1' | '2' | '3')
             }
-            className="w-full px-3 py-2 text-sm border border-petrol/20 rounded-lg bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
+            className="w-full min-h-[40px] px-3 py-2 text-sm border border-petrol/20 rounded-xl bg-cream text-petrol focus:outline-none focus:ring-2 focus:ring-petrol"
           >
             <option value="todos">Todos los trimestres</option>
             <option value="1">I Trimestre</option>
@@ -310,7 +298,7 @@ export function SavedPlansView({
 
       {/* Lista */}
       {planesFiltrados.length === 0 ? (
-        <div className="bg-paper border border-petrol/15 rounded-xl p-10 text-center space-y-3">
+        <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs p-10 text-center space-y-3">
           <h2 className="text-base font-semibold text-petrol">
             {planesPorTipo.length === 0
               ? esTrimestral
@@ -327,18 +315,18 @@ export function SavedPlansView({
             <button
               type="button"
               onClick={onIrACatalogo}
-              className="px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover"
+              className="min-h-[40px] px-4 py-2 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all"
             >
               Ir al Banco Curricular
             </button>
           </div>
         </div>
       ) : (
-        <div className="bg-paper border border-petrol/15 rounded-xl divide-y divide-petrol/15">
+        <div className="bg-paper border border-petrol/12 rounded-2xl shadow-xs overflow-hidden divide-y divide-petrol/12">
           {planesFiltrados.map((plan) => (
             <article
               key={plan.id}
-              className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-aqua/10 transition-colors"
             >
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-petrol-subtle">
@@ -413,7 +401,7 @@ export function SavedPlansView({
                 <button
                   type="button"
                   onClick={() => onAbrirPlan(plan)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-cream bg-petrol rounded-lg hover:bg-petrol-hover whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-cream bg-petrol rounded-xl hover:bg-petrol-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Editar</span>
@@ -422,7 +410,7 @@ export function SavedPlansView({
                   <button
                     type="button"
                     onClick={() => onDerivarSemanal(plan, 0)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-lg hover:bg-aqua-hover whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                   >
                     <CalendarDays className="w-3.5 h-3.5" />
                     <span>Derivar Semanal</span>
@@ -431,7 +419,7 @@ export function SavedPlansView({
                 <button
                   type="button"
                   onClick={() => onExportarPDF(plan)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                 >
                   <FileDown className="w-3.5 h-3.5" />
                   <span>PDF</span>
@@ -439,7 +427,7 @@ export function SavedPlansView({
                 <button
                   type="button"
                   onClick={() => onDuplicarPlan(plan)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>Duplicar</span>
@@ -455,14 +443,14 @@ export function SavedPlansView({
                         }
                         setConfirmDeleteId(null);
                       }}
-                      className="px-2.5 py-2 text-xs font-semibold text-cream bg-red-700 rounded-lg hover:bg-red-800 whitespace-nowrap shrink-0"
+                      className="min-h-[38px] px-2.5 py-2 text-xs font-semibold text-cream bg-red-700 rounded-xl hover:bg-red-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                     >
                       Confirmar
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="px-2.5 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-lg hover:bg-aqua/35 whitespace-nowrap shrink-0"
+                      className="min-h-[38px] px-2.5 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                     >
                       Cancelar
                     </button>
@@ -472,7 +460,7 @@ export function SavedPlansView({
                     type="button"
                     onClick={() => setConfirmDeleteId(plan.id ?? null)}
                     aria-label="Eliminar planificación"
-                    className="p-2 text-petrol-subtle hover:text-red-700 border border-petrol/20 rounded-lg hover:bg-red-50"
+                    className="h-9 w-9 flex items-center justify-center text-petrol-subtle hover:text-red-700 border border-petrol/20 rounded-xl hover:bg-red-50 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

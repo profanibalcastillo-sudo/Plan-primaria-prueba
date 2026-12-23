@@ -168,10 +168,10 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
   return (
     <section
       aria-label="Planeamiento semanal por tema y progresión cognitiva"
-      className="bg-paper border border-petrol/15 rounded-2xl shadow-sm overflow-hidden"
+      className="bg-paper border border-petrol/12 rounded-2xl shadow-xs overflow-hidden"
     >
       {/* Cabecera aqua (texto siempre petrol) */}
-      <div className="bg-aqua text-petrol px-5 py-4 border-b border-petrol/15">
+      <div className="bg-aqua text-petrol px-5 py-4 border-b border-petrol/12">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-wide text-petrol/85">
@@ -226,7 +226,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
               type="button"
               onClick={onOptimizarConIA}
               disabled={optimizandoIA}
-              className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-petrol hover:bg-petrol-hover disabled:opacity-60 text-cream text-xs font-bold transition-colors cursor-pointer"
+              className="no-print inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-petrol hover:bg-petrol-hover disabled:opacity-60 text-cream text-xs font-bold active:scale-[0.98] transition-all cursor-pointer"
               title={
                 requiereSugerenciaIA
                   ? 'Se detectó contenido extenso o sin separadores claros; la IA puede refinar la secuencia.'
@@ -240,7 +240,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
         </div>
 
         {/* Barra de progresión del trimestre */}
-        <div className="mt-4 pt-3 border-t border-petrol/15 space-y-2.5">
+        <div className="mt-4 pt-3 border-t border-petrol/12 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-petrol">
             <span className="inline-flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
@@ -267,7 +267,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
           </div>
 
           {/* Mapa visual de semanas (chips navegables) */}
-          <div className="no-print flex flex-wrap gap-1.5 pt-0.5">
+          <div className="no-print flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pt-0.5 pb-1">
             {Array.from({ length: totalSemanas }, (_, idx) => {
               const num = idx + 1;
               const temaSem = obtenerTemaDeSemana(num);
@@ -280,7 +280,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                   type="button"
                   onClick={() => onCambiarSemana(num)}
                   title={`Semana ${num}: ${temaSem?.titulo || 'Sin título'} (${META_NIVEL_COMPLEJIDAD[nivelSem].etiqueta})`}
-                  className={`px-2 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`whitespace-nowrap shrink-0 min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-all active:scale-[0.97] cursor-pointer ${
                     activa
                       ? 'bg-petrol text-cream border-petrol shadow-xs'
                       : completada
@@ -311,7 +311,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 onClick={() => onCambiarSemana(Math.max(1, semanaSegura - 1))}
                 disabled={semanaSegura <= 1}
                 aria-label="Semana anterior"
-                className="p-1.5 rounded-lg bg-cream hover:bg-aqua-soft disabled:opacity-40 border border-petrol/15 text-petrol transition-colors cursor-pointer"
+                className="h-10 w-10 flex items-center justify-center rounded-xl bg-cream hover:bg-aqua-soft disabled:opacity-40 border border-petrol/12 text-petrol transition-all active:scale-[0.96] cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -322,7 +322,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 }
                 disabled={semanaSegura >= totalSemanas}
                 aria-label="Semana siguiente"
-                className="p-1.5 rounded-lg bg-cream hover:bg-aqua-soft disabled:opacity-40 border border-petrol/15 text-petrol transition-colors cursor-pointer"
+                className="h-10 w-10 flex items-center justify-center rounded-xl bg-cream hover:bg-aqua-soft disabled:opacity-40 border border-petrol/12 text-petrol transition-all active:scale-[0.96] cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -332,7 +332,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
               aria-label="Seleccionar semana y tema"
               value={semanaSegura}
               onChange={(e) => onCambiarSemana(Number(e.target.value) || 1)}
-              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-cream border border-petrol/20 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30"
+              className="flex-1 min-w-0 min-h-[40px] px-3 py-1.5 rounded-xl bg-cream border border-petrol/15 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30"
             >
               {Array.from({ length: totalSemanas }, (_, idx) => {
                 const num = idx + 1;
@@ -354,7 +354,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
 
       {/* Avisos */}
       {(avisoIA || (requiereSugerenciaIA && origen === 'separadores')) && (
-        <div className="px-5 py-3 bg-aqua-soft border-b border-petrol/15 flex items-start gap-2.5 text-xs text-petrol">
+        <div className="px-5 py-3 bg-aqua-soft border-b border-petrol/12 flex items-start gap-2.5 text-xs text-petrol">
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-petrol" />
           <p className="leading-relaxed">
             {avisoIA ||
@@ -366,7 +366,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
       {/* Cuerpo jerárquico: Adaptación edad → Conexión previa → Tema/Subtema → Objetivo → C/P/A → Indicador → Actividades → Evidencia */}
       <div className="p-5 space-y-5 bg-paper">
         {/* Perfil cognitivo y edad real */}
-        <div className="rounded-xl bg-cream border border-petrol/15 p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-petrol">
+        <div className="rounded-xl bg-cream/70 border border-petrol/12 p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-petrol">
           <div>
             <p className="font-extrabold uppercase tracking-wide text-petrol-muted">
               Desarrollo cognitivo ({grado})
@@ -396,7 +396,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
 
         {/* Conexión con la semana anterior */}
         {semanaSegura >= 2 && conexionAnterior && (
-          <div className="rounded-xl bg-aqua-soft border border-petrol/20 px-4 py-3 flex items-start gap-2.5 text-xs text-petrol">
+          <div className="rounded-xl bg-aqua-soft border border-petrol/12 px-4 py-3 flex items-start gap-2.5 text-xs text-petrol">
             <GitBranch className="w-4 h-4 mt-0.5 shrink-0 text-petrol" />
             <div>
               <span className="font-extrabold uppercase tracking-wide">
@@ -419,7 +419,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
               value={temaActual.titulo}
               onChange={(e) => actualizarCampo('titulo', e.target.value)}
               placeholder="Título del tema de esta semana"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/15 text-sm font-bold text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
+              className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/12 text-sm font-bold text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
             />
           </div>
 
@@ -433,7 +433,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
               value={subtemaValor}
               onChange={(e) => actualizarCampo('subtema', e.target.value)}
               placeholder="Subtema concreto abordado esta semana"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/15 text-sm font-semibold text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
+              className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/12 text-sm font-semibold text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
             />
           </div>
         </div>
@@ -451,13 +451,13 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
               actualizarCampo('objetivoEspecifico', e.target.value)
             }
             placeholder="Describe el objetivo específico correspondiente únicamente a esta semana…"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/15 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-petrol/12 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
           />
         </div>
 
         {/* Conceptual / Procedimental / Actitudinal */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-cream border border-petrol/15 rounded-xl p-3.5">
+          <div className="bg-cream/70 border border-petrol/12 rounded-xl p-3.5">
             <label className="block text-xs font-extrabold uppercase tracking-wide text-petrol mb-2">
               Conceptual
             </label>
@@ -468,11 +468,11 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 actualizarCampo('contenidoConceptual', e.target.value)
               }
               placeholder="Concepto específico de esta semana…"
-              className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
             />
           </div>
 
-          <div className="bg-cream border border-petrol/15 rounded-xl p-3.5">
+          <div className="bg-cream/70 border border-petrol/12 rounded-xl p-3.5">
             <label className="block text-xs font-extrabold uppercase tracking-wide text-petrol mb-2">
               Procedimental
             </label>
@@ -483,11 +483,11 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 actualizarCampo('contenidoProcedimental', e.target.value)
               }
               placeholder="Habilidad o procedimiento de esta semana…"
-              className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
             />
           </div>
 
-          <div className="bg-cream border border-petrol/15 rounded-xl p-3.5">
+          <div className="bg-cream/70 border border-petrol/12 rounded-xl p-3.5">
             <label className="block text-xs font-extrabold uppercase tracking-wide text-petrol mb-2">
               Actitudinal
             </label>
@@ -498,13 +498,13 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 actualizarCampo('contenidoActitudinal', e.target.value)
               }
               placeholder="Actitud o valor vinculado a este tema…"
-              className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
             />
           </div>
         </div>
 
         {/* Indicadores de logro alineados */}
-        <div className="bg-cream border border-petrol/15 rounded-xl p-4">
+        <div className="bg-cream/70 border border-petrol/12 rounded-xl p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h4 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-petrol">
               <CheckCircle2 className="w-4 h-4 text-petrol" />
@@ -533,13 +533,13 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                     rows={2}
                     value={ind}
                     onChange={(e) => actualizarIndicador(idx, e.target.value)}
-                    className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                    className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
                   />
                   <button
                     type="button"
                     onClick={() => eliminarIndicador(idx)}
                     aria-label={`Eliminar indicador ${idx + 1}`}
-                    className="no-print mt-1 p-1.5 rounded-lg text-petrol-subtle hover:text-petrol hover:bg-aqua-soft transition-colors cursor-pointer"
+                    className="no-print mt-1 h-9 w-9 flex items-center justify-center rounded-xl text-petrol-subtle hover:text-petrol hover:bg-aqua-soft transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -560,13 +560,13 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 }
               }}
               placeholder="Añadir indicador alineado únicamente a este tema…"
-              className="flex-1 px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
+              className="flex-1 min-h-[40px] px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol placeholder:text-petrol-subtle focus:outline-none focus:ring-2 focus:ring-aqua-hover"
             />
             <button
               type="button"
               onClick={agregarIndicador}
               disabled={!nuevoIndicador.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-aqua hover:bg-aqua-hover disabled:opacity-50 border border-petrol/15 text-petrol text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-aqua hover:bg-aqua-hover disabled:opacity-50 border border-petrol/15 text-petrol text-xs font-bold active:scale-[0.98] transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Agregar indicador
@@ -575,7 +575,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
         </div>
 
         {/* Actividades de clase adaptadas a la edad (Inicio / Desarrollo / Cierre) */}
-        <div className="bg-cream border border-petrol/15 rounded-xl p-4 space-y-3">
+        <div className="bg-cream/70 border border-petrol/12 rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-petrol">
               <Clock className="w-4 h-4 text-petrol" />
@@ -588,7 +588,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div className="bg-paper border border-petrol/15 rounded-lg p-3">
+            <div className="bg-paper border border-petrol/12 rounded-xl p-3">
               <label className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-petrol mb-1.5">
                 <span>Inicio</span>
                 <span className="text-[11px] font-bold text-petrol-muted">
@@ -600,11 +600,11 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={inicioTexto}
                 onChange={(e) => actualizarCampo('inicio', e.target.value)}
                 placeholder="Activación de saberes previos y motivación acorde a la edad…"
-                className="w-full px-2.5 py-2 rounded-md bg-cream border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                className="w-full px-2.5 py-2 rounded-lg bg-cream border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
               />
             </div>
 
-            <div className="bg-paper border border-petrol/15 rounded-lg p-3">
+            <div className="bg-paper border border-petrol/12 rounded-xl p-3">
               <label className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-petrol mb-1.5">
                 <span>Desarrollo</span>
                 <span className="text-[11px] font-bold text-petrol-muted">
@@ -616,11 +616,11 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={desarrolloTexto}
                 onChange={(e) => actualizarCampo('desarrollo', e.target.value)}
                 placeholder="Exploración concreta y práctica guiada del subtema…"
-                className="w-full px-2.5 py-2 rounded-md bg-cream border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                className="w-full px-2.5 py-2 rounded-lg bg-cream border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
               />
             </div>
 
-            <div className="bg-paper border border-petrol/15 rounded-lg p-3">
+            <div className="bg-paper border border-petrol/12 rounded-xl p-3">
               <label className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-petrol mb-1.5">
                 <span>Cierre</span>
                 <span className="text-[11px] font-bold text-petrol-muted">
@@ -632,14 +632,14 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={cierreTexto}
                 onChange={(e) => actualizarCampo('cierre', e.target.value)}
                 placeholder="Síntesis, verificación del indicador y reflexión breve…"
-                className="w-full px-2.5 py-2 rounded-md bg-cream border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                className="w-full px-2.5 py-2 rounded-lg bg-cream border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
               />
             </div>
           </div>
         </div>
 
         {/* Evidencia, tipo, criterio e instrumento */}
-        <div className="bg-cream border border-petrol/15 rounded-xl p-4 space-y-3">
+        <div className="bg-cream/70 border border-petrol/12 rounded-xl p-4 space-y-3">
           <h4 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-petrol">
             <ClipboardCheck className="w-4 h-4 text-petrol" />
             Evidencia de aprendizaje y evaluación semanal
@@ -655,7 +655,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={evidenciaTexto}
                 onChange={(e) => actualizarCampo('evidencia', e.target.value)}
                 placeholder="Producto, desempeño o respuesta observable del estudiante…"
-                className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                className="w-full px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
               />
             </div>
 
@@ -668,7 +668,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={criterioTexto}
                 onChange={(e) => actualizarCampo('criterio', e.target.value)}
                 placeholder="Criterio observable para valorar la evidencia…"
-                className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
+                className="w-full px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover resize-y"
               />
             </div>
 
@@ -684,7 +684,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                     e.target.value as 'Conocimiento' | 'Desempeño' | 'Producto'
                   )
                 }
-                className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover"
               >
                 <option value="Conocimiento">Conocimiento</option>
                 <option value="Desempeño">Desempeño</option>
@@ -701,7 +701,7 @@ export const WeeklyThemeView: React.FC<WeeklyThemeViewProps> = ({
                 value={instrumentoTexto}
                 onChange={(e) => actualizarCampo('instrumento', e.target.value)}
                 placeholder="Lista de cotejo, escala estimativa, rúbrica…"
-                className="w-full px-3 py-2 rounded-lg bg-paper border border-petrol/15 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-paper border border-petrol/12 text-sm font-semibold text-petrol focus:outline-none focus:ring-2 focus:ring-aqua-hover"
               />
             </div>
           </div>
