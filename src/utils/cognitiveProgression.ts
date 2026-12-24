@@ -260,7 +260,7 @@ export function segmentarTextoCurricular(texto?: string): string[] {
     )
     .filter((p) => p.length >= 3);
 
-  if (partes.length === 1 && partes[0].includes(',')) {
+  if (partes.length === 1 && partes[0].includes(',') && !/^[^:]{4,96}:\s*.+/.test(partes[0])) {
     const porComa = splitTopLevelCommas(partes[0]).filter((p) => p.length >= 3);
     if (porComa.length >= 3) {
       partes = porComa;
@@ -410,11 +410,11 @@ function extraerSubtemasDeObjetivo(obj: ObjetivoCurricular): Array<{
   // Detectar si un conceptual trae formato "Tema: sub1, sub2, sub3"
   const expandidos: Array<{ tema: string; subtema: string; conceptual: string }> = [];
   concSegs.forEach((seg) => {
-    const matchColon = /^([^:]{4,68}):\s*(.+)$/.exec(seg);
+    const matchColon = /^([^:]{4,96}):\s*(.+)$/.exec(seg);
     if (matchColon) {
       const temaPadre = limpiarNombreUnidad(matchColon[1], obj.area);
       const subPartes = splitTopLevelCommas(matchColon[2]).filter((s) => s.length >= 3);
-      if (subPartes.length >= 2) {
+      if (subPartes.length >= 1) {
         subPartes.forEach((sub) => {
           expandidos.push({
             tema: temaPadre,
@@ -778,17 +778,11 @@ export function ordenarYDistribuirTemasPorProgresion(
   const totalSemanas = Math.max(1, Math.min(30, Math.floor(Number(semanasTrimestre) || 1)));
   if (!unidades || unidades.length === 0) return [];
 
-  // 1) Ordenar por progresión cognitiva: concreto → abstracto, simple → complejo;
-  //    ante empate o cercanía, respetar el orden lógico oficial del currículo MEDUCA.
-  const ordenadas = [...unidades].sort((a, b) => {
-    if (a.nivelComplejidad !== b.nivelComplejidad) {
-      return a.nivelComplejidad - b.nivelComplejidad;
-    }
-    if (Math.abs(a.puntajeComplejidad - b.puntajeComplejidad) >= 0.45) {
-      return a.puntajeComplejidad - b.puntajeComplejidad;
-    }
-    return a.ordenOriginal - b.ordenOriginal;
-  });
+  // 1) Preservar el orden lógico oficial del currículo MEDUCA (Área → Tema → Subtema)
+  //    para no fragmentar temas ni anteponer contenidos finales a los prerrequisitos.
+  //    La progresión cognitiva (Exploración → Práctica → Aplicación → Consolidación)
+  //    se aplica gradualmente a lo largo de las semanas reales del trimestre.
+  const ordenadas = [...unidades].sort((a, b) => a.ordenOriginal - b.ordenOriginal);
 
   // 2) Ajustar la lista de unidades a la cantidad REAL de semanas del trimestre
   interface SlotSemanal {

@@ -1953,7 +1953,7 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Las herramientas agrícolas manuales: uso, cuidados y mantenimiento, machete, hacha, azadón, piqueta, rastrillo, azada, pala, coa',
+        'Las herramientas agrícolas manuales: tipos (machete, hacha, azadón, piqueta, rastrillo, azada, pala y coa), uso según labor, cuidados y mantenimiento (limpieza, afilado y almacenamiento)',
       procedimental:
         'Categorización de herramientas agrícolas manuales según las labores de preparación, siembra y mantenimiento; Aplicación de normas de mantenimiento correcto: limpieza, afilado supervisado y almacenamiento seguro',
       actitudinal:
