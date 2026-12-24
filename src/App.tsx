@@ -1020,7 +1020,7 @@ export default function App() {
             className="fixed inset-0 bg-petrol/45 backdrop-blur-xs"
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-[272px] max-w-[84vw] bg-aqua text-petrol h-full border-r border-petrol/15 rounded-r-2xl shadow-2xl flex flex-col pb-safe overflow-hidden">
+          <aside className="relative z-50 w-[272px] max-w-[84vw] bg-aqua text-petrol h-full border-r border-petrol/15 rounded-r-2xl shadow-2xl flex flex-col pt-safe pb-safe overflow-hidden">
             {renderSidebarContenido(true)}
           </aside>
         </div>
@@ -1029,7 +1029,7 @@ export default function App() {
       {/* Columna principal */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Cabecera limpia de espacio de trabajo */}
-        <header className="no-print bg-paper/90 backdrop-blur-md border-b border-petrol/12 sticky top-0 z-20">
+        <header className="no-print bg-paper/90 backdrop-blur-md border-b border-petrol/12 sticky top-0 z-20 pt-safe">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <button
