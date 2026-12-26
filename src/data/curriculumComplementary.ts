@@ -20,15 +20,17 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
       'Participa en acciones sencillas de cuidado ambiental en el aula y la escuela.',
     ],
     contenidos: {
-      conceptual: 'La creación: qué creó Dios, los siete días, Dios creó con amor y acciones para cuidar la creación.',
+      conceptual:
+        'La creación: qué creó Dios, los siete días según Génesis, Dios creó con amor; Acciones para cuidar la creación: reciclaje, reforestación, minijardín ornamental, cualidades de Dios',
       procedimental:
-        'Comprensión del relato bíblico de los siete días de la creación. Elaboración de afiches sobre los días de la creación, manualidades con reciclaje, minijardín escolar y collage sobre las cualidades de Dios.',
-      actitudinal: 'Respeto por los seres vivos, hábitos de conservación y limpieza, y gratitud por el amor de Dios.',
+        'Comprensión del relato bíblico de los siete días de la creación; Elaboración de afiches sobre los días de la creación, manualidades creativas con reciclaje para bazar, minijardín en el aula con plantas ornamentales y collage sobre las cualidades de Dios',
+      actitudinal:
+        'Respeto por los seres vivos, hábitos de conservación y limpieza, y valoración de las cualidades y el amor de Dios',
     },
     indicadores: [
       'Describe los días de la creación mediante ilustraciones o dibujos secuenciados.',
-      'Participa en acciones de cuidado del entorno (reciclaje, limpieza o minijardín escolar).',
-      'Representa cualidades de Dios mediante símbolos e imágenes.',
+      'Participa en acciones que promueven el cuidado del medioambiente como el reciclaje o la reforestación.',
+      'Representa algunas cualidades de Dios mediante símbolos, imágenes o collage.',
     ],
     evaluacion: {
       diagnostica: ['Diálogo: ¿qué regalos de la naturaleza observamos camino a la escuela?'],
@@ -60,16 +62,16 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
       'Reconocer la dignidad humana como don divino a imagen y semejanza de Dios, valorando las propias cualidades, talentos y emociones, así como la igualdad esencial entre el hombre y la mujer.',
     competencias: ['Socioemocional', 'Social y ciudadana', 'Autonomía e iniciativa personal'],
     dfa: [
-      'Reconoce su nombre, cualidades, talentos y cuerpo como regalo valioso de Dios (1 Cor. 6,19).',
+      'Reconoce su nombre, cualidades, talentos y cuerpo como regalo valioso de Dios (1 Cor 6,19).',
       'Valora la dignidad, respeto e igualdad entre el hombre y la mujer (Génesis 1,26-27).',
     ],
     contenidos: {
       conceptual:
-        '¿Quién soy yo? Creados a imagen de Dios; mi mente y mi cuerpo son valiosos; el cuerpo como regalo de Dios (1 Cor. 6,19). Dios creó al ser humano a su imagen y semejanza: dignidad e igualdad del hombre y la mujer (Génesis 1,26-27).',
+        '¿Quién soy yo?: creados a imagen de Dios, mi mente y mi cuerpo son valiosos, el cuerpo como regalo de Dios (1 Cor 6,19); Dignidad humana a imagen de Dios: igualdad y complementariedad del hombre y la mujer (Génesis 1,26-27)',
       procedimental:
-        'Descripción oral y gráfica de cualidades, gustos, talentos y emociones (proyecto "Mi Valor Único" con espejo). Elaboración de dibujo y mural colaborativo sobre la igualdad y complementariedad entre hombre y mujer según Génesis 1,26-27.',
+        'Descripción oral y gráfica de cualidades, gustos, talentos y emociones (proyecto "Mi Valor Único" con espejo); Elaboración de dibujo y mural colaborativo sobre la igualdad y complementariedad entre hombre y mujer según Génesis 1,26-27',
       actitudinal:
-        'Respeto hacia sí mismo y hacia los demás, cooperación y promoción de un trato justo y digno entre niños y niñas.',
+        'Respeto hacia sí mismo y hacia los demás, cooperación y promoción de un trato justo y digno entre niños y niñas',
     },
     indicadores: [
       'Identifica cualidades personales, talentos y emociones como parte de su identidad valiosa.',
@@ -82,7 +84,7 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
       sumativa: ['Mural individual "Mi Valor Único" y dibujo colaborativo de igualdad y dignidad'],
     },
     ejesTransversalesSugeridos: ['Derechos humanos', 'Educación en valores'],
-    recursosSugeridos: ['Espejo pequeño de aula', 'Cartulina, colores y siluetas de papel', 'Lecturas adaptadas de 1 Cor. 6,19 y Génesis 1,26-27'],
+    recursosSugeridos: ['Espejo pequeño de aula', 'Cartulina, colores y siluetas de papel', 'Lecturas adaptadas de 1 Cor 6,19 y Génesis 1,26-27'],
     semanaSugerida: {
       inicio: 'Dinámica del espejo para valorar el propio nombre, mente y cuerpo como regalo.',
       desarrollo: 'Creación de ficha "Mi Valor Único" y dibujo de escenas cotidianas de respeto e igualdad niño-niña.',
@@ -107,14 +109,14 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Miembros de la familia: padre, madre e hijos; otros miembros (abuelo, abuela, tío, tía y otros familiares). Fundamento bíblico sobre la familia: Mateo 19,4-5; Efesios 6,1-2; 1 Timoteo 5,4.',
+        'Miembros de la familia: padre, madre e hijos, otros miembros (abuelo, abuela, tío, tía, primos y otros familiares); Fundamento bíblico sobre la familia: Mateo (19,4-5), Efesios (6,1-2), 1 Timoteo (5,4)',
       procedimental:
-        'Descripción de una foto o dibujo de los miembros de la familia y sus roles. Representación gráfica del árbol genealógico incluyendo familia extendida. Escucha y paráfrasis sencilla de los textos bíblicos y juego de roles sobre respeto, obediencia y gratitud.',
-      actitudinal: 'Participación activa en la familia mostrando respeto, obediencia y gratitud hacia sus miembros.',
+        'Descripción de una foto o dibujo de los miembros de la familia y sus roles; Representación gráfica del árbol genealógico incluyendo familia extendida (abuelos, tíos y primos); Escucha y paráfrasis sencilla de los textos bíblicos y juego de roles sobre respeto, obediencia y gratitud',
+      actitudinal: 'Participación activa en la familia mostrando respeto, obediencia y gratitud hacia sus miembros',
     },
     indicadores: [
-      'Identifica los miembros principales y extendidos de su familia y reconoce su rol.',
-      'Expresa acciones y palabras que demuestran respeto, obediencia y gratitud hacia su familia.',
+      'Identifica los miembros principales y extendidos de su familia (incluidos abuelos, tíos y primos) y reconoce su rol.',
+      'Expresa acciones y palabras que demuestran respeto, obediencia y gratitud hacia su familia fundamentados en principios bíblicos.',
     ],
     evaluacion: {
       diagnostica: ['Conversación: ¿cómo agradecemos a quienes nos cuidan en casa?'],
@@ -124,7 +126,7 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ejesTransversalesSugeridos: ['Educación en valores'],
     recursosSugeridos: [
       'Lámina de árbol genealógico',
-      'Citas adaptadas: Mateo 19,4-5; Efesios 6,1-2; 1 Timoteo 5,4',
+      'Citas adaptadas de Mateo 19,4-5, Efesios 6,1-2 y 1 Timoteo 5,4',
       'Tarjetas de acciones de gratitud y respeto',
     ],
     semanaSugerida: {
@@ -151,10 +153,10 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'La familia y la comunicación con Dios: la oración como medio de comunicación familiar con Dios; el Padre Nuestro; importancia de la oración para la unidad y la espiritualidad en la familia.',
+        'La familia y la comunicación con Dios: la oración familiar (petición, agradecimiento, perdón y alabanza), el Padre Nuestro, importancia para la unidad y la espiritualidad',
       procedimental:
-        'Diálogo sobre la importancia de orar en familia. Identificación de formas de oración (petición, agradecimiento, perdón y alabanza). Recitación guiada del Padre Nuestro y elaboración de dibujos y una oración corta de propia autoría.',
-      actitudinal: 'Expresión sincera de gratitud, respeto y deseo de unión espiritual en la familia.',
+        'Diálogo sobre la importancia de orar en familia; Identificación de formas de oración (petición, agradecimiento, perdón y alabanza); Recitación guiada del Padre Nuestro y elaboración de dibujos y una oración corta de propia autoría',
+      actitudinal: 'Expresión sincera de gratitud, respeto y deseo de unión espiritual en la familia',
     },
     indicadores: [
       'Expresa motivos de agradecimiento o petición reconociendo la oración como comunicación con Dios.',
@@ -196,20 +198,20 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Dibujo (libre y sugerido, elementos gráficos). Pintura (técnicas: crayolas, témpera, lápiz de color; colores primarios; referente Piet Mondrian; normas de aseo). Manualidades (collage, adornos plegados, entorchado con periódicos y reciclaje).',
+        'Dibujo: concepto, características, dibujo libre y sugerido, elementos gráficos y creativos; Pintura: técnicas (crayolas, témpera y lápiz de color), normas de aseo en el espacio artístico, colores primarios, referente Piet Mondrian; Manualidades: collage, adornos plegados, entorchado con periódicos, reciclaje y clasificación por material',
       procedimental:
-        'Creación de dibujos sobre cuentos y vivencias familiares. Proyección de video/láminas de Piet Mondrian y pintura de diseños geométricos con colores primarios. Recolección en el "Banco de materiales" y elaboración de collage, adornos plegados y entorchado con periódicos.',
+        'Creación de dibujos libres y sugeridos ("el dibujo misterioso y su historia", "el mini mural de tesoros de mi vida"); Proyección de video sobre Piet Mondrian y pintura con colores primarios ("mi tesoro mondrianizado" y "La Entrevista de la Galería"); Recolección en el proyecto "Banco de materiales" y elaboración de collage, adornos plegados y entorchado ("Guardianes del bosque y sus adornos mágicos")',
       actitudinal:
-        'Orden y aseo en el espacio artístico, valoración de artistas referentes y entusiasmo por reutilizar materiales para cuidar el ambiente.',
+        'Orden y aseo en el espacio artístico, valoración de artistas referentes y entusiasmo por reutilizar materiales para cuidar el ambiente',
     },
     indicadores: [
-      'Aplica procedimientos básicos de dibujo y pintura expresando vivencias y discriminando colores primarios.',
-      'Reconoce el estilo geométrico de Piet Mondrian y lo aplica en composiciones propias.',
-      'Clasifica materiales reciclables y elabora manualidades (collage, plegados y entorchado) con orden y aseo.',
+      'Define el concepto de dibujo, describe sus características y aplica dibujo libre y sugerido con elementos gráficos y creativos.',
+      'Aplica procedimientos de pintura discriminando colores primarios y reconoce el estilo geométrico de Piet Mondrian.',
+      'Clasifica elementos reciclados por tipo de material y elabora manualidades (collage, plegados y entorchado) con orden y aseo.',
     ],
     evaluacion: {
       diagnostica: ['Exploración de los colores primarios en el aula y dibujo libre'],
-      formativa: ['Clasificación del banco de materiales y práctica de entorchado/plegado'],
+      formativa: ['Clasificación del proyecto "Banco de materiales" y práctica de entorchado y plegado'],
       sumativa: ['Galería de aula: composición estilo Piet Mondrian y adorno reciclado'],
     },
     ejesTransversalesSugeridos: ['Educación ambiental', 'Emprendimiento'],
@@ -242,25 +244,25 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'La expresión vocal y el canto (práctica vocal, vocalización e higiene vocal). Apreciación musical y el canto (cantos y rondas infantiles; juego musical con instrumentos creados o reciclados).',
+        'La expresión vocal y el canto: práctica vocal y vocalización, sensibilidad auditiva, higiene vocal y bucal, pronunciación clara; Apreciación musical y el canto: cantos y rondas infantiles; Juego musical con instrumentos creados: materiales reciclados (maracas, tambores y flautas de caña), improvisación y dinámica colectiva',
       procedimental:
-        'Ejercicios básicos de respiración y vocalización ("gimnasia mágica para la voz"). Acompañamiento de sonidos y ritmos con palmas o golpes suaves. Interpretación colectiva de cantos y rondas. Fabricación de instrumentos reciclados (maracas, tambores) y juego musical rítmico.',
+        'Ejercicios básicos de respiración y vocalización ("Gimnasia mágica para la voz de artista"); Acompañamiento de sonidos y ritmos con palmas o golpes suaves; Interpretación colectiva de cantos y rondas ("La fiesta de canto y rondas" y "Micrófono mágico"); Fabricación de instrumentos reciclados (maracas, tambores, flautas de caña) e improvisación musical colectiva',
       actitudinal:
-        'Cuidado de la voz y la higiene vocal, disfrute del canto colectivo y respeto por las ideas creativas de los compañeros.',
+        'Cuidado de la voz y la higiene vocal y bucal, disfrute del canto colectivo y respeto por las ideas creativas de los compañeros',
     },
     indicadores: [
-      'Realiza ejercicios de vocalización, cuida su voz y pronuncia claramente vocales y consonantes al cantar.',
+      'Realiza ejercicios de vocalización, practica hábitos de higiene vocal y bucal y pronuncia claramente vocales y consonantes al cantar.',
       'Mantiene ritmo y entonación acompañando cantos y rondas con palmas o movimiento.',
-      'Construye un instrumento reciclado y participa en juegos rítmicos colectivos.',
+      'Construye instrumentos reciclados (maracas, tambores, flautas de caña) y participa en juegos rítmicos e improvisación colectiva.',
     ],
     evaluacion: {
       diagnostica: ['Juego de ecos rítmicos con palmas y sonidos del entorno'],
-      formativa: ['Práctica grupal de rondas infantiles y vocalización'],
+      formativa: ['Práctica grupal de rondas infantiles, vocalización e improvisación rítmica'],
       sumativa: ['Presentación de una canción grupal acompañada con su instrumento reciclado'],
     },
     ejesTransversalesSugeridos: ['Educación ambiental', 'Educación en valores'],
     recursosSugeridos: [
-      'Botellas plásticas, granos/piedritas, tubos de cartón y cinta (maracas/tambores)',
+      'Botellas plásticas, granos/piedritas, tubos de cartón, caña y cinta (maracas, tambores y flautas de caña)',
       'Repertorio de cantos y rondas infantiles',
     ],
     semanaSugerida: {
@@ -287,16 +289,16 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Expresión corporal básica: uso de la voz, el espacio, el escenario, juego de imitación, pantomima y juego dramático libre (teatro).',
+        'Expresión corporal básica: uso de la voz, el espacio, el escenario, juego de imitación, juego dramático libre; Expresión teatral y mímica: imitación de sonidos y grupos fónicos, representación pantomímica, dramatización de cuentos e historietas, personajes coloridos',
       procedimental:
-        'Imitación de sonidos y movimientos de animales y la naturaleza. Representaciones pantomímicas sin palabras de emociones y acciones cotidianas. Dramatización colaborativa de cuentos o situaciones en un escenario del aula.',
+        'Rondas de imitación de sonidos y movimientos de animales y naturaleza ("El Arca de Noé", "Sobre el Puente de las Américas"); Asociación de grupos fónicos con sonidos de la naturaleza en la dinámica "Pozo mágico"; Representaciones pantomímicas y dramatización de cuentos e historietas ("Los Superhéroes de la imaginación en Escena")',
       actitudinal:
-        'Agrado por imitar y dramatizar, autodominio, confianza escénica y respeto hacia las presentaciones de sus compañeros.',
+        'Agrado por imitar y dramatizar, autodominio, confianza escénica y respeto hacia las presentaciones de sus compañeros',
     },
     indicadores: [
-      'Reproduce sonidos del entorno y los combina con voz y movimiento en el espacio.',
+      'Reproduce sonidos del entorno y asocia grupos fónicos (sonidos de la voz) con sonidos de la naturaleza.',
       'Representa personajes y emociones por medio de gestos y pantomima.',
-      'Participa con confianza en juegos dramáticos colaborativos.',
+      'Interpreta personajes coloridos en dramatizaciones de cuentos, historietas y juegos dramáticos colaborativos.',
     ],
     evaluacion: {
       diagnostica: ['Juego de estatuas expresando alegría, sorpresa, miedo o tristeza'],
@@ -333,14 +335,14 @@ export const CURRICULUM_COMPLEMENTARY: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Esquema corporal en la danza: marcha, balanceo y giros; ritmo y dirección; rondas tradicionales (dialogadas, cantadas y autóctonas).',
+        'Esquema corporal en la danza: marcha, balanceo y giros, ritmo y dirección, posturas, posiciones y flexibilidad; Rondas tradicionales: dialogadas, cantadas y autóctonas',
       procedimental:
-        'Adopción de posturas básicas y juegos de coordinación y sincronización ("Fiesta de las estatuas musicales"). Ejecución grupal de rondas tradicionales dialogadas, cantadas y autóctonas siguiendo ritmo y espacio.',
+        'Adopción de posturas y posiciones básicas para la flexibilidad ("El Río de lava cooperativo" y "La Fiesta de las Estatuas Musicales"); Ejecución grupal de rondas tradicionales dialogadas, cantadas y autóctonas ("La caja de pistas sonoras" y "El gran libro de magia musical")',
       actitudinal:
-        'Valoración de las rondas y juegos tradicionales, respeto y solidaridad al bailar en grupo.',
+        'Imitación de posturas para lograr flexibilidad, valoración de las rondas tradicionales, respeto y solidaridad al bailar en grupo',
     },
     indicadores: [
-      'Ejecuta diferentes posturas y desplazamientos (marcha, balanceo y giros) coordinando ritmo y espacio.',
+      'Ejecuta posturas, posiciones y desplazamientos (marcha, balanceo y giros) asociando ritmo, espacio y flexibilidad corporal.',
       'Interpreta juegos y rondas tradicionales (dialogadas, cantadas y autóctonas) con respeto y solidaridad.',
     ],
     evaluacion: {

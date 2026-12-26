@@ -20,16 +20,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Comunicación mixta y señales viales (preventivas, reglamentarias e informativas); Textos descriptivos: etopeya, prosopografía, retrato, autorretrato y topografía; Técnicas orales: entrevista, exposición oral y argumentación oral',
+        'Comunicación mixta y señales viales (preventivas, reglamentarias e informativas); Textos descriptivos: etopeya, prosopografía, retrato, autorretrato, topografía, conectores descriptivos y adjetivos físicos y emocionales; Técnicas de comunicación oral: la entrevista, la exposición oral y la argumentación oral (opinión, razones y conclusión)',
       procedimental:
-        'Clasificación e interpretación de señales viales en recorridos escolares; Redacción de etopeyas, prosopografías, retratos, autorretratos y topografías; Planificación y ejecución de entrevistas, exposiciones y argumentaciones orales',
+        'Clasificación e interpretación de señales viales y elaboración de maqueta de señales escolares; Redacción de etopeyas, prosopografías, retratos, autorretratos y topografías en una mini revista; Planificación y ejecución de entrevistas, exposiciones y argumentaciones orales en mini debate',
       actitudinal:
         'Valoración de las señales viales para la seguridad ciudadana; Creatividad y respeto al describir personas y lugares; Escucha activa, cortesía y seguridad al expresarse en público',
     },
     indicadores: [
       'Clasifica señales viales preventivas, reglamentarias e informativas y explica su función social en la comunidad.',
-      'Redacta textos descriptivos diferenciando etopeya, prosopografía, retrato, autorretrato y topografía con vocabulario preciso.',
-      'Participa en entrevistas, exposiciones y argumentaciones orales aplicando pautas de entonación, coherencia y respeto.',
+      'Redacta textos descriptivos (etopeya, prosopografía, retrato, autorretrato y topografía) empleando conectores descriptivos y adjetivos físicos y emocionales.',
+      'Participa en entrevistas, exposiciones y argumentaciones orales (opinión, razones y conclusión) aplicando pautas de entonación, coherencia y respeto.',
     ],
     evaluacion: {
       diagnostica: ['Lluvia de ideas sobre señales observadas camino a la escuela y cómo describimos un lugar favorito.'],
@@ -66,17 +66,17 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Uso de la mayúscula: nombres propios, sobrenombres, seudónimos, títulos de obras y establecimientos; Signos de puntuación: punto, coma (incluyendo elisión del verbo), punto y coma, dos puntos, raya y paréntesis; Uso correcto de los grafemas b, v, c, s, z, x y h; El párrafo: idea principal e ideas secundarias',
+        'Uso de la mayúscula: nombres propios, sobrenombres, seudónimos, títulos de obras artísticas y establecimientos comerciales; Signos de puntuación: el punto, la coma (vocativo, enumeración, explicaciones y elisión del verbo), el punto y coma (enumeraciones complejas y oraciones independientes), los dos puntos, la raya y los paréntesis; Uso correcto de los grafemas b, v, c, s, z, x y h; El párrafo: relación entre ideas, idea principal, ideas secundarias y coherencia',
       procedimental:
-        'Corrección de mayúsculas en textos periodísticos y literarios; Aplicación de signos de puntuación y elisión del verbo en oraciones y diálogos; Ejercitación contextualizada de grafemas b, v, c, s, z, x y h; Identificación y redacción de párrafos con idea principal y secundarias',
+        'Corrección de mayúsculas en textos periodísticos y literarios; Aplicación de signos de puntuación y elisión del verbo en enumeraciones complejas, oraciones independientes y diálogos; Ejercitación contextualizada de grafemas b, v, c, s, z, x y h; Identificación y redacción de párrafos coherentes con idea principal y secundarias',
       actitudinal:
         'Responsabilidad y rigor al revisar la ortografía de sus textos; Valoración de la puntuación para evitar ambigüedades; Perseverancia en la mejora de la coherencia del párrafo',
     },
     indicadores: [
-      'Aplica correctamente las mayúsculas en nombres propios, sobrenombres, seudónimos, títulos de obras y establecimientos.',
-      'Utiliza punto, coma (incluida la elisión del verbo), punto y coma, dos puntos, raya y paréntesis en escritos propios.',
+      'Aplica correctamente las mayúsculas en nombres propios, sobrenombres, seudónimos, títulos de obras artísticas y nombres de establecimientos comerciales.',
+      'Utiliza punto, coma (vocativo, enumeración, explicaciones y elisión del verbo), punto y coma (enumeraciones complejas y oraciones independientes), dos puntos, raya y paréntesis en escritos propios.',
       'Escribe correctamente vocablos con b, v, c, s, z, x y h en contextos oracionales.',
-      'Identifica y redacta párrafos diferenciando con claridad la idea principal y las ideas secundarias.',
+      'Identifica y redacta párrafos coherentes diferenciando la relación entre la idea principal y las ideas secundarias.',
     ],
     evaluacion: {
       diagnostica: ['Dictado diagnóstico corto con palabras frecuentes de uso de b/v, c/s/z, x/h y signos básicos.'],
@@ -110,15 +110,15 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Textos publicitarios: nombre, imágenes, descripción, marca y eslogan; El informe de investigación: estructura, pasos y redacción objetiva; Enriquecimiento léxico: parónimos, denotación y connotación',
+        'Textos publicitarios: nombre del producto o servicio, imágenes, descripción, marca, eslogan y análisis crítico de veracidad o exageración; El informe de investigación: concepto, características, partes o pasos y redacción objetiva de informes sencillos; Enriquecimiento léxico: parónimos, denotación y connotación',
       procedimental:
-        'Análisis y diseño de anuncios publicitarios responsables con marca y eslogan; Investigación guiada, organización de datos y redacción de un informe escolar; Diferenciación de parónimos y de significados denotativos y connotativos en textos reales',
+        'Análisis crítico de veracidad o exageración y diseño de anuncios publicitarios responsables con marca y eslogan; Investigación guiada, organización de datos y análisis y redacción de informes de investigación sencillos; Diferenciación de parónimos y de significados denotativos y connotativos en textos reales',
       actitudinal:
         'Sentido crítico frente a los mensajes publicitarios; Honestidad y orden al reportar hallazgos de investigación; Interés por ampliar el vocabulario personal',
     },
     indicadores: [
-      'Elabora un texto publicitario identificando e integrando nombre, imagen, descripción, marca y eslogan.',
-      'Redacta un informe de investigación escolar con portada, introducción, desarrollo, conclusiones y fuentes.',
+      'Elabora y analiza críticamente un texto publicitario integrando nombre del producto o servicio, imagen, descripción, marca y eslogan.',
+      'Reconoce concepto, características y partes de un informe de investigación y redacta informes sencillos con portada, introducción, desarrollo, conclusiones y fuentes.',
       'Diferencia y usa correctamente palabras parónimas y distingue el sentido denotativo del connotativo.',
     ],
     evaluacion: {
@@ -153,18 +153,18 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'El sustantivo: propios/comunes, concretos/abstractos, individuales/colectivos, género y número; El adjetivo: calificativos, determinativos, demostrativos, posesivos, indefinidos y numerales; El pronombre: personales, demostrativos y posesivos; El verbo: regulares e irregulares, tiempos simples (pasado, presente y futuro); Conjunciones y conectores textuales (adición, contraste, secuencia, equivalencia, causa, consecuencia y finalidad)',
+        'El sustantivo: características, propios/comunes, concretos/abstractos, individuales/colectivos, género y número; El adjetivo: características, calificativos, determinativos, demostrativos, posesivos, indefinidos y numerales; El pronombre: concepto, características, personales, demostrativos y posesivos; El verbo: características, funciones, regulares e irregulares, tiempos simples (pasado, presente y futuro); Las conjunciones: concepto y características; Conectores textuales: concepto, adición, contraste, secuencia, equivalencia, causa, consecuencia y finalidad',
       procedimental:
-        'Clasificación morfológica de sustantivos, adjetivos y pronombres en textos diversos; Conjugación de verbos regulares e irregulares en tiempos simples; Enlace coherente de párrafos mediante conjunciones y conectores textuales',
+        'Clasificación morfológica de sustantivos, adjetivos y pronombres y corrección del uso indebido del pronombre; Conjugación de verbos regulares e irregulares en tiempos simples; Enlace coherente de párrafos mediante conjunciones y conectores textuales',
       actitudinal:
         'Interés por la precisión gramatical en la producción oral y escrita; Valoración de los conectores para dar fluidez y lógica a sus textos',
     },
     indicadores: [
-      'Clasifica sustantivos por su significado, género y número en textos seleccionados.',
+      'Clasifica sustantivos por sus características, clase, género y número en textos seleccionados.',
       'Identifica y emplea adjetivos calificativos y determinativos (demostrativos, posesivos, indefinidos y numerales).',
-      'Reconoce pronombres personales, demostrativos y posesivos y evita repeticiones innecesarias.',
-      'Conjuga verbos regulares e irregulares en pasado, presente y futuro.',
-      'Aplica conjunciones y conectores de adición, contraste, secuencia, equivalencia, causa, consecuencia y finalidad.',
+      'Reconoce pronombres personales, demostrativos y posesivos y corrige su uso indebido para evitar repeticiones.',
+      'Identifica funciones del verbo y conjuga verbos regulares e irregulares en pasado, presente y futuro.',
+      'Aplica conjunciones y conectores textuales de adición, contraste, secuencia, equivalencia, causa, consecuencia y finalidad.',
     ],
     evaluacion: {
       diagnostica: ['Juego de clasificación de palabras extraídas de una noticia breve.'],
@@ -198,16 +198,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Enunciados oracionales y no oracionales; El sujeto: núcleo, sujeto simple y compuesto; El predicado nominal (verbo copulativo y atributo) y el predicado verbal',
+        'Los enunciados: concepto, oracionales (oraciones) y no oracionales (frases); El sujeto: concepto, grupos nominales, núcleo del sujeto, sujeto simple y compuesto; El predicado: concepto; Predicado nominal: concepto y elementos (verbo copulativo ser, estar, parecer y atributo); Predicado verbal: concepto y estructura',
       procedimental:
-        'Diferenciación entre frases (no oracionales) y oraciones en títulos y textos; Identificación del sujeto, su núcleo y su clasificación en simple o compuesto; Análisis comparativo entre predicado nominal y predicado verbal en oraciones propias',
+        'Diferenciación entre frases (no oracionales) y oraciones en títulos y textos; Identificación de grupos nominales, el sujeto, su núcleo y su clasificación en simple o compuesto; Análisis comparativo entre predicado nominal (verbo copulativo y atributo) y predicado verbal en oraciones propias',
       actitudinal:
         'Rigor en el análisis sintáctico; Disposición para revisar la claridad y sentido completo de sus oraciones',
     },
     indicadores: [
-      'Distingue enunciados oracionales y no oracionales en contextos reales (titulares, diálogos, carteles).',
-      'Identifica el núcleo del sujeto y clasifica sujetos simples y compuestos.',
-      'Diferencia el predicado nominal (verbo copulativo y atributo) del predicado verbal y redacta ejemplos.',
+      'Distingue enunciados oracionales (oraciones) y no oracionales (frases) en contextos reales (titulares, diálogos, carteles).',
+      'Identifica grupos nominales, el núcleo del sujeto y clasifica sujetos simples y compuestos.',
+      'Diferencia el predicado nominal (verbo copulativo ser, estar o parecer y atributo) del predicado verbal y redacta ejemplos.',
     ],
     evaluacion: {
       diagnostica: ['Clasificación rápida de titulares de prensa en frases y oraciones.'],
@@ -241,18 +241,18 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Lectura comprensiva: niveles literal, inferencial y crítico; Paratextos: contraportada, sinopsis, diagramas, esquemas y mapas; Textos literarios, no literarios y textos multimodales; Organizadores gráficos: línea de tiempo y mapa mental; Fuentes de información (libros, periódicos, revistas y electrónicas) y diccionario virtual',
+        'Lectura comprensiva de textos continuos y discontinuos: niveles literal, inferencial y crítico; Paratextos: contraportada, sinopsis, diagramas, esquemas y mapas; Textos literarios y no literarios: propósito y tipo de lenguaje; Organizadores gráficos: línea de tiempo y mapa mental; Fuentes de información: libros, periódicos, revistas y fuentes electrónicas; El diccionario: características, uso físico y virtual con criterio ético; Tipología textual: textos multimodales',
       procedimental:
-        'Formulación de preguntas literales, inferenciales y críticas sobre textos leídos; Predicción e interpretación a partir de contraportadas, sinopsis, diagramas y mapas; Elaboración de líneas de tiempo y mapas mentales; Búsqueda responsable en fuentes impresas y electrónicas y consulta en diccionario virtual',
+        'Formulación de preguntas literales, inferenciales y críticas sobre textos continuos y discontinuos; Predicción e interpretación a partir de contraportadas, sinopsis, diagramas, esquemas y mapas; Comparación de propósito y lenguaje entre textos literarios, no literarios y multimodales; Elaboración de líneas de tiempo y mapas mentales; Búsqueda ética en fuentes impresas y electrónicas y consulta en diccionario físico y virtual',
       actitudinal:
         'Gusto por la lectura autónoma y crítica; Ética y responsabilidad al consultar y citar fuentes digitales; Valoración de los organizadores gráficos como técnicas de estudio',
     },
     indicadores: [
-      'Responde con evidencia textual preguntas de nivel literal, inferencial y crítico.',
+      'Responde con evidencia textual preguntas de nivel literal, inferencial y crítico en textos continuos y discontinuos.',
       'Interpreta paratextos (contraportada, sinopsis, diagramas, esquemas y mapas) para anticipar y comprender el contenido.',
-      'Diferencia textos literarios, no literarios y multimodales según su propósito y formato.',
+      'Diferencia textos literarios y no literarios según su propósito y tipo de lenguaje, y reconoce textos multimodales.',
       'Organiza información relevante mediante líneas de tiempo y mapas mentales.',
-      'Consulta libros, periódicos, revistas, fuentes electrónicas y diccionarios virtuales con criterio de confiabilidad.',
+      'Consulta libros, periódicos, revistas, fuentes electrónicas y diccionarios físicos o virtuales con uso ético y criterio de confiabilidad.',
     ],
     evaluacion: {
       diagnostica: ['Exploración de la contraportada y sinopsis de un libro para predecir su contenido.'],
@@ -286,17 +286,17 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Textos lúdicos (refranes) y narrativos: novela breve/fragmentada, mitos, cuento realista y fantástico, fábula (moraleja) y leyenda; La poesía: verso, estrofa, rima consonante y asonante, ritmo y acrósticos; Figuras literarias: aliteración y onomatopeya; Textos dramáticos: guion (personajes, diálogos, monólogos, acotaciones) y puesta en escena',
+        'Textos lúdicos: concepto y características de los refranes; Textos narrativos: novela breve o fragmentada, mitos (fenómenos naturales y creencias), cuento realista y fantástico, fábula (inicio, nudo, desenlace y moraleja) y leyenda (análisis y narración oral); La poesía: concepto, características, verso, estrofa, rima consonante y asonante, ritmo y acrósticos; Figuras literarias: concepto, características, aliteración y onomatopeya; Textos dramáticos y guion teatral: personajes, diálogos, monólogos y acotaciones; Puesta en escena y organización de obras teatrales: actores, personajes, público, escenario, escenografía y vestuario',
       procedimental:
-        'Interpretación de refranes y comparación de mitos, cuentos, fábulas y leyendas panameñas; Composición de poemas cortos y acrósticos identificando versos, estrofas, rimas, aliteraciones y onomatopeyas; Escritura y dramatización de un guion teatral breve con diálogos, monólogos y acotaciones',
+        'Interpretación de refranes y análisis comparativo de novela breve, mitos, cuentos realistas/fantásticos, fábulas y narración oral de leyendas panameñas; Composición de poemas cortos y acrósticos identificando versos, estrofas, rimas, aliteraciones y onomatopeyas; Escritura y organización de un guion teatral con diálogos, monólogos y acotaciones y su puesta en escena con escenografía y vestuario',
       actitudinal:
         'Disfrute de la lectura literaria y respeto por las tradiciones orales de Panamá; Expresión creativa de emociones; Trabajo colaborativo y empatía durante la puesta en escena',
     },
     indicadores: [
-      'Interpreta refranes y distingue características de mitos, novelas breves, cuentos realistas/fantásticos, fábulas y leyendas.',
-      'Analiza versos, estrofas, rima consonante/asonante y ritmo, y redacta acrósticos y poemas breves.',
+      'Interpreta refranes y distingue características de novela breve, mitos (fenómenos naturales o creencias), cuentos realistas y fantásticos, fábulas (estructura y moraleja) y leyendas.',
+      'Analiza versos, estrofas, rima consonante y asonante y ritmo, y redacta acrósticos y poemas breves.',
       'Reconoce y crea ejemplos de aliteración y onomatopeya en textos poéticos y narrativos.',
-      'Elabora y representa un guion dramático integrando personajes, diálogos, monólogos y acotaciones.',
+      'Elabora guiones dramáticos (personajes, diálogos, monólogos y acotaciones) y organiza su puesta en escena considerando actores, público, escenario, escenografía y vestuario.',
     ],
     evaluacion: {
       diagnostica: ['Conversatorio sobre refranes y leyendas conocidas en la familia y comunidad.'],
@@ -334,7 +334,7 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Múltiplos, divisores y factores de un número natural; Criterios de divisibilidad entre 2, 3, 5, 7 y la unidad seguida de ceros; Números primos y compuestos y Criba de Eratóstenes; Descomposición en factores primos, mínimo común múltiplo (m.c.m.) y máximo común divisor (m.c.d.)',
+        'Múltiplos, divisores y factores de un número natural; Criterios de divisibilidad entre 2, 3, 5, 7 y la unidad seguida de ceros; Números primos y compuestos y Criba de Eratóstenes; Descomposición en factores primos: mínimo común múltiplo (m.c.m.) y máximo común divisor (m.c.d.)',
       procedimental:
         'Cálculo de múltiplos y divisores y verificación mediante criterios de divisibilidad; Construcción y uso de la Criba de Eratóstenes para identificar números primos; Factorización prima y resolución de problemas usando m.c.m. y m.c.d.',
       actitudinal:
@@ -504,16 +504,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Unidades de área en el Sistema Internacional: m², múltiplos y submúltiplos; Longitud en el Sistema Inglés (pulgada, pie, yarda, milla) y equivalencias con el SI; Masa en el Sistema Inglés (onza, libra, quintal) y equivalencias con el SI; Capacidad en el Sistema Inglés (onza fluida, pinta, cuarto, galón) y equivalencias con el litro',
+        'Unidades de área en el Sistema Internacional: m², múltiplos, submúltiplos y equivalencias; Longitud en el Sistema Inglés: pulgada, pie, yarda, milla y equivalencias SI; Masa en el Sistema Inglés: onza, libra, quintal y equivalencias SI; Capacidad en el Sistema Inglés: onza fluida, pinta, cuarto, galón y equivalencias con el litro SI',
       procedimental:
-        'Conversión entre múltiplos y submúltiplos del m²; Medición y conversión de longitud, masa y capacidad dentro del Sistema Inglés; Aplicación de factores de equivalencia entre el Sistema Internacional y el Sistema Inglés en contextos de Panamá',
+        'Conversión y equivalencias entre múltiplos y submúltiplos del m²; Medición y conversión de longitud, masa y capacidad dentro del Sistema Inglés; Aplicación de factores de equivalencia entre el Sistema Internacional y el Sistema Inglés en contextos de Panamá',
       actitudinal:
         'Precisión al utilizar instrumentos y factores de conversión; Valoración del uso correcto de ambos sistemas en el comercio y el hogar',
     },
     indicadores: [
-      'Convierte unidades de área entre el metro cuadrado, sus múltiplos y submúltiplos.',
+      'Convierte unidades de área entre el metro cuadrado, sus múltiplos y submúltiplos aplicando equivalencias.',
       'Aplica equivalencias de longitud entre pulgada, pie, yarda, milla y unidades del SI.',
-      'Resuelve conversiones de masa (onza, libra, quintal) y capacidad (onza fluida, pinta, cuarto, galón) entre ambos sistemas.',
+      'Resuelve conversiones de masa (onza, libra, quintal) y capacidad (onza fluida, pinta, cuarto, galón) entre ambos sistemas y el litro SI.',
     ],
     evaluacion: {
       diagnostica: ['Lectura de etiquetas de productos en supermercados (onzas, libras, litros, galones, pulgadas).'],
@@ -591,14 +591,14 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Variable, dato, población y muestra; Frecuencia absoluta, frecuencia relativa y tabla de frecuencias; Gráficas circulares (pastel) y medidas de tendencia central: media, mediana y moda; Probabilidad: fenómenos determinísticos y aleatorios, seguro/posible/imposible y razón favorables/posibles',
+        'Conceptos básicos: estadística, variable, dato, población y muestra; Frecuencia absoluta, frecuencia relativa y tabla de frecuencias; Gráficas circulares (pastel); Medidas de tendencia central: media, mediana y moda; Probabilidad: fenómenos determinísticos y aleatorios, seguro/posible/imposible y razón favorables/posibles',
       procedimental:
-        'Recolección y tabulación de datos escolares identificando población, muestra, frecuencia absoluta y relativa; Construcción e interpretación de gráficas circulares y cálculo de media, mediana y moda; Clasificación de experimentos aleatorios y cálculo de probabilidad sencilla en fracciones',
+        'Recolección y tabulación de datos escolares identificando estadística, variable, dato, población, muestra, frecuencia absoluta y relativa; Construcción e interpretación de gráficas circulares y cálculo de media, mediana y moda; Clasificación de experimentos aleatorios y cálculo de probabilidad sencilla en fracciones',
       actitudinal:
         'Objetividad al interpretar información estadística; Valoración del análisis de datos y la probabilidad para tomar decisiones informadas',
     },
     indicadores: [
-      'Identifica variable, dato, población y muestra en encuestas escolares sencillas.',
+      'Define estadística e identifica variable, dato, población y muestra en encuestas escolares sencillas.',
       'Construye tablas de frecuencia absoluta y relativa y representa datos en gráficas circulares.',
       'Calcula e interpreta la media, mediana y moda de un conjunto de datos.',
       'Distingue eventos determinísticos y aleatorios, los clasifica en seguro/posible/imposible y calcula su probabilidad como razón.',
@@ -639,17 +639,17 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Espacio geográfico de Panamá en el mundo: coordenadas (latitud y longitud), posición global/regional, forma, superficie, límites y puntos extremos; Aspectos físicos de Panamá: relieve, costas, hidrografía (vertientes Caribe y Pacífico), clima, vegetación/bosques y fauna; División político-administrativa: provincias, comarcas, distritos y corregimientos; Gestión integral de riesgos en el centro educativo',
+        'Espacio geográfico de Panamá en el mundo: coordenadas (latitud y longitud), posición global y regional, forma, superficie, límites y puntos extremos; Aspectos físicos de Panamá: relieve, accidentes costeros, hidrografía (vertientes Caribe y Pacífico), clima, vegetación/bosques y fauna; División político-administrativa: provincias, comarcas, distritos, corregimientos y características físicas, económicas y culturales; Gestión integral de riesgos: plan de gestión de riesgos y desastres y plan de contingencia',
       procedimental:
-        'Localización de Panamá en mapas y globos terráqueos usando latitud y longitud; Representación cartográfica del relieve, ríos de ambas vertientes, climas y división política; Elaboración y práctica de un plan básico de prevención y evacuación escolar',
+        'Localización de Panamá en mapas y globos terráqueos usando latitud y longitud; Representación cartográfica del relieve, accidentes costeros, ríos de ambas vertientes, climas y división política con sus características físicas, económicas y culturales; Elaboración y práctica de un plan escolar de gestión de riesgos y desastres y plan de contingencia',
       actitudinal:
         'Orgullo por la riqueza geográfica de Panamá; Compromiso con la conservación de los bosques y ríos; Responsabilidad y calma durante simulacros escolares',
     },
     indicadores: [
-      'Ubica a Panamá mediante coordenadas de latitud y longitud y señala su posición global, regional, límites y puntos extremos.',
-      'Describe las características del relieve, costas, hidrografía (vertientes del Caribe y Pacífico), clima, vegetación y fauna de Panamá.',
-      'Identifica en el mapa la división política de Panamá en provincias, comarcas, distritos y corregimientos.',
-      'Aplica medidas y protocolos de gestión integral de riesgos en el centro educativo.',
+      'Ubica a Panamá mediante coordenadas de latitud y longitud y señala su posición global, regional, forma, superficie, límites y puntos extremos.',
+      'Describe el relieve, accidentes costeros, hidrografía (vertientes del Caribe y Pacífico), clima, vegetación/bosques y fauna de Panamá.',
+      'Identifica la división política en provincias, comarcas, distritos y corregimientos y compara sus características físicas, económicas y culturales.',
+      'Aplica el plan de gestión integral de riesgos y desastres y el plan de contingencia en el centro educativo.',
     ],
     evaluacion: {
       diagnostica: ['Exploración del mapa de Panamá para reconocer la provincia, comarca y límites.'],
@@ -683,16 +683,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Población panameña: grupos originarios, afrodescendientes (coloniales, afroantillanos y afropanameños), otras etnias y migraciones; Instituciones públicas de derechos: Defensoría del Pueblo, Órgano Judicial y Ministerio Público; Organismos internacionales protectores de derechos humanos',
+        'Población panameña: grupos étnicos, población originaria, afrodescendientes (coloniales, afroantillanos y afropanameños), otras etnias, ubicación geográfica, aportes culturales y movimientos migratorios; Instituciones públicas de derechos: Defensoría del Pueblo, Órgano Judicial, Ministerio Público y sus funciones; Organismos internacionales de derechos en Panamá y sus funciones',
       procedimental:
-        'Investigación de los aportes culturales de los distintos grupos étnicos de Panamá; Análisis de casos cotidianos para identificar a qué institución acudir para defender derechos; Comparación de la labor de organismos nacionales e internacionales de derechos',
+        'Localización geográfica e investigación de los aportes culturales de los distintos grupos étnicos y movimientos migratorios en Panamá; Análisis de casos cotidianos para identificar funciones de la Defensoría del Pueblo, Órgano Judicial y Ministerio Público; Comparación de las funciones de organismos nacionales e internacionales de derechos en Panamá',
       actitudinal:
         'Respeto, tolerancia y rechazo a toda forma de discriminación; Valoración de la interculturalidad panameña y la defensa de la dignidad humana',
     },
     indicadores: [
-      'Describe los grupos étnicos de Panamá (originarios, afrodescendientes y otras etnias) y explica causas de las migraciones.',
+      'Describe los grupos étnicos de Panamá (originarios, afrodescendientes y otras etnias), su ubicación geográfica, aportes y movimientos migratorios.',
       'Explica las funciones de la Defensoría del Pueblo, el Órgano Judicial y el Ministerio Público en la protección de derechos.',
-      'Identifica organismos internacionales que promueven y defienden los derechos humanos.',
+      'Identifica organismos internacionales de derechos en Panamá y explica sus funciones.',
     ],
     evaluacion: {
       diagnostica: ['Conversatorio sobre la diversidad cultural presente en la comunidad y la escuela.'],
@@ -726,17 +726,17 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Recursos naturales de Panamá: clasificación y conservación; Actividades económicas: sectores, Panamá como centro de servicios, importaciones y exportaciones, MIPYME, cooperativismo y emprendimiento; Medios de transporte, comunicación y el Canal de Panamá (funcionamiento, importancia y ampliación); Circulación vial: ATTT, Ley 34, reglamentos y cultura vial',
+        'Recursos naturales de Panamá: clasificación (renovables y no renovables) y conservación individual y gubernamental; Actividades económicas: sectores, Panamá como centro de servicios (productos y servicios exportados e importados), MIPYME, cooperativismo y emprendimiento; Medios de transporte y vías de comunicación: concepto, importancia, terrestres, acuáticos y aéreos; Canal de Panamá: funcionamiento, importancia y beneficios interoceánicos y ampliación; Circulación vial: ATTT (Ley 34) y funciones, reglamentos (definición y objetivos), normas y comportamiento de usuarios y cultura vial',
       procedimental:
-        'Clasificación de recursos renovables y no renovables y propuestas de conservación; Elaboración de esquemas de los sectores económicos y del comercio exterior de Panamá; Explicación del funcionamiento y beneficios de la ampliación del Canal de Panamá; Análisis de normas viales de la ATTT y de la Ley 34 en casos cotidianos',
+        'Clasificación de recursos renovables y no renovables y propuestas de conservación individual y gubernamental; Elaboración de esquemas de los sectores económicos, productos exportados/importados, MIPYME y cooperativismo; Explicación del funcionamiento, beneficios interoceánicos y ampliación del Canal de Panamá; Análisis de funciones de la A.T.T.T., objetivos de los reglamentos de tránsito y normas de cultura vial',
       actitudinal:
         'Conciencia ecológica frente al uso sostenible de recursos; Espíritu emprendedor y cooperativo; Respeto y responsabilidad como peatón y usuario vial',
     },
     indicadores: [
-      'Clasifica los recursos naturales de Panamá y propone acciones viables para su conservación.',
-      'Distingue los sectores económicos, importaciones/exportaciones y el valor de las MIPYME, el cooperativismo y el emprendimiento.',
-      'Explica el funcionamiento, importancia histórica/económica y la ampliación del Canal de Panamá.',
-      'Identifica funciones de la ATTT, principios de la Ley 34 y practica normas de cultura vial.',
+      'Clasifica los recursos naturales en renovables y no renovables y propone acciones individuales y gubernamentales para su conservación.',
+      'Distingue los sectores económicos, los productos y servicios exportados e importados, y el valor de las MIPYME, el cooperativismo y el emprendimiento.',
+      'Clasifica los medios de transporte (terrestres, acuáticos y aéreos) y explica el funcionamiento, beneficios interoceánicos y ampliación del Canal de Panamá.',
+      'Identifica funciones de la A.T.T.T. (Ley 34), objetivos de los reglamentos de tránsito, comportamiento de usuarios y cultura vial.',
     ],
     evaluacion: {
       diagnostica: ['Lluvia de ideas sobre productos panameños que se exportan e importan y normas al cruzar la calle.'],
@@ -770,16 +770,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Períodos de la historia de Panamá: Prehispánico, Colonial, Unión a Colombia y Republicano; Derechos y deberes según la Constitución Política: individuales, sociales y políticos; Acontecimientos importantes: 15 de agosto de 1519, 15 de agosto de 1914, 9 de enero de 1964, 3, 5, 10 y 28 de noviembre, Día de los Símbolos Patrios y 20 de diciembre de 1989; Elementos representativos: Flor del Espíritu Santo, moneda, vestuario típico y águila harpía',
+        'Períodos de la historia de Panamá: Prehispánico, Colonial, Unión a Colombia y Republicano; Derechos y deberes según la Constitución Política: individuales, sociales y políticos; Acontecimientos importantes: Fundación de Panamá (15 de agosto de 1519), Inauguración del Canal (15 de agosto de 1914), Gesta del 9 de enero de 1964, Fiestas de noviembre (3, 5, 10 y 28), Día de los Símbolos Patrios (bandera, himno y escudo) y 20 de diciembre de 1989; Elementos representativos: Flor del Espíritu Santo, moneda, vestuario típico y águila harpía',
       procedimental:
-        'Construcción de una línea de tiempo con los cuatro períodos históricos de Panamá; Clasificación de derechos y deberes individuales, sociales y políticos en situaciones reales; Explicación del significado cívico de las efemérides patrias y el uso correcto de los Símbolos Patrios; Elaboración de fichas culturales sobre elementos representativos de la nación',
+        'Construcción de una línea de tiempo con los cuatro períodos históricos de Panamá; Clasificación de derechos y deberes individuales, sociales y políticos en situaciones reales; Explicación del significado cívico de las efemérides patrias y el uso correcto de los Símbolos Patrios (bandera, himno y escudo); Elaboración de fichas culturales sobre elementos representativos de la nación',
       actitudinal:
         'Identidad nacional, respeto por la memoria histórica y por los símbolos patrios; Compromiso con el cumplimiento de los deberes ciudadanos',
     },
     indicadores: [
       'Ordena cronológicamente los períodos Prehispánico, Colonial, Unión a Colombia y Republicano destacando hechos clave.',
       'Clasifica derechos y deberes individuales, sociales y políticos establecidos en la Constitución de Panamá.',
-      'Explica la trascendencia histórica del 15 de agosto de 1519, 15 de agosto de 1914, 9 de enero de 1964, las fechas de noviembre, Símbolos Patrios y 20 de diciembre de 1989.',
+      'Explica la trascendencia histórica del 15 de agosto de 1519, 15 de agosto de 1914, 9 de enero de 1964, 3, 5, 10 y 28 de noviembre, Día de los Símbolos Patrios (bandera, himno y escudo) y 20 de diciembre de 1989.',
       'Describe los elementos representativos de la nación: Flor del Espíritu Santo, moneda, vestuario típico y águila harpía.',
     ],
     evaluacion: {
@@ -990,15 +990,15 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Creado con propósito: único e irrepetible, talentos y Parábola de los talentos; Relaciones con los demás: el Buen Samaritano (Lc 10,33-37) y decisiones responsables (Stgo 2,14-17); Crecimiento y autonomía: Parábola del sembrador (Mc 4,26-29) y responsabilidad personal (Gál 6,5)',
+        'Creado con propósito: soy único e irrepetible, cualidades y talentos, Parábola de los talentos y uso de talentos en convivencia, estudio y solidaridad; Relaciones con los demás: el Buen Samaritano (Lc 10,33-37) y decisiones responsables (Stgo 2,14-17); Crecimiento y autonomía: Parábola del sembrador (Mc 4,26-29) y la responsabilidad personal (Gál 6,5)',
       procedimental:
-        'Reflexión sobre los propios talentos mediante un proyecto personal de servicio; Análisis de la parábola del Buen Samaritano y de la fe con obras en situaciones cotidianas; Compromisos de autonomía y responsabilidad basados en la Parábola del sembrador y Gálatas 6,5',
+        'Reflexión sobre cualidades y talentos mediante un proyecto personal de servicio en convivencia, estudio y solidaridad; Análisis de la parábola del Buen Samaritano y de la fe con obras en situaciones cotidianas; Compromisos de autonomía y responsabilidad basados en la Parábola del sembrador y Gálatas 6,5',
       actitudinal:
         'Autoestima sana y gratitud por ser único e irrepetible; Empatía, solidaridad y coherencia entre fe y acciones diarias',
     },
     indicadores: [
-      'Reconoce sus cualidades y talentos como dones para poner al servicio de los demás.',
-      'Explica cómo aplicar las enseñanzas del Buen Samaritano y Santiago 2,14-17 en la convivencia escolar.',
+      'Reconoce que es único e irrepetible y pone sus cualidades y talentos al servicio en la convivencia, el estudio y la solidaridad.',
+      'Explica cómo aplicar las enseñanzas del Buen Samaritano (Lc 10,33-37) y Santiago 2,14-17 en las decisiones responsables.',
       'Asume compromisos concretos de autonomía y responsabilidad personal inspirados en Marcos 4,26-29 y Gálatas 6,5.',
     ],
     evaluacion: {
@@ -1032,16 +1032,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Importancia de la familia nuclear y extendida; Relaciones familiares saludables: diálogo y paciencia (1 Cor 13,4-7); Buenas prácticas en el hogar y la escuela: respeto y cortesía (Rom 12,18)',
+        'Importancia de la familia: apoyo y cuidado, familia nuclear o tradicional y familia extendida; Relaciones familiares saludables (1 Cor 13,4-7): respeto y armonía, diálogo y paciencia en los conflictos; Buenas prácticas en hogar y escuela (Rom 12,18): respeto a la familia y cortesía en la convivencia escolar',
       procedimental:
-        'Representación del árbol familiar destacando roles de apoyo y cariño; Identificación de actitudes de amor paciente y diálogo en situaciones familiares; Elaboración de un decálogo de respeto, paz y cortesía para el hogar y el aula',
+        'Representación del árbol familiar destacando roles de apoyo y cuidado en la familia nuclear y extendida; Identificación de actitudes de amor paciente y diálogo para resolver conflictos familiares; Elaboración de un decálogo de respeto, paz y cortesía para el hogar y la convivencia escolar',
       actitudinal:
         'Gratitud y respeto hacia todos los miembros de la familia; Disposición al diálogo pacífico y a la cortesía diaria',
     },
     indicadores: [
-      'Valora el papel de la familia nuclear y extendida en su formación personal y afectiva.',
-      'Aplica actitudes de diálogo y paciencia inspiradas en 1 Corintios 13,4-7 para resolver desacuerdos.',
-      'Demuestra respeto y cortesía en el hogar y la escuela siguiendo el principio de paz de Romanos 12,18.',
+      'Valora el apoyo y cuidado de la familia nuclear o tradicional y extendida en su formación personal y afectiva.',
+      'Aplica actitudes de respeto, armonía, diálogo y paciencia inspiradas en 1 Corintios 13,4-7 ante conflictos.',
+      'Demuestra respeto a la familia y cortesía en la convivencia escolar siguiendo el principio de paz de Romanos 12,18.',
     ],
     evaluacion: {
       diagnostica: ['Conversatorio sobre momentos significativos compartidos en familia.'],
@@ -1074,20 +1074,20 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Principios cristianos para el cuidado de la creación (Gén 1,31; 2,15); Acciones cotidianas para proteger el ambiente; Campañas ecológicas escolares y comunitarias',
+        'Principios cristianos para el cuidado de la creación (Gén 1,31 y 2,15): la creación como don y responsabilidad, valores cristianos de respeto y protección ambiental; Acciones cotidianas para la protección ambiental: acciones en casa, escuela y comunidad, proyectos y campañas ecológicas',
       procedimental:
-        'Reflexión sobre textos bíblicos de la creación y su vínculo con la responsabilidad humana; Diseño y ejecución de una campaña ecológica sencilla en el aula o patio escolar',
+        'Reflexión sobre textos bíblicos de la creación (Gén 1,31 y 2,15) y su vínculo con la responsabilidad humana; Diseño de acrósticos, brigadas ecológicas y ejecución de campañas ecológicas en la escuela y comunidad',
       actitudinal:
         'Gratitud por la creación como don de Dios; Responsabilidad ambiental y trabajo solidario',
     },
     indicadores: [
-      'Explica los principios cristianos de cuidado de la creación a partir de Génesis 1,31 y 2,15.',
-      'Propone y realiza acciones cotidianas y campañas ecológicas que protegen el entorno escolar.',
+      'Explica la creación como don y responsabilidad y los valores cristianos de protección ambiental a partir de Génesis 1,31 y 2,15.',
+      'Propone y realiza acciones cotidianas en casa, escuela y comunidad y participa en proyectos y campañas ecológicas.',
     ],
     evaluacion: {
       diagnostica: ['Observación del entorno escolar identificando acciones que cuidan o dañan la creación.'],
-      formativa: ['Planificación en equipo de mensajes ecológicos y tareas de ahorro de agua y energía.'],
-      sumativa: ['Campaña ecológica escolar con evidencias de participación y reflexión final.'],
+      formativa: ['Planificación de brigadas ecológicas, acróstico sobre la creación y tareas de ahorro de agua y energía.'],
+      sumativa: ['Campaña ecológica escolar con diario ecológico, evidencias de participación y reflexión final.'],
     },
     ejesTransversalesSugeridos: ['Educación Ambiental y Desarrollo Sostenible'],
     recursosSugeridos: ['Pasajes de Génesis', 'Material reciclado para afiches ecológicos'],
@@ -1160,17 +1160,18 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Arte precolombino panameño: petroglifos, arte autóctono, molas y trenzado; Dibujo: lápiz de color, sanguina y grafito; acromía, monocromía, bodegones y claroscuro; Pintura: policromía, contraste mínimo/máximo, témpera/guache y Pop Art (Keith Haring, Andy Warhol y Romero Britto); Escultura y reciclaje: modelado, alto/medio/bajo relieve, papel maché, máscaras zoomorfas y Land Art',
+        'Historia del arte (arte precolombino panameño): petroglifos, arte autóctono, molas y trenzado; Dibujo: lápiz de color, sanguina y grafito, acromía y monocromía, bodegones con elementos naturales, volumen y texturas y claroscuro; Pintura: colores primarios, secundarios y complementarios, policromía, contraste mínimo y máximo, acrílico, témpera o guache (secado y diluyente); Pop Art: Keith Haring, Andy Warhol y Romero Britto; Escultura: modelado (amasar, moldear, unir, alisar y texturizar) en arcilla, barro o plastilina, alto, medio y bajo relieve, uso de estecos y herramientas y figuras 3D; Reciclaje artístico: papel maché, máscaras zoomorfas, objetos artísticos y Land Art',
       procedimental:
-        'Recreación de diseños inspirados en petroglifos, molas y trenzados; Elaboración de bodegones aplicando claroscuro, acromía y monocromía; Creación pictórica en témpera o guache inspirada en Pop Art; Modelado en relieve y confección de máscaras zoomorfas con papel maché o intervenciones de Land Art',
+        'Recreación de diseños inspirados en petroglifos, molas y trenzados; Elaboración de bodegones con elementos naturales aplicando volumen, texturas, claroscuro, acromía y monocromía; Creación pictórica en acrílico, témpera o guache aplicando colores primarios, secundarios y complementarios y principios del Pop Art; Modelado en arcilla, barro o plastilina con estecos (amasar, moldear, unir, alisar y texturizar) y confección de máscaras zoomorfas en papel maché u objetos artísticos y Land Art',
       actitudinal:
         'Orgullo por la herencia artística precolombina y artesanal de Panamá; Creatividad, cuidado de materiales y respeto por la obra propia y ajena',
     },
     indicadores: [
-      'Reconoce e inspira sus creaciones en manifestaciones del arte precolombino panameño (petroglifos, molas y trenzado).',
-      'Aplica acromía, monocromía y claroscuro en dibujos de bodegones con grafito, sanguina o lápices de color.',
-      'Realiza pinturas policromáticas con témpera/guache aplicando principios del Pop Art (Haring, Warhol, Britto).',
-      'Construye relieves y máscaras zoomorfas en papel maché o propuestas de Land Art con materiales reciclables o naturales.',
+      'Reconoce e inspira sus creaciones en manifestaciones del arte precolombino panameño (petroglifos, arte autóctono, molas y trenzado).',
+      'Aplica acromía, monocromía, volumen, texturas y claroscuro en dibujos de bodegones con grafito, sanguina o lápices de color.',
+      'Realiza pinturas policromáticas con acrílico, témpera o guache (secado y diluyente) aplicando colores primarios, secundarios, complementarios y Pop Art (Haring, Warhol, Britto).',
+      'Modela relieves y figuras 3D con arcilla, barro o plastilina usando estecos y técnicas básicas (amasar, moldear, unir, alisar y texturizar).',
+      'Crea objetos artísticos, máscaras zoomorfas en papel maché y propuestas de Land Art con materiales reciclables o naturales.',
     ],
     evaluacion: {
       diagnostica: ['Observación de imágenes de petroglifos, molas y obras Pop Art identificando líneas y contrastes.'],
@@ -1203,15 +1204,15 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Estilos de danza: ballet, danza moderna, folclórica, contemporánea y performance; Teatro experimental: actor, personajes, escenario, dramatización y corales poéticas',
+        'Danza: concepto, ballet, danza moderna, folclórica, coreografías con percusión, danza contemporánea y performance; Teatro experimental: actor, personajes primarios y secundarios, escenario, creación y caracterización de personajes, dramatización de cuentos y corales poéticas',
       procedimental:
-        'Comparación y ejecución de secuencias expresivas inspiradas en distintos estilos de danza; Ensayo de dramatizaciones breves y corales poéticas utilizando espacio escénico, gestos y proyección vocal',
+        'Comparación y ejecución de coreografías con percusión y secuencias expresivas inspiradas en distintos estilos de danza; Creación y caracterización de personajes primarios y secundarios en dramatizaciones de cuentos y corales poéticas',
       actitudinal:
         'Respeto por las diversas expresiones corporales y culturales; Desinhibición, empatía y trabajo colaborativo en el escenario',
     },
     indicadores: [
-      'Diferencia las características básicas del ballet, la danza moderna, folclórica, contemporánea y el performance.',
-      'Participa activamente en dramatizaciones y corales poéticas asumiendo un rol escénico con expresividad.',
+      'Define la danza, diferencia ballet, moderna, folclórica, contemporánea y performance, y ejecuta coreografías con percusión.',
+      'Crea y caracteriza personajes primarios y secundarios y participa en dramatizaciones de cuentos y corales poéticas.',
     ],
     evaluacion: {
       diagnostica: ['Calentamiento expresivo explorando emociones con movimientos y gestos.'],
@@ -1245,16 +1246,16 @@ export const CURRICULUM_GRADE_5: ObjetivoCurricular[] = [
     ],
     contenidos: {
       conceptual:
-        'Elementos musicales: redonda, blanca, negra, corchea y sus silencios; compás de 2/4 y clave de sol; Expresión vocal y canto: vocalización, coro, rondas, tamboreras y cantos patrióticos y folclóricos; Expresión instrumental: flauta dulce y escala de Do; Apreciación musical: la orquesta sinfónica (cuerdas, vientos y percusión)',
+        'Elementos del lenguaje musical: figuras y silencios (redonda, blanca, negra y corchea), compás de 2/4 y clave de sol; Expresión vocal y canto: vocalización, órgano de fonación, respiración y relajación, práctica coral, rondas escolares, cantos patrióticos, tamboreras y cantos religiosos y folclóricos; Expresión instrumental: flauta dulce y posiciones de la escala natural de Do (mano derecha e izquierda); Apreciación musical: la orquesta sinfónica (cuerdas, vientos y percusión)',
       procedimental:
-        'Lectura y percusión de ritmos en compás de 2/4 identificando figuras, silencios y clave de sol; Entonación grupal de rondas, tamboreras y cantos patrióticos con ejercicios de vocalización; Ejecución de la escala de Do y melodías sencillas en flauta dulce; Clasificación auditiva de instrumentos de cuerdas, vientos y percusión en la orquesta sinfónica',
+        'Lectura y percusión de ritmos en compás de 2/4 identificando figuras, silencios y clave de sol; Ejercicios de respiración, relajación y vocalización para entonar en práctica coral rondas, tamboreras y cantos patrióticos, religiosos y folclóricos; Ejecución de las posiciones de la escala natural de Do en flauta dulce usando adecuadamente mano derecha e izquierda; Clasificación auditiva de instrumentos de cuerdas, vientos y percusión en la orquesta sinfónica',
       actitudinal:
         'Sensibilidad estética y disfrute del canto y la práctica instrumental; Respeto por la música nacional y disciplina en los ensayos grupales',
     },
     indicadores: [
       'Identifica redonda, blanca, negra, corchea, silencios, clave de sol y lee patrones en compás de 2/4.',
-      'Entona con afinación y expresión rondas, tamboreras y cantos patrióticos o folclóricos en coro.',
-      'Ejecuta la escala de Do y melodías sencillas en la flauta dulce cuidando postura y digitación.',
+      'Aplica respiración, relajación y vocalización al interpretar en coro rondas, tamboreras y cantos patrióticos, religiosos y folclóricos.',
+      'Ejecuta en flauta dulce las posiciones de la escala natural de Do coordinando mano derecha e izquierda.',
       'Reconoce las familias de instrumentos (cuerdas, vientos y percusión) de la orquesta sinfónica.',
     ],
     evaluacion: {

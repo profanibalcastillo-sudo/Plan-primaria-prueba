@@ -21,14 +21,14 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'La familia: concepto, el hogar y la comunidad. Valores que fortalecen la familia. Tipos y características de la familia: nuclear, desintegrada y otras.',
+        'La familia: concepto, el hogar, comunidad, valores que la fortalecen, roles de sus miembros; Tipos y características de la familia: nuclear, desintegrada y otras',
       procedimental:
-        'Diálogo sobre quiénes integran su hogar y su comunidad. Definición oral de familia, hogar y comunidad. Elaboración de árbol genealógico, dibujo de un momento feliz y minimural o collage familiar.',
-      actitudinal: 'Participación con respeto, empatía y tolerancia hacia la diversidad de familias de su comunidad.',
+        'Diálogo sobre quiénes integran su hogar y su comunidad y los roles de sus miembros; Definición oral de familia, hogar y comunidad; Elaboración de árbol genealógico, dibujo de un momento feliz y minimural o collage familiar',
+      actitudinal: 'Participación con respeto, empatía y tolerancia hacia la diversidad de familias de su comunidad',
     },
     indicadores: [
       'Define de manera sencilla los términos familia, hogar y comunidad.',
-      'Nombra con respeto los tipos de familia (nuclear, desintegrada y otras) presentes en su comunidad.',
+      'Nombra con respeto los tipos de familia (nuclear, desintegrada y otras) y describe los roles de sus miembros en la comunidad.',
       'Identifica valores que fortalecen la convivencia en el hogar.',
     ],
     evaluacion: {
@@ -66,11 +66,11 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'La vivienda: concepto, ubicación espacial de la vivienda en la comunidad, tipos y características según el material de construcción, importancia, seguridad y protección de las inclemencias del tiempo.',
+        'La vivienda: concepto, ubicación espacial respecto a la escuela, tipos y características según material de construcción, importancia, seguridad, protección de las inclemencias del tiempo',
       procedimental:
-        'Observación de videos e imágenes de viviendas panameñas. Elaboración de un miniálbum acordeón de materiales de construcción. Trazado en un croquis comunitario de la vivienda respecto a la escuela y recreación de medidas de seguridad en el hogar.',
+        'Observación de videos e imágenes de viviendas panameñas; Elaboración de un miniálbum acordeón y muestrario colaborativo "Así construyo mi vivienda"; Trazado en un croquis comunitario de la vivienda respecto a la escuela y recreación de medidas de seguridad en el hogar',
       actitudinal:
-        'Interés por conocer los materiales de una vivienda segura y responsabilidad al aplicar medidas de protección familiar.',
+        'Interés por conocer los materiales de una vivienda segura y responsabilidad al aplicar medidas de protección familiar',
     },
     indicadores: [
       'Diferencia los tipos de vivienda de acuerdo con los materiales utilizados en su construcción.',
@@ -112,16 +112,17 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Los grupos étnicos: originarios, afrodescendientes y otros (importancia y características). El trabajo como elemento fundamental y ocupaciones de la comunidad. Medios de transporte y vías de comunicación (terrestres, acuáticos y aéreos) y medidas de seguridad vial y de usuarios.',
+        'Los grupos étnicos: originarios, afrodescendientes y otros, importancia y características, aportes culturales, tradiciones y costumbres; El trabajo en la comunidad: ocupaciones (maestra, bombero, agricultor, médico); Medios de transporte y vías de comunicación: concepto, importancia, terrestres, acuáticos y aéreos; Medidas de seguridad de usuarios: en medios de transporte, elementos básicos de tránsito (señales, pasos peatonales y semáforos)',
       procedimental:
-        'Observación de videos y participación en miniferias culturales de grupos étnicos y del trabajo. Clasificación con tarjetas ilustradas de transportes terrestres, acuáticos y aéreos. Participación en circuito vial en el aula o patio como peatones y conductores.',
+        'Observación de videos y participación en miniferia cultural de grupos étnicos destacando sus aportes culturales; Dibujo libre "Así trabaja mi comunidad" y proyecto "Miniferia del trabajo"; Clasificación con tarjetas ilustradas de transportes terrestres, acuáticos y aéreos; Participación en circuito vial en el aula o patio como peatones y conductores',
       actitudinal:
-        'Valoración respetuosa de las culturas, tradiciones, trabajos de la comunidad y cumplimiento de normas de seguridad vial.',
+        'Valoración respetuosa de las culturas, tradiciones, aportes étnicos y trabajos de la comunidad; Cumplimiento de normas de seguridad vial que protegen a todos',
     },
     indicadores: [
-      'Identifica grupos étnicos (originarios, afrodescendientes y otros) mostrando respeto por la diversidad cultural.',
-      'Explica la importancia del trabajo y de diversas ocupaciones para el desarrollo de la comunidad.',
-      'Clasifica vías y medios de transporte (terrestres, acuáticos y aéreos) y aplica medidas básicas de seguridad vial.',
+      'Identifica grupos étnicos (originarios, afrodescendientes y otros), sus aportes culturales, tradiciones y costumbres con respeto.',
+      'Explica qué es el trabajo, las ocupaciones (maestra, bombero, agricultor, médico) y su importancia para el desarrollo de la comunidad.',
+      'Identifica el concepto, importancia y clasificación de vías y medios de transporte (terrestres, acuáticos y aéreos).',
+      'Aplica medidas básicas de seguridad en medios de transporte y reconoce elementos de tránsito (señales, pasos peatonales y semáforos).',
     ],
     evaluacion: {
       diagnostica: ['Conversatorio: ¿en qué trabajan mis familiares y cómo llego a la escuela?'],
@@ -158,11 +159,11 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Los recursos naturales de la comunidad: agua, suelo, flora y fauna; clasificación (renovables y no renovables) y medidas de conservación. Actividades económicas primarias: agricultura, pesca y ganadería (concepto e importancia).',
+        'Los recursos naturales de la comunidad: concepto, beneficios (agua, suelo, flora y fauna), renovables y no renovables, medidas de conservación; Actividades económicas primarias: concepto, importancia, agricultura, pesca y ganadería',
       procedimental:
-        'Caminata guiada alrededor de la escuela para identificar recursos naturales visibles. Diseño de un lapbook sobre recursos naturales y su conservación. Elaboración de un friso desplegable de agricultura, pesca y ganadería.',
+        'Caminata guiada alrededor de la escuela para identificar recursos naturales visibles; Diseño de un lapbook sobre recursos naturales, clasificación y medidas de conservación; Elaboración de un friso desplegable e ilustrativo sobre agricultura, pesca y ganadería',
       actitudinal:
-        'Interés y responsabilidad hacia el cuidado de los recursos naturales y valoración del trabajo productivo primario.',
+        'Interés y responsabilidad hacia el cuidado de los recursos naturales y valoración del trabajo productivo primario',
     },
     indicadores: [
       'Describe los recursos naturales (agua, suelo, flora, fauna) y los clasifica en renovables y no renovables.',
@@ -204,13 +205,13 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Hechos históricos de la nación: 15 de agosto de 1519, 15 de agosto de 1914, 3, 5, 10 y 28 de noviembre, Día de los Símbolos Patrios (Bandera Nacional, Himno Nacional y Escudo Nacional). Elementos representativos de la nacionalidad: Flor del Espíritu Santo, la moneda, la pollera y el montuno, y el águila arpía.',
+        'Hechos históricos de la nación: Fundación de Panamá (15 de agosto de 1519), Inauguración del Canal (15 de agosto de 1914), Fiestas de noviembre (3, 5, 10 y 28); Símbolos Patrios: Día de los símbolos patrios, Bandera Nacional, Himno Nacional y Escudo Nacional; Elementos representativos de la nacionalidad: Flor del Espíritu Santo, la moneda, la pollera y el montuno, el águila arpía',
       procedimental:
-        'Observación de videos infantiles de historia patria. Ordenamiento cronológico de tarjetas ilustrativas de hechos históricos. Coloreado y exposición mural de los Símbolos de la Nación. Elaboración de un lapbook de los elementos representativos de la nacionalidad.',
-      actitudinal: 'Respeto, orgullo y participación cívica en los actos y celebraciones de los días patrios.',
+        'Observación de videos infantiles de historia patria; Ordenamiento cronológico de tarjetas ilustrativas de hechos históricos; Coloreado y exposición mural de los Símbolos de la Nación; Elaboración de un lapbook de los elementos representativos de la nacionalidad',
+      actitudinal: 'Respeto, orgullo y participación cívica en los actos y celebraciones de los días patrios',
     },
     indicadores: [
-      'Describe y ordena hechos históricos relevantes de Panamá (15 de agosto de 1519 y 1914; 3, 5, 10 y 28 de noviembre).',
+      'Describe y ordena hechos históricos relevantes de Panamá (Fundación de Panamá en 1519, Canal en 1914 y fechas de noviembre 3, 5, 10 y 28).',
       'Identifica con respeto los Símbolos de la Nación: Bandera Nacional, Himno Nacional y Escudo Nacional.',
       'Reconoce los elementos representativos de la nacionalidad: Flor del Espíritu Santo, la moneda, la pollera y el montuno, y el águila arpía.',
     ],
@@ -249,16 +250,16 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Evolución de la comunidad: fundación, cambios a través del tiempo (antes y ahora), forma de vida de nuestros antepasados (folklore, juegos, cuentos y leyendas). Deberes y derechos de los niños y normas de convivencia.',
+        'Evolución de la comunidad: concepto, características, fundación de la comunidad, forma de vida de antepasados (folklore, juegos, cuentos y leyendas); Deberes y derechos de los niños: antecedentes, acontecimientos vividos en el hogar, la escuela y la comunidad, normas de convivencia',
       procedimental:
-        'Entrevista sencilla a un familiar sobre cómo era la comunidad antes. Cuadro comparativo ilustrado "antes y ahora". Juego de roles "Así vivían antes". Clasificación de tarjetas ilustradas de deberes y derechos y sociodrama de convivencia.',
+        'Entrevista sencilla a un familiar sobre cómo era la comunidad antes; Cuadro comparativo ilustrado "antes y ahora" y juego de roles "Así vivían antes"; Clasificación de tarjetas ilustradas de deberes y derechos y sociodrama de convivencia',
       actitudinal:
-        'Aceptación de los cambios positivos de la comunidad, aprecio por las tradiciones y responsabilidad en el cumplimiento de deberes y respeto de derechos.',
+        'Aceptación de los cambios positivos de la comunidad, aprecio por las tradiciones y responsabilidad en el cumplimiento de deberes y respeto de derechos',
     },
     indicadores: [
       'Describe la evolución de la comunidad (viviendas, transporte, servicios) comparando antes y ahora.',
       'Identifica elementos culturales locales (vestidos, bailes, juegos, comidas, cuentos y leyendas).',
-      'Explica y clasifica derechos y deberes de los niños en situaciones del hogar, la escuela y la comunidad.',
+      'Explica antecedentes, acontecimientos cotidianos, derechos y deberes de los niños en el hogar, la escuela y la comunidad.',
     ],
     evaluacion: {
       diagnostica: ['Comparación de fotos antiguas y actuales de una escuela o calle'],
@@ -299,21 +300,22 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Los sentidos (vista, audición, olfato, gusto y tacto) y cuidado e higiene de los sentidos. Hábitos de vida saludable: plato de la alimentación saludable, consumo de agua, actividad física e higiene personal (descanso y sueño).',
+        'Los sentidos: vista, audición, olfato, gusto y tacto, cuidado e higiene de los sentidos; Hábitos de vida saludable: plato de la alimentación saludable (MINSA), consumo de agua e hidratación, actividades físicas y consecuencias del sedentarismo, hábitos de higiene (lavado, ropa limpia, descanso y sueño)',
       procedimental:
-        'Exploración sensorial guiada en el aula y patio (colores, sonidos, texturas, olores seguros). Clasificación de alimentos según el plato de la alimentación saludable (mayor, menor u ocasional). Registro gráfico de vasos de agua diarios y práctica de lavado de manos y dientes.',
+        'Exploración sensorial guiada en el aula y patio y juego digital de asociación de imágenes, sonidos y texturas; Clasificación de alimentos según el plato de la alimentación saludable (más, menos, ocasional); Registro gráfico de vasos de agua diarios, actividades al aire libre y práctica de lavado de manos y dientes',
       actitudinal:
-        'Curiosidad respetuosa al explorar el entorno, autocuidado de los órganos de los sentidos y responsabilidad por su salud física y bienestar.',
+        'Curiosidad respetuosa al explorar el entorno, autocuidado de los órganos de los sentidos y responsabilidad por su salud física y bienestar emocional',
     },
     indicadores: [
       'Identifica los órganos de los cinco sentidos, describe el entorno mediante ellos y practica hábitos para cuidarlos.',
-      'Reconoce y clasifica alimentos según el plato de la alimentación saludable (más, menos, ocasional).',
-      'Registra su consumo de agua y aplica hábitos de higiene y actividad física diaria.',
+      'Reconoce y clasifica alimentos según el plato de la alimentación saludable (más, menos, ocasional) y registra su consumo de agua.',
+      'Predice consecuencias del sedentarismo (aumento de peso, falta de agilidad y coordinación, corazón menos fuerte).',
+      'Aplica hábitos de higiene antes y después de la actividad física (lavado de manos y dientes, uso de ropa limpia e hidratación).',
     ],
     evaluacion: {
       diagnostica: ['Tarjetas flash de los 5 sentidos y preguntas sobre lo que desayunaron'],
-      formativa: ['Estaciones sensoriales y clasificación de recortes en el plato saludable'],
-      sumativa: ['Rutina ilustrada de cuidado de los sentidos, plato saludable y registro de agua'],
+      formativa: ['Estaciones sensoriales, juego digital de asociación y clasificación de recortes en el plato saludable'],
+      sumativa: ['Rutina ilustrada de cuidado de los sentidos, plato saludable y registro de agua e higiene'],
     },
     ejesTransversalesSugeridos: ['Educación en valores'],
     recursosSugeridos: [
@@ -345,13 +347,13 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Necesidades básicas de los seres vivos: lugar donde habita o refugio, agua, aire y alimento. Vivo y no vivo (diferencias observables).',
+        'Necesidades básicas de los seres vivos: lugar donde habita o refugio, agua, aire y alimento; Vivo y no vivo: características observables, comparación de seres vivos y objetos sin vida',
       procedimental:
-        'Exploración del patio escolar para identificar plantas, animales y objetos inertes. Clasificación de recortes en dos grupos: vivos y no vivos. Dibujo de un ser vivo en su hábitat rodeado de sus cuatro necesidades básicas.',
-      actitudinal: 'Interés, curiosidad y respeto hacia todos los seres vivos y el cuidado de su entorno natural.',
+        'Exploración del patio escolar para identificar plantas, animales y objetos inertes; Comparación de las características de seres vivos con objetos sin vida; Clasificación de recortes en dos grupos (vivos y no vivos) y dibujo de un ser vivo en su hábitat con sus cuatro necesidades básicas',
+      actitudinal: 'Interés, curiosidad y respeto hacia todos los seres vivos y el cuidado de su entorno natural',
     },
     indicadores: [
-      'Distingue y clasifica correctamente elementos vivos y no vivos mediante observación directa o imágenes.',
+      'Distingue, compara y clasifica correctamente seres vivos y objetos sin vida mediante observación directa o imágenes.',
       'Identifica agua, aire, alimento y refugio como necesidades básicas de los seres vivos en su hábitat.',
     ],
     evaluacion: {
@@ -388,14 +390,15 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
       'Observa y registra los cambios en la germinación de una semilla.',
     ],
     contenidos: {
-      conceptual: 'Ciclo de vida de los seres vivos: etapas de la vida de plantas y animales (nacimiento, crecimiento, reproducción y muerte). Germinación.',
+      conceptual:
+        'Ciclo de vida de los seres vivos: etapas de plantas y animales (nacimiento, crecimiento, reproducción y muerte), similitudes y diferencias entre ciclos, germinación de una semilla',
       procedimental:
-        'Observación de secuencias visuales de ciclos de vida (mariposa, pollo, planta). Ordenamiento de tarjetas secuenciales. Experimento sencillo de germinación de semilla en algodón húmedo con registro semanal de cambios.',
-      actitudinal: 'Curiosidad científica, paciencia y respeto por las plantas y animales durante la observación experimental.',
+        'Observación de secuencias visuales y comparación de similitudes y diferencias entre ciclos de vida de plantas y animales; Ordenamiento de tarjetas secuenciales; Experimento sencillo de germinación de semilla en algodón húmedo con registro semanal de cambios',
+      actitudinal: 'Curiosidad científica, paciencia y respeto por las plantas y animales durante la observación experimental',
     },
     indicadores: [
       'Identifica y nombra las etapas principales del ciclo de vida (nacimiento, crecimiento, reproducción, muerte).',
-      'Ordena correctamente secuencias visuales del desarrollo de plantas y animales.',
+      'Ordena secuencias visuales e identifica similitudes y diferencias en el desarrollo de plantas y animales.',
       'Registra mediante dibujos los cambios observados en una semilla durante la germinación.',
     ],
     evaluacion: {
@@ -432,11 +435,12 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
       'Predice y comprueba experimentalmente qué objetos flotan o se hunden en el agua.',
     ],
     contenidos: {
-      conceptual: 'Características físicas de los materiales: brillo (brillante/opaco), textura (liso/rugoso), flotabilidad (flota/se hunde) y dureza (duro/suave).',
+      conceptual:
+        'Características físicas de los materiales: brillo (brillante y opaco), textura (liso y rugoso), flotabilidad (flota o se hunde), dureza (duro y suave)',
       procedimental:
-        'Exploración con vista y tacto de objetos del aula y hogar. Predicción y comprobación en un recipiente con agua para registrar cuáles flotan y cuáles se hunden. Clasificación de objetos según brillo, textura, dureza y flotabilidad.',
+        'Exploración con vista y tacto de objetos del aula y hogar; Predicción y comprobación en un recipiente con agua para registrar cuáles flotan y cuáles se hunden; Clasificación de objetos según brillo, textura, dureza y flotabilidad',
       actitudinal:
-        'Curiosidad por experimentar con materiales, cuidado de los implementos usados y respeto por las observaciones de sus compañeros.',
+        'Curiosidad por experimentar con materiales, cuidado de los implementos usados y respeto por las observaciones de sus compañeros',
     },
     indicadores: [
       'Describe características físicas (brillo, textura, dureza, flotabilidad) de diversos materiales.',
@@ -478,11 +482,11 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Luz y sombra: importancia de la luz para ver; fuentes naturales y artificiales de luz; materiales que dejan o no dejan pasar la luz (transparentes, traslúcidos y opacos); formación de sombras según distancia y posición de la fuente de luz.',
+        'Luz y sombra: importancia de la luz para ver, fuentes naturales y artificiales; Paso de la luz en materiales: transparentes, traslúcidos y opacos; Formación de sombras: distancia y posición de la fuente de luz',
       procedimental:
-        'Observación y comparación de fuentes de luz (Sol, lámpara, linterna). Experimento frente a una linterna con vidrio/plástico claro, papel y cartón para clasificar paso de la luz. Práctica en rincón oscurecido moviendo la linterna para comprobar cómo cambia el tamaño y forma de la sombra.',
+        'Observación y comparación de fuentes de luz (Sol, lámpara, linterna); Experimento frente a una linterna con vidrio o plástico claro, papel y cartón para clasificar paso de la luz; Práctica en rincón oscurecido moviendo la linterna para comprobar cómo cambia el tamaño y forma de la sombra',
       actitudinal:
-        'Curiosidad por investigar la luz y la sombra, trabajo ordenado durante experimentos y cuidado de la vista ante luces intensas.',
+        'Curiosidad por investigar la luz y la sombra, trabajo ordenado durante experimentos y cuidado de la vista ante luces intensas',
     },
     indicadores: [
       'Reconoce que la luz es necesaria para ver y diferencia fuentes naturales y artificiales.',
@@ -524,13 +528,13 @@ export const CURRICULUM_SCIENCES: Omit<ObjetivoCurricular, 'grado'>[] = [
     ],
     contenidos: {
       conceptual:
-        'Cuerpos celestes: el planeta Tierra, el Sol, la Luna y las estrellas. Relación con el día y la noche (amanecer, día, anochecer, noche), cambios de luminosidad y sensación térmica.',
+        'Cuerpos celestes: el planeta Tierra, el Sol, la Luna y las estrellas; Día y noche: amanecer, día, anochecer y noche, cambios de luminosidad y sensación térmica',
       procedimental:
-        'Observación guiada del cielo diurno y comparación con imágenes del cielo nocturno. Construcción de un modelo sencillo de los cuerpos celestes. Registro en dibujos de las características del día y la noche (luz, calor y astros visibles).',
-      actitudinal: 'Curiosidad y asombro por los cuerpos celestes y disposición para participar en observaciones y diálogos.',
+        'Observación guiada del cielo diurno y comparación con imágenes del cielo nocturno; Construcción de un modelo de los cuerpos celestes y sus características; Registro en dibujos de las características del día y la noche (luz, calor y astros visibles)',
+      actitudinal: 'Curiosidad y asombro por los cuerpos celestes y disposición para participar en observaciones y diálogos',
     },
     indicadores: [
-      'Identifica los cuerpos celestes (planeta Tierra, Sol, Luna y estrellas) y su relación con la vida en la Tierra.',
+      'Identifica los cuerpos celestes (planeta Tierra, Sol, Luna y estrellas), construye un modelo sencillo y explica su relación con la vida.',
       'Asocia la salida del Sol con el amanecer/día y su puesta con el anochecer/noche, notando cambios de luminosidad.',
       'Compara el día y la noche según los astros visibles, la luz y la sensación térmica mediante dibujos o descripciones.',
     ],
