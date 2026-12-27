@@ -7,7 +7,10 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Home,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   X,
 } from 'lucide-react';
@@ -65,8 +68,10 @@ import { SavedPlansView } from './components/SavedPlansView';
 import { CoverageTracker } from './components/CoverageTracker';
 import { RubricBuilder } from './components/RubricBuilder';
 import { CentroProfileView } from './components/CentroProfileView';
+import { PortadaView } from './components/PortadaView';
 
 type VistaActiva =
+  | 'portada'
   | 'catalogo'
   | 'trimestral'
   | 'semanal'
@@ -537,7 +542,7 @@ function crearInstrumentoDesdeProyecto(
 }
 
 export default function App() {
-  const [vista, setVista] = useState<VistaActiva>('catalogo');
+  const [vista, setVista] = useState<VistaActiva>('portada');
   const [perfil, setPerfil] = useState<PerfilCentro>(() => cargarPerfilCentro());
   const [gradoActivo, setGradoActivo] = useState<GradoId>(() => perfil.gradoId || 1);
   const [asignaturaActiva, setAsignaturaActiva] = useState<SubjectId>('espanol');
@@ -553,6 +558,36 @@ export default function App() {
     useState<InstrumentoEvaluacion>(() => crearInstrumentoBase());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
+  const [menuColapsado, setMenuColapsado] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('meduca_menu_colapsado') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleMenuColapsado = () => {
+    setMenuColapsado((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('meduca_menu_colapsado', next ? '1' : '0');
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (!menuMovilAbierto) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuMovilAbierto(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [menuMovilAbierto]);
 
   const notificar = (msg: string) => {
     setToastMsg(msg);
@@ -845,6 +880,7 @@ export default function App() {
     {
       titulo: 'Planificación',
       items: [
+        { id: 'portada', label: 'Portada', icon: Home },
         { id: 'catalogo', label: 'Banco Curricular', icon: BookOpen },
         {
           id: 'trimestral',
@@ -876,6 +912,7 @@ export default function App() {
   ];
 
   const vistaTitulos: Record<VistaActiva, string> = {
+    portada: 'Portada',
     catalogo: 'Banco Curricular MEDUCA',
     trimestral: 'Planning Trimestral',
     semanal: 'Planning Semanal',
@@ -901,118 +938,189 @@ export default function App() {
     .map((p) => p[0]?.toUpperCase() || '')
     .join('') || 'DT';
 
-  const renderSidebarContenido = (esMovil = false) => (
-    <div className="flex flex-col h-full">
-      <div className="px-4 py-4 border-b border-petrol/15 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => irAVista('catalogo')}
-          className="flex items-center gap-2.5 text-left min-w-0 group"
+  const renderSidebarContenido = (esMovil = false, colapsado = false) => {
+    const compact = !esMovil && colapsado;
+    return (
+      <div className="flex flex-col h-full">
+        <div
+          className={`py-3.5 border-b border-petrol/15 flex items-center gap-2 ${
+            compact ? 'px-2 justify-center' : 'px-4 justify-between'
+          }`}
         >
-          <span className="w-9 h-9 rounded-xl bg-petrol text-aqua flex items-center justify-center shrink-0 shadow-xs">
-            <BookOpen className="w-4.5 h-4.5" />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-[15px] font-bold leading-tight tracking-tight text-petrol font-display truncate">
-              Banco Curricular Primaria
-            </span>
-            <span className="block text-[11px] font-medium text-petrol/80 mt-0.5 truncate">
-              MEDUCA Panamá · 1.º a 6.º
-            </span>
-          </span>
-        </button>
-        {esMovil && (
-          <button
-            type="button"
-            onClick={() => setMenuMovilAbierto(false)}
-            aria-label="Cerrar menú"
-            className="h-10 w-10 flex items-center justify-center text-petrol hover:bg-aqua-hover rounded-xl border border-petrol/15 transition-colors shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+          {compact ? (
+            <button
+              type="button"
+              onClick={toggleMenuColapsado}
+              title="Expandir menú lateral"
+              aria-label="Expandir menú lateral"
+              aria-expanded={false}
+              className="h-10 w-10 flex items-center justify-center text-petrol bg-cream/65 hover:bg-cream rounded-xl border border-petrol/15 transition-colors shrink-0"
+            >
+              <PanelLeftOpen className="w-4.5 h-4.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => irAVista('portada')}
+              className="flex items-center gap-2.5 text-left min-w-0 group"
+              title="Ir a la Portada"
+            >
+              <span className="w-9 h-9 rounded-xl bg-petrol text-aqua flex items-center justify-center shrink-0 shadow-xs">
+                <BookOpen className="w-4.5 h-4.5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-bold leading-tight tracking-tight text-petrol font-display truncate">
+                  Banco Curricular Primaria
+                </span>
+                <span className="block text-[11px] font-medium text-petrol/80 mt-0.5 truncate">
+                  MEDUCA Panamá · 1.º a 6.º
+                </span>
+              </span>
+            </button>
+          )}
 
-      <nav
-        aria-label="Menú principal"
-        className="flex-1 overflow-y-auto px-3 py-4 space-y-5"
-      >
-        {navGrupos.map((grupo) => (
-          <div key={grupo.titulo}>
-            <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-petrol/70">
-              {grupo.titulo}
-            </p>
-            <div className="space-y-1">
-              {grupo.items.map((item) => {
-                const Icon = item.icon;
-                const active = vista === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => irAVista(item.id)}
-                    className={`w-full min-h-[42px] flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-sm transition-all text-left active:scale-[0.99] ${
-                      active
-                        ? 'bg-cream text-petrol font-semibold border border-petrol/15 shadow-xs'
-                        : 'text-petrol hover:bg-cream/55 font-medium border border-transparent'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className="w-4 h-4 shrink-0 text-petrol" />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    {typeof item.count === 'number' && (
+          {esMovil ? (
+            <button
+              type="button"
+              onClick={() => setMenuMovilAbierto(false)}
+              aria-label="Cerrar menú"
+              className="h-10 w-10 flex items-center justify-center text-petrol hover:bg-aqua-hover rounded-xl border border-petrol/15 transition-colors shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          ) : (
+            !compact && (
+              <button
+                type="button"
+                onClick={toggleMenuColapsado}
+                title="Colapsar menú lateral"
+                aria-label="Colapsar menú lateral"
+                aria-expanded={true}
+                className="h-9 w-9 flex items-center justify-center text-petrol/80 hover:text-petrol hover:bg-cream/55 rounded-xl border border-transparent hover:border-petrol/15 transition-colors shrink-0"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            )
+          )}
+        </div>
+
+        <nav
+          aria-label="Menú principal"
+          className={`flex-1 overflow-y-auto landscape-compact-nav ${
+            compact ? 'px-2 py-3 space-y-3' : 'px-3 py-4 space-y-5'
+          }`}
+        >
+          {navGrupos.map((grupo) => (
+            <div key={grupo.titulo}>
+              {!compact && (
+                <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-petrol/70">
+                  {grupo.titulo}
+                </p>
+              )}
+              <div className="space-y-1">
+                {grupo.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = vista === item.id;
+                  const labelConConteo =
+                    typeof item.count === 'number'
+                      ? `${item.label} (${item.count})`
+                      : item.label;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => irAVista(item.id)}
+                      title={compact ? labelConConteo : undefined}
+                      aria-label={labelConConteo}
+                      className={`w-full min-h-[42px] flex items-center rounded-xl text-sm transition-all active:scale-[0.99] ${
+                        compact
+                          ? 'justify-center px-0 py-2'
+                          : 'justify-between gap-2.5 px-3 py-2 text-left'
+                      } ${
+                        active
+                          ? 'bg-cream text-petrol font-semibold border border-petrol/15 shadow-xs'
+                          : 'text-petrol hover:bg-cream/55 font-medium border border-transparent'
+                      }`}
+                    >
                       <span
-                        className={`text-[11px] font-mono tabular-nums shrink-0 px-1.5 py-0.5 rounded-md ${
-                          active
-                            ? 'bg-aqua-soft text-petrol font-semibold'
-                            : 'text-petrol/80 font-medium'
+                        className={`flex items-center min-w-0 ${
+                          compact ? 'justify-center' : 'gap-2.5'
                         }`}
                       >
-                        {item.count}
+                        <Icon className="w-4 h-4 shrink-0 text-petrol" />
+                        {!compact && <span className="truncate">{item.label}</span>}
                       </span>
-                    )}
-                  </button>
-                );
-              })}
+                      {!compact && typeof item.count === 'number' && (
+                        <span
+                          className={`text-[11px] font-mono tabular-nums shrink-0 px-1.5 py-0.5 rounded-md ${
+                            active
+                              ? 'bg-aqua-soft text-petrol font-semibold'
+                              : 'text-petrol/80 font-medium'
+                          }`}
+                        >
+                          {item.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </nav>
+          ))}
+        </nav>
 
-      <div className="p-3.5 border-t border-petrol/15 bg-aqua-hover/35">
-        <button
-          type="button"
-          onClick={() => irAVista('centro')}
-          className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-cream/45 transition-colors text-left"
+        <div
+          className={`border-t border-petrol/15 bg-aqua-hover/35 ${
+            compact ? 'p-2' : 'p-3.5'
+          }`}
         >
-          <span className="w-9 h-9 rounded-full bg-petrol text-aqua font-display font-bold text-xs flex items-center justify-center shrink-0">
-            {inicialesDocente}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-semibold text-petrol truncate">
-              {perfil.docente || 'Docente Titular'}
+          <button
+            type="button"
+            onClick={() => irAVista('centro')}
+            title={
+              compact
+                ? `${perfil.docente || 'Docente Titular'} · ${perfil.centroEducativo}`
+                : undefined
+            }
+            aria-label="Datos del Centro"
+            className={`w-full flex items-center rounded-xl hover:bg-cream/45 transition-colors ${
+              compact ? 'justify-center p-1.5' : 'gap-3 p-2 text-left'
+            }`}
+          >
+            <span className="w-9 h-9 rounded-full bg-petrol text-aqua font-display font-bold text-xs flex items-center justify-center shrink-0">
+              {inicialesDocente}
             </span>
-            <span className="block text-[11px] text-petrol/80 truncate">
-              {perfil.centroEducativo}
-            </span>
-            <span className="block text-[10px] font-mono tabular-nums text-petrol/75 mt-0.5 truncate">
-              {perfil.grado || `${gradoActivo}.º Grado`} · {perfil.jornada || 'Matutina'}
-            </span>
-          </span>
-        </button>
+            {!compact && (
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold text-petrol truncate">
+                  {perfil.docente || 'Docente Titular'}
+                </span>
+                <span className="block text-[11px] text-petrol/80 truncate">
+                  {perfil.centroEducativo}
+                </span>
+                <span className="block text-[10px] font-mono tabular-nums text-petrol/75 mt-0.5 truncate">
+                  {perfil.grado || `${gradoActivo}.º Grado`} · {perfil.jornada || 'Matutina'}
+                </span>
+              </span>
+            )}
+          </button>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="min-h-dvh flex bg-cream text-petrol">
-      {/* Menú lateral fijo en escritorio */}
-      <aside className="no-print hidden lg:flex lg:flex-col lg:w-[256px] lg:shrink-0 bg-aqua text-petrol border-r border-petrol/15 sticky top-0 h-dvh">
-        {renderSidebarContenido(false)}
+      {/* Menú lateral colapsable en escritorio y tablet landscape */}
+      <aside
+        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 bg-aqua text-petrol border-r border-petrol/15 sticky top-0 h-dvh transition-[width] duration-200 ${
+          menuColapsado ? 'lg:w-[76px]' : 'lg:w-[256px]'
+        }`}
+      >
+        {renderSidebarContenido(false, menuColapsado)}
       </aside>
 
-      {/* Menú lateral deslizable en móvil */}
+      {/* Menú lateral deslizable en móvil y landscape compacto */}
       {menuMovilAbierto && (
         <div className="no-print lg:hidden fixed inset-0 z-40 flex">
           <div
@@ -1020,8 +1128,8 @@ export default function App() {
             className="fixed inset-0 bg-petrol/45 backdrop-blur-xs"
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-[272px] max-w-[84vw] bg-aqua text-petrol h-full border-r border-petrol/15 rounded-r-2xl shadow-2xl flex flex-col pt-safe pb-safe overflow-hidden">
-            {renderSidebarContenido(true)}
+          <aside className="relative z-50 w-[272px] max-w-[84vw] bg-aqua text-petrol h-full border-r border-petrol/15 rounded-r-2xl shadow-2xl flex flex-col pt-safe pb-safe pl-safe overflow-hidden">
+            {renderSidebarContenido(true, false)}
           </aside>
         </div>
       )}
@@ -1029,21 +1137,40 @@ export default function App() {
       {/* Columna principal */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Cabecera limpia de espacio de trabajo */}
-        <header className="no-print bg-paper/90 backdrop-blur-md border-b border-petrol/12 sticky top-0 z-20 pt-safe">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+        <header className="no-print bg-paper/90 backdrop-blur-md border-b border-petrol/12 sticky top-0 z-20 pt-safe pl-safe pr-safe">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 landscape-compact-header-row flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <button
                 type="button"
-                onClick={() => setMenuMovilAbierto(true)}
-                aria-label="Abrir menú lateral"
+                onClick={() => setMenuMovilAbierto((prev) => !prev)}
+                aria-label={menuMovilAbierto ? 'Cerrar menú lateral' : 'Abrir menú lateral'}
+                aria-expanded={menuMovilAbierto}
                 className="lg:hidden h-10 w-10 flex items-center justify-center text-petrol bg-aqua border border-petrol/15 rounded-xl hover:bg-aqua-hover active:scale-[0.97] transition-all shrink-0"
               >
                 <Menu className="w-4.5 h-4.5" />
               </button>
+              <button
+                type="button"
+                onClick={toggleMenuColapsado}
+                aria-label={menuColapsado ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
+                aria-expanded={!menuColapsado}
+                title={menuColapsado ? 'Expandir menú' : 'Colapsar menú'}
+                className="hidden lg:inline-flex h-9 w-9 items-center justify-center text-petrol bg-cream/80 border border-petrol/15 rounded-xl hover:bg-aqua-soft active:scale-[0.97] transition-all shrink-0"
+              >
+                {menuColapsado ? (
+                  <PanelLeftOpen className="w-4 h-4" />
+                ) : (
+                  <PanelLeftClose className="w-4 h-4" />
+                )}
+              </button>
               <div className="flex items-center gap-2 text-sm min-w-0">
-                <span className="hidden sm:inline text-petrol-subtle font-medium whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => irAVista('portada')}
+                  className="hidden sm:inline text-petrol-subtle hover:text-petrol font-medium whitespace-nowrap transition-colors"
+                >
                   Banco Curricular Primaria
-                </span>
+                </button>
                 <span className="hidden sm:inline text-petrol/25">/</span>
                 <span className="font-semibold text-petrol truncate">
                   {vistaTitulos[vista]}
@@ -1082,7 +1209,21 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7 pb-24 lg:pb-8">
+        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7 pb-24 lg:pb-8 landscape-compact-main pl-safe pr-safe">
+          {vista === 'portada' && (
+            <PortadaView
+              perfil={perfil}
+              gradoActivo={gradoActivo}
+              planes={planes}
+              instrumentos={instrumentos}
+              onIrAVista={(destino) => irAVista(destino)}
+              onEntrarConGrado={(g) => {
+                handleChangeGrado(g);
+                irAVista('catalogo');
+              }}
+            />
+          )}
+
           {vista === 'catalogo' && (
             <CatalogBrowser
               gradoActivo={gradoActivo}
@@ -1229,10 +1370,10 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Barra de navegación inferior fija en móvil */}
+      {/* Barra de navegación inferior fija en móvil vertical (oculta en landscape compacto) */}
       <nav
         aria-label="Navegación rápida móvil"
-        className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-paper/95 backdrop-blur-md border-t border-petrol/15 pb-[env(safe-area-inset-bottom)]"
+        className="no-print lg:hidden landscape-hide-bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-paper/95 backdrop-blur-md border-t border-petrol/15 pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5 h-16 px-1">
           {[
@@ -1275,7 +1416,7 @@ export default function App() {
           >
             <span
               className={`flex items-center justify-center h-7 w-11 rounded-full transition-colors ${
-                vista === 'cobertura' || vista === 'centro'
+                vista === 'portada' || vista === 'cobertura' || vista === 'centro'
                   ? 'bg-aqua text-petrol'
                   : 'text-petrol-subtle'
               }`}
@@ -1284,7 +1425,7 @@ export default function App() {
             </span>
             <span
               className={`text-[10px] leading-tight ${
-                vista === 'cobertura' || vista === 'centro'
+                vista === 'portada' || vista === 'cobertura' || vista === 'centro'
                   ? 'font-bold text-petrol'
                   : 'font-medium text-petrol-subtle'
               }`}
@@ -1301,7 +1442,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-20 lg:bottom-5 right-4 lg:right-5 left-4 sm:left-auto max-w-sm z-50 inline-flex items-center gap-2 bg-petrol/95 backdrop-blur-md text-cream border border-aqua/35 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"
+          className="no-print fixed bottom-20 landscape-compact-toast lg:bottom-5 right-4 lg:right-5 left-4 sm:left-auto max-w-sm z-50 inline-flex items-center gap-2 bg-petrol/95 backdrop-blur-md text-cream border border-aqua/35 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"
         >
           <CheckCircle2 className="w-4 h-4 text-aqua shrink-0" />
           <span className="truncate">{toastMsg}</span>
