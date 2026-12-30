@@ -57,6 +57,10 @@ import {
   exportarProyectoInterdisciplinarioPDF,
 } from './utils/pdfExporter';
 import {
+  exportarPlanificacionDOCX,
+  exportarProyectoInterdisciplinarioDOCX,
+} from './utils/docxExporter';
+import {
   alinearSemanasExistentes,
   calcularFechasSemanaDinamica,
   generarPlanSemanalPorTemas,
@@ -741,6 +745,16 @@ export default function App() {
     notificar('Ficha de proyecto interdisciplinario descargada en PDF.');
   };
 
+  const handleExportarProyectoDOCX = (proy: ProyectoInterdisciplinario) => {
+    void exportarProyectoInterdisciplinarioDOCX(proy, perfil)
+      .then(() => {
+        notificar('Guía de proyecto descargada en Word (.docx) editable.');
+      })
+      .catch(() => {
+        notificar('No se pudo generar el archivo Word (.docx).');
+      });
+  };
+
   const handleGuardarPlan = async (
     plan: PlanificacionGuardada
   ): Promise<PlanificacionGuardada> => {
@@ -782,6 +796,16 @@ export default function App() {
   const handleExportarPlanPDF = (plan: PlanificacionGuardada) => {
     exportarPlanificacionPDF(plan);
     notificar('PDF oficial MEDUCA descargado.');
+  };
+
+  const handleExportarPlanDOCX = (plan: PlanificacionGuardada) => {
+    void exportarPlanificacionDOCX(plan)
+      .then(() => {
+        notificar('Planificación descargada en Word (.docx) editable.');
+      })
+      .catch(() => {
+        notificar('No se pudo generar el archivo Word (.docx).');
+      });
   };
 
   const handleGuardarInstrumento = async (
@@ -1242,6 +1266,7 @@ export default function App() {
               }}
               onSeleccionarProyecto={handleSeleccionarProyecto}
               onExportarProyectoPDF={handleExportarProyectoPDF}
+              onExportarProyectoDOCX={handleExportarProyectoDOCX}
               onCrearInstrumentoDesdeProyecto={(proy) => {
                 setInstrumentoEnEdicion(crearInstrumentoDesdeProyecto(proy));
                 irAVista('instrumentos');
@@ -1256,6 +1281,7 @@ export default function App() {
                 planInicial={planEnEdicion}
                 onGuardar={handleGuardarPlan}
                 onExportarPDF={handleExportarPlanPDF}
+                onExportarDOCX={handleExportarPlanDOCX}
                 onVolver={() => setPlanEnEdicion(null)}
                 labelVolver="Volver a Planning Trimestral"
                 onIrACentro={() => irAVista('centro', false)}
@@ -1279,6 +1305,7 @@ export default function App() {
                 onDuplicarPlan={handleDuplicarPlan}
                 onEliminarPlan={handleEliminarPlan}
                 onExportarPDF={handleExportarPlanPDF}
+                onExportarDOCX={handleExportarPlanDOCX}
                 onImportarRespaldo={handleImportarRespaldo}
                 onIrACatalogo={() => irAVista('catalogo')}
               />
@@ -1291,6 +1318,7 @@ export default function App() {
                 planInicial={planEnEdicion}
                 onGuardar={handleGuardarPlan}
                 onExportarPDF={handleExportarPlanPDF}
+                onExportarDOCX={handleExportarPlanDOCX}
                 onVolver={() => setPlanEnEdicion(null)}
                 labelVolver="Volver a Planning Semanal"
                 onIrACentro={() => irAVista('centro', false)}
@@ -1314,6 +1342,7 @@ export default function App() {
                 onDuplicarPlan={handleDuplicarPlan}
                 onEliminarPlan={handleEliminarPlan}
                 onExportarPDF={handleExportarPlanPDF}
+                onExportarDOCX={handleExportarPlanDOCX}
                 onImportarRespaldo={handleImportarRespaldo}
                 onIrACatalogo={() => irAVista('catalogo')}
               />

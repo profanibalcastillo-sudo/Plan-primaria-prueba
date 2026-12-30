@@ -25,19 +25,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Vocabulario de lugares, personas y normas de convivencia del entorno escolar y familiar.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Ilustración con crayones y recorte ordenado de las palabras seleccionadas.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Familia y Convivencia',
+        area: 'Familia, Comunidad, Escuela e Iglesia',
         aporte: 'Cooperación en parejas y cuidado respetuoso de los materiales compartidos.',
       },
     ],
@@ -117,7 +117,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Normas del peatón responsable, paso de cebra, semáforo y señales preventivas escolares.',
       },
       {
@@ -135,7 +135,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Construcción de señales viales y semáforo con cartón y papel de colores.',
       },
     ],
@@ -233,7 +233,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Uso honesto, respetuoso y equilibrado del tiempo y dispositivos con permiso familiar (eje transversal).',
       },
     ],
@@ -1213,19 +1213,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Conceptos Básicos de la Informática y la Computadora',
+        area: 'Ciudadanía y Cultura Digital',
         aporte: 'Unidades de almacenamiento (bit, byte, KB, MB, GB, TB) y diferencia práctica entre RV y RA (Cubo Merge).',
       },
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'El Planeta Tierra y el Universo',
+        area: 'Ciencias de la Tierra y el Universo',
         aporte: 'Estructura interna de la Tierra, movimientos de rotación/traslación y componentes del Sistema Solar.',
       },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
-        area: 'Sistemas de Medidas',
+        area: 'Sistema de Medidas',
         aporte: 'Conversiones proporcionales entre unidades de medida y lectura de grandes números.',
       },
       {
@@ -1311,7 +1311,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
+        area: 'Pensamiento Computacional',
         aporte: 'Uso de bloques de condición y acción ("si... entonces...") para programar el cambio de colores de un semáforo.',
       },
       {
@@ -1323,7 +1323,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Derechos y deberes viales en la comunidad panameña y respeto a personas con movilidad reducida.',
       },
       {
@@ -1409,7 +1409,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Comunicación y Ciudadanía Digital',
+        area: 'Herramientas Digitales Creativas',
         aporte: 'Fórmulas, funciones y gráficos en hoja de cálculo; estructura de página web (encabezado, contenido, pie) y blog.',
       },
       {
@@ -1421,7 +1421,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y sus Funciones',
+        area: 'Ciencias de la Vida',
         aporte: 'Grupos alimenticios, hidratación saludable y prevención de consumo excesivo de azúcares.',
       },
       {
@@ -1511,7 +1511,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Manejo de Programas',
+        area: 'Herramientas Digitales Creativas',
         aporte: 'Concepto de Big Data, formularios digitales, formato condicional, ordenar/filtrar y funciones CONTAR, MODA y MEDIA.',
       },
       {
@@ -1529,7 +1529,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Uso ético de encuestas sobre movilidad, uso del tiempo o hábitos comunitarios.',
       },
     ],
@@ -1609,19 +1609,19 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Lógica y Programación',
+        area: 'Pensamiento Computacional',
         aporte: 'Programación avanzada en bloques (bucles, condición, sensores) y diseño de videojuegos (personajes, sonidos, escenarios).',
       },
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y sus Funciones',
+        area: 'Ciencias de la Vida',
         aporte: 'Sistema inmunológico, vacunación, hidratación y prevención de enfermedades transmisibles y crónicas.',
       },
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Fisiología e Higiene de la Actividad Física',
+        area: 'Fisiología e Higiene para la Salud y la Actividad Física',
         aporte: 'Beneficios del ejercicio aeróbico, frecuencia cardíaca y pausas activas frente al sedentarismo.',
       },
       {
@@ -1707,7 +1707,7 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Comunicación y Ciudadanía Digital',
+        area: 'Ciudadanía y Cultura Digital',
         aporte: 'Topologías y dispositivos de red (switch, módem, cables), conectividad móvil y uso seguro de carpetas en la nube.',
       },
       {
@@ -1719,13 +1719,13 @@ export const PROYECTOS_INTERDISCIPLINARIOS_EXTRA: ProyectoInterdisciplinario[] =
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Maquetación visual, fotografía escolar autorizada y diseño de portada conmemorativa.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Comunidad y Servicio',
+        area: 'Familia Comunidad – Escuela e Iglesia',
         aporte: 'Gratitud hacia docentes y familias, ética en redes sociales y metas responsables hacia Premedia.',
       },
     ],

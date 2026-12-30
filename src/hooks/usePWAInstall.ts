@@ -14,18 +14,27 @@ declare global {
 
 function getIsStandalone(): boolean {
   if (typeof window === 'undefined') return false;
-  const nav = window.navigator as Navigator & { standalone?: boolean };
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: fullscreen)').matches ||
-    nav.standalone === true
-  );
+  try {
+    const nav = window.navigator as Navigator & { standalone?: boolean };
+    const hasMatchMedia = typeof window.matchMedia === 'function';
+    return (
+      (hasMatchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      (hasMatchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ||
+      nav.standalone === true
+    );
+  } catch {
+    return false;
+  }
 }
 
 function getIsIOS(): boolean {
   if (typeof window === 'undefined') return false;
-  const ua = window.navigator.userAgent;
-  return /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+  try {
+    const ua = window.navigator.userAgent;
+    return /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+  } catch {
+    return false;
+  }
 }
 
 export function usePWAInstall() {
@@ -34,7 +43,14 @@ export function usePWAInstall() {
   const [isIOS] = useState<boolean>(getIsIOS);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(display-mode: standalone)');
+    let mediaQuery: MediaQueryList | null = null;
+    try {
+      if (typeof window.matchMedia === 'function') {
+        mediaQuery = window.matchMedia('(display-mode: standalone)');
+      }
+    } catch {
+      mediaQuery = null;
+    }
 
     const handleDisplayModeChange = (event: MediaQueryListEvent) => {
       setIsInstalled(event.matches || getIsStandalone());
@@ -50,12 +66,24 @@ export function usePWAInstall() {
       setIsInstalled(true);
     };
 
-    mediaQuery.addEventListener('change', handleDisplayModeChange);
+    if (mediaQuery) {
+      if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', handleDisplayModeChange);
+      } else if (typeof mediaQuery.addListener === 'function') {
+        mediaQuery.addListener(handleDisplayModeChange);
+      }
+    }
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
-      mediaQuery.removeEventListener('change', handleDisplayModeChange);
+      if (mediaQuery) {
+        if (typeof mediaQuery.removeEventListener === 'function') {
+          mediaQuery.removeEventListener('change', handleDisplayModeChange);
+        } else if (typeof mediaQuery.removeListener === 'function') {
+          mediaQuery.removeListener(handleDisplayModeChange);
+        }
+      }
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };

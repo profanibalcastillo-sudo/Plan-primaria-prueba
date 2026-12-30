@@ -20,13 +20,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y sus Funciones',
+        area: 'Ciencias de la Vida',
         aporte: 'Identificación de partes externas del cuerpo, órganos de los sentidos y hábitos de higiene personal.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Construcción de acuerdos de convivencia, respeto de turnos y cuidado del salón.',
       },
       {
@@ -38,7 +38,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Fisiología e Higiene de la Actividad Física',
+        area: 'Fisiología e Higiene para la Salud y la Actividad Física',
         aporte: 'Lavado correcto de manos, hidratación después del juego y postura corporal saludable.',
       },
     ],
@@ -119,7 +119,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y su Ambiente',
+        area: 'Ciencias de la Vida',
         aporte: 'Necesidades básicas de las plantas (agua, luz, suelo) y observación del proceso de germinación.',
       },
       {
@@ -137,7 +137,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Artes Plásticas',
+        area: 'Creatividad y Artes Visuales',
         aporte: 'Elaboración y decoración con material reutilizado de los envases del semillero y del álbum ilustrado.',
       },
     ],
@@ -218,25 +218,25 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Acontecimientos Históricos de los Pueblos',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Reconocimiento respetuoso de la Bandera Nacional, Escudo, Himno y fechas patrias de noviembre.',
       },
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Danza y Folklore Nacional',
+        area: 'Lenguaje Corporal en la Danza y Expresión Teatral',
         aporte: 'Elaboración de artesanía sencilla en papel y acompañamiento rítmico con palmas o claves.',
       },
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Danzas y Bailes Folklóricos',
+        area: 'Bailes y Danzas Folklóricos',
         aporte: 'Desplazamientos básicos en ronda y coordinación rítmica de pasos folclóricos infantiles.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Comunidad y Servicio',
+        area: 'Familia, Comunidad, Escuela e Iglesia',
         aporte: 'Actitudes de respeto durante los actos cívicos y gratitud por la comunidad.',
       },
     ],
@@ -620,7 +620,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Agropecuaria',
+        area: 'Agricultura — Ambiente y Agricultura Sostenible',
         aporte: 'Clasificación de residuos orgánicos y montaje de compostera escolar por capas.',
       },
       {
@@ -1115,7 +1115,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Familia y Desarrollo Comunitario',
+        area: 'Familia y Desarrollo Comunitario — Administración del Hogar',
         aporte: 'Distinción entre necesidades básicas y deseos; confección de presupuesto y organizador reciclado (Artes Industriales).',
       },
       {
@@ -1217,19 +1217,19 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'El Planeta Tierra y el Universo',
+        area: 'Ciencias de la Tierra y el Universo',
         aporte: 'Ciclo hidrológico en cuencas, boscosidad protectora y principios de flotabilidad/nivelación del agua.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Dinámica e Interacción del Ser Humano con el Ambiente',
+        area: 'Interacción del Ser Humano con el Ambiente Natural y Social',
         aporte: 'Importancia geoestratégica del Canal de Panamá, lagos Gatún/Alhajuela y su rol económico y ambiental.',
       },
       {
         asignaturaId: 'matematica',
         asignaturaNombre: 'Matemática',
-        area: 'Sistemas de Medidas',
+        area: 'Sistema de Medidas',
         aporte: 'Cálculo de áreas y volumen aproximado de prismas rectangulares simulando cámaras de esclusas.',
       },
       {
@@ -1321,19 +1321,19 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Comunicación y Ciudadanía Digital',
+        area: 'Herramientas Digitales Creativas',
         aporte: 'Estructuración de encabezado, contenido y pie de página en un blog o boletín digital escolar con información confiable y ética.',
       },
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Convivencia Armónica con el Medio Natural y Social',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Derechos y deberes de la niñez y participación estudiantil democrática.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Ética de la verdad, prevención del ciberacoso y comunicación constructiva.',
       },
     ],
@@ -1413,13 +1413,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'edfisica',
         asignaturaNombre: 'Educación Física',
-        area: 'Fisiología e Higiene de la Actividad Física',
+        area: 'Fisiología e Higiene para la Salud y la Actividad Física',
         aporte: 'Toma manual del pulso antes y después de circuitos aeróbicos y calentamiento seguro.',
       },
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y sus Funciones',
+        area: 'Ciencias de la Vida',
         aporte: 'Funcionamiento del corazón, circulación sanguínea e intercambio gaseoso en los pulmones.',
       },
       {
@@ -1431,7 +1431,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Educación Musical',
+        area: 'Lenguaje Musical',
         aporte: 'Relación entre pulso cardíaco, tempo musical y creación de secuencia rítmico-corporal.',
       },
     ],
@@ -1515,7 +1515,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'La Materia, la Energía y sus Interacciones',
+        area: 'Ciencias Físicas y Químicas',
         aporte: 'Fuentes de energía renovables (solar, eólica, hidráulica) y principio de conservación y transformación energética.',
       },
       {
@@ -1613,7 +1613,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'sociales',
         asignaturaNombre: 'Ciencias Sociales',
-        area: 'Acontecimientos Históricos de los Pueblos',
+        area: 'Acontecimientos Cívicos, Ciudadanos e Históricos de los Pueblos',
         aporte: 'Análisis crítico de hitos republicanos (1903, 1964, Tratados Torrijos-Carter, reversión del Canal y democracia).',
       },
       {
@@ -1625,13 +1625,13 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'artistica',
         asignaturaNombre: 'Expresiones Artísticas',
-        area: 'Teatro y Expresión Corporal',
+        area: 'Lenguaje Corporal en la Danza y Expresión Teatral',
         aporte: 'Escenificación breve o lectura dramatizada de episodios históricos con escenografía sencilla.',
       },
       {
         asignaturaId: 'religion',
         asignaturaNombre: 'Religión, Moral y Valores',
-        area: 'Persona y Dignidad Humana',
+        area: 'Persona',
         aporte: 'Discernimiento ético, cultura de paz, honestidad ciudadana y proyecto de vida hacia premedia.',
       },
     ],
@@ -1711,7 +1711,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'tecnologia',
         asignaturaNombre: 'Tecnologías e Informática',
-        area: 'Agropecuaria',
+        area: 'Agricultura — Alimentos para Consumo Humano',
         aporte: 'Planificación de cultivo de ciclo corto o producto casero sostenible, control orgánico de plagas y empaque.',
       },
       {
@@ -1723,7 +1723,7 @@ const PROYECTOS_INTERDISCIPLINARIOS_BASE: ProyectoInterdisciplinario[] = [
       {
         asignaturaId: 'naturales',
         asignaturaNombre: 'Ciencias Naturales',
-        area: 'Los Seres Vivos y su Ambiente',
+        area: 'Ciencias de la Vida',
         aporte: 'Conservación del suelo sin agroquímicos dañinos y aprovechamiento equilibrado de recursos.',
       },
       {

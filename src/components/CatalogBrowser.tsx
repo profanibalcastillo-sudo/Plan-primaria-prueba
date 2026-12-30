@@ -8,6 +8,7 @@ import {
   ChevronUp,
   ClipboardList,
   FileDown,
+  FileText,
   Layers3,
   Search,
   X,
@@ -21,6 +22,7 @@ import {
 import { CURRICULUM_PRIMARIA_MEDUCA } from '../data/curriculum';
 import { getDuracionSugeridaGrado1 } from '../data/grade1WeeklySequences';
 import { PROYECTOS_INTERDISCIPLINARIOS_MEDUCA } from '../data/interdisciplinaryProjects';
+import { construirFormatoOficialProyecto } from '../utils/interdisciplinaryFormat';
 import {
   GradoId,
   ObjetivoCurricular,
@@ -46,6 +48,7 @@ interface CatalogBrowserProps {
   onCrearInstrumentoDesdeObjetivo: (obj: ObjetivoCurricular) => void;
   onSeleccionarProyecto: (proy: ProyectoInterdisciplinario, tipo: TipoPlanificacion) => void;
   onExportarProyectoPDF: (proy: ProyectoInterdisciplinario) => void;
+  onExportarProyectoDOCX?: (proy: ProyectoInterdisciplinario) => void;
   onCrearInstrumentoDesdeProyecto: (proy: ProyectoInterdisciplinario) => void;
 }
 
@@ -63,6 +66,7 @@ export function CatalogBrowser({
   onCrearInstrumentoDesdeObjetivo,
   onSeleccionarProyecto,
   onExportarProyectoPDF,
+  onExportarProyectoDOCX,
   onCrearInstrumentoDesdeProyecto,
 }: CatalogBrowserProps) {
   const [modoVista, setModoVista] = useState<'asignaturas' | 'proyectos'>('asignaturas');
@@ -449,6 +453,174 @@ export function CatalogBrowser({
                     </div>
                   </div>
 
+                  {expandidos[proy.id] && (() => {
+                    const fmt = construirFormatoOficialProyecto(proy);
+                    return (
+                      <div className="bg-aqua-soft/45 border border-petrol/12 rounded-xl p-4 space-y-4 text-xs text-petrol">
+                        <div>
+                          <div className="font-semibold text-petrol mb-1">
+                            Justificación (Formato Oficial MEDUCA)
+                          </div>
+                          <p className="text-petrol-muted leading-relaxed">{fmt.justificacion}</p>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3 space-y-2">
+                          <div className="font-semibold text-petrol">
+                            Elementos del currículo por asignatura (extraídos del programa oficial 2026)
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {fmt.elementosPorAsignatura.map((el) => (
+                              <div
+                                key={`${proy.id}-fmt-${el.asignaturaId}`}
+                                className="bg-paper border border-petrol/12 rounded-lg p-3 space-y-1.5"
+                              >
+                                <div className="font-semibold text-petrol">
+                                  {el.etiqueta}: {el.asignaturaNombre}{' '}
+                                  <span className="font-normal text-petrol-subtle">({el.area})</span>
+                                </div>
+                                <p className="text-petrol-muted">
+                                  <span className="font-semibold text-petrol">Competencias:</span>{' '}
+                                  {el.competencias.join('; ')}
+                                </p>
+                                <p className="text-petrol-muted">
+                                  <span className="font-semibold text-petrol">Objetivo:</span>{' '}
+                                  {el.objetivoAprendizaje}
+                                </p>
+                                <p className="text-petrol-muted">
+                                  <span className="font-semibold text-petrol">Indicadores:</span>{' '}
+                                  {el.indicadoresLogro.join(' · ')}
+                                </p>
+                                <p className="text-petrol-muted">
+                                  <span className="font-semibold text-petrol">Temas/Contenidos:</span>{' '}
+                                  {el.temasContenidos}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3">
+                          <div className="font-semibold text-petrol mb-1">
+                            Herramientas tecnológicas de apoyo
+                          </div>
+                          <p className="text-petrol-muted">{fmt.herramientasTecnologicas.join(' · ')}</p>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3 space-y-2 overflow-x-auto">
+                          <div className="font-semibold text-petrol">
+                            Fases oficiales del proyecto
+                          </div>
+                          <table className="w-full min-w-[600px] text-left border-collapse text-xs">
+                            <thead>
+                              <tr className="bg-aqua/60 text-petrol">
+                                <th className="border border-petrol/15 px-2 py-1.5 font-semibold w-40">Fase</th>
+                                {fmt.semanasEncabezado.map((sem) => (
+                                  <th key={sem} className="border border-petrol/15 px-2 py-1.5 font-semibold">
+                                    {sem}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {fmt.fasesOficiales.map((row) => (
+                                <tr key={row.fase} className="bg-paper">
+                                  <td className="border border-petrol/15 px-2 py-1.5 align-top">
+                                    <div className="font-semibold text-petrol">{row.fase}</div>
+                                    <div className="text-petrol-subtle">{row.proposito}</div>
+                                  </td>
+                                  {row.actividadesPorSemana.map((act, idx) => (
+                                    <td
+                                      key={`${row.fase}-${idx}`}
+                                      className="border border-petrol/15 px-2 py-1.5 align-top text-petrol-muted leading-relaxed"
+                                    >
+                                      {act}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3 space-y-2 overflow-x-auto">
+                          <div className="font-semibold text-petrol">
+                            Cronograma ({fmt.mesesCronograma.join(' · ')})
+                          </div>
+                          <table className="w-full min-w-[540px] text-left border-collapse text-xs">
+                            <thead>
+                              <tr className="bg-aqua/60 text-petrol">
+                                <th className="border border-petrol/15 px-2 py-1 font-semibold">Actividad</th>
+                                {fmt.mesesCronograma.map((mes) => (
+                                  <th
+                                    key={mes}
+                                    colSpan={4}
+                                    className="border border-petrol/15 px-1 py-1 text-center font-semibold"
+                                  >
+                                    {mes}
+                                  </th>
+                                ))}
+                              </tr>
+                              <tr className="bg-cream text-petrol-subtle">
+                                <th className="border border-petrol/15 px-2 py-0.5" />
+                                {Array.from({ length: 12 }, (_, idx) => (
+                                  <th
+                                    key={idx}
+                                    className="border border-petrol/15 px-1 py-0.5 text-center font-mono"
+                                  >
+                                    S-{(idx % 4) + 1}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {fmt.cronograma.map((row) => (
+                                <tr key={row.numero} className="bg-paper">
+                                  <td className="border border-petrol/15 px-2 py-1 text-petrol-muted">
+                                    {row.numero}. {row.actividad}
+                                  </td>
+                                  {Array.from({ length: 12 }, (_, idx) => {
+                                    const activa = row.semanasActivas.includes(idx);
+                                    return (
+                                      <td
+                                        key={idx}
+                                        className={`border border-petrol/15 px-1 py-1 text-center font-bold ${
+                                          activa ? 'bg-aqua text-petrol' : ''
+                                        }`}
+                                      >
+                                        {activa ? 'X' : ''}
+                                      </td>
+                                    );
+                                  })}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3 space-y-1.5">
+                          <div className="font-semibold text-petrol">
+                            Instrumentos de evaluación y criterios
+                          </div>
+                          <ul className="list-disc pl-4 space-y-1 text-petrol-muted">
+                            {fmt.instrumentosYCriterios.map((item) => (
+                              <li key={`${proy.id}-inst-${item.semana}`}>
+                                <span className="font-semibold text-petrol">
+                                  Sem. {item.semana} ({item.instrumento}):
+                                </span>{' '}
+                                {item.evidencia}. <span className="text-petrol">Criterio:</span> {item.criterio}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="border-t border-petrol/12 pt-3 text-petrol-muted">
+                          <span className="font-semibold text-petrol">Referencias bibliográficas:</span>{' '}
+                          {fmt.referenciasBibliograficas}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
                   <div className="flex flex-wrap items-center gap-2.5 pt-2">
                     <button
                       type="button"
@@ -472,8 +644,18 @@ export function CatalogBrowser({
                       className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua-soft/60 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
                     >
                       <FileDown className="w-3.5 h-3.5" />
-                      <span>Descargar ficha PDF</span>
+                      <span>Descargar guía PDF</span>
                     </button>
+                    {onExportarProyectoDOCX && (
+                      <button
+                        type="button"
+                        onClick={() => onExportarProyectoDOCX(proy)}
+                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua-soft/60 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>Word (.docx)</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => onCrearInstrumentoDesdeProyecto(proy)}
@@ -481,6 +663,23 @@ export function CatalogBrowser({
                     >
                       <ClipboardList className="w-3.5 h-3.5" />
                       <span>Crear rúbrica</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleDetalle(proy.id)}
+                      className="inline-flex items-center gap-1 min-h-[38px] px-2.5 py-2 text-xs font-medium text-petrol-muted hover:text-petrol rounded-xl transition-all whitespace-nowrap shrink-0"
+                    >
+                      {expandidos[proy.id] ? (
+                        <>
+                          <ChevronUp className="w-3.5 h-3.5" />
+                          <span>Ocultar formato oficial</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="w-3.5 h-3.5" />
+                          <span>Ver formato oficial MEDUCA</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </article>

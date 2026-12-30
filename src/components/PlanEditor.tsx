@@ -11,6 +11,7 @@ import {
   Clock,
   Compass,
   FileDown,
+  FileText,
   Plus,
   Printer,
   RefreshCw,
@@ -64,6 +65,7 @@ interface PlanEditorProps {
   planInicial: PlanificacionGuardada;
   onGuardar: (plan: PlanificacionGuardada) => Promise<PlanificacionGuardada>;
   onExportarPDF: (plan: PlanificacionGuardada) => void;
+  onExportarDOCX?: (plan: PlanificacionGuardada) => void;
   onVolver: () => void;
   labelVolver?: string;
   onIrACentro: () => void;
@@ -121,6 +123,7 @@ export function PlanEditor({
   planInicial,
   onGuardar,
   onExportarPDF,
+  onExportarDOCX,
   onVolver,
   labelVolver,
   onIrACentro,
@@ -1540,6 +1543,16 @@ export function PlanEditor({
               <FileDown className="w-3.5 h-3.5" />
               <span>Exportar PDF</span>
             </button>
+            {onExportarDOCX && (
+              <button
+                type="button"
+                onClick={() => onExportarDOCX(plan)}
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-paper border border-petrol/20 rounded-xl hover:bg-aqua-soft whitespace-nowrap shrink-0 active:scale-[0.98] transition-all"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Word (.docx)</span>
+              </button>
+            )}
             <button
               type="button"
               disabled={guardando}

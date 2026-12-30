@@ -7,6 +7,7 @@ import {
   Download,
   Edit3,
   FileDown,
+  FileText,
   Plus,
   Search,
   Trash2,
@@ -34,6 +35,7 @@ interface SavedPlansViewProps {
   onDuplicarPlan: (plan: PlanificacionGuardada) => Promise<void>;
   onEliminarPlan: (id: number) => Promise<void>;
   onExportarPDF: (plan: PlanificacionGuardada) => void;
+  onExportarDOCX?: (plan: PlanificacionGuardada) => void;
   onImportarRespaldo: (file: File) => Promise<void>;
   onIrACatalogo: () => void;
 }
@@ -49,6 +51,7 @@ export function SavedPlansView({
   onDuplicarPlan,
   onEliminarPlan,
   onExportarPDF,
+  onExportarDOCX,
   onImportarRespaldo,
   onIrACatalogo,
 }: SavedPlansViewProps) {
@@ -424,6 +427,16 @@ export function SavedPlansView({
                   <FileDown className="w-3.5 h-3.5" />
                   <span>PDF</span>
                 </button>
+                {onExportarDOCX && (
+                  <button
+                    type="button"
+                    onClick={() => onExportarDOCX(plan)}
+                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-medium text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua/35 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>DOCX</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => onDuplicarPlan(plan)}

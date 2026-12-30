@@ -40,7 +40,22 @@ export function cargarPerfilCentro(): PerfilCentro {
   try {
     const raw = localStorage.getItem(PERFIL_KEY);
     if (!raw) return PERFIL_CENTRO_DEFAULT;
-    return { ...PERFIL_CENTRO_DEFAULT, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return PERFIL_CENTRO_DEFAULT;
+    }
+    const merged: PerfilCentro = { ...PERFIL_CENTRO_DEFAULT, ...parsed };
+    if (typeof merged.docente !== 'string') merged.docente = PERFIL_CENTRO_DEFAULT.docente;
+    if (typeof merged.centroEducativo !== 'string') {
+      merged.centroEducativo = PERFIL_CENTRO_DEFAULT.centroEducativo;
+    }
+    if (typeof merged.direccionRegional !== 'string') {
+      merged.direccionRegional = PERFIL_CENTRO_DEFAULT.direccionRegional;
+    }
+    if (typeof merged.anioLectivo !== 'string') {
+      merged.anioLectivo = PERFIL_CENTRO_DEFAULT.anioLectivo;
+    }
+    return merged;
   } catch {
     return PERFIL_CENTRO_DEFAULT;
   }

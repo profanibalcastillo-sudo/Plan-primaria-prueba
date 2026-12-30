@@ -12,6 +12,7 @@ import {
   PlanificacionGuardada,
   ProyectoInterdisciplinario,
 } from '../types/meduca';
+import { construirFormatoOficialProyecto } from './interdisciplinaryFormat';
 
 function trimestreRomano(t: number): string {
   if (t === 1) return 'I Trimestre';
@@ -467,140 +468,399 @@ export function exportarProyectoInterdisciplinarioPDF(
   proy: ProyectoInterdisciplinario,
   perfil: PerfilCentro
 ): void {
-  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
   const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const formato = construirFormatoOficialProyecto(proy);
 
+  // Encabezado Institucional Oficial MEDUCA (Formato p. 271)
   doc.setFillColor(30, 64, 175);
-  doc.rect(14, 10, pageWidth - 28, 16, 'F');
+  doc.rect(12, 10, pageWidth - 24, 18, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.text('REPÚBLICA DE PANAMÁ · MINISTERIO DE EDUCACIÓN (MEDUCA)', pageWidth / 2, 16.5, {
+  doc.setFontSize(10.5);
+  doc.text('REPÚBLICA DE PANAMÁ · MINISTERIO DE EDUCACIÓN', pageWidth / 2, 15.8, {
     align: 'center',
   });
-  doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.text(
-    `PROYECTO INTERDISCIPLINARIO TRIMESTRAL · ${proy.grado}.º GRADO · ${trimestreRomano(proy.trimestre).toUpperCase()}`,
+    'Guía para el desarrollo de proyectos de aprendizajes interdisciplinarios',
     pageWidth / 2,
-    22,
+    20.8,
+    { align: 'center' }
+  );
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.text(
+    `Región escolar: ${perfil.direccionRegional || '________________________'}  ·  ${proy.codigo}`,
+    pageWidth / 2,
+    25.2,
     { align: 'center' }
   );
 
   doc.setTextColor(15, 23, 42);
 
-  autoTable(doc, {
-    startY: 29,
-    theme: 'grid',
-    styles: { fontSize: 8, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-    body: [
-      [
-        `Centro Educativo: ${perfil.centroEducativo || '—'}`,
-        `Regional: ${perfil.direccionRegional || '—'}`,
-        `Docente: ${perfil.docente || '—'}`,
-        `Grado / Año: ${proy.grado}.º (${perfil.seccion || 'A'}) · ${perfil.anioLectivo || '2026'}`,
-      ],
-      [
-        `Proyecto: ${proy.titulo} (${proy.codigo})`,
-        `Eje Transversal: ${proy.ejeTransversal}`,
-        `Duración: ${proy.duracionSemanas} sem. (${CALENDARIO_ESCOLAR_2026[proy.trimestre].etiquetaFechas})`,
-        `Producto Final: ${proy.productoFinal}`,
-      ],
-    ],
-  });
-
-  const afterGeneralY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  // Bloque 1: Datos generales oficiales + Asignaturas/Red | Grado(s) | Trimestre + Objetivo general
+  const asig1 = proy.asignaturasArticuladas[0];
+  const asig2 = proy.asignaturasArticuladas[1];
+  const otrasAsigs = proy.asignaturasArticuladas.slice(2);
+  const redTexto = [
+    `1. ${asig1 ? `${asig1.asignaturaNombre} (${asig1.area})` : '—'}`,
+    `2. ${asig2 ? `${asig2.asignaturaNombre} (${asig2.area})` : '—'}`,
+    `Otras: ${
+      otrasAsigs.length > 0
+        ? otrasAsigs.map((a) => `${a.asignaturaNombre} (${a.area})`).join('; ')
+        : '—'
+    }`,
+  ].join('\n');
 
   autoTable(doc, {
-    startY: afterGeneralY,
+    startY: 31,
+    margin: { left: 12, right: 12 },
     theme: 'grid',
-    styles: { fontSize: 8, cellPadding: 2.4, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-    headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
-    head: [['Pregunta Retadora', 'Objetivo Integrador', 'Competencias y DFA Clave']],
-    body: [
-      [
-        proy.preguntaRetadora,
-        proy.objetivoIntegrador,
-        `Competencias: ${proy.competencias.join(', ')}\n\nDFA:\n• ${proy.dfaClave.join('\n• ')}`,
-      ],
-    ],
-    columnStyles: {
-      0: { cellWidth: 74 },
-      1: { cellWidth: 84 },
-      2: { cellWidth: 'auto' },
+    styles: {
+      fontSize: 7.5,
+      cellPadding: 2,
+      textColor: [15, 23, 42],
+      lineColor: [148, 163, 184],
+      valign: 'top',
     },
-  });
-
-  const afterObjY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
-
-  autoTable(doc, {
-    startY: afterObjY,
-    theme: 'grid',
-    styles: { fontSize: 7.9, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-    headStyles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold' },
-    head: [['Asignatura Articulada', 'Área Oficial del Programa', 'Aporte al Proyecto Interdisciplinario']],
-    body: proy.asignaturasArticuladas.map((a) => [a.asignaturaNombre, a.area, a.aporte]),
+    body: [
+      [
+        {
+          content: `Centro educativo: ${perfil.centroEducativo || '—'}`,
+          colSpan: 2,
+          styles: { fontStyle: 'bold' },
+        },
+        {
+          content: `Docentes: ${perfil.docente || '—'}`,
+          colSpan: 2,
+        },
+      ],
+      [
+        {
+          content: `Título del proyecto: ${proy.titulo}`,
+          colSpan: 4,
+          styles: { fontStyle: 'bold', fillColor: [239, 246, 255] },
+        },
+      ],
+      [
+        {
+          content: `Justificación: ${formato.justificacion}`,
+          colSpan: 4,
+        },
+      ],
+      [
+        {
+          content: `Duración: ${formato.duracionEtiqueta}  ·  Eje transversal: ${proy.ejeTransversal}`,
+          colSpan: 4,
+        },
+      ],
+      [
+        {
+          content: 'Asignaturas/Red',
+          colSpan: 2,
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249], halign: 'center' },
+        },
+        {
+          content: 'Grado(s)',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249], halign: 'center' },
+        },
+        {
+          content: 'Trimestre',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249], halign: 'center' },
+        },
+      ],
+      [
+        { content: redTexto, colSpan: 2 },
+        {
+          content: `${proy.grado}.º Grado (${perfil.seccion || 'A'})`,
+          styles: { halign: 'center', valign: 'middle' },
+        },
+        {
+          content: `${trimestreRomano(proy.trimestre)}\n(${CALENDARIO_ESCOLAR_2026[proy.trimestre].etiquetaFechas})`,
+          styles: { halign: 'center', valign: 'middle' },
+        },
+      ],
+      [
+        {
+          content: 'Objetivo general del proyecto:',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249] },
+        },
+        {
+          content: proy.objetivoIntegrador,
+          colSpan: 3,
+        },
+      ],
+    ],
     columnStyles: {
-      0: { cellWidth: 46, fontStyle: 'bold' },
+      0: { cellWidth: 42 },
       1: { cellWidth: 68 },
-      2: { cellWidth: 'auto' },
+      2: { cellWidth: 36 },
+      3: { cellWidth: 'auto' },
     },
   });
 
-  const afterArticY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
+  // Bloque 2: Elementos del currículo por asignatura (en bloques de 2 asignaturas para legibilidad oficial)
+  let cursorY =
+    (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 3;
 
-  autoTable(doc, {
-    startY: afterArticY,
-    theme: 'grid',
-    styles: { fontSize: 7.7, cellPadding: 2.2, textColor: [15, 23, 42], lineColor: [203, 213, 225] },
-    headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255], fontStyle: 'bold' },
-    head: [['Semana / Fase', 'Inicio', 'Desarrollo', 'Cierre', 'Evidencia e Instrumento']],
-    body: proy.etapas.map((et) => [
-      `Sem. ${et.semana}\n${et.fase}`,
-      et.inicio,
-      et.desarrollo,
-      et.cierre,
-      `Evidencia: ${et.evidencia}\nInstrumento: ${et.instrumento}`,
-    ]),
-    columnStyles: {
-      0: { cellWidth: 36 },
-      1: { cellWidth: 48 },
-      2: { cellWidth: 66 },
-      3: { cellWidth: 44 },
-      4: { cellWidth: 'auto' },
-    },
-  });
+  for (let i = 0; i < formato.elementosPorAsignatura.length; i += 2) {
+    const par = formato.elementosPorAsignatura.slice(i, i + 2);
+    const colHeader = par.map((e) => `${e.etiqueta}: ${e.asignaturaNombre}\n(${e.area})`);
+    if (par.length === 1) colHeader.push('—');
 
-  let finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 5;
-  const pageHeight = doc.internal.pageSize.getHeight();
-  if (finalY + 28 > pageHeight - 10) {
-    doc.addPage();
-    finalY = 20;
+    const getField = (fn: (e: (typeof par)[number]) => string) => {
+      const vals = par.map(fn);
+      if (par.length === 1) vals.push('—');
+      return vals;
+    };
+
+    autoTable(doc, {
+      startY: cursorY,
+      margin: { left: 12, right: 12 },
+      theme: 'grid',
+      styles: {
+        fontSize: 6.9,
+        cellPadding: 1.8,
+        textColor: [15, 23, 42],
+        lineColor: [148, 163, 184],
+        valign: 'top',
+      },
+      headStyles: {
+        fillColor: [30, 64, 175],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        fontSize: 7.2,
+      },
+      head: [['Elementos del currículo', ...colHeader]],
+      body: [
+        [
+          { content: 'Competencia(s):', styles: { fontStyle: 'bold', fillColor: [248, 250, 252] } },
+          ...getField((e) => e.competencias.join('; ')),
+        ],
+        [
+          {
+            content: 'Objetivo(s) de aprendizaje(s):',
+            styles: { fontStyle: 'bold', fillColor: [248, 250, 252] },
+          },
+          ...getField((e) => e.objetivoAprendizaje),
+        ],
+        [
+          {
+            content: 'Indicador(es) de logro:',
+            styles: { fontStyle: 'bold', fillColor: [248, 250, 252] },
+          },
+          ...getField((e) => e.indicadoresLogro.map((ind) => `• ${ind}`).join('\n')),
+        ],
+        [
+          {
+            content: 'Tema(s) / Contenido(s):',
+            styles: { fontStyle: 'bold', fillColor: [248, 250, 252] },
+          },
+          ...getField((e) => e.temasContenidos),
+        ],
+      ],
+      columnStyles: {
+        0: { cellWidth: 36 },
+        1: { cellWidth: 78 },
+        2: { cellWidth: 'auto' },
+      },
+    });
+    cursorY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 2.5;
   }
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8);
-  doc.text('Criterios de Evaluación:', 14, finalY);
-  doc.setFont('helvetica', 'normal');
-  const critText = proy.criteriosEvaluacion.map((c, idx) => `${idx + 1}. ${c}`).join('   ');
-  const critLines = doc.splitTextToSize(critText, pageWidth - 28);
-  doc.text(critLines, 14, finalY + 4);
+  // Herramientas tecnológicas de apoyo
+  autoTable(doc, {
+    startY: cursorY,
+    margin: { left: 12, right: 12 },
+    theme: 'grid',
+    styles: {
+      fontSize: 7.2,
+      cellPadding: 1.9,
+      textColor: [15, 23, 42],
+      lineColor: [148, 163, 184],
+    },
+    body: [
+      [
+        {
+          content: 'Herramientas tecnológicas de apoyo:',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 42 },
+        },
+        {
+          content: formato.herramientasTecnologicas.join(' · '),
+        },
+      ],
+    ],
+  });
 
-  const signY = finalY + critLines.length * 4 + 14;
-  const colW = (pageWidth - 28) / 3;
-  doc.setDrawColor(100, 116, 139);
-  [
-    { label: 'Firma del Docente', sub: perfil.docente || `Docente de ${proy.grado}.º Grado` },
-    { label: 'Vo. Bo. Dirección del Centro', sub: perfil.director || 'Director(a)' },
-    { label: 'Coordinación / Supervisión', sub: perfil.coordinadorSupervisor || 'Supervisor(a)' },
-  ].forEach((sig, i) => {
-    const xStart = 14 + i * colW + 6;
-    const xEnd = 14 + (i + 1) * colW - 6;
-    doc.line(xStart, signY, xEnd, signY);
+  cursorY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 3;
+
+  // Bloque 3: Fases del proyecto (Planificación, Ejecución, Monitoreo y evaluación, Cierre) × Semanas
+  autoTable(doc, {
+    startY: cursorY,
+    margin: { left: 12, right: 12 },
+    theme: 'grid',
+    styles: {
+      fontSize: 6.9,
+      cellPadding: 1.8,
+      textColor: [15, 23, 42],
+      lineColor: [148, 163, 184],
+      valign: 'top',
+    },
+    headStyles: {
+      fillColor: [30, 64, 175],
+      textColor: [255, 255, 255],
+      fontStyle: 'bold',
+      halign: 'center',
+    },
+    head: [
+      [
+        { content: 'Fases del proyecto', rowSpan: 2, styles: { valign: 'middle' } },
+        { content: 'Actividades', colSpan: formato.semanasEncabezado.length },
+      ],
+      formato.semanasEncabezado,
+    ],
+    body: formato.fasesOficiales.map((row) => [
+      {
+        content: `${row.fase}\n(${row.proposito})`,
+        styles: { fontStyle: 'bold', fillColor: [248, 250, 252] },
+      },
+      ...row.actividadesPorSemana,
+    ]),
+    columnStyles: {
+      0: { cellWidth: 38 },
+    },
+  });
+
+  cursorY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 3;
+
+  // Bloque 4: Cronograma (Mes 1..3 × S-1..S-4)
+  autoTable(doc, {
+    startY: cursorY,
+    margin: { left: 12, right: 12 },
+    theme: 'grid',
+    styles: {
+      fontSize: 6.8,
+      cellPadding: 1.6,
+      textColor: [15, 23, 42],
+      lineColor: [148, 163, 184],
+      valign: 'middle',
+    },
+    headStyles: {
+      fillColor: [239, 246, 255],
+      textColor: [30, 64, 175],
+      fontStyle: 'bold',
+      halign: 'center',
+    },
+    head: [
+      [
+        { content: 'Cronograma', colSpan: 13, styles: { fillColor: [30, 64, 175], textColor: [255, 255, 255] } },
+      ],
+      [
+        { content: 'Actividades', rowSpan: 2 },
+        { content: `Mes: ${formato.mesesCronograma[0]}`, colSpan: 4 },
+        { content: `Mes: ${formato.mesesCronograma[1]}`, colSpan: 4 },
+        { content: `Mes: ${formato.mesesCronograma[2]}`, colSpan: 4 },
+      ],
+      ['S-1', 'S-2', 'S-3', 'S-4', 'S-1', 'S-2', 'S-3', 'S-4', 'S-1', 'S-2', 'S-3', 'S-4'],
+    ],
+    body: formato.cronograma.map((row) => [
+      { content: `${row.numero}. ${row.actividad}`, styles: { halign: 'left' } },
+      ...Array.from({ length: 12 }, (_, idx) => {
+        const activa = row.semanasActivas.includes(idx);
+        return activa
+          ? {
+              content: 'X',
+              styles: {
+                halign: 'center' as const,
+                fontStyle: 'bold' as const,
+                fillColor: [191, 219, 254] as [number, number, number],
+                textColor: [30, 64, 175] as [number, number, number],
+              },
+            }
+          : { content: '', styles: { halign: 'center' as const } };
+      }),
+    ]),
+    columnStyles: {
+      0: { cellWidth: 72 },
+    },
+  });
+
+  cursorY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 3;
+
+  // Bloque 5: Instrumentos de evaluación y criterios, Referencias bibliográficas y Observaciones
+  autoTable(doc, {
+    startY: cursorY,
+    margin: { left: 12, right: 12 },
+    theme: 'grid',
+    styles: {
+      fontSize: 7.1,
+      cellPadding: 2,
+      textColor: [15, 23, 42],
+      lineColor: [148, 163, 184],
+      valign: 'top',
+    },
+    body: [
+      [
+        {
+          content: 'Instrumentos de evaluación y criterios:',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 42 },
+        },
+        {
+          content: formato.instrumentosYCriterios
+            .map(
+              (item) =>
+                `• Sem. ${item.semana} (${item.instrumento}): ${item.evidencia}. Criterio: ${item.criterio}`
+            )
+            .join('\n'),
+        },
+      ],
+      [
+        {
+          content: 'Referencias bibliográficas:',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249] },
+        },
+        { content: formato.referenciasBibliograficas },
+      ],
+      [
+        {
+          content: 'Observaciones:',
+          styles: { fontStyle: 'bold', fillColor: [241, 245, 249] },
+        },
+        {
+          content: `${formato.observacionesGuia}\n\n____________________________________________________________________________________`,
+        },
+      ],
+    ],
+  });
+
+  let finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 6;
+  if (finalY + 28 > pageHeight - 10) {
+    doc.addPage();
+    finalY = 22;
+  }
+
+  // Bloque oficial de firmas MEDUCA (p. 271): Docentes responsables | Coordinadores | Director (a)/subdirector (a)
+  const colW = (pageWidth - 24) / 3;
+  const labels = [
+    { titulo: 'Docentes responsables', nombre: perfil.docente || '' },
+    { titulo: 'Coordinadores', nombre: perfil.coordinadorSupervisor || '' },
+    { titulo: 'Director (a) / subdirector (a)', nombre: perfil.director || '' },
+  ];
+
+  doc.setDrawColor(71, 85, 105);
+  doc.setTextColor(15, 23, 42);
+  doc.setFontSize(7.5);
+  labels.forEach((sig, i) => {
+    const xStart = 12 + i * colW + 4;
+    const xEnd = 12 + (i + 1) * colW - 4;
     doc.setFont('helvetica', 'bold');
-    doc.text(sig.label, (xStart + xEnd) / 2, signY + 4.5, { align: 'center' });
+    doc.text(sig.titulo, xStart, finalY);
     doc.setFont('helvetica', 'normal');
-    doc.text(sig.sub, (xStart + xEnd) / 2, signY + 8.5, { align: 'center' });
+    doc.text(`Nombre: ${sig.nombre}`, xStart, finalY + 6);
+    doc.line(xStart, finalY + 13.5, xEnd, finalY + 13.5);
+    doc.text('Firma:', xStart, finalY + 17.5);
   });
 
   doc.save(`MEDUCA_Proyecto_${proy.grado}Grado_T${proy.trimestre}_${proy.codigo}.pdf`);

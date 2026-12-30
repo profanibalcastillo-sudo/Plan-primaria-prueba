@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileDown, Plus, Save, Trash2 } from 'lucide-react';
+import { FileDown, FileText, Plus, Save, Trash2 } from 'lucide-react';
 import {
   ASIGNATURAS_MEDUCA,
   GRADOS_PRIMARIA,
@@ -17,6 +17,7 @@ import {
   Trimestre,
 } from '../types/meduca';
 import { exportarInstrumentoPDF } from '../utils/pdfExporter';
+import { exportarInstrumentoDOCX } from '../utils/docxExporter';
 
 interface RubricBuilderProps {
   instrumentoInicial: InstrumentoEvaluacion;
@@ -162,6 +163,16 @@ export function RubricBuilder({
           >
             <FileDown className="w-3.5 h-3.5" />
             <span>Exportar PDF</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void exportarInstrumentoDOCX(inst, perfil).catch(() => undefined);
+            }}
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 text-xs font-semibold text-petrol bg-cream border border-petrol/20 rounded-xl hover:bg-aqua-soft active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Word (.docx)</span>
           </button>
           <button
             type="button"
@@ -474,6 +485,18 @@ export function RubricBuilder({
                       className="text-xs font-medium text-petrol-muted hover:text-petrol"
                     >
                       PDF
+                    </button>
+                    <span aria-hidden="true" className="text-petrol/30">
+                      ·
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void exportarInstrumentoDOCX(item, perfil).catch(() => undefined);
+                      }}
+                      className="text-xs font-medium text-petrol-muted hover:text-petrol"
+                    >
+                      DOCX
                     </button>
                     {item.id !== undefined && (
                       <>
